@@ -1,0 +1,163 @@
+{
+  "source_api_url": "https://api.github.com/repos/POWERBot-1/JATA-FOODS/issues/26",
+  "collected_at": "2026-11-29T10:18:13.570968+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/POWERBot-1/JATA-FOODS/issues/26",
+    "repository_url": "https://api.github.com/repos/POWERBot-1/JATA-FOODS",
+    "labels_url": "https://api.github.com/repos/POWERBot-1/JATA-FOODS/issues/26/labels{/name}",
+    "comments_url": "https://api.github.com/repos/POWERBot-1/JATA-FOODS/issues/26/comments",
+    "events_url": "https://api.github.com/repos/POWERBot-1/JATA-FOODS/issues/26/events",
+    "html_url": "https://github.com/POWERBot-1/JATA-FOODS/issues/26",
+    "id": 6671092036,
+    "node_id": "I_kwDOV_PpIc8AAAABjaDJRA",
+    "number": 26,
+    "title": "Phase 23: supplier acquisition, qualification and sourcing workflow",
+    "user": {
+      "login": "POWERBot-1",
+      "id": 256624909,
+      "node_id": "U_kgDOD0vJDQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/256624909?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/POWERBot-1",
+      "html_url": "https://github.com/POWERBot-1",
+      "followers_url": "https://api.github.com/users/POWERBot-1/followers",
+      "following_url": "https://api.github.com/users/POWERBot-1/following{/other_user}",
+      "gists_url": "https://api.github.com/users/POWERBot-1/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/POWERBot-1/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/POWERBot-1/subscriptions",
+      "organizations_url": "https://api.github.com/users/POWERBot-1/orgs",
+      "repos_url": "https://api.github.com/users/POWERBot-1/repos",
+      "events_url": "https://api.github.com/users/POWERBot-1/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/POWERBot-1/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-11-28T21:01:38Z",
+    "updated_at": "2026-11-28T21:22:20Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Objective\nBuild the supplier-side foundation for JATA FOODS' Twiga-style sourcing and procurement model. This phase covers supplier acquisition, qualification, product-offer capture and demand-to-supply matching. It must remain a standalone JATA FOODS repository and must not modify JATA AFTERCALL.\n\n## Scope\n- Supplier acquisition sources: public supplier application link, referral link/source attribution, procurement-created lead, and import-ready channel records.\n- Supplier application intake with business identity, contact, county/locality, supplier type, product categories and supporting verification-document metadata.\n- Explicit supplier lifecycle: LEAD → APPLIED → UNDER_REVIEW → APPROVED / REJECTED / SUSPENDED.\n- Procurement review and MFA-gated OWNER/PROCUREMENT approvals with immutable audit events.\n- Supplier product offers: supplier SKU, unit cost/currency, MOQ, capacity/availability, lead time, fulfilment locality and price-valid-until.\n- Matching and ranking of approved supplier offers against product, quantity, locality, lead time, freshness and verified food-safety status.\n- Buyer quote sourcing plan and draft supplier purchase orders only; no PO transmission or supplier commitment in this phase.\n- Safe, idempotent intake and bounded outbox processing where asynchronous work is required.\n\n## Acceptance gates\n- Public application intake is rate-limited, bounded, idempotent and does not auto-approve suppliers.\n- Supplier identity and qualification state are tenant-/role-safe; only OWNER/PROCUREMENT can approve or suspend.\n- All state transitions are audited with actor, action, entity and timestamp.\n- Unapproved, suspended, rejected, expired or food-safety-unverified suppliers are excluded from eligible sourcing.\n- Offer ranking is deterministic and explainable; expired prices and unavailable offers are excluded.\n- Sourcing produces drafts only; it cannot send a PO, reserve inventory, charge a buyer, or dispatch a courier.\n- PostgreSQL integration tests cover duplicate applications, concurrent approval, stale offer validity, supplier isolation and deterministic matching.\n- CI must pass Prisma validation/generation, PostgreSQL schema push, TypeScript, ESLint, full tests, dependency audit and production build on the exact branch head.\n\n## Non-goals and controls\n- No supplier email/WhatsApp/SMS outreach is sent automatically.\n- No live supplier account is approved or contacted.\n- No Paystack charge, PO transmission, stock reservation, delivery assignment or courier activation.\n- No production migration, provider activation, deployment or merge without explicit owner approval.\n\n## Dependencies\nStacked on Phase 22 branch `build/phase-22-whatsapp-serialization`, which remains draft/unmerged pending the full release review and dependency-lockfile gate.",
+    "reactions": {
+      "url": "https://api.github.com/repos/POWERBot-1/JATA-FOODS/issues/26/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/POWERBot-1/JATA-FOODS/issues/26/timeline",
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "POWERBot-1",
+      "text": "## Phase 23 implementation update\n\nDraft PR #27 is open, stacked on Phase 22:\nhttps://github.com/POWERBot-1/JATA-FOODS/pull/27\n\nImplemented so far:\n- Public supplier application page and homepage acquisition link.\n- Public application API with idempotency, body limits, same-origin validation, signed-proxy IP hashing and five-per-15-minute rate limiting.\n- Supplier lifecycle and MFA-gated OWNER/PROCUREMENT review, food-safety evidence, approval, rejection and suspension.\n- Supplier offer management with KES pricing, MOQ, capacity, available quantity, lead time, cold-chain capability and price validity.\n- Deterministic matching with current food-safety/price/availability filters and county/locality ranking.\n- Staff endpoints for review, offers and sourcing recommendations.\n\nCI #562 passed on the initial backend commit `3da79c7e4c95dcd0f60c8bccbdb73276be24fd0b`. Current UI and final revisions are being checked in runs #577/#578 on `6a16d73086f796aa54a3adbfd1db98e988d93248`.\n\nNo automatic supplier approval or outreach, no supplier purchase order transmission, no buyer charge, stock reservation or courier dispatch. PR #27 remains draft and must not merge independently of the unmerged Phase 22 base.",
+      "at": "2026-11-28T21:09:47Z",
+      "url": "https://github.com/POWERBot-1/JATA-FOODS/issues/26#issuecomment-7245817016"
+    },
+    {
+      "author": "POWERBot-1",
+      "text": "## Referral acquisition channel added\n\nPhase 23 now includes an OWNER/PROCUREMENT MFA-gated referral-link creation endpoint. It generates a random bearer code, stores only its SHA-256 hash, sets expiry and maximum-use limits, and audits creation. The public application endpoint validates the code and atomically consumes one use with the idempotent supplier application; replaying the same idempotency key does not consume another use.\n\nNo messages are sent automatically. The authorized staff caller receives the application URL and controls how it is shared.\n\nLatest exact-head CI is running on commit `3c81fa5ab00b2378e59016b1eff47d3760728e28` (runs #609/#610). PR #27 remains draft and stacked on Phase 22.",
+      "at": "2026-11-28T21:17:49Z",
+      "url": "https://github.com/POWERBot-1/JATA-FOODS/issues/26#issuecomment-7245914625"
+    },
+    {
+      "author": "POWERBot-1",
+      "text": "## Phase 23 exact-head validation — PASS\n\nCI run #614 passed on code commit `824ff3470a51356025306658c786fbd1f945932f`:\n- npm dependency audit gate\n- Prisma schema validation, client generation and PostgreSQL schema push\n- TypeScript and ESLint\n- Full unit and PostgreSQL integration suite\n- Production build\n\nThe referral channel now uses generated, expiring, usage-limited codes. Only token hashes are stored; use consumption and supplier attribution are committed atomically with the idempotent application. The test suite verifies the code is not stored in plaintext and replay does not consume a second use.\n\nPR #27 remains draft and stacked on draft Phase 22 PR #25. Remaining release controls: independent security review, public proxy/rate-limit configuration verification, and a committed npm lockfile. No live supplier outreach, PO transmission, payment, stock reservation or courier dispatch is enabled.",
+      "at": "2026-11-28T21:22:20Z",
+      "url": "https://github.com/POWERBot-1/JATA-FOODS/issues/26#issuecomment-7245970464"
+    }
+  ],
+  "comments_complete": true
+}

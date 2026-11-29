@@ -1,0 +1,140 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45637",
+  "collected_at": "2026-11-29T10:18:13.570968+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/45637",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/45637/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/45637/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/45637/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/45637",
+    "id": 6665216527,
+    "node_id": "I_kwDOC4Q8Qs8AAAABjUciDw",
+    "number": 45637,
+    "title": "Compare Datasets: Fuzzy Compare misses a non-empty field added to input B",
+    "user": {
+      "login": "0718lol",
+      "id": 218699424,
+      "node_id": "U_kgDODQkWoA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/218699424?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/0718lol",
+      "html_url": "https://github.com/0718lol",
+      "followers_url": "https://api.github.com/users/0718lol/followers",
+      "following_url": "https://api.github.com/users/0718lol/following{/other_user}",
+      "gists_url": "https://api.github.com/users/0718lol/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/0718lol/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/0718lol/subscriptions",
+      "organizations_url": "https://api.github.com/users/0718lol/orgs",
+      "repos_url": "https://api.github.com/users/0718lol/repos",
+      "events_url": "https://api.github.com/users/0718lol/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/0718lol/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-11-28T12:42:44Z",
+    "updated_at": "2026-11-28T13:05:54Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug description\n\nWith Fuzzy Compare enabled, adding a non-empty field to input B can send the record to the Same branch. Swapping the two inputs sends it to Different. A workflow that processes only the Different branch would miss the added field.\n\n### Steps to reproduce\n\n1. Use Compare Datasets v2.3 with Fuzzy Compare enabled and match on `id` on both inputs.\n2. Supply `{\"id\":1}` to A and `{\"id\":1,\"status\":\"paid\"}` to B. Execute the workflow.\n3. Swap A and B and execute again.\n\n### Execution results\n\nn8n 2.49.8, CLI workflow execution. Each row produced exactly one output item.\n\n| A status | B status | Output |\n| --- | --- | --- |\n| absent | `\"paid\"` | Same, returning only `{\"id\":1}` |\n| `\"paid\"` | absent | Different |\n| absent | `\"\"` | Same |\n| `\"\"` | absent | Same |\n\nExpected: Both cases with `\"paid\"` should go to Different. The empty-string cases are controls and already agree in both directions.\n\nRelated historical change: #5885. Codex helped run the reproduction and prepare this report.\n\n<details><summary>Importable workflow with all four cases</summary>\n\n```json\n{\n  \"name\": \"Compare Datasets - fuzzy input order\",\n  \"nodes\": [\n    {\n      \"parameters\": {},\n      \"id\": \"eb18dcd4-3251-493f-ae3f-d4a89b16cee8\",\n      \"name\": \"When clicking \\\"Execute Workflow\\\"\",\n      \"type\": \"n8n-nodes-base.manualTrigger\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        550\n      ]\n    },\n    {\n      \"parameters\": {\n        \"mergeByFields\": {\n          \"values\": [\n            {\n              \"field1\": \"id\",\n              \"field2\": \"id\"\n            }\n          ]\n        },\n        \"options\": {},\n        \"fuzzyCompare\": true\n      },\n      \"id\": \"8f5d75d8-7c7d-43e3-88e2-f1467bae1338\",\n      \"name\": \"Paid in B\",\n      \"type\": \"n8n-nodes-base.compareDatasets\",\n      \"typeVersion\": 2.3,\n      \"position\": [\n        600,\n        0\n      ]\n    },\n    {\n      \"id\": \"b338fc27-d865-4aca-ae9b-63c3fcdf8389\",\n      \"name\": \"Paid in B - input A\",\n      \"type\": \"n8n-nodes-base.set\",\n      \"typeVersion\": 3.4,\n      \"position\": [\n        300,\n        0\n      ],\n      \"parameters\": {\n        \"mode\": \"raw\",\n        \"jsonOutput\": \"{\\\"id\\\": 1}\",\n        \"options\": {}\n      }\n    },\n    {\n      \"id\": \"421cbd34-fb4f-4b58-944c-58d12facbf24\",\n      \"name\": \"Paid in B - input B\",\n      \"type\": \"n8n-nodes-base.set\",\n      \"typeVersion\": 3.4,\n      \"position\": [\n        300,\n        120\n      ],\n      \"parameters\": {\n        \"mode\": \"raw\",\n        \"jsonOutput\": \"{\\\"id\\\": 1, \\\"status\\\": \\\"paid\\\"}\",\n        \"options\": {}\n      }\n    },\n    {\n      \"parameters\": {\n        \"mergeByFields\": {\n          \"values\": [\n            {\n              \"field1\": \"id\",\n              \"field2\": \"id\"\n            }\n          ]\n        },\n        \"options\": {},\n        \"fuzzyCompare\": true\n      },\n      \"id\": \"b46d62c3-2f9d-463c-b290-000d24a43c39\",\n      \"name\": \"Paid in A\",\n      \"type\": \"n8n-nodes-base.compareDatasets\",\n      \"typeVersion\": 2.3,\n      \"position\": [\n        600,\n        300\n      ]\n    },\n    {\n      \"id\": \"3d131dd7-e9a9-46d5-afca-9be80ee07a5e\",\n      \"name\": \"Paid in A - input A\",\n      \"type\": \"n8n-nodes-base.set\",\n      \"typeVersion\": 3.4,\n      \"position\": [\n        300,\n        300\n      ],\n      \"parameters\": {\n        \"mode\": \"raw\",\n        \"jsonOutput\": \"{\\\"id\\\": 1, \\\"status\\\": \\\"paid\\\"}\",\n        \"options\": {}\n      }\n    },\n    {\n      \"id\": \"01b123b3-6d74-4f03-9754-425b966d0f36\",\n      \"name\": \"Paid in A - input B\",\n      \"type\": \"n8n-nodes-base.set\",\n      \"typeVersion\": 3.4,\n      \"position\": [\n        300,\n        420\n      ],\n      \"parameters\": {\n        \"mode\": \"raw\",\n        \"jsonOutput\": \"{\\\"id\\\": 1}\",\n        \"options\": {}\n      }\n    },\n    {\n      \"parameters\": {\n        \"mergeByFields\": {\n          \"values\": [\n            {\n              \"field1\": \"id\",\n              \"field2\": \"id\"\n            }\n          ]\n        },\n        \"options\": {},\n        \"fuzzyCompare\": true\n      },\n      \"id\": \"0dd9af85-6567-4aee-ad5c-29fef6b00469\",\n      \"name\": \"Empty in B\",\n      \"type\": \"n8n-nodes-base.compareDatasets\",\n      \"typeVersion\": 2.3,\n      \"position\": [\n        600,\n        600\n      ]\n    },\n    {\n      \"id\": \"e100e335-14f9-4fe9-8c05-321ec49094db\",\n      \"name\": \"Empty in B - input A\",\n      \"type\": \"n8n-nodes-base.set\",\n      \"typeVersion\": 3.4,\n      \"position\": [\n        300,\n        600\n      ],\n      \"parameters\": {\n        \"mode\": \"raw\",\n        \"jsonOutput\": \"{\\\"id\\\": 1}\",\n        \"options\": {}\n      }\n    },\n    {\n      \"id\": \"8da23936-b357-4ca5-b588-fd356a684812\",\n      \"name\": \"Empty in B - input B\",\n      \"type\": \"n8n-nodes-base.set\",\n      \"typeVersion\": 3.4,\n      \"position\": [\n        300,\n        720\n      ],\n      \"parameters\": {\n        \"mode\": \"raw\",\n        \"jsonOutput\": \"{\\\"id\\\": 1, \\\"status\\\": \\\"\\\"}\",\n        \"options\": {}\n      }\n    },\n    {\n      \"parameters\": {\n        \"mergeByFields\": {\n          \"values\": [\n            {\n              \"field1\": \"id\",\n              \"field2\": \"id\"\n            }\n          ]\n        },\n        \"options\": {},\n        \"fuzzyCompare\": true\n      },\n      \"id\": \"43b4d77a-5ff8-47f2-8a72-1658aae6319e\",\n      \"name\": \"Empty in A\",\n      \"type\": \"n8n-nodes-base.compareDatasets\",\n      \"typeVersion\": 2.3,\n      \"position\": [\n        600,\n        900\n      ]\n    },\n    {\n      \"id\": \"f7f33421-8a43-40e0-80ea-360bc47831ee\",\n      \"name\": \"Empty in A - input A\",\n      \"type\": \"n8n-nodes-base.set\",\n      \"typeVersion\": 3.4,\n      \"position\": [\n        300,\n        900\n      ],\n      \"parameters\": {\n        \"mode\": \"raw\",\n        \"jsonOutput\": \"{\\\"id\\\": 1, \\\"status\\\": \\\"\\\"}\",\n        \"options\": {}\n      }\n    },\n    {\n      \"id\": \"f020703e-b257-4b69-8599-629656df767b\",\n      \"name\": \"Empty in A - input B\",\n      \"type\": \"n8n-nodes-base.set\",\n      \"typeVersion\": 3.4,\n      \"position\": [\n        300,\n        1020\n      ],\n      \"parameters\": {\n        \"mode\": \"raw\",\n        \"jsonOutput\": \"{\\\"id\\\": 1}\",\n        \"options\": {}\n      }\n    }\n  ],\n  \"connections\": {\n    \"When clicking \\\"Execute Workflow\\\"\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Paid in B - input A\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"Paid in B - input B\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"Paid in A - input A\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"Paid in A - input B\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"Empty in B - input A\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"Empty in B - input B\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"Empty in A - input A\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"Empty in A - input B\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Paid in B - input A\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Paid in B\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Paid in B - input B\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Paid in B\",\n            \"type\": \"main\",\n            \"index\": 1\n          }\n        ]\n      ]\n    },\n    \"Paid in A - input A\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Paid in A\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Paid in A - input B\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Paid in A\",\n            \"type\": \"main\",\n            \"index\": 1\n          }\n        ]\n      ]\n    },\n    \"Empty in B - input A\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Empty in B\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Empty in B - input B\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Empty in B\",\n            \"type\": \"main\",\n            \"index\": 1\n          }\n        ]\n      ]\n    },\n    \"Empty in A - input A\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Empty in A\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Empty in A - input B\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Empty in A\",\n            \"type\": \"main\",\n            \"index\": 1\n          }\n        ]\n      ]\n    }\n  },\n  \"active\": false,\n  \"settings\": {\n    \"executionOrder\": \"v1\"\n  },\n  \"id\": \"FuzzyOrderVerify23\"\n}\n```\n\n</details>\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/45637/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/45637/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @0718lol,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9864\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9864](https://linear.app/n8n/issue/GHC-9864)",
+      "at": "2026-11-28T12:42:54Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45637#issuecomment-7239416680"
+    },
+    {
+      "author": "0718lol",
+      "text": "Could I take this one? I’d like to check fields from both inputs during fuzzy comparison and add workflow tests for the four cases above, including the empty-string controls. Is anyone on the team already working on it?\n",
+      "at": "2026-11-28T12:44:32Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45637#issuecomment-7239434912"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "I traced the asymmetry to the fuzzy equality check in `GenericFunctions.ts`: it iterates `Object.keys(entryFromInput1)` and compares those values against input 2, so a key present only in input 2 is never visited. The `compareItems()` helper in the same file already builds a union of both key sets for fuzzy comparison. That matches the reported direction-dependent result; I only inspected the source and have not run the workflow.",
+      "at": "2026-11-28T13:05:54Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45637#issuecomment-7239688636"
+    }
+  ],
+  "comments_complete": true
+}

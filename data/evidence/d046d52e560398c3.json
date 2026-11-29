@@ -1,0 +1,134 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45636",
+  "collected_at": "2026-11-29T10:18:13.570968+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/45636",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/45636/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/45636/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/45636/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/45636",
+    "id": 6665102015,
+    "node_id": "I_kwDOC4Q8Qs8AAAABjUVivw",
+    "number": 45636,
+    "title": "Compare Datasets: skipping a nested field throws when a sibling field name is its prefix",
+    "user": {
+      "login": "0718lol",
+      "id": 218699424,
+      "node_id": "U_kgDODQkWoA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/218699424?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/0718lol",
+      "html_url": "https://github.com/0718lol",
+      "followers_url": "https://api.github.com/users/0718lol/followers",
+      "following_url": "https://api.github.com/users/0718lol/following{/other_user}",
+      "gists_url": "https://api.github.com/users/0718lol/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/0718lol/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/0718lol/subscriptions",
+      "organizations_url": "https://api.github.com/users/0718lol/orgs",
+      "repos_url": "https://api.github.com/users/0718lol/repos",
+      "events_url": "https://api.github.com/users/0718lol/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/0718lol/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-11-28T12:33:44Z",
+    "updated_at": "2026-11-28T14:06:06Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "I want to skip `codeDetails.stamp` and still compare `code`. When the `code` values differ, the comparison function throws this error: `The field 'code' in item 0 is not an object. It is not possible to use dot notation.`\n\nI'm not confident writing in English, so I used Codex to help translate those two sentences.\n\n### Minimal reproduction\n\nUse Compare Datasets v2.3, match on `id`, select **Include Both Versions**, and set **Fields to Skip Comparing** to `codeDetails.stamp` with dot notation enabled.\n\n| Input A | Input B |\n| --- | --- |\n| `{\"id\":1,\"code\":\"old\",\"codeDetails\":{\"stamp\":1}}` | `{\"id\":1,\"code\":\"new\",\"codeDetails\":{\"stamp\":2}}` |\n\nExpected: one item on the Different output showing both values of `code`, with the two timestamps under `skipped`.\n\nVerification was at the function level: Codex ran the node's `findMatches` in isolation with strict comparison and these inputs. The error above came from that run. The editor workflow has not been tested.\n\nI opened this issue and would like to take it on. Would the team be open to a PR that matches the complete parent field name followed by a dot and adds a regression test?\n\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/45636/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/45636/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @0718lol,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9863\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9863](https://linear.app/n8n/issue/GHC-9863)",
+      "at": "2026-11-28T12:33:53Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45636#issuecomment-7239314026"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "I traced this to `compareItems()` in `packages/nodes-base/nodes/CompareDatasets/GenericFunctions.ts`: `field.startsWith(key)` also matches a sibling such as `codeDetails.stamp` when `key` is `code`. The later `typeof input1 !== \"object\"` check then throws because `code` is a string. Restricting that filter to `field.startsWith(`${key}.`)` would keep the skip attached only to the actual parent field. A regression case with a primitive `code` plus skipped `codeDetails.stamp` should cover this prefix collision.",
+      "at": "2026-11-28T14:06:05Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45636#issuecomment-7240417056"
+    }
+  ],
+  "comments_complete": true
+}

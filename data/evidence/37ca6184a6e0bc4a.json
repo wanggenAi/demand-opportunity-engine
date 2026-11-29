@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://hn.algolia.com/api/v1/items/50657070",
-  "collected_at": "2026-11-28T10:20:10.758097+00:00",
+  "collected_at": "2026-11-29T10:18:13.570968+00:00",
   "source": {
     "author": "rxliuli",
     "children": [
@@ -96,6 +96,21 @@
             "points": null,
             "story_id": 50657070,
             "text": "Because Claudette Geppetto’s “instinct&quot; is to use xcodegen when no other instruction is given.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          },
+          {
+            "author": "rxliuli",
+            "children": [],
+            "created_at": "2026-11-29T06:38:25.000Z",
+            "created_at_i": 1795934305,
+            "id": 50685551,
+            "options": [],
+            "parent_id": 50658690,
+            "points": null,
+            "story_id": 50657070,
+            "text": "Good idea, I just updated the GitHub Actions and the CI configuration in the project, though it does require a unique xcode-27 runner.\n<a href=\"https:&#x2F;&#x2F;github.com&#x2F;rxliuli&#x2F;sim-drop&#x2F;blob&#x2F;main&#x2F;SimDrop.xcodeproj&#x2F;project.xcproj\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;rxliuli&#x2F;sim-drop&#x2F;blob&#x2F;main&#x2F;SimDrop.xcodep...</a>",
             "title": null,
             "type": "comment",
             "url": null
@@ -256,7 +271,23 @@
       },
       {
         "author": "isaac_c_lee",
-        "children": [],
+        "children": [
+          {
+            "author": "rxliuli",
+            "children": [],
+            "created_at": "2026-11-29T06:01:38.000Z",
+            "created_at_i": 1795932098,
+            "id": 50685397,
+            "options": [],
+            "parent_id": 50675704,
+            "points": null,
+            "story_id": 50657070,
+            "text": "It does sync automatically—for example, after you delete a file from the simulator, you can also see in Finder that it has been deleted.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
         "created_at": "2026-11-28T08:09:24.000Z",
         "created_at_i": 1795853364,
         "id": 50675704,
@@ -268,6 +299,37 @@
         "title": null,
         "type": "comment",
         "url": null
+      },
+      {
+        "author": "WanderZil",
+        "children": [
+          {
+            "author": "rxliuli",
+            "children": [],
+            "created_at": "2026-11-29T06:03:21.000Z",
+            "created_at_i": 1795932201,
+            "id": 50685408,
+            "options": [],
+            "parent_id": 50677094,
+            "points": null,
+            "story_id": 50657070,
+            "text": "Yes, because non-image items cannot be dragged and dropped into the iOS photo library, I implemented an automatic redirect; the other option was to pop up a prompt and block the operation.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-11-28T12:50:54.000Z",
+        "created_at_i": 1795870254,
+        "id": 50677094,
+        "options": [],
+        "parent_id": 50657070,
+        "points": null,
+        "story_id": 50657070,
+        "text": "Nice that dropping a file that isn&#x27;t an image or video into Photos and Videos redirects it to that simulator&#x27;s Downloads, with a notification saying where it went.",
+        "title": null,
+        "type": "comment",
+        "url": null
       }
     ],
     "created_at": "2026-11-26T16:51:38.000Z",
@@ -275,7 +337,7 @@
     "id": 50657070,
     "options": [],
     "parent_id": null,
-    "points": 62,
+    "points": 64,
     "story_id": 50657070,
     "text": "Hi HN, I made a small macOS utility for my own iOS simulator workflow.<p>I kept running into two annoyances: getting config files in and out of a simulator is clunky (digging into CoreSimulator UUID folders or running simctl), and on the iPhone Duo simulator I couldn&#x27;t even drag and drop images onto the window at all.<p>SimDrop puts every running iOS simulator in Finder&#x27;s sidebar (under Locations) with two folders:<p>- Downloads&#x2F; (Files app &gt; On My iPhone &gt; Downloads)\n- Photos and Videos&#x2F; (the simulator&#x27;s Photos library)<p>Simulators appear when they boot and disappear when they shut down. Everything is also reachable from the terminal under ~&#x2F;Library&#x2F;CloudStorage&#x2F;SimDrop-SimDrop&#x2F;.<p>A couple of caveats up front:\n- Dragging moves files by default (same as iCloud Drive, because it uses File Provider on the startup volume)—hold Option to copy.\n- macOS 15+ and iOS simulators only (not physical devices).<p>It&#x27;s free, open source (GPL-3.0), signed and notarized, and installable via Homebrew:<p><pre><code>  brew install --cask rxliuli&#x2F;tap&#x2F;sim-drop\n</code></pre>\nJust sharing in case others run into the same friction—feedback or PRs welcome!",
     "title": "Show HN: SimDrop – Running iOS simulators in the macOS Finder sidebar",
@@ -324,6 +386,12 @@
       "text": "Because Claudette Geppetto’s “instinct\" is to use xcodegen when no other instruction is given.",
       "at": "2026-11-26T20:23:33.000Z",
       "url": "https://news.ycombinator.com/item?id=50659334"
+    },
+    {
+      "author": "rxliuli",
+      "text": "Good idea, I just updated the GitHub Actions and the CI configuration in the project, though it does require a unique xcode-27 runner.\n https://github.com/rxliuli/sim-drop/blob/main/SimDrop.xcodep...",
+      "at": "2026-11-29T06:38:25.000Z",
+      "url": "https://news.ycombinator.com/item?id=50685551"
     },
     {
       "author": "saagarjha",
@@ -384,6 +452,24 @@
       "text": "Interesting. Does it detect changes and send notifications whenever the simulator files are updated?",
       "at": "2026-11-28T08:09:24.000Z",
       "url": "https://news.ycombinator.com/item?id=50675704"
+    },
+    {
+      "author": "rxliuli",
+      "text": "It does sync automatically—for example, after you delete a file from the simulator, you can also see in Finder that it has been deleted.",
+      "at": "2026-11-29T06:01:38.000Z",
+      "url": "https://news.ycombinator.com/item?id=50685397"
+    },
+    {
+      "author": "WanderZil",
+      "text": "Nice that dropping a file that isn't an image or video into Photos and Videos redirects it to that simulator's Downloads, with a notification saying where it went.",
+      "at": "2026-11-28T12:50:54.000Z",
+      "url": "https://news.ycombinator.com/item?id=50677094"
+    },
+    {
+      "author": "rxliuli",
+      "text": "Yes, because non-image items cannot be dragged and dropped into the iOS photo library, I implemented an automatic redirect; the other option was to pop up a prompt and block the operation.",
+      "at": "2026-11-29T06:03:21.000Z",
+      "url": "https://news.ycombinator.com/item?id=50685408"
     }
   ],
   "comments_complete": true

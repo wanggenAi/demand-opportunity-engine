@@ -1,0 +1,94 @@
+{
+  "source_api_url": "https://api.github.com/repos/tscircuit/parts-engine/issues/83",
+  "collected_at": "2026-11-29T10:18:13.570968+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/tscircuit/parts-engine/issues/83",
+    "repository_url": "https://api.github.com/repos/tscircuit/parts-engine",
+    "labels_url": "https://api.github.com/repos/tscircuit/parts-engine/issues/83/labels{/name}",
+    "comments_url": "https://api.github.com/repos/tscircuit/parts-engine/issues/83/comments",
+    "events_url": "https://api.github.com/repos/tscircuit/parts-engine/issues/83/events",
+    "html_url": "https://github.com/tscircuit/parts-engine/issues/83",
+    "id": 6613644821,
+    "node_id": "I_kwDOOf1h4c8AAAABijQ2FQ",
+    "number": 83,
+    "title": "Non-passive parts never resolve: footprinter strings like `sot23` are sent as jlcsearch `package` (expects `SOT-23`)",
+    "user": {
+      "login": "nitina-ariveguru",
+      "id": 352088569,
+      "node_id": "U_kgDOFPxx-Q",
+      "avatar_url": "https://avatars.githubusercontent.com/u/352088569?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/nitina-ariveguru",
+      "html_url": "https://github.com/nitina-ariveguru",
+      "followers_url": "https://api.github.com/users/nitina-ariveguru/followers",
+      "following_url": "https://api.github.com/users/nitina-ariveguru/following{/other_user}",
+      "gists_url": "https://api.github.com/users/nitina-ariveguru/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/nitina-ariveguru/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/nitina-ariveguru/subscriptions",
+      "organizations_url": "https://api.github.com/users/nitina-ariveguru/orgs",
+      "repos_url": "https://api.github.com/users/nitina-ariveguru/repos",
+      "events_url": "https://api.github.com/users/nitina-ariveguru/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/nitina-ariveguru/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-11-25T20:59:41Z",
+    "updated_at": "2026-11-28T09:26:13Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "`JlcPartsEngine` sends the footprinter string as jlcsearch's `package` filter. jlcsearch matches `package` exactly (`column = value` in `cf-proxy/src/handlers/index.ts`), and its packages are named `SOT-23`, `SOD-123`, `SMA(DO-214AC)` and so on. So every plain `<mosfet>`, `<transistor>` and `<diode>` on a non-passive footprint gets no supplier part. `getJlcPackageFromFootprinterString` only strips `cap`, so `\"sot23\"` is sent as `sot23`.\n\nTested on tscircuit 0.0.3294 (`@tscircuit/eval` 0.0.1856) with an empty `.tscircuit/cache`:\n\n```tsx\nexport default () => (\n  <board width=\"30mm\" height=\"12mm\" routingDisabled>\n    <mosfet name=\"Q1\" channelType=\"n\" mosfetMode=\"enhancement\" footprint=\"sot23\" pcbX={-10} />\n    <transistor name=\"Q2\" type=\"npn\" footprint=\"sot23\" pcbX={-3} />\n    <diode name=\"D1\" footprint=\"sod123\" pcbX={4} />\n    <diode name=\"D2\" footprint=\"sma\" pcbX={10} />\n    <resistor name=\"R1\" resistance=\"10k\" footprint=\"0603\" pcbY={4} />\n  </board>\n)\n```\n\n`tsci build` gives R1 `C25804`. Q1, Q2, D1 and D2 get `supplier_part_numbers.jlcpcb = []` and a `source_missing_manufacturer_part_number_warning` each, and the cache files hold `{\"jlcpcb\":[]}` for `sot23`.\n\nThe same endpoints with the JLC package name instead (`/…/list?package=…&json=true`, result count):\n\n| Endpoint | footprinter string sent | count | JLC package | count |\n| --- | --- | --- | --- | --- |\n| `mosfets` | `sot23` | 0 | `SOT-23` | 100 |\n| `mosfets` | `sot223` | 0 | `SOT-223` | 100 |\n| `mosfets` | `to252` | 0 | `TO-252-2(DPAK)` | 51 |\n| `bjt_transistors` | `sot23` | 0 | `SOT-23` | 100 |\n| `bjt_transistors` | `sot223` | 0 | `SOT-223` | 100 |\n| `diodes` | `sod123` | 0 | `SOD-123` | 100 |\n| `diodes` | `sod323` | 0 | `SOD-323` | 100 |\n| `diodes` | `sod523` | 0 | `SOD-523` | 100 |\n| `diodes` | `sma` | 0 | `SMA(DO-214AC)` | 100 |\n| `diodes` | `smb` | 0 | `SMB(DO-214AA)` | 100 |\n\nImperial passive sizes (`0402`, `0603`, `1206`) work because the two names happen to be the same.\n\n**Possible fix:** map footprinter names to JLC package names in `getJlcPackageFromFootprinterString` (`sot23` → `SOT-23`, `sod123` → `SOD-123`, `sma` → `SMA(DO-214AC)`, …). jlcsearch already has the opposite mapping in `lib/util/convert-to-possible-footprinter-strings.ts` (`SOT_23` → `sot23`), which could serve as the source. Alternatively, jlcsearch could accept footprinter names for `package`.\n\nSide note: once SOT-23 MOSFETs resolve, the first `/mosfets/list?package=SOT-23&channel_type=n&mosfet_mode=enhancement` result is C8545 (2N7002, pin 1 = gate). tscircuit/core#5873 (open) makes the default `sot23` mosfet pin order match that.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/tscircuit/parts-engine/issues/83/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/tscircuit/parts-engine/issues/83/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "samuelmotlagh-blip",
+      "text": "Hello tscircuit team,\n\nI'm Samuel Motlagh, an Information Engineering graduate from the University of Padua, Italy, with a background in electronics, and I'm interested in AI-assisted engineering.\n\nThrough SAMO UNITED, I'd like to contribute remotely, particularly to electronics, PCB design, bug fixing, software testing and automation. I'm interested in issue #83 and other available paid bounties.\n\nCould you please confirm whether #83 is eligible for a paid bounty (and its amount), whether AI-assisted development using ChatGPT and Codex is permitted, whether Italy-based contributors are eligible for payment and through which method, and which paid engineering tasks are currently available?\n\nI'd be happy to begin with a small, clearly defined paid project once the scope and payment conditions are confirmed.\n\nBest regards,\nSamuel Motlagh\nSAMO UNITED",
+      "at": "2026-11-28T09:26:13Z",
+      "url": "https://github.com/tscircuit/parts-engine/issues/83#issuecomment-7237238558"
+    }
+  ],
+  "comments_complete": true
+}

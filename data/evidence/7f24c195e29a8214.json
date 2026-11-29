@@ -1,0 +1,197 @@
+{
+  "source_api_url": "https://api.github.com/repos/rimjhimkrn-web/logistics-saas/issues/247",
+  "collected_at": "2026-11-29T10:18:13.570968+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/rimjhimkrn-web/logistics-saas/issues/247",
+    "repository_url": "https://api.github.com/repos/rimjhimkrn-web/logistics-saas",
+    "labels_url": "https://api.github.com/repos/rimjhimkrn-web/logistics-saas/issues/247/labels{/name}",
+    "comments_url": "https://api.github.com/repos/rimjhimkrn-web/logistics-saas/issues/247/comments",
+    "events_url": "https://api.github.com/repos/rimjhimkrn-web/logistics-saas/issues/247/events",
+    "html_url": "https://github.com/rimjhimkrn-web/logistics-saas/issues/247",
+    "id": 6665808114,
+    "node_id": "I_kwDOUEhsZM8AAAABjVAo8g",
+    "number": 247,
+    "title": "KRIM live launch — close real onboarding, enquiry and route-readiness blockers",
+    "user": {
+      "login": "rimjhimkrn-web",
+      "id": 321276529,
+      "node_id": "U_kgDOEyZKcQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/321276529?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/rimjhimkrn-web",
+      "html_url": "https://github.com/rimjhimkrn-web",
+      "followers_url": "https://api.github.com/users/rimjhimkrn-web/followers",
+      "following_url": "https://api.github.com/users/rimjhimkrn-web/following{/other_user}",
+      "gists_url": "https://api.github.com/users/rimjhimkrn-web/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/rimjhimkrn-web/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/rimjhimkrn-web/subscriptions",
+      "organizations_url": "https://api.github.com/users/rimjhimkrn-web/orgs",
+      "repos_url": "https://api.github.com/users/rimjhimkrn-web/repos",
+      "events_url": "https://api.github.com/users/rimjhimkrn-web/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/rimjhimkrn-web/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13261105503,
+        "node_id": "LA_kwDOUEhsZM8AAAADFmxpXw",
+        "url": "https://api.github.com/repos/rimjhimkrn-web/logistics-saas/labels/launch-readiness",
+        "name": "launch-readiness",
+        "color": "ededed",
+        "default": false,
+        "description": null,
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13261105504,
+        "node_id": "LA_kwDOUEhsZM8AAAADFmxpYA",
+        "url": "https://api.github.com/repos/rimjhimkrn-web/logistics-saas/labels/operations",
+        "name": "operations",
+        "color": "ededed",
+        "default": false,
+        "description": null,
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13261105507,
+        "node_id": "LA_kwDOUEhsZM8AAAADFmxpYw",
+        "url": "https://api.github.com/repos/rimjhimkrn-web/logistics-saas/labels/security",
+        "name": "security",
+        "color": "ededed",
+        "default": false,
+        "description": null,
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-11-28T13:40:36Z",
+    "updated_at": "2026-11-28T13:55:52Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Objective\nMove the existing KRIM Logistics system toward real, safe India-first operations without creating a duplicate website, database, or customer identity system.\n\n## Verified baseline (2026-11-28)\n- Main branch deployment workflows previously completed successfully: production smoke checks, static link audit, and GitHub Pages deployment.\n- Partner onboarding production flow calls the existing onboarding RPC and requires authenticated/MFA-protected evidence review. Application receipt is not approval.\n- Driver registration page uses Supabase Auth sign-up, records driver metadata as pending, and routes an active session toward MFA enrollment. Account creation is not driver verification or dispatch authorization.\n- Public contact enquiry uses the `krim-public-contact-inquiry` Edge Function. Real end-to-end submission and notification delivery have not yet been verified.\n- Customer shipment booking is intentionally paused by `BOOKING_CREATION_RELEASED = false` because the atomic shipment/RPC/mandatory corridor contract is not yet cleared.\n- Production has no verified active partner capabilities, service areas, or active corridors; no operationally active markets were found. Staging India pack controls remain pending.\n- Production DB migration-history mismatch remains a hard stop for schema/RPC changes until a reliable schema/migration crosswalk is complete.\n\n## Execution order\n1. Run and record safe, non-production end-to-end tests for public contact enquiry and notification outbox/retry.\n2. Validate partner registration → identity/compliance review → capability submission → independent approval, including evidence ownership and cleanup/retry.\n3. Validate driver sign-up → email confirmation → MFA → active driver membership → vehicle/licence review; ensure no unverified driver can access assignments or tracking.\n4. Complete production schema manifest and migration crosswalk before any production DDL/RPC/trigger changes.\n5. Repair and test shipment creation atomically in staging against country/market/corridor controls. Keep booking disabled until all gates pass.\n6. Build a truthful India launch readiness register; activate only routes with verified partner capacity, evidence-backed compliance, contracts, and support coverage.\n7. Keep freight collection/settlement disabled; KRIM may use the existing referral/coordination model only after CA/legal confirmation.\n\n## Acceptance criteria\n- Browser-level tests pass on mobile and desktop.\n- RLS, tenant isolation, role separation, storage ownership, MFA, and audit logs pass.\n- Notifications have durable records, delivery state, retry behavior, and no silent failure.\n- No fake partners, capacity, shipments, approvals, route availability, or revenue are created.\n- Production release is gated by verified staging tests and owner approval.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/rimjhimkrn-web/logistics-saas/issues/247/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/rimjhimkrn-web/logistics-saas/issues/247/timeline",
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "rimjhimkrn-web",
+      "text": "## Additional connected-platform and security audit — 2026-11-28\n\n- Replit connected-account inventory returned **zero editable apps**. No separate app was created; GitHub remains the source of truth.\n- Supabase Security Advisor staging findings: \n  - INFO rls_enabled_no_policy: 31\n  - WARN authenticated_security_definer_function_executable: 55\n  - WARN auth_leaked_password_protection: 1\n- Supabase Security Advisor production findings:\n  - INFO rls_enabled_no_policy: 29\n  - WARN authenticated_security_definer_function_executable: 151\n  - WARN auth_leaked_password_protection: 1\n\n### Handling\n- Do not blanket-create policies or revoke broad sets of SECURITY DEFINER functions: each requires owner/role/tenant access review and least-privilege validation.\n- Staging RLS-enabled/no-policy findings include private-schema tables and exposed public-schema tables; classify schema exposure and intended access before changes.\n- Production leaked-password protection is reported disabled; enablement requires an owner-authenticated Auth configuration change and post-change verification.\n- No production schema, auth, payment, route, or booking settings were changed in this audit.\n\n### Next execution gate\nPrioritize classifying the public-schema RLS findings and SECURITY DEFINER function grants, then validate partner/driver/contact journeys in staging. Keep shipment booking and freight collection disabled until atomic booking and corridor readiness pass.",
+      "at": "2026-11-28T13:42:19Z",
+      "url": "https://github.com/rimjhimkrn-web/logistics-saas/issues/247#issuecomment-7240125552"
+    },
+    {
+      "author": "rimjhimkrn-web",
+      "text": "New acquisition execution pass completed (28 Nov 2026).\n\n- Added a sourced rural-to-global acquisition intelligence report: `docs/acquisition/KRIM-RURAL-TO-GLOBAL-ACQUISITION-INTELLIGENCE-2026-11-28.md` (partner discovery shortlist, Jharkhand customer segments, driver sourcing channel, connected-tool inventory and launch gates).\n- Manually triggered the existing daily partner, customer and driver acquisition automations for immediate runs; no new duplicate automations were created.\n- Metricool confirms KRIM Logistics brand is connected; no posts are scheduled for 28 Nov–5 Dec. Facebook's strongest returned suggested slots are Wednesday 12:00 and 10:00 IST. Instagram timing returned all zeros, so no timing recommendation is reliable yet.\n- Canva has existing KRIM customer/partner/launch creatives; no Brand Kit is configured. Reuse existing assets and preserve the official blue/white brand.\n- HubSpot CRM connector has been suggested for connection; it is not yet confirmed connected.\n- Supabase staging advisor reports 53 unindexed foreign keys; production reports 37. Production health advisor returned no findings. No DB changes were made.\n- Staging contact and email-worker Edge Functions exist, but this is not proof of successful end-to-end submission or delivery. No synthetic enquiries or external messages were sent.\n- Local and national prospect names are research leads only—not verified partners, contracted suppliers, customers, or activated capacity.\n\nReport: https://github.com/rimjhimkrn-web/logistics-saas/blob/main/docs/acquisition/KRIM-RURAL-TO-GLOBAL-ACQUISITION-INTELLIGENCE-2026-11-28.md",
+      "at": "2026-11-28T13:45:13Z",
+      "url": "https://github.com/rimjhimkrn-web/logistics-saas/issues/247#issuecomment-7240160635"
+    },
+    {
+      "author": "rimjhimkrn-web",
+      "text": "HubSpot onboarding/read-only audit completed. Portal KRIM Logistics (247844782), 2 starter/sample contacts, 0 deals, existing Sales Pipeline with 7 stages. CONTACT/COMPANY/DEAL/TICKET are readable but all report writeAccess=REQUIRES_PERMISSION_MODIFICATION. Current portal settings observed: USD and US/Eastern; not changed. Added docs/acquisition/KRIM-HUBSPOT-CRM-IMPLEMENTATION-PLAN-2026-11-28.md with three-funnel CRM model, field map, consent/safety rules, Supabase source-of-truth boundary, and exact permission gate. No CRM writes or settings changes made.",
+      "at": "2026-11-28T13:55:52Z",
+      "url": "https://github.com/rimjhimkrn-web/logistics-saas/issues/247#issuecomment-7240287453"
+    }
+  ],
+  "comments_complete": true
+}
