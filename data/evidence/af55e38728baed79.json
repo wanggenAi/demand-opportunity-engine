@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://hn.algolia.com/api/v1/items/50626772",
-  "collected_at": "2026-11-26T10:49:44.795598+00:00",
+  "collected_at": "2026-11-30T11:30:30.736669+00:00",
   "source": {
     "author": "humbleferret",
     "children": [
@@ -48,6 +48,21 @@
             "points": null,
             "story_id": 50626772,
             "text": "So your answer basically assumes much of your data will get leaked anyway... not a true answer to the question but yeah I do agree. I also agree with all the caution in other replies, but after that still assume your data is leaked and stay suspicious. I don&#x27;t like answering calls anyway (it&#x27;s 2026, send me an asynchronous message somehow and let me decide when I reply) so that works well for me.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          },
+          {
+            "author": "eru",
+            "children": [],
+            "created_at": "2026-11-26T13:13:41.000Z",
+            "created_at_i": 1795698821,
+            "id": 50654976,
+            "options": [],
+            "parent_id": 50628706,
+            "points": null,
+            "story_id": 50626772,
+            "text": "&gt; [...] triaging my emails well and [...]<p>The advanced technique is to just not read emails.  That&#x27;s what I do at work.",
             "title": null,
             "type": "comment",
             "url": null
@@ -188,6 +203,51 @@
         "title": null,
         "type": "comment",
         "url": null
+      },
+      {
+        "author": "DLA",
+        "children": [],
+        "created_at": "2026-11-26T14:20:25.000Z",
+        "created_at_i": 1795702825,
+        "id": 50655588,
+        "options": [],
+        "parent_id": 50626772,
+        "points": null,
+        "story_id": 50626772,
+        "text": "From an organizational rather than personal perspective, limiting the blast radius can include:<p>* use as few external services as possible (SaaS vendors and such)<p>* be thoughtful about software bill of material as technology choices are made - simple applications that install hundred(s) of packages to perform basic CRUD functions is a failure mode in terms of vulnerable surface area<p>* use micro-segmentation to limit lateral movement paths (each service, application in its own virtual network segment)<p>* use AI on your own stuff before someone else does; add AI testing to CI&#x2F;CD pipelines and also AI test the running applications to catch behavior and state-based vulns<p>* stay patched up<p>* logging, monitoring, tripwires, canaries etc so you know about sketchy stuff as it happens<p>* plan for response if hacked, breached - incident response, recovery, PR and customer communications, insurance coordination, legal, etc.- figuring all this out on-the-fly whilst in crisis is the worst thing you can do; and, exercise the plan with table-top exercises<p>(edited for formatting)",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "ThePhysicist",
+        "children": [],
+        "created_at": "2026-11-27T07:24:12.000Z",
+        "created_at_i": 1795764252,
+        "id": 50663873,
+        "options": [],
+        "parent_id": 50626772,
+        "points": null,
+        "story_id": 50626772,
+        "text": "End-to-end encryption. 1Password hack would&#x27;ve been much more devastating if the data was just stored in a central database. Now the damage is strongly limited. Before AI it was very difficult building apps with E2EE but now it has become much simpler, it doesn&#x27;t need to be perfectly forward secure and have a perfect protocol that dozens of cryptographers signed off on, getting the basics right is already enough, i.e. simple encryption with a known good scheme based on a key that is under control of the user, and cryptographically signing all user actions with a key as well. Recently I&#x27;ve been building small E2EE tools for my own business e.g. for file uploads, really simple to do and agents get the crypto mostly right on the first try.<p>I think we also need to consider network-level access controls more than before, no need to let the whole public internet connect to your SaaS app, ideally we&#x27;d need a VPN layer e.g. based on Wireguard that acts as a first perimeter, so attacks on vulnerabilities in common software like nginx can&#x27;t even be executed unless the attacker makes it through your VPN first. Doesn&#x27;t even have to be a VPN, could be a second factor app you install on your devices that dynamically pings the server and specifically authenticates your origin address (source and port), unauthenticated traffic will get dropped. I reckon that&#x27;s also something we&#x27;ll see more at least for high stakes SaaS software. And moving stuff back into the customers own infrastructure, hosting and managing internal apps has become so easy now with AI that there&#x27;s considerably less friction for just deploying software in your own secure infrastructure and get if off the public Internet.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "thiagogonzagade",
+        "children": [],
+        "created_at": "2026-11-27T19:29:51.000Z",
+        "created_at_i": 1795807791,
+        "id": 50670748,
+        "options": [],
+        "parent_id": 50626772,
+        "points": null,
+        "story_id": 50626772,
+        "text": "I&#x27;ve been asking myself the same question, I&#x27;ve lost count on how many times my data has already breached and tbh I&#x27;m not sure we can reduce the radius besides not using any saas, I try to keep at least my password protected but recently breaches in 1P and lastpass also shows your password is not safe, I&#x27;m trying to use vaultwarden hosted in a place only accessible through my wireguard on a encrypted disk, also 2FA everywhere possible using time based single use code instead of SMSs, but thats it I think the way things going we need to assume our lives are public, even our phones&#x2F;TVs&#x2F;Home assistants hear what we say anyways who know what will happen.",
+        "title": null,
+        "type": "comment",
+        "url": null
       }
     ],
     "created_at": "2026-11-24T11:39:11.000Z",
@@ -195,7 +255,7 @@
     "id": 50626772,
     "options": [],
     "parent_id": null,
-    "points": 17,
+    "points": 20,
     "story_id": 50626772,
     "text": "Got another breach email this morning, this travel operator had my passport number and travel history stored. At this point I feel every service we use is going to get dumped eventually.<p>I consider unique passwords and hardware 2FA as no brainers, they stop credential stuffing, but they don&#x27;t help when a service leaks your actual identity. There are just so many services that require personal data like your passport number, phone number etc. And I think the fallout will only get worse as agentic workflows and local models become more mainstream and people start giving them more and more personal data.<p>Assuming every vendor database is basically public eventually, how are you actually limiting the blast radius without turning everyday life into a massive faff?",
     "title": "Ask HN: Everything will get breached. How do you limit the blast radius?",
@@ -226,6 +286,12 @@
       "text": "So your answer basically assumes much of your data will get leaked anyway... not a true answer to the question but yeah I do agree. I also agree with all the caution in other replies, but after that still assume your data is leaked and stay suspicious. I don't like answering calls anyway (it's 2026, send me an asynchronous message somehow and let me decide when I reply) so that works well for me.",
       "at": "2026-11-26T10:32:12.000Z",
       "url": "https://news.ycombinator.com/item?id=50653785"
+    },
+    {
+      "author": "eru",
+      "text": "> [...] triaging my emails well and [...] The advanced technique is to just not read emails.  That's what I do at work.",
+      "at": "2026-11-26T13:13:41.000Z",
+      "url": "https://news.ycombinator.com/item?id=50654976"
     },
     {
       "author": "AnimalMuppet",
@@ -274,6 +340,24 @@
       "text": "Longer term: make companies financially liable.",
       "at": "2026-11-26T05:19:48.000Z",
       "url": "https://news.ycombinator.com/item?id=50651760"
+    },
+    {
+      "author": "DLA",
+      "text": "From an organizational rather than personal perspective, limiting the blast radius can include: * use as few external services as possible (SaaS vendors and such) * be thoughtful about software bill of material as technology choices are made - simple applications that install hundred(s) of packages to perform basic CRUD functions is a failure mode in terms of vulnerable surface area * use micro-segmentation to limit lateral movement paths (each service, application in its own virtual network segment) * use AI on your own stuff before someone else does; add AI testing to CI/CD pipelines and also AI test the running applications to catch behavior and state-based vulns * stay patched up * logging, monitoring, tripwires, canaries etc so you know about sketchy stuff as it happens * plan for response if hacked, breached - incident response, recovery, PR and customer communications, insurance coordination, legal, etc.- figuring all this out on-the-fly whilst in crisis is the worst thing you can do; and, exercise the plan with table-top exercises (edited for formatting)",
+      "at": "2026-11-26T14:20:25.000Z",
+      "url": "https://news.ycombinator.com/item?id=50655588"
+    },
+    {
+      "author": "ThePhysicist",
+      "text": "End-to-end encryption. 1Password hack would've been much more devastating if the data was just stored in a central database. Now the damage is strongly limited. Before AI it was very difficult building apps with E2EE but now it has become much simpler, it doesn't need to be perfectly forward secure and have a perfect protocol that dozens of cryptographers signed off on, getting the basics right is already enough, i.e. simple encryption with a known good scheme based on a key that is under control of the user, and cryptographically signing all user actions with a key as well. Recently I've been building small E2EE tools for my own business e.g. for file uploads, really simple to do and agents get the crypto mostly right on the first try. I think we also need to consider network-level access controls more than before, no need to let the whole public internet connect to your SaaS app, ideally we'd need a VPN layer e.g. based on Wireguard that acts as a first perimeter, so attacks on vulnerabilities in common software like nginx can't even be executed unless the attacker makes it through your VPN first. Doesn't even have to be a VPN, could be a second factor app you install on your devices that dynamically pings the server and specifically authenticates your origin address (source and port), unauthenticated traffic will get dropped. I reckon that's also something we'll see more at least for high stakes SaaS software. And moving stuff back into the customers own infrastructure, hosting and managing internal apps has become so easy now with AI that there's considerably less friction for just deploying software in your own secure infrastructure and get if off the public Internet.",
+      "at": "2026-11-27T07:24:12.000Z",
+      "url": "https://news.ycombinator.com/item?id=50663873"
+    },
+    {
+      "author": "thiagogonzagade",
+      "text": "I've been asking myself the same question, I've lost count on how many times my data has already breached and tbh I'm not sure we can reduce the radius besides not using any saas, I try to keep at least my password protected but recently breaches in 1P and lastpass also shows your password is not safe, I'm trying to use vaultwarden hosted in a place only accessible through my wireguard on a encrypted disk, also 2FA everywhere possible using time based single use code instead of SMSs, but thats it I think the way things going we need to assume our lives are public, even our phones/TVs/Home assistants hear what we say anyways who know what will happen.",
+      "at": "2026-11-27T19:29:51.000Z",
+      "url": "https://news.ycombinator.com/item?id=50670748"
     }
   ],
   "comments_complete": true

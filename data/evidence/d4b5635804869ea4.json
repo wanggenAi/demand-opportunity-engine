@@ -1,0 +1,121 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45653",
+  "collected_at": "2026-11-30T11:30:30.736669+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/45653",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/45653/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/45653/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/45653/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/45653",
+    "id": 6680751544,
+    "node_id": "I_kwDOC4Q8Qs8AAAABjjQtuA",
+    "number": 45653,
+    "title": "Freshdesk Node: Ticket > Get Many sends Order By in a format the API does not accept",
+    "user": {
+      "login": "Caezarr",
+      "id": 96132604,
+      "node_id": "U_kgDOBbrd_A",
+      "avatar_url": "https://avatars.githubusercontent.com/u/96132604?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Caezarr",
+      "html_url": "https://github.com/Caezarr",
+      "followers_url": "https://api.github.com/users/Caezarr/followers",
+      "following_url": "https://api.github.com/users/Caezarr/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Caezarr/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Caezarr/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Caezarr/subscriptions",
+      "organizations_url": "https://api.github.com/users/Caezarr/orgs",
+      "repos_url": "https://api.github.com/users/Caezarr/repos",
+      "events_url": "https://api.github.com/users/Caezarr/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Caezarr/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-11-29T15:48:22Z",
+    "updated_at": "2026-11-29T15:54:17Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nIn the Freshdesk node, **Ticket > Get Many** with the option **Order By** set (Created At, Due By or Updated At) sends `order_by=createdAt`, `order_by=dueBy` or `order_by=updatedAt` to Freshdesk.\n\nThe Freshdesk API only accepts `created_at`, `due_by`, `updated_at` or `status` for `order_by` ([List All Tickets](https://developers.freshdesk.com/api/#list_all_tickets)), so the option cannot sort the tickets as intended.\n\nThe option values are `createdAt` / `dueBy` / `updatedAt` and the node copies them as is (`Freshdesk.node.ts`, `qs.order_by = options.orderBy as string;`, around line 1313 on master).\n\nHow I found it: reading the node source with the help of an AI coding assistant, then a workflow test with a nock mock that only matches `order_by=updated_at`. That test fails on master because the node sends `order_by=updatedAt`. I have not run it against a live Freshdesk account.\n\n### To Reproduce\n\n1. Add a Freshdesk node, Resource **Ticket**, Operation **Get Many**.\n2. Options > **Order By** > Created At (or Due By / Updated At).\n3. Execute the node and inspect the request: the query string has `order_by=createdAt`.\n\n### Expected behavior\n\nThe request uses `order_by=created_at` (resp. `due_by`, `updated_at`) and the tickets come back sorted by the chosen field.\n\nI have a small fix with a regression test ready (convert the value to snake_case in `execute`, so saved workflows keep working without a node version bump) and can open a PR if the team agrees.\n\n### Debug Info\n\nFound in the source on master (48a8cc1b17), not from a running instance.\n\n### Operating System\n\nmacOS 26\n\n### n8n Version\n\nmaster (48a8cc1b17)\n\n### Node.js Version\n\n24\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/45653/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/45653/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}

@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45661",
+  "collected_at": "2026-11-30T11:30:30.736669+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/45661",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/45661/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/45661/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/45661/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/45661",
+    "id": 6688970785,
+    "node_id": "I_kwDOC4Q8Qs8AAAABjrGYIQ",
+    "number": 45661,
+    "title": "Agent chat channel credentials don't resolve expressions (external secrets), Teams check fails with \"Doesn't match an app\"",
+    "user": {
+      "login": "asyrique",
+      "id": 5598413,
+      "node_id": "MDQ6VXNlcjU1OTg0MTM=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/5598413?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/asyrique",
+      "html_url": "https://github.com/asyrique",
+      "followers_url": "https://api.github.com/users/asyrique/followers",
+      "following_url": "https://api.github.com/users/asyrique/following{/other_user}",
+      "gists_url": "https://api.github.com/users/asyrique/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/asyrique/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/asyrique/subscriptions",
+      "organizations_url": "https://api.github.com/users/asyrique/orgs",
+      "repos_url": "https://api.github.com/users/asyrique/repos",
+      "events_url": "https://api.github.com/users/asyrique/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/asyrique/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-11-30T04:37:45Z",
+    "updated_at": "2026-11-30T04:37:55Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nAgent chat channels (seen with Microsoft Teams) do not resolve expressions in the channel credential. A credential whose fields reference an external secret, e.g.\n\n```\nClient Secret: {{ $secrets.azureKeyVault['TEAMS-BOT-CLIENT-SECRET'] }}\n```\n\nis sent to the provider as the literal expression text. For Teams, the setup step \"Create credential\" then reports:\n\n> Doesn't match an app in Microsoft Entra. Check the IDs, and copy the secret's Value, not its Secret ID.\n\nPasting the same values directly into the credential works, and the same credential with `$secrets` expressions works in workflow nodes.\n\n### Cause\n\nWorkflow nodes get credentials through `CredentialsHelper.getDecrypted()` → `applyDefaultsAndOverwrites()`, which evaluates expressions (including `$secrets`) before the data is used.\n\nThe agent channel paths use `CredentialsService.decryptForUse()` instead, which only decrypts the stored data (`decrypt(credential, true)` → `Credentials.getData()`), with no expression resolution:\n\n- setup check: `TeamsCredentialCheckService.check()` → `AgentCredentialLookupService.decryptForProject()` → `CredentialsService.decryptForUse()`\n- running channel: `ChatIntegrationService.decryptCredentialForProject()` → `CredentialsService.decryptForUse()`\n\nSo the token request carries `client_id` / `client_secret` = `={{ $secrets... }}` and Microsoft rejects it. The agents module already has `utils/decrypt-agent-credential.ts`, which goes through `CredentialsHelper.getDecrypted()` (used by the agent credential provider and builder model lookup); the channel paths don't use it.\n\nThis affects every agent channel that reads its credential through these two functions, not just Teams.\n\n### To Reproduce\n\n1. Connect an external secrets provider (e.g. Azure Key Vault) and store a Teams bot client secret in it.\n2. Create a *Microsoft Entra Service Principal* credential with Tenant ID, Client ID and Client Secret, where at least one field is a `{{ $secrets... }}` expression.\n3. In an Agent, *Add channel → Microsoft Teams*, pick the credential.\n4. The credential check fails with \"Doesn't match an app in Microsoft Entra\".\n5. Replace the expressions with the literal values: the check passes and the channel works.\n\n### Expected behavior\n\nAgent channel credentials resolve expressions the same way workflow node credentials do, so external secrets can be used for channel credentials (and rotated in the vault without editing the credential).\n\n### Operating System\n\nLinux (Kubernetes)\n\n### n8n Version\n\n2.46.6 (also present on current master)\n\n### Node.js Version\n\n24.x\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nqueue\n\n### Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/45661/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/45661/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}

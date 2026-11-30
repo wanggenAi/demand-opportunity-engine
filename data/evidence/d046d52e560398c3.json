@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45636",
-  "collected_at": "2026-11-29T10:18:13.570968+00:00",
+  "collected_at": "2026-11-30T11:30:30.736669+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/45636",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -116,19 +116,6 @@
     "pinned_comment": null,
     "score": 1.0
   },
-  "comments": [
-    {
-      "author": "n8n-assistant[bot]",
-      "text": "Hey @0718lol,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9863\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9863](https://linear.app/n8n/issue/GHC-9863)",
-      "at": "2026-11-28T12:33:53Z",
-      "url": "https://github.com/n8n-io/n8n/issues/45636#issuecomment-7239314026"
-    },
-    {
-      "author": "goutham-valugula",
-      "text": "I traced this to `compareItems()` in `packages/nodes-base/nodes/CompareDatasets/GenericFunctions.ts`: `field.startsWith(key)` also matches a sibling such as `codeDetails.stamp` when `key` is `code`. The later `typeof input1 !== \"object\"` check then throws because `code` is a string. Restricting that filter to `field.startsWith(`${key}.`)` would keep the skip attached only to the actual parent field. A regression case with a primitive `code` plus skipped `codeDetails.stamp` should cover this prefix collision.",
-      "at": "2026-11-28T14:06:05Z",
-      "url": "https://github.com/n8n-io/n8n/issues/45636#issuecomment-7240417056"
-    }
-  ],
-  "comments_complete": true
+  "comments": [],
+  "comments_complete": false
 }
