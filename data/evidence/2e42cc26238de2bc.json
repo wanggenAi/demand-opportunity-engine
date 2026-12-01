@@ -1,0 +1,128 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45895",
+  "collected_at": "2026-12-01T19:10:46.268873+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/45895",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/45895/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/45895/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/45895/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/45895",
+    "id": 6719173457,
+    "node_id": "I_kwDOC4Q8Qs8AAAABkH5zUQ",
+    "number": 45895,
+    "title": "Google Drive Download returns 404 for file ID expressions with trailing whitespace after upgrading to 2.48.4",
+    "user": {
+      "login": "leandrolivera",
+      "id": 18472922,
+      "node_id": "MDQ6VXNlcjE4NDcyOTIy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/18472922?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/leandrolivera",
+      "html_url": "https://github.com/leandrolivera",
+      "followers_url": "https://api.github.com/users/leandrolivera/followers",
+      "following_url": "https://api.github.com/users/leandrolivera/following{/other_user}",
+      "gists_url": "https://api.github.com/users/leandrolivera/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/leandrolivera/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/leandrolivera/subscriptions",
+      "organizations_url": "https://api.github.com/users/leandrolivera/orgs",
+      "repos_url": "https://api.github.com/users/leandrolivera/repos",
+      "events_url": "https://api.github.com/users/leandrolivera/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/leandrolivera/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-01T11:25:20Z",
+    "updated_at": "2026-12-01T11:36:31Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "\n<!-- Please follow the template below. Skip the questions that are not relevant to you. -->\n\n## Describe the problem/error/question\nAfter upgrading to n8n 2.48.4, an existing workflow started failing in the Google Drive node (node version 3, File → Download).\n\nThe File field uses “By ID” with an expression referencing the Google Drive Trigger output. There was a trailing space outside the expression, after the closing `}}`.\n\nThe same workflow previously worked. Removing that trailing space resolved the issue, without changing credentials, permissions, or the file.\n\nComparing the locally retained Docker images showed:\n- In 2.26.5 and 2.46.6, the download node constructs the request path using ordinary string interpolation.\n- In 2.48.4, it uses `requestPath`, which encodes the trailing space as `%20`.\n\nAn isolated URL-construction test with a dummy ID produced:\n- Previous versions: `https://www.googleapis.com/drive/v3/files/EXAMPLE_ID`\n- 2.48.4: `https://www.googleapis.com/drive/v3/files/EXAMPLE_ID%20`\n\nThis appears to be a compatibility regression involving previously tolerated whitespace.\n\nExpected behavior: trim surrounding whitespace from file IDs, or provide a clear validation error.\n\n## What is the error message (if any)?\nThe resource you are requesting could not be found\n\nFile not found: <FILE_ID> .\n\nHTTP status: 404\n\nThe space before the final period is present in the error message.\n\n## Please share your workflow/screenshots/recording\n\nMinimal reproduction steps:\n\n1. Configure a Google Drive node with valid credentials.\n2. Select File → Download → By ID.\n3. Enter an expression returning a valid, accessible file ID.\n4. Append one literal space after the closing `}}`.\n5. Execute the node.\n\nExample field content, where `[SPACE]` represents one actual space:\n\n{{ 'VALID_FILE_ID' }}[SPACE]\n\nThe download fails with 404 on 2.48.4.\n\nRemove the space:\n\n{{ 'VALID_FILE_ID' }}\n\nThe download succeeds.\n\nIn the affected workflow, the Google Drive Trigger and Download node used the exact same credential. Uploading another file using the same Google account did not resolve the failure. Removing the trailing space did.\n\n\n\n## Share the output returned by the last node\nThe Google Drive Download node returned a NodeApiError with HTTP 404 and no downloaded binary output.\n\nAfter removing the trailing space, the download succeeded.\n\n## Debug info\n\n### core\n\n- n8nVersion: 2.48.4\n- platform: docker (self-hosted)\n- nodeJsVersion: 24.22.2\n- nodeEnv: production\n- database: postgres\n- executionMode: regular\n- concurrency: -1\n- license: enterprise (production)\n\n### storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n### pruning\n\n- enabled: true\n- maxAge: 168 hours\n- maxCount: 10000 executions\n\n### client\n\n- userAgent: mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/158.0.0.0 safari/537.36\n- isTouchDevice: false\n\n### security\n\n- secureCookie: false\n\nGenerated at: 2026-12-01T11:21:13.174Z",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/45895/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/45895/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @leandrolivera,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9881\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9881](https://linear.app/n8n/issue/GHC-9881)",
+      "at": "2026-12-01T11:25:28Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45895#issuecomment-7309622492"
+    }
+  ],
+  "comments_complete": true
+}

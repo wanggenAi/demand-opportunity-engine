@@ -1,0 +1,112 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45955",
+  "collected_at": "2026-12-01T19:10:46.268873+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/45955",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/45955/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/45955/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/45955/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/45955",
+    "id": 6724719756,
+    "node_id": "I_kwDOC4Q8Qs8AAAABkNMUjA",
+    "number": 45955,
+    "title": "Default Data Loader does not delete the temporary file of an EPUB",
+    "user": {
+      "login": "anascherif",
+      "id": 211701424,
+      "node_id": "U_kgDODJ5OsA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/211701424?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/anascherif",
+      "html_url": "https://github.com/anascherif",
+      "followers_url": "https://api.github.com/users/anascherif/followers",
+      "following_url": "https://api.github.com/users/anascherif/following{/other_user}",
+      "gists_url": "https://api.github.com/users/anascherif/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/anascherif/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/anascherif/subscriptions",
+      "organizations_url": "https://api.github.com/users/anascherif/orgs",
+      "repos_url": "https://api.github.com/users/anascherif/repos",
+      "events_url": "https://api.github.com/users/anascherif/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/anascherif/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-01T16:01:39Z",
+    "updated_at": "2026-12-01T19:08:04Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nThe Default Data Loader node does not delete the temporary file that it creates for an EPUB file.\n\nThe EPUB loader cannot read a Blob, so `N8nBinaryLoader.getLoader()` writes the EPUB to a temporary file (`tmpFile({ prefix: 'epub-loader-' })`) and gives that path to `EPubLoader`. The `cleanup` function that `tmpFile()` returns is not kept. In `processItemByKey()`, `cleanupTmpFile` is declared as `const ... = undefined`, so `cleanupTmpFileIfNeeded()` never deletes the file.\n\nResult: each EPUB that the node loads stays in the OS temp directory as a full copy of the book. The files stay after the execution ends and after n8n stops. A workflow that loads EPUB files regularly fills the disk of the n8n host.\n\nFile: `packages/@n8n/ai-utilities/src/utils/n8n-binary-loader.ts`\n\n### To Reproduce\n\n1. Make a workflow: Manual Trigger -> a node that outputs 3 items, each with an EPUB file in the `data` binary property -> Simple Vector Store (Insert Documents).\n2. Connect a Default Data Loader (Type of Data: Binary, Mode: Load All Input Data, Data Format: Automatically Detect by Mime Type) and an embeddings node to the vector store.\n3. Look at the OS temp directory (`os.tmpdir()`). Count the files that start with `epub-loader-`.\n4. Execute the workflow.\n5. Count the `epub-loader-` files again.\n\nI did this test on n8n 2.49.9 with 3 EPUB files of 1721 bytes each:\n\n- before the execution: 0 `epub-loader-` files\n- after the execution: 3 `epub-loader-` files, 1721 bytes each, one for each EPUB\n\nThe files were still there after n8n stopped.\n\n### Expected behavior\n\nThe loader deletes the temporary EPUB file after `EPubLoader` reads it, also when the load fails. The temp directory contains no `epub-loader-` files after the execution.\n\n### Debug Info\n\nn8n 2.49.9 (npm package), SQLite, main execution mode, no task runners. The bug is in the shared loader code, so it does not depend on the setup.\n\n### Operating System\n\nWindows 11\n\n### n8n Version\n\n2.49.9\n\n### Node.js Version\n\n24.23.0\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted\n\n---\n\nI can send a pull request with the fix and a regression test that fails on `master` without it, if the team agrees.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/45955/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/45955/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @anascherif,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9884\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9884](https://linear.app/n8n/issue/GHC-9884)",
+      "at": "2026-12-01T16:01:50Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45955#issuecomment-7316918848"
+    },
+    {
+      "author": "Murad-khan-professional",
+      "text": "Hi! I'd like to work on this if it's open for a community contribution.\n\nConfirmed on current `master` in `packages/@n8n/ai-utilities/src/utils/n8n-binary-loader.ts`: `getLoader()` creates the temp file with `tmpFile({ prefix: 'epub-loader-' })` (L133) but drops the returned `cleanup`, and `processItemByKey()` declares `cleanupTmpFile` as `const ... = undefined` (L220), so `cleanupTmpFileIfNeeded()` (L235) never runs anything.\n\nPlan:\n1. Have `getLoader()` return the `cleanup` from `tmpFile()` together with the loader for the EPUB-from-Blob case.\n2. In `processItemByKey()`, run the cleanup in a `finally`, so the file is also deleted when loading or splitting throws.\n3. Tests in `src/__tests__/utils/n8n-binary-loader.test.ts`: the temp file is removed after an EPUB is loaded, it's removed when the loader throws, and no cleanup runs for other file types or when the EPUB already comes from a file path.\n",
+      "at": "2026-12-01T19:08:03Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45955#issuecomment-7322241075"
+    }
+  ],
+  "comments_complete": true
+}

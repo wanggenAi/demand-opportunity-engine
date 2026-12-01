@@ -1,0 +1,112 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45894",
+  "collected_at": "2026-12-01T19:10:46.268873+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/45894",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/45894/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/45894/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/45894/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/45894",
+    "id": 6719006125,
+    "node_id": "I_kwDOC4Q8Qs8AAAABkHvlrQ",
+    "number": 45894,
+    "title": "webhook-lifecycle-complete flags send-and-wait style nodes whose only webhooks are restart webhooks",
+    "user": {
+      "login": "vigneshajayakumarv",
+      "id": 22920216,
+      "node_id": "MDQ6VXNlcjIyOTIwMjE2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/22920216?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/vigneshajayakumarv",
+      "html_url": "https://github.com/vigneshajayakumarv",
+      "followers_url": "https://api.github.com/users/vigneshajayakumarv/followers",
+      "following_url": "https://api.github.com/users/vigneshajayakumarv/following{/other_user}",
+      "gists_url": "https://api.github.com/users/vigneshajayakumarv/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/vigneshajayakumarv/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/vigneshajayakumarv/subscriptions",
+      "organizations_url": "https://api.github.com/users/vigneshajayakumarv/orgs",
+      "repos_url": "https://api.github.com/users/vigneshajayakumarv/repos",
+      "events_url": "https://api.github.com/users/vigneshajayakumarv/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/vigneshajayakumarv/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-01T11:15:59Z",
+    "updated_at": "2026-12-01T11:48:02Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nThe `@n8n/community-nodes/webhook-lifecycle-complete` rule, used by `@n8n/scan-community-package`, reports \"Webhook trigger node is missing the `webhookMethods` property\" for any node class whose description declares `webhooks` ([rule, line 145](https://github.com/n8n-io/n8n/blob/379d19fae658f85de10fc9d08a92b38e088bd1b4/packages/@n8n/eslint-plugin-community-nodes/src/rules/webhook-lifecycle-complete.ts#L145)). That includes regular (non-trigger) nodes whose only webhooks are `restartWebhook: true`: the resume URL of a waiting execution, the same pattern n8n's own send-and-wait nodes use ([`sendAndWaitWebhooksDescription`](https://github.com/n8n-io/n8n/blob/n8n@2.48.1/packages/nodes-base/utils/sendAndWait/descriptions.ts)). Email Send v2, Slack v2 and WhatsApp declare those webhooks without `webhookMethods`, so they would fail this rule as community nodes.\n\nFor a restart webhook there is nothing to register with a third-party service, and n8n never calls the lifecycle methods for one. Every path that runs `checkExists`/`create`/`delete` collects webhooks with `ignoreRestartWebhooks = true`, which skips them ([webhook.service.ts#L405](https://github.com/n8n-io/n8n/blob/n8n@2.48.1/packages/cli/src/webhooks/webhook.service.ts#L405)). Those paths are:\n- activation: [webhook-trigger-registrar.ts#L68](https://github.com/n8n-io/n8n/blob/n8n@2.48.1/packages/cli/src/workflows/triggers/webhook-trigger-registrar.ts#L68) and [active-workflow-manager.ts#L172](https://github.com/n8n-io/n8n/blob/n8n@2.48.1/packages/cli/src/active-workflow-manager.ts#L172)\n- removal: [active-workflow-manager.ts#L307](https://github.com/n8n-io/n8n/blob/n8n@2.48.1/packages/cli/src/active-workflow-manager.ts#L307)\n- test webhooks: [test-webhooks.ts#L436](https://github.com/n8n-io/n8n/blob/n8n@2.48.1/packages/cli/src/webhooks/test-webhooks.ts#L436)\n\nSo the rule asks for methods n8n will never call. The scan also runs with `allowInlineConfig: false`, so an `eslint-disable` comment with a reason can't be used. The only way to pass is to add no-op methods.\n\n### To Reproduce\n\n1. Publish a community node (with provenance) that has a send-and-wait style operation: a regular node with `webhooks: [{ name: 'default', httpMethod: 'POST', restartWebhook: true, isFullPath: true, path: '={{ $nodeId }}', responseMode: 'onReceived' }]` and no `webhookMethods`.\n2. Run `npx @n8n/scan-community-package <package>` (seen with 0.43.0).\n3. Result: `error  Webhook trigger node is missing the webhookMethods property … @n8n/community-nodes/webhook-lifecycle-complete`, exit code 2.\n\nReal example: `n8n-nodes-appruvit@1.0.0` ([source at the attested commit](https://github.com/versigear/n8n-nodes-appruvit/blob/6a85fc0e82375cf9e201fe3c803261e86f9089cc/nodes/AppruvIt/AppruvIt.node.ts#L215)). 1.0.1 works around it with `checkExists`/`create`/`delete` that only return `true`, and passes 0.43.0 and 0.44.0. On n8n 2.48.1, a build that logged every call to these methods logged none across activation, two deactivate/activate cycles, resumes, and the node's own Cancel operation.\n\n### Expected behavior\n\nThe rule should not apply when every declared webhook has `restartWebhook: true`, since n8n skips lifecycle methods for those. Alternatively, it could apply only to trigger nodes (`group` includes `'trigger'`). Then send-and-wait style community nodes don't need no-op methods, and the rule stays strict for real webhook triggers.\n\n### Debug Info\n\nNot applicable: this is about the scanner / ESLint rule, not a running instance. @n8n/scan-community-package 0.43.0 (@n8n/eslint-plugin-community-nodes 0.40.0) and 0.44.0 (0.41.0); the rule is unchanged on master at 379d19f.\n\n### Operating System\n\nmacOS\n\n### n8n Version\n\n2.48.1 (also checked on 2.30.0; the issue is in the scanner rule, not n8n itself)\n\n### Node.js Version\n\n26.12.1\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/45894/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/45894/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @vigneshajayakumarv,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9880\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9880](https://linear.app/n8n/issue/GHC-9880)",
+      "at": "2026-12-01T11:16:08Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45894#issuecomment-7309404836"
+    },
+    {
+      "author": "Murad-khan-professional",
+      "text": "Hi! I'd like to work on this if it's open for a community contribution.\n\nConfirmed on current `master`: `hasWebhooksDeclared` in `packages/@n8n/eslint-plugin-community-nodes/src/rules/webhook-lifecycle-complete.ts` (L47-L54) returns true for any non-empty `webhooks` array, so a node whose only webhooks are `restartWebhook: true` gets reported at L145-L152, even though n8n skips the lifecycle methods for restart webhooks.\n\nPlan:\n1. Only count webhooks that aren't `restartWebhook: true`. If every entry in the array is an object literal with `restartWebhook: true`, the rule doesn't require `webhookMethods`. Entries that can't be read statically (spreads, variables) still count as normal webhooks, so the rule stays strict when it can't tell.\n2. Tests in `webhook-lifecycle-complete.test.ts`: a node with only restart webhooks and no `webhookMethods` passes; a node with a restart webhook plus a normal webhook still needs `webhookMethods`; `restartWebhook: false` is treated as a normal webhook.\n3. Update `docs/rules/webhook-lifecycle-complete.md` to mention the exception.\n\nI went with the restart-webhook check rather than checking `group: ['trigger']`, since it matches what n8n actually does at runtime. Happy to switch if you prefer the trigger-group approach.\n",
+      "at": "2026-12-01T11:48:02Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45894#issuecomment-7310159892"
+    }
+  ],
+  "comments_complete": true
+}

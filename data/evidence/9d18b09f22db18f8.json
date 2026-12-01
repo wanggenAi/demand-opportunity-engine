@@ -1,0 +1,181 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45816",
+  "collected_at": "2026-12-01T19:10:46.268873+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/45816",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/45816/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/45816/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/45816/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/45816",
+    "id": 6704891504,
+    "node_id": "I_kwDOC4Q8Qs8AAAABj6SGcA",
+    "number": 45816,
+    "title": "Data Table Insert silently routes ExpressionError to success output when using continueErrorOutput",
+    "user": {
+      "login": "besertac-prog",
+      "id": 363237384,
+      "node_id": "U_kgDOFaaQCA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/363237384?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/besertac-prog",
+      "html_url": "https://github.com/besertac-prog",
+      "followers_url": "https://api.github.com/users/besertac-prog/followers",
+      "following_url": "https://api.github.com/users/besertac-prog/following{/other_user}",
+      "gists_url": "https://api.github.com/users/besertac-prog/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/besertac-prog/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/besertac-prog/subscriptions",
+      "organizations_url": "https://api.github.com/users/besertac-prog/orgs",
+      "repos_url": "https://api.github.com/users/besertac-prog/repos",
+      "events_url": "https://api.github.com/users/besertac-prog/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/besertac-prog/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 4,
+    "created_at": "2026-11-30T19:50:14Z",
+    "updated_at": "2026-12-01T15:18:10Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 4,
+      "name": "In progress",
+      "category": "started"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Bug description\nData Table Insert silently discards certain errors during bulk insertion when On Error → Continue (using error output) is enabled. No row is inserted, but the original input is returned via the success output. In our webhook test this caused an incorrect HTTP 200 response.\n\n## Environment\n- n8n 2.47.7, self-hosted via npx, Windows 11\n- Binary data mode: filesystem\n- Data Table → Row → Insert, manual column mapping\n\n## To reproduce\n1. Create a Data Table with a Number column `answers_received`.\n2. Configure Insert row with manual mapping and set the numeric field to `{{ \"TEST_ERROR\" }}`.\n3. Set On Error to Continue (using error output).\n4. Connect separate handlers to success and error outputs and execute with one input item.\n5. Inspect outputs and table contents.\n\nExpected: no insertion, error details on error output, no success output for failed item.\n\nActual: no insertion, node green, original input returned on success output, error output not executed.\n\n## Diagnostic test\nWith Stop Workflow, the error is correctly exposed:\n```\nExpressionError: Invalid input for 'answers_received' [item 0]\n'answers_received' expects a number but we got 'TEST_ERROR'\n```\nRelevant stack trace (local paths removed):\n```\nvalidateValueAgainstSchema (validate-value-against-schema.ts:245:9)\nExecuteContext._getNodeParameter (node-execution-context.ts:612:42)\nExecuteContext.getNodeParameter (execute-context.ts:121:9)\ngetAddRow (DataTable/common/addRow.ts:57:22)\nExecuteContext.executeBulk (DataTable/actions/row/insert.operation.ts:71:35)\nExecuteContext.router (DataTable/actions/router.ts:81:73)\nExecuteContext.execute (DataTable/DataTable.node.ts:111:10)\n```\n## Suspected root cause\nInstalled `n8n-nodes-base/dist/nodes/DataTable/actions/router.js`, lines 101–112, bulk operation catch handler preserves only NodeApiError or NodeOperationError. Its fallback is:\n```js\noperationResult = this.getInputData().map((json) => ({ json }));\n```\nThis appears to discard error metadata and wrap the original execution item in another JSON object, consistent with our observed output. The table-operation handler elsewhere in the same file already wraps unexpected errors with `new NodeOperationError(this.getNode(), error)`.\n\nWe also downloaded and inspected npm package `n8n-nodes-base@2.49.9`: the relevant branch is unchanged. Runtime reproduction was performed on 2.47.7 only; 2.49.9 was inspected but not installed or executed.\n\n## Suggested fix\nConsider normalizing unexpected errors into NodeOperationError and preserving the correct input JSON structure. Add regression coverage for ExpressionError routing. The non-bulk row handler appears to have a similar error-discarding fallback.\n\n## Temporary workaround\nA downstream IF checks for a positive integer inserted row ID. Missing ID returns HTTP 500 rather than HTTP 200 in our tested webhook scenario. This does not fix the underlying routing issue.\n\nCould the team confirm the cause, recommend an official workaround, and consider a fix? Thank you for your work on n8n.",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/45816/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/45816/timeline",
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @besertac-prog,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9874\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9874](https://linear.app/n8n/issue/GHC-9874)",
+      "at": "2026-11-30T19:50:23Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45816#issuecomment-7290013094"
+    },
+    {
+      "author": "Bensonluo",
+      "text": "I'd like to pick this up if it's open for a community contribution. Reading `master` (a97dac0), the suspected cause holds, and the reason the error is dropped is the class check rather than the catch itself:\n\n- `getAddRow()` calls `ctx.getNodeParameter('columns.value', index, {})` (`common/addRow.ts` L57), which reaches `validateValueAgainstSchema` (`node-execution-context.ts` L611). The invalid value is thrown there as `new ExpressionError(...)` (`validate-value-against-schema.ts` L245), outside the parameter try/catch, so it leaves `_getNodeParameter` unchanged.\n- `ExpressionError extends ExecutionBaseError` (`packages/workflow/src/errors/expression.error.ts` L32), while the router only keeps `NodeApiError` / `NodeOperationError`, which both extend `NodeError` (a sibling subclass of `ExecutionBaseError`). An expression error therefore fails both `instanceof` checks.\n- Bulk branch (`actions/router.ts` L84-94): that lands in the `else` at L88-89, `operationResult = this.getInputData().map((json) => ({ json }))`. Every input item is returned without an `error` property, so with \"Continue (using error output)\" nothing reaches the error output and the node stays green.\n- Per-item row branch: the same `else` at L111-112 (`operationResult.push({ json: inputData })`), so the non-bulk path drops it too.\n- The table branch already handles this at L68 with `error: new NodeOperationError(this.getNode(), error as Error)`, which is also what the node guidance in CONTRIBUTING asks for (throw `NodeOperationError`/`NodeApiError` rather than raw errors).\n\nOne related detail: the typed arm of the bulk branch (L87) maps the whole `INodeExecutionData`, `this.getInputData().map((json) => ({ json, error }))`, so the router returns `{ json: { json: ..., pairedItem: ... }, error }` for each item, while the per-item branch pushes `getInputData(i)[0].json`. The two arms nest the payload differently.\n\nSmallest fix I'd propose: mirror the table branch in both row `else` arms (wrap in `new NodeOperationError(this.getNode(), error as Error)`), and in both bulk catch arms map each input item's `.json` rather than the whole `INodeExecutionData`, attaching the error to every input item as the typed arm already does. Add regression tests under `nodes/DataTable/test/row/` (today only `get.operation.test.ts` lives there) for both row paths: run `router` with `continueOnFail` enabled and an expression that produces a schema-invalid `columns.value`, and assert the returned items carry the `error` and the unnested input `.json` so the executor routes them to the error output. A typed-error case would cover the existing bulk arm's payload shape as well.\n\nOne question before I start: in the bulk arm, is attaching the same error to every input item (the existing behaviour for typed errors) the semantics you want to keep, or should a failed bulk insert fall back to per-item handling so only the failing items reach the error output?\n",
+      "at": "2026-11-30T21:51:11Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45816#issuecomment-7292995037"
+    },
+    {
+      "author": "besertac-prog",
+      "text": "Hi @Bensonluo,\n\nThank you for taking the time to investigate this issue in such detail and for offering to contribute a fix.\n\nYour analysis confirms our findings and provides valuable additional insight into the error class hierarchy and the inconsistent payload structure.\n\nSince submitting this report, we have implemented and successfully tested a temporary workaround that validates the returned record ID before treating an insertion as successful.\n\nWe confirmed that:\n\n- Valid data is successfully persisted and returns HTTP 200.\n- Invalid data is not persisted and returns HTTP 500.\n- The misleading success response is prevented.\n\nRegarding bulk insert semantics, my preference would be to preserve the existing behavior for typed errors in the initial fix, minimizing potential breaking changes. However, I believe the n8n maintainers should make the final decision on whether per-item fallback is more appropriate.\n\nYour proposed regression tests would also be a valuable addition.\n\nThank you again for your contribution. I'd be happy to help test the fix in our self-hosted environment once it becomes available.",
+      "at": "2026-11-30T22:03:36Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45816#issuecomment-7293287920"
+    },
+    {
+      "author": "Bensonluo",
+      "text": "Opened a draft PR with the fix and the regression tests: #45865.\n\nThe change is limited to the Data table node's `actions/router.ts`: row errors other than `NodeApiError` / `NodeOperationError` are now wrapped in `NodeOperationError`, so with **Continue (using error output)** a validation failure reaches the error output instead of the regular output, for both the bulk and the per-item path. The bulk handling for typed errors is kept as is, and whether a failed bulk insert should fall back to per-item handling remains an open question for the maintainers.\n\n@besertac-prog if you get a chance to try the branch in your self-hosted environment, that would be helpful.\n",
+      "at": "2026-12-01T09:15:18Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45816#issuecomment-7306435473"
+    }
+  ],
+  "comments_complete": true
+}

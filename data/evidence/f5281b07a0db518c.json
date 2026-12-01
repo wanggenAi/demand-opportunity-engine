@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45979",
+  "collected_at": "2026-12-01T19:10:46.268873+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/45979",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/45979/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/45979/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/45979/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/45979",
+    "id": 6727741549,
+    "node_id": "I_kwDOC4Q8Qs8AAAABkQEwbQ",
+    "number": 45979,
+    "title": "Azure Cosmos DB Node: 401 Unauthorized on item Get/Update/Delete when the item ID contains characters that are percent-encoded (e.g. `|`)",
+    "user": {
+      "login": "radiant-alex",
+      "id": 1126583,
+      "node_id": "MDQ6VXNlcjExMjY1ODM=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1126583?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/radiant-alex",
+      "html_url": "https://github.com/radiant-alex",
+      "followers_url": "https://api.github.com/users/radiant-alex/followers",
+      "following_url": "https://api.github.com/users/radiant-alex/following{/other_user}",
+      "gists_url": "https://api.github.com/users/radiant-alex/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/radiant-alex/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/radiant-alex/subscriptions",
+      "organizations_url": "https://api.github.com/users/radiant-alex/orgs",
+      "repos_url": "https://api.github.com/users/radiant-alex/repos",
+      "events_url": "https://api.github.com/users/radiant-alex/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/radiant-alex/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-01T18:34:39Z",
+    "updated_at": "2026-12-01T18:34:50Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nSince n8n 2.49.0, the Azure Cosmos DB node fails with 401 on item Get, Update and Delete when the item ID (or the container name) contains any character that `encodeURIComponent` changes, such as `|`, space, `@`, `:`, `+`, `=`, `,` or non-ASCII characters. The same workflow worked before the upgrade.\n\nError returned by Cosmos DB:\n\n    The input authorization token can't serve the request. The wrong key is being used or the expected payload is not built as per the protocol. For more info: https://aka.ms/cosmosdb-tsg-unauthorized. Server used the following payload to sign: 'put docs dbs/<db>/colls/<container>/docs/entity||12345 '\n\nCause:\n\nCommit 9d82d35cb2 (\"chore: Bundle/2.x\", #43761) wrapped the container and item parameters in `toPathSegment(...)`, which is `encodeURIComponent`:\n\n    // packages/nodes-base/nodes/Microsoft/AzureCosmosDb/descriptions/item/Item.resource.ts\n    - url: '=/colls/{{ $parameter[\"container\"] }}/docs/{{ $parameter[\"item\"] }}',\n    + url: '=/colls/{{ toPathSegment($parameter[\"container\"]) }}/docs/{{ toPathSegment($parameter[\"item\"]) }}',\n\nThe credential's `authenticate` still builds the signed resource link from the URL path segments without decoding them:\n\n    // packages/nodes-base/credentials/MicrosoftAzureCosmosDbSharedKeyApi.credentials.ts\n    const pathSegments = url.pathname.split('/').filter(Boolean);\n    ...\n    const payload = `${method}\\n${type}\\n${resourceId}\\n${date}\\n\\n`;\n\nSo n8n signs `.../docs/entity%7C%7C<id>`, while Cosmos DB signs the decoded resource link `.../docs/entity||<id>`. The signatures never match.\n\nSupporting evidence:\n\n- Container-level requests with the same credential succeed (no encoded characters in the path).\n- An HTTP Request node using the same \"Microsoft Azure Cosmos DB API\" credential and the raw, unencoded ID in the URL succeeds for the same document.\n\nSuggested fix: decode the path segments before building the signature payload, for example:\n\n    const pathSegments = url.pathname.split('/').filter(Boolean).map(decodeURIComponent);\n\nThis affects every document written by the Dapr Cosmos DB state store, whose keys have the form `<app-id>||<key>`.\n\n### To Reproduce\n\n1. In a Cosmos DB container, create an item whose ID contains `|`, e.g. `entity||12345`.\n2. Add an Azure Cosmos DB node with a \"Microsoft Azure Cosmos DB API\" credential.\n3. Set Resource = Item, Operation = Get (or Update / Delete), select the container, and enter the item ID by ID.\n4. Execute the node.\n5. The node fails with 401 \"The input authorization token can't serve the request\".\n\n### Expected behavior\n\nThe item is read / updated / deleted, as it was before 2.49.0. The signature should be computed over the decoded resource link, as the Cosmos DB REST API requires, while the request URL stays percent-encoded.\n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 2.49.8\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.13.0\n- nodeEnv: production\n- database: postgres\n- executionMode: scaling (single-main)\n- concurrency: 100\n- license: REMOVED\n- consumerId: REMOVED\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: false\n- binaryMode: database\n\n## pruning\n\n- enabled: true\n- maxAge: 740 hours\n- maxCount: 10000 executions\n\n## client\n\n- userAgent: REMOVED\n- isTouchDevice: false\n\n## cluster\n\n- instanceCount: 4\n- versions: 2.49.8\n- instances:\n  - REMOVED\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\n### Operating System\n\nAzure Container Apps, Linux container\n\n### n8n Version\n\n2.49.8\n\n### Node.js Version\n\n26.13.0\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nqueue\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/45979/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/45979/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @radiant-alex,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9886\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9886](https://linear.app/n8n/issue/GHC-9886)",
+      "at": "2026-12-01T18:34:48Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45979#issuecomment-7321169205"
+    }
+  ],
+  "comments_complete": true
+}

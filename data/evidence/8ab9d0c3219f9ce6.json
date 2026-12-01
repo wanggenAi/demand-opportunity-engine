@@ -1,0 +1,140 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45818",
+  "collected_at": "2026-12-01T19:10:46.268873+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/45818",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/45818/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/45818/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/45818/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/45818",
+    "id": 6705359444,
+    "node_id": "I_kwDOC4Q8Qs8AAAABj6uqVA",
+    "number": 45818,
+    "title": "HTTP Request nodes intermittently add a fixed ~10.0s delay in queue mode (2.50.4)",
+    "user": {
+      "login": "REGT-URRED",
+      "id": 279762842,
+      "node_id": "U_kgDOEKzXmg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/279762842?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/REGT-URRED",
+      "html_url": "https://github.com/REGT-URRED",
+      "followers_url": "https://api.github.com/users/REGT-URRED/followers",
+      "following_url": "https://api.github.com/users/REGT-URRED/following{/other_user}",
+      "gists_url": "https://api.github.com/users/REGT-URRED/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/REGT-URRED/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/REGT-URRED/subscriptions",
+      "organizations_url": "https://api.github.com/users/REGT-URRED/orgs",
+      "repos_url": "https://api.github.com/users/REGT-URRED/repos",
+      "events_url": "https://api.github.com/users/REGT-URRED/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/REGT-URRED/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-11-30T20:16:16Z",
+    "updated_at": "2026-12-01T12:06:32Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Describe the issue\n\nSelf-hosted **n8n 2.50.4** in **queue mode** (main + worker + external task runner, Postgres + Redis, ~118 active workflows).\n**HTTP Request** nodes intermittently add an almost exactly **10.0 s** delay per node, while the target service answers in **~1 ms**.\n\nThe same node configuration is fast in some executions and ~10 s in others:\n\n| run | same node config | node `executionTime` |\n|---|---|---|\n| A | POST JSON to an internal service | **9 ms** |\n| B | POST JSON to the same service | **10 046 ms** |\n\n### Evidence that the delay happens inside n8n, before the request is sent\n\n* The target service (FastAPI on the same Docker network) logs the request **arriving ~10.3 s after the node started**, and processes it in **1 ms**.\n* The same workflow executed with `n8n execute` (in-process) **inside the same worker container**: HTTP node **51 ms**.\n* Plain `fetch()` / `http.request()` from inside the worker container to the same URL: **10–130 ms**.\n* The same workflow without the HTTP node completes in **0.66 s** end-to-end.\n\n### What I ruled out (each measured on the live instance)\n\n| Hypothesis | Test | Result |\n|---|---|---|\n| DNS | request to a literal RFC1918 IP instead of the service name | same ~10 s |\n| Binary / multipart upload | flow with JSON only, no `prepareBinaryData` | same ~10 s |\n| Body format | JSON literal, JSON with expression, `bodyParameters`, `multipart-form-data` | 9–14 ms in a fast run, ~10 s in a slow one |\n| `responseFormat: json` option | added / removed | no effect |\n| SSRF protection | `N8N_SSRF_PROTECTION_ENABLED=false` | same ~10 s |\n| Outbound proxy | no `HTTP(S)_PROXY`/`NO_PROXY` env vars, no proxy in instance settings | n/a |\n| Task runner mode | `N8N_RUNNERS_MODE=internal` vs `external` | same ~10 s |\n| Task runner absent | `docker stop` of the runner container | same ~10 s |\n| Runner concurrency | `N8N_RUNNERS_MAX_CONCURRENCY` 5 → 20 | same ~10 s |\n| Postgres | `DB_POSTGRESDB_POOL_SIZE=20`; single-row `UPDATE execution_data` = 116 ms; `VACUUM (ANALYZE)` done | not the cause |\n| Concurrent load | measured with **0** executions `running` (worker idle) | same ~10 s |\n| Disk | 5 MB write+read inside the container in ~0.01 s | not the cause |\n| Image mismatch | n8n / worker / runner all `2.50.4` | not the cause |\n\nNote that **Code nodes are not affected** (15–23 ms in the very same executions), which points at the HTTP request path rather than the node execution loop.\n\n### Relevant log lines\n\nWhen a JS task is dispatched, the worker logs:\n\n```\nNo matching task offer for request \"<uuid>\" (type \"javascript\"). Available offer types: [python]\n```\n\nWith `N8N_RUNNERS_ENABLED=false` (and the runner container stopped), Code nodes fail with:\n\n```\nTaskRequestTimeoutError: Your Code node task was not matched to a runner within the timeout period (waited 60 seconds)\n```\n\n### State dependency\n\nAfter recreating the three containers in the order **runner → worker → main**, the *same* workflow ran in **0.19 s** with the *identical* node configurations. Later executions of the same nodes were ~10 s again. Restarting only the runner container did **not** clear it.\n\n### Environment\n\n* n8n **2.50.4** (`n8nio/n8n:2.50.4`), worker same image, task runner `n8nio/runners:2.50.4`\n* `EXECUTIONS_MODE=queue`, worker `--concurrency=5`, `DB_POSTGRESDB_POOL_SIZE=20`\n* `N8N_RUNNERS_ENABLED=true`, `N8N_RUNNERS_MODE=external`, `N8N_RUNNERS_AUTO_SHUTDOWN_TIMEOUT=300`\n* Postgres + Redis, Docker Compose, ~118 active workflows\n* `execution_data` ≈ 644 MB / 12.8k executions (largest rows 38 MB)\n\n### Impact\n\nPress/news monitoring workflows call an internal scraping service once per URL; a 3-URL run that should take ~1 s takes ~20 s, and long batches (33 URLs) reach ~3 minutes of pure overhead.\n\nHappy to run test builds, provide execution dumps or timings, and validate any patch.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/45818/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/45818/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @REGT-URRED,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9876\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9876](https://linear.app/n8n/issue/GHC-9876)",
+      "at": "2026-11-30T20:16:31Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45818#issuecomment-7290664239"
+    },
+    {
+      "author": "REGT-URRED",
+      "text": "Additional data point (same workflow, same execution, side by side):\n\n| node | configuration | `executionTime` |\n|---|---|---|\n| R1 | POST JSON to `http://service:18011/scrape` (hostname, `bodyParameters` + expression, `options.response.response.responseFormat=json`) | **10 029 ms** |\n| R2 | POST JSON to `http://<same-host-ip>:18011/scrape` (literal body, `options: {}`) | **8 ms** |\n\nNext execution, identical R1/S1-style configuration: **10 ms** and **6 ms**.\n\nSo the same node configuration alternates between ~10 ms and ~10.03 s, per request, inside the same worker process. Side facts, all measured on the live instance:\n\n* the target answers in **0-12 ms** (its own log shows `total=0ms`), and the request does arrive;\n* the target's log shows the client **retrying ~5 s apart** (two requests, both answered 200 in 0 ms);\n* plain `fetch()` from inside the worker container to the same URL: **12 ms** (13.7 KB response, no gzip);\n* `dns.promises.lookup('service')` inside the worker: **1-6 ms**, 8/8 attempts;\n* raising the target's uvicorn `--timeout-keep-alive` from 5 s to 75 s did **not** change it;\n* no slow queries or locks in Postgres during the stall; worker idle (0 concurrent executions).\n\nThis looks like an intermittent stall/retry inside the HTTP client used by node execution (response not consumed, retried ~5 s later), not in the node configuration nor in the target.",
+      "at": "2026-11-30T20:55:56Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45818#issuecomment-7291672055"
+    },
+    {
+      "author": "jackeddisciple",
+      "text": "Hey @REGT-URRED  , thanks for the detailed write-up, the timings made this much easier to track down.\nI don't think it's networking. I'm fairly sure it's Retry On Fail. The engine's retry loop treats a successful run as a failed try when the first output item has a truthy error field. So if your scraper sometimes returns something like {\"url\": ..., \"content\": \"\", \"error\": \"...\"} with a 200, n8n waits, sends the same POST again, and after the last try just keeps the result as a success. With 3 tries and a 5000 ms wait you get exactly 10.0 s and the same request hitting your service 3 times, 5 s apart. That matches the \"client retrying\" in your logs. It also explains why it looked random: it depends on what the response body contains, not on DNS, SSRF, the runner or queue mode.\n\nI repro it on 2.50.4 in queue mode, and with n8n execute too. Same numbers you saw.\nCan you check that those HTTP nodes have Retry On Fail on with a 5000 ms wait, and that the slow runs return an error key in the body?\nthe fix is up in #45904. The engine now only reads the output for failures when the node is set to continue on error, which is the only case that check was added for. Even then, it only counts items that look like real error items, using the same rule the error output already uses. Real failures still retry like before.",
+      "at": "2026-12-01T12:06:31Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45818#issuecomment-7310660984"
+    }
+  ],
+  "comments_complete": true
+}

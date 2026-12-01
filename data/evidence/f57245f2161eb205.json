@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50715661",
+  "collected_at": "2026-12-01T19:10:46.268873+00:00",
+  "source": {
+    "author": "annowiki",
+    "children": [],
+    "created_at": "2026-12-01T14:46:24.000Z",
+    "created_at_i": 1796136384,
+    "id": 50715661,
+    "options": [],
+    "parent_id": null,
+    "points": 2,
+    "story_id": 50715661,
+    "text": "I&#x27;ve been scraping news front pages as a hobby off and on since 2020. Since October it&#x27;s been running hourly against about 270 sites, plus transcripts from about 140 podcasts and shows, and posts on Bluesky and Mastodon, and keeping everything except the social media posts (those I delete after 30 days, but I keep what I learned from them). It&#x27;s at 740k headlines so far.<p>Most of the site is the obvious, I have an AI-improved version of a hand-rolled NLP algorithm I wrote 2 years ago to group headlines into the stories everyone is running (it started out with TF-IDF greedy grouping by cosine similarity, now it&#x27;s a bit more robust and uses embeddings), I track who had them first, and how headlines get rewritten.<p>Back in 2024 I tried studying the topics the news was focused on for the election, like &quot;Biden is senile&quot; or &quot;Trump is deranged&quot;. I restarted in October with a more rigorous methodology: a motif index. Claims from shows and posts get filed under recurring story shapes, the way folklorists catalog tale types (&quot;The ailing king&quot;, &quot;Lawfare&quot;, &quot;Data center panic&quot;, &quot;The last guy&quot;). There are about 2,000 shapes now. A species-richness estimator from ecology (Chao1) says there are at least 2,500 out there, and that number keeps going up.<p>Stack: Python, SQLite, a static site rebuilt hourly, one home machine with a 10 GB GPU running open models for most of it, plus a spare computer and 2 Raspberry Pis on 3 separate networks over Tailscale for backups and for scraping if the main machine is down. The motif index started completely by hand, then moved to AI assistance. Now, with a decent amount of written method and a large enough set of samples, Claude checks the filings in an automated workflow before anything goes public, and I spot-check. I recently started using Gemini for the same task to spread out the LLM usage. I also audit the index for coherence now and then. Hosting is Netlify behind Cloudflare.<p>It has a sense of humor. I&#x27;m sort of trying to bring back the old weird internet. The news meter is called the Newsotron 9000, and the Bluesky account posts in old wire-service teletype format (all caps, every post opens with ZCZC and ends with NNNN).<p>I would love opinions on whether the motif index is useful to anyone besides me, and how you&#x27;d validate a taxonomy like this without a ground truth.",
+    "title": "Show HN: Big News Day – a news site that catalogs talking points like folktales",
+    "type": "story",
+    "url": "https://bignews.day/motifs"
+  },
+  "comments": [],
+  "comments_complete": true
+}

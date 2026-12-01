@@ -1,0 +1,112 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45828",
+  "collected_at": "2026-12-01T19:10:46.268873+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/45828",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/45828/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/45828/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/45828/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/45828",
+    "id": 6707579293,
+    "node_id": "I_kwDOC4Q8Qs8AAAABj82JnQ",
+    "number": 45828,
+    "title": "An acknowledged webhook execution stays \"running\" for good when PostgreSQL restarts for a second while it saves its state",
+    "user": {
+      "login": "kakoc",
+      "id": 16936618,
+      "node_id": "MDQ6VXNlcjE2OTM2NjE4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16936618?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/kakoc",
+      "html_url": "https://github.com/kakoc",
+      "followers_url": "https://api.github.com/users/kakoc/followers",
+      "following_url": "https://api.github.com/users/kakoc/following{/other_user}",
+      "gists_url": "https://api.github.com/users/kakoc/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/kakoc/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/kakoc/subscriptions",
+      "organizations_url": "https://api.github.com/users/kakoc/orgs",
+      "repos_url": "https://api.github.com/users/kakoc/repos",
+      "events_url": "https://api.github.com/users/kakoc/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/kakoc/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-11-30T22:25:32Z",
+    "updated_at": "2026-11-30T23:47:54Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "An execution that a webhook already acknowledged with \"Workflow was started\" stays `running` for good when PostgreSQL restarts for about a second while the execution saves its state: it never resumes, never ends, never fails, and only a restart of n8n closes it.\n\n- **What happens:** the workflow is a production webhook that responds immediately, a Wait node of 2 s and a Postgres insert. PostgreSQL is killed and started again 1 s later while an execution reaches its Wait node. The save of the execution as `waiting` fails with `ECONNREFUSED`, n8n logs `There was a problem running hook \"workflowExecuteAfter\"` twice, and the run is gone from memory. The row in `execution_entity` stays `status=running` with no `waitTill` and no `stoppedAt`. The executions list shows it as running, the error workflow never runs, and the insert never happens.\n- **n8n itself recovers:** the pool reconnects at once and new calls work, so nothing restarts n8n and nothing closes the row. A kill of n8n instead of PostgreSQL is fine, because the startup recovery marks the interrupted executions crashed.\n- **The cause in one line:** the regular mode's `workflowExecuteAfter` hook saves the outcome once with `saveExecutionOutcome` and no retry (`packages/cli/src/execution-lifecycle/execution-lifecycle-hooks.ts:683-870`, the save at `:849`); when it throws, the `.catch` in `packages/core/src/execution-engine/workflow-execute.ts:2874-2897` runs the same hook once more and only logs the error. Unfinished executions are closed only by the startup recovery (`packages/cli/src/eventbus/message-event-bus/message-event-bus.ts:280-376`), and the wait tracker looks only at `waiting` rows.\n- **The trigger:** one database restart of about a second, as a minor-version upgrade or a managed database failover makes it, with executions in flight. A restart later in the run left five executions running; a power loss of PostgreSQL's disk left four. A pause of PostgreSQL (the queries wait instead of failing) is fine.\n- **Versions:** seen on 2.49.9 (`n8nio/n8n:2.49.9`, `a201f1a`) with PostgreSQL 16, regular execution mode; `master` (`e84914bc0a`) has the same code.\n- **Related:** #44265 is the pool never recovering after a primary restart; here it recovers and the executions in flight are what's lost. #21746 hit the same swallowed `workflowExecuteAfter` error with large binary data.\n\n```text\nPostgres pool client error: terminating connection due to unexpected postmaster exit\nThere was a problem running hook \"workflowExecuteAfter\" Error: connect ECONNREFUSED 10.89.0.11:5432\n```\n\n**How it was found**\nFound autonomously by [hydo](https://github.com/kakoc/hydo), an open-source tool that runs the whole system in a VM where every run repeats exactly. It looks for bugs on its own and can replay anything it finds.\n- n8n 2.49.9 and PostgreSQL in one VM, in the shape of the `withPostgres` setup of n8n-io/n8n-hosting; a Go client creates the workflow through the API, calls its webhook, and at the end checks that every acknowledged call's execution ended, with its row in the database or as failed\n- a blind exploration hit it in 7 of 40 schedules, each with a kill or a power loss of PostgreSQL\n- to reproduce it (a Linux machine with an Intel CPU, where the installer builds and loads hydo's kernel module with sudo; `docs/INSTALL.md` in the hydo repository has the other ways to install; Go 1.27.3 for the client and `zstd` on PATH, because hydo 0.9.0 does not read the image's zstd layers yet; the example is newer than the 0.9.0 release, so check out its commit):\n  ```sh\n  curl -LO https://github.com/kakoc/hydo/releases/download/v0.9.0/hydo-linux-0.9.0.tar.gz\n  curl -LO https://github.com/kakoc/hydo/releases/download/v0.9.0/SHA256SUMS\n  sha256sum -c --ignore-missing SHA256SUMS\n  tar xzf hydo-linux-0.9.0.tar.gz && ./hydo-linux-0.9.0/install.sh\n  export PATH=\"$HOME/.hydo/bin:$PATH\"\n  git clone https://github.com/kakoc/hydo && cd hydo && git checkout 74fc888f\n  cd hydo/onboard/examples/n8n && sh build.sh\n  cd hydo && sh fetch-images.sh && hydo build hydo.yaml\n  hydo run \"disk=none | run K=postgres@10+1\"\n  # -> VIOLATION [settled] ... 2 executions have not ended (id status waitTill cid): 20 running - q17z; 21 running - q18z, fp=10774881f8aeb5bb\n  hydo run \"disk=none | run\"\n  # -> OK, fp=8c0d53c7e00e9baf\n  ```\n  the same fingerprints on every run\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/45828/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/45828/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @kakoc,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9877\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9877](https://linear.app/n8n/issue/GHC-9877)",
+      "at": "2026-11-30T22:25:43Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45828#issuecomment-7293832778"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "One detail that may help narrow the recovery path: the report distinguishes a failed save of the waiting state from an n8n process restart, which invokes startup recovery. Is there an existing supported way to reconcile stale `running` execution rows without restarting n8n? If not, documenting or adding recovery for the failed outcome-save path may prevent acknowledged webhook runs from remaining open indefinitely. I have not independently reproduced this; this is based on the failure sequence and source locations in the report.",
+      "at": "2026-11-30T23:47:54Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45828#issuecomment-7295538038"
+    }
+  ],
+  "comments_complete": true
+}
