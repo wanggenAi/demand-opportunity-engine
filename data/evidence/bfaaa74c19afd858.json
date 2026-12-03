@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46143",
+  "collected_at": "2026-12-03T00:23:08.912326+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46143",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46143/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46143/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46143/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46143",
+    "id": 6757441068,
+    "node_id": "I_kwDOC4Q8Qs8AAAABksZeLA",
+    "number": 46143,
+    "title": "Run data in table and schema views is captured in n8n Cloud session recordings",
+    "user": {
+      "login": "takukanaya",
+      "id": 205579927,
+      "node_id": "U_kgDODEDmlw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/205579927?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/takukanaya",
+      "html_url": "https://github.com/takukanaya",
+      "followers_url": "https://api.github.com/users/takukanaya/followers",
+      "following_url": "https://api.github.com/users/takukanaya/following{/other_user}",
+      "gists_url": "https://api.github.com/users/takukanaya/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/takukanaya/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/takukanaya/subscriptions",
+      "organizations_url": "https://api.github.com/users/takukanaya/orgs",
+      "repos_url": "https://api.github.com/users/takukanaya/repos",
+      "events_url": "https://api.github.com/users/takukanaya/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/takukanaya/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-03T00:17:44Z",
+    "updated_at": "2026-12-03T00:18:01Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nOn Cloud, session recording is enabled ([frontend.service.ts L266](https://github.com/n8n-io/n8n/blob/71370107b42e989a9759a5acdc6af604eb3120ac/packages/cli/src/services/frontend.service.ts#L266)) with maskAllInputs: false ([posthog.store.ts L315](https://github.com/n8n-io/n8n/blob/71370107b42e989a9759a5acdc6af604eb3120ac/packages/frontend/editor-ui/src/app/stores/posthog.store.ts#L315)). mask_all_text: true only applies to autocapture, not to recordings, so keeping data out of recordings relies on the ph-no-capture class.\n\nThe JSON view of node output has ph-no-capture ([RunDataJson.vue L217](https://github.com/n8n-io/n8n/blob/71370107b42e989a9759a5acdc6af604eb3120ac/packages/frontend/editor-ui/src/features/ndv/runData/components/RunDataJson.vue#L217)), but the table view of the same data does not ([RunDataTable.vue](https://github.com/n8n-io/n8n/blob/71370107b42e989a9759a5acdc6af604eb3120ac/packages/frontend/editor-ui/src/features/ndv/runData/components/RunDataTable.vue)), and neither does the schema view ([VirtualSchemaItem.vue](https://github.com/n8n-io/n8n/blob/71370107b42e989a9759a5acdc6af604eb3120ac/packages/frontend/editor-ui/src/features/ndv/runData/components/VirtualSchemaItem.vue)). Outside the experimental focus panel, which is already wrapped in ph-no-capture ([FocusPanel.vue L406](https://github.com/n8n-io/n8n/blob/71370107b42e989a9759a5acdc6af604eb3120ac/packages/frontend/editor-ui/src/app/components/FocusPanel.vue#L406)), whatever a workflow returns, such as customer names, emails or tokens from an API response, can end up in a recording when someone opens an execution in table view.\n\nThe table view is the default for the output pane, and the schema view is the default for the input pane (PANE_DEFAULT_DISPLAY_MODE in ndv.utils.ts).\nThe table and schema views had ph-no-capture after #5693. #6674 removed it from all three views, and only the JSON view got it back later.\n\nI reported this through the VDP on 19 Nov 2026. The security team said it is not a vulnerability, so I am filing it here.\n\n### To Reproduce\n\n1. Create a workflow with a Manual Trigger and a Code node returning:\n```js\nreturn [\n  { json: { name: \"Test User\", email: \"test.user@example.com\", api_token: \"dummy-token-123\" } }\n];\n```\n2. Execute it and open the Code node output in table view.\n3. In the browser console on that page, run:\n```js\n({ recording: posthog.sessionRecordingStarted(), remote: posthog.get_property('$session_recording_remote_config') })\n```\n4. Result: recording is true, and the remote recording config has masking: null.\n5. The same output in JSON view is inside ph-no-capture and excluded. The table view is not.\n\n<img width=\"701\" height=\"445\" alt=\"Screenshot2026-11-19 135422\" src=\"https://github.com/user-attachments/assets/4c52f0de-6dc6-4053-a8ac-6210e4d0e612\" />\n<img width=\"764\" height=\"469\" alt=\"Screenshot2026-11-19 140001\" src=\"https://github.com/user-attachments/assets/b3894dc1-fb4f-4dcf-92a1-ad5be9ae294b\" />\n\n### Expected behavior\n\nTable and schema values are excluded from recordings, the same as the JSON view\n\n### Debug Info\n\nn8n Cloud 2.48.5, Chrome 157.0.8103.79, reproduced on 2026-11-19\n\n### Operating System\n\nWindows 11\n\n### n8n Version\n\n2.48.5\n\n### Node.js Version\n\nN/A (n8n Cloud)\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nn8n cloud",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46143/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46143/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @takukanaya,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9893\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9893](https://linear.app/n8n/issue/GHC-9893)",
+      "at": "2026-12-03T00:17:59Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46143#issuecomment-7363029624"
+    }
+  ],
+  "comments_complete": true
+}

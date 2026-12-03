@@ -1,0 +1,366 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50734899",
+  "collected_at": "2026-12-03T00:23:08.912326+00:00",
+  "source": {
+    "author": "fishtoaster",
+    "children": [
+      {
+        "author": "Fr0styMatt88",
+        "children": [
+          {
+            "author": "fishtoaster",
+            "children": [
+              {
+                "author": "JambalayaJimbo",
+                "children": [],
+                "created_at": "2026-12-02T21:17:05.000Z",
+                "created_at_i": 1796246225,
+                "id": 50736344,
+                "options": [],
+                "parent_id": 50735794,
+                "points": null,
+                "story_id": 50733215,
+                "text": "You are ignoring a couple more benefits of PRs. Maybe you would fold these into your existing list, but these are meaningful differences:<p>1. Correctness checking = there are two different kinds of correctness in play. Yes, while LLMs are absolutely better at checking for things like bugs, syntax errors, &quot;code smells&quot; -- they are not omniscient and will sometimes be missing crucial business context. _Especially_ in an environment where a business is rapidly prototyping solutions with quickly changing priorities day-to-day. Which is exactly what LLM fuelled development will lead to more of!<p>2. Enabling non-authors to stay in-proximity to the diff. A non-author is more incentivized to understand how a diff works if they share some accountability in the diff&#x27;s rollout. Rather than some Slack digest no one will read.<p>3. Allowing the author and non-authors to communicate back and forth about the changes before they actually land. Allowing them to communicate specifically in proximity to the diff. Much of this communication can also be done in meetings, design docs, Slack, etc - but I would argue that the diff is the absolute best place to do this. _Especially_ when the diff is so easy to generate with AI. When generating the diff gets easier, we no longer need as many meetings to ward off wasted investments.",
+                "title": null,
+                "type": "comment",
+                "url": null
+              }
+            ],
+            "created_at": "2026-12-02T20:40:33.000Z",
+            "created_at_i": 1796244033,
+            "id": 50735794,
+            "options": [],
+            "parent_id": 50735182,
+            "points": null,
+            "story_id": 50733215,
+            "text": "I think first-principles thinking is a great approach, and it&#x27;s how we started too.  I think that, historically, code review accomplished a few things:<p>1. Checking for correctness<p>2. Broadcasting changes (both technical and product) from the author to the team<p>3. Enforcing norms from the team (or at least the reviewer) to the author<p>If you look at a lot of discussion of code review <i>even from before AI</i>, you&#x27;ll find a lot of people arguing that code review was rarely good for #1.  Now, adversarial AI review accomplishes that better than most humans and a thousand times faster.<p>I&#x27;d also argue that #3 is toast as well.  Linters and static analysis tools removed the need to enforce a lot of low-level norms years ago (&quot;add a space here&quot;, &quot;avoid useEffect&quot;, etc), and AI reviews do a good job of enforcing high-level constraints (&quot;we already have a library for that&quot;, &quot;this logic should live one module over&quot;).<p>So the main value of code review now is #2.  Some approaches we&#x27;ve tried to achieve that with less&#x2F;no code review:<p>- An automated slack digest of everything that shipped today, with important ones called out<p>- Only PRs that touch a (ever-shrinking) list of high-impact files (eg the api spec or the db schema) need human review<p>- Weekly in-person demo meetings and regular in-slack gif demos to showcase product changes we&#x27;re making<p>In terms of rollout, though... at each step we&#x27;ve all worried that less review will lead to a cascade of technical debt and bugs.  And each time we&#x27;ve taken the leap, we&#x27;ve found that the sky hasn&#x27;t fallen and things still work, we&#x27;re just faster.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          },
+          {
+            "author": "ionetan",
+            "children": [],
+            "created_at": "2026-12-02T20:43:13.000Z",
+            "created_at_i": 1796244193,
+            "id": 50735842,
+            "options": [],
+            "parent_id": 50735182,
+            "points": null,
+            "story_id": 50733215,
+            "text": "Many of the success stories come from already mature teams, with healthy domain segmentation, and reliable CI flows. At the same time most developers find themselves working in legacy codebases, in suboptimal conditions, where blindly waving the AI wand at deep organizational problems isn&#x27;t going to cut it.<p>I think a healthy first step could be to segment the codebase into scoped domains where we can validate inputs and outputs, and also contain risk of cognitive debt to a scope where we can accept the risk.<p>That being said, I think agentic coding has changed the general approach to the craft in a few ways. Agentic code is &quot;soft&quot; in the sense that it allows itself to be easily shaped, providing more liberty in the exploration phase and faster prototyping for instance. However, for software rigidity, this softness can be detrimental. I&#x27;d argue that a sturdy architecture is more important than ever. Architecture is to agentic code what sturdy poles are to a fabric tipi. The fabric can be ornate and beautiful, but without structural poles to stretch it out into its shape, it ends up being a flat, tangled mess. Tests won&#x27;t save us if we don&#x27;t have some guiding architecture, but with it, tests are a great way to pin down the the architecture, just like in a tipi the pegs pin down the poles and fabric in a symbiotic relationship.<p>For code reviews this would mean that we can focus our comprehension and review efforts to the most critical parts and rely on locking it down with tests at the edges.<p>I&#x27;ve elaborated on the Cost of Cognitive Debt in the past:\n<a href=\"https:&#x2F;&#x2F;epiq.sh&#x2F;blog&#x2F;cost-of-cognitive-debt\" rel=\"nofollow\">https:&#x2F;&#x2F;epiq.sh&#x2F;blog&#x2F;cost-of-cognitive-debt</a>",
+            "title": null,
+            "type": "comment",
+            "url": null
+          },
+          {
+            "author": "0c3ca83",
+            "children": [],
+            "created_at": "2026-12-02T21:03:13.000Z",
+            "created_at_i": 1796245393,
+            "id": 50736136,
+            "options": [],
+            "parent_id": 50735182,
+            "points": null,
+            "story_id": 50733215,
+            "text": "You do what BigCos do. Ship the buggy mess and treat outages as the cost of doing business.<p>Let people scream. It&#x27;s the cost of being in the future. GitHub is the flaming posterchild here, but many BigCo products aren&#x27;t trailing far behind.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          },
+          {
+            "author": "cvwright",
+            "children": [],
+            "created_at": "2026-12-02T21:55:31.000Z",
+            "created_at_i": 1796248531,
+            "id": 50736901,
+            "options": [],
+            "parent_id": 50735182,
+            "points": null,
+            "story_id": 50733215,
+            "text": "Humans reviewing machine generated code is the most backward idea.  It would have been better to keep writing the code ourselves, and have our new robot overlords do the reviews.<p>In reality we’re going to have to shift the review to the design phase, where things are written in natural language and diagrams and state machines etc.  But the shift is going to be incredibly difficult, especially since most programmers aren’t good at writing - or reading critically for that matter.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-02T20:07:08.000Z",
+        "created_at_i": 1796242028,
+        "id": 50735182,
+        "options": [],
+        "parent_id": 50734899,
+        "points": null,
+        "story_id": 50733215,
+        "text": "Would love to hear how your team handled the review transition.  My team&#x2F;org is in the adoption phase and I feel like we’re hitting a stalemate when it comes to code review.  Reviews are starting to pile up and at the same time the fatigue is hitting and people are reviewing less.<p>I really don’t know how to approach this right now.  I’m going back to first principles and asking “why exactly do we review code in the first place? what are we trying to avoid? what problems does it solve?” and then looking at those answers and tackling them directly.<p>You hear so much conflicting stuff — bigcorp adopted AI and here’s their blogpost about how they don’t review code anymore — but wait we’re suddenly in what seems like a sea of outages and people are screaming left and right that software is a buggy mess? You should build a dark software factory — no wait here’s why software factories fail, etc, etc.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "arcanemachiner",
+        "children": [
+          {
+            "author": "fishtoaster",
+            "children": [],
+            "created_at": "2026-12-02T20:42:27.000Z",
+            "created_at_i": 1796244147,
+            "id": 50735833,
+            "options": [],
+            "parent_id": 50735294,
+            "points": null,
+            "story_id": 50733215,
+            "text": "A mix of both.  We&#x27;re a small team, so this is a sample size of 3, and each had complicating factors.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-02T20:12:39.000Z",
+        "created_at_i": 1796242359,
+        "id": 50735294,
+        "options": [],
+        "parent_id": 50734899,
+        "points": null,
+        "story_id": 50733215,
+        "text": "&gt; we had to lose a few teammates along the way<p>Did they leave, or were they laid off?",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "svara",
+        "children": [
+          {
+            "author": "fishtoaster",
+            "children": [
+              {
+                "author": "lstodd",
+                "children": [
+                  {
+                    "author": "lelandbatey",
+                    "children": [
+                      {
+                        "author": "fishtoaster",
+                        "children": [],
+                        "created_at": "2026-12-03T00:13:02.000Z",
+                        "created_at_i": 1796256782,
+                        "id": 50738673,
+                        "options": [],
+                        "parent_id": 50737994,
+                        "points": null,
+                        "story_id": 50733215,
+                        "text": "Everything in engineering is tradeoffs- usually time vs some other good, but it varies.  Physical engineers have to solve similar constraint problems around tradeoffs with cost, speed, safety, aesthetics, and more.  If you think you&#x27;re not making tradeoffs, you&#x27;re not an engineer.<p>Most employees need to use some proxy for whether they made the right tradeoff.  Feedback from coworkers, superiors, or customers are one such proxy.<p>One of my favorite things about seed stage startups, though, is that you&#x27;re exposed through the proxies pretty directly to the only[0] thing that matters: does the company survive and prosper or does it die?  No matter what anyone else says to you about your work, the market is the ultimate grader.<p>[0] with a base floor of &quot;...while still being reasonably ethical&quot;",
+                        "title": null,
+                        "type": "comment",
+                        "url": null
+                      }
+                    ],
+                    "created_at": "2026-12-02T23:14:17.000Z",
+                    "created_at_i": 1796253257,
+                    "id": 50737994,
+                    "options": [],
+                    "parent_id": 50737791,
+                    "points": null,
+                    "story_id": 50733215,
+                    "text": "Unfortunately, for most business people the sole source of &quot;correctness&quot; is &quot;did the check clear?&quot; After that, in descending order it&#x27;s:<p>- do the higher ups complain or do they reward me? Rewards == I do more of that<p>- do my coworkers complain or praise me? Praise == that&#x27;s what I&#x27;ll do<p>- am I receiving external complaints, or external silence? Silence == good (basically nobody ever seems to get truly external-to-their-team&#x2F;company praise)",
+                    "title": null,
+                    "type": "comment",
+                    "url": null
+                  },
+                  {
+                    "author": "fishtoaster",
+                    "children": [],
+                    "created_at": "2026-12-03T00:04:44.000Z",
+                    "created_at_i": 1796256284,
+                    "id": 50738583,
+                    "options": [],
+                    "parent_id": 50737791,
+                    "points": null,
+                    "story_id": 50733215,
+                    "text": "No, I&#x27;m afraid you do not.  That would be a bad-faith interpretation of what I&#x27;ve described.",
+                    "title": null,
+                    "type": "comment",
+                    "url": null
+                  }
+                ],
+                "created_at": "2026-12-02T22:59:03.000Z",
+                "created_at_i": 1796252343,
+                "id": 50737791,
+                "options": [],
+                "parent_id": 50735980,
+                "points": null,
+                "story_id": 50733215,
+                "text": "So you intentionally exclude the sole source of truth on correctness from your correctness checks? Did I understand you?",
+                "title": null,
+                "type": "comment",
+                "url": null
+              },
+              {
+                "author": "viraptor",
+                "children": [],
+                "created_at": "2026-12-03T00:18:12.000Z",
+                "created_at_i": 1796257092,
+                "id": 50738736,
+                "options": [],
+                "parent_id": 50735980,
+                "points": null,
+                "story_id": 50733215,
+                "text": "&gt; full e2e testing (...) Now those are zero and so we can have it for free!<p>Full e2e testing turns a 2min ci run into a 40min ci run for many applications. Which impacts rollbacks and iteration speed. I wouldn&#x27;t classify that as zero cost even with agents.",
+                "title": null,
+                "type": "comment",
+                "url": null
+              }
+            ],
+            "created_at": "2026-12-02T20:52:24.000Z",
+            "created_at_i": 1796244744,
+            "id": 50735980,
+            "options": [],
+            "parent_id": 50735342,
+            "points": null,
+            "story_id": 50733215,
+            "text": "We recognized that code review was <i>never</i> a good way to achieve that and leaned into all the other ones: testing, linting, type checking, static analysis, observability, alerting, analytics, gradual rollout, automatic rollback.<p>Each of those is cheaper to implement than ever.  I&#x27;ve tried to institute full e2e testing at every seed stage startup I&#x27;ve worked at and it&#x27;s never stuck because of the maintenance costs.  Now those are zero and so we can have it for free!<p>Then we layered on the new quality tools AIs give us: agent code review, agent bug review, fully-automated dependency upgrades.  When you can have an AI run down every `Cannot read properties of undefined (reading &#x27;toString&#x27;)` that ever comes up in your app, your overall code quality goes up.  And if you&#x27;d told me every dependency we have would be up constantly patched and up-to-date with zero dev effort a year ago, I&#x27;d have thought you were crazy.<p>For context, our system is probably in the middle range of needing quality: more than a video game, less than a bank.<p>If we were a bank, I&#x27;d probably look into heavier-weight tools: formal verification, fuzz and load testing, table-driven tests, property testing, mutation testing, and more.  Making humans review code for correctness is not something I&#x27;d reach for at this point.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-02T20:15:34.000Z",
+        "created_at_i": 1796242534,
+        "id": 50735342,
+        "options": [],
+        "parent_id": 50734899,
+        "points": null,
+        "story_id": 50733215,
+        "text": "&gt; from (...) intent review to nothing; from local agents to cloud agents; from individual session management to building a system of automations to take care of a lot of day-to-day work.<p>Some system still needs to ensure quality. How do you do it?",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "dist-epoch",
+        "children": [],
+        "created_at": "2026-12-02T20:30:44.000Z",
+        "created_at_i": 1796243444,
+        "id": 50735597,
+        "options": [],
+        "parent_id": 50734899,
+        "points": null,
+        "story_id": 50733215,
+        "text": "&gt; from code review to intent review to nothing<p>according to HN lore your company is on the verge of imploding due to a mountain of slop",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-02T19:52:00.000Z",
+    "created_at_i": 1796241120,
+    "id": 50734899,
+    "options": [],
+    "parent_id": 50733215,
+    "points": null,
+    "story_id": 50733215,
+    "text": "I think I might be an outlier in that at the company I work for, a top-down mandate <i>did</i> work.<p>We were all kinda dipping our toes into ai development, but our CEO repeatedly shoved us face-first over the lines: from tab-completion to agent-driven development to no hand-written code; from code review to intent review to nothing; from local agents to cloud agents; from individual session management to building a system of automations to take care of a lot of day-to-day work.<p>It certainly helps that we are a small company (low double-digits).  It also helps that the CEO himself is willing and able to do a lot of the platform work to support a lot of these changes.  It <i>really</i> helps that we have a pretty curious team that&#x27;s been interested in, if uncomfortable with, each of these changes.  But even with that, we had to lose a few teammates along the way.",
+    "title": null,
+    "type": "comment",
+    "url": null
+  },
+  "comments": [
+    {
+      "author": "Fr0styMatt88",
+      "text": "Would love to hear how your team handled the review transition.  My team/org is in the adoption phase and I feel like we’re hitting a stalemate when it comes to code review.  Reviews are starting to pile up and at the same time the fatigue is hitting and people are reviewing less. I really don’t know how to approach this right now.  I’m going back to first principles and asking “why exactly do we review code in the first place? what are we trying to avoid? what problems does it solve?” and then looking at those answers and tackling them directly. You hear so much conflicting stuff — bigcorp adopted AI and here’s their blogpost about how they don’t review code anymore — but wait we’re suddenly in what seems like a sea of outages and people are screaming left and right that software is a buggy mess? You should build a dark software factory — no wait here’s why software factories fail, etc, etc.",
+      "at": "2026-12-02T20:07:08.000Z",
+      "url": "https://news.ycombinator.com/item?id=50735182"
+    },
+    {
+      "author": "fishtoaster",
+      "text": "I think first-principles thinking is a great approach, and it's how we started too.  I think that, historically, code review accomplished a few things: 1. Checking for correctness 2. Broadcasting changes (both technical and product) from the author to the team 3. Enforcing norms from the team (or at least the reviewer) to the author If you look at a lot of discussion of code review  even from before AI , you'll find a lot of people arguing that code review was rarely good for #1.  Now, adversarial AI review accomplishes that better than most humans and a thousand times faster. I'd also argue that #3 is toast as well.  Linters and static analysis tools removed the need to enforce a lot of low-level norms years ago (\"add a space here\", \"avoid useEffect\", etc), and AI reviews do a good job of enforcing high-level constraints (\"we already have a library for that\", \"this logic should live one module over\"). So the main value of code review now is #2.  Some approaches we've tried to achieve that with less/no code review: - An automated slack digest of everything that shipped today, with important ones called out - Only PRs that touch a (ever-shrinking) list of high-impact files (eg the api spec or the db schema) need human review - Weekly in-person demo meetings and regular in-slack gif demos to showcase product changes we're making In terms of rollout, though... at each step we've all worried that less review will lead to a cascade of technical debt and bugs.  And each time we've taken the leap, we've found that the sky hasn't fallen and things still work, we're just faster.",
+      "at": "2026-12-02T20:40:33.000Z",
+      "url": "https://news.ycombinator.com/item?id=50735794"
+    },
+    {
+      "author": "JambalayaJimbo",
+      "text": "You are ignoring a couple more benefits of PRs. Maybe you would fold these into your existing list, but these are meaningful differences: 1. Correctness checking = there are two different kinds of correctness in play. Yes, while LLMs are absolutely better at checking for things like bugs, syntax errors, \"code smells\" -- they are not omniscient and will sometimes be missing crucial business context. _Especially_ in an environment where a business is rapidly prototyping solutions with quickly changing priorities day-to-day. Which is exactly what LLM fuelled development will lead to more of! 2. Enabling non-authors to stay in-proximity to the diff. A non-author is more incentivized to understand how a diff works if they share some accountability in the diff's rollout. Rather than some Slack digest no one will read. 3. Allowing the author and non-authors to communicate back and forth about the changes before they actually land. Allowing them to communicate specifically in proximity to the diff. Much of this communication can also be done in meetings, design docs, Slack, etc - but I would argue that the diff is the absolute best place to do this. _Especially_ when the diff is so easy to generate with AI. When generating the diff gets easier, we no longer need as many meetings to ward off wasted investments.",
+      "at": "2026-12-02T21:17:05.000Z",
+      "url": "https://news.ycombinator.com/item?id=50736344"
+    },
+    {
+      "author": "ionetan",
+      "text": "Many of the success stories come from already mature teams, with healthy domain segmentation, and reliable CI flows. At the same time most developers find themselves working in legacy codebases, in suboptimal conditions, where blindly waving the AI wand at deep organizational problems isn't going to cut it. I think a healthy first step could be to segment the codebase into scoped domains where we can validate inputs and outputs, and also contain risk of cognitive debt to a scope where we can accept the risk. That being said, I think agentic coding has changed the general approach to the craft in a few ways. Agentic code is \"soft\" in the sense that it allows itself to be easily shaped, providing more liberty in the exploration phase and faster prototyping for instance. However, for software rigidity, this softness can be detrimental. I'd argue that a sturdy architecture is more important than ever. Architecture is to agentic code what sturdy poles are to a fabric tipi. The fabric can be ornate and beautiful, but without structural poles to stretch it out into its shape, it ends up being a flat, tangled mess. Tests won't save us if we don't have some guiding architecture, but with it, tests are a great way to pin down the the architecture, just like in a tipi the pegs pin down the poles and fabric in a symbiotic relationship. For code reviews this would mean that we can focus our comprehension and review efforts to the most critical parts and rely on locking it down with tests at the edges. I've elaborated on the Cost of Cognitive Debt in the past:\n https://epiq.sh/blog/cost-of-cognitive-debt",
+      "at": "2026-12-02T20:43:13.000Z",
+      "url": "https://news.ycombinator.com/item?id=50735842"
+    },
+    {
+      "author": "0c3ca83",
+      "text": "You do what BigCos do. Ship the buggy mess and treat outages as the cost of doing business. Let people scream. It's the cost of being in the future. GitHub is the flaming posterchild here, but many BigCo products aren't trailing far behind.",
+      "at": "2026-12-02T21:03:13.000Z",
+      "url": "https://news.ycombinator.com/item?id=50736136"
+    },
+    {
+      "author": "cvwright",
+      "text": "Humans reviewing machine generated code is the most backward idea.  It would have been better to keep writing the code ourselves, and have our new robot overlords do the reviews. In reality we’re going to have to shift the review to the design phase, where things are written in natural language and diagrams and state machines etc.  But the shift is going to be incredibly difficult, especially since most programmers aren’t good at writing - or reading critically for that matter.",
+      "at": "2026-12-02T21:55:31.000Z",
+      "url": "https://news.ycombinator.com/item?id=50736901"
+    },
+    {
+      "author": "arcanemachiner",
+      "text": "> we had to lose a few teammates along the way Did they leave, or were they laid off?",
+      "at": "2026-12-02T20:12:39.000Z",
+      "url": "https://news.ycombinator.com/item?id=50735294"
+    },
+    {
+      "author": "fishtoaster",
+      "text": "A mix of both.  We're a small team, so this is a sample size of 3, and each had complicating factors.",
+      "at": "2026-12-02T20:42:27.000Z",
+      "url": "https://news.ycombinator.com/item?id=50735833"
+    },
+    {
+      "author": "svara",
+      "text": "> from (...) intent review to nothing; from local agents to cloud agents; from individual session management to building a system of automations to take care of a lot of day-to-day work. Some system still needs to ensure quality. How do you do it?",
+      "at": "2026-12-02T20:15:34.000Z",
+      "url": "https://news.ycombinator.com/item?id=50735342"
+    },
+    {
+      "author": "fishtoaster",
+      "text": "We recognized that code review was  never  a good way to achieve that and leaned into all the other ones: testing, linting, type checking, static analysis, observability, alerting, analytics, gradual rollout, automatic rollback. Each of those is cheaper to implement than ever.  I've tried to institute full e2e testing at every seed stage startup I've worked at and it's never stuck because of the maintenance costs.  Now those are zero and so we can have it for free! Then we layered on the new quality tools AIs give us: agent code review, agent bug review, fully-automated dependency upgrades.  When you can have an AI run down every `Cannot read properties of undefined (reading 'toString')` that ever comes up in your app, your overall code quality goes up.  And if you'd told me every dependency we have would be up constantly patched and up-to-date with zero dev effort a year ago, I'd have thought you were crazy. For context, our system is probably in the middle range of needing quality: more than a video game, less than a bank. If we were a bank, I'd probably look into heavier-weight tools: formal verification, fuzz and load testing, table-driven tests, property testing, mutation testing, and more.  Making humans review code for correctness is not something I'd reach for at this point.",
+      "at": "2026-12-02T20:52:24.000Z",
+      "url": "https://news.ycombinator.com/item?id=50735980"
+    },
+    {
+      "author": "lstodd",
+      "text": "So you intentionally exclude the sole source of truth on correctness from your correctness checks? Did I understand you?",
+      "at": "2026-12-02T22:59:03.000Z",
+      "url": "https://news.ycombinator.com/item?id=50737791"
+    },
+    {
+      "author": "lelandbatey",
+      "text": "Unfortunately, for most business people the sole source of \"correctness\" is \"did the check clear?\" After that, in descending order it's: - do the higher ups complain or do they reward me? Rewards == I do more of that - do my coworkers complain or praise me? Praise == that's what I'll do - am I receiving external complaints, or external silence? Silence == good (basically nobody ever seems to get truly external-to-their-team/company praise)",
+      "at": "2026-12-02T23:14:17.000Z",
+      "url": "https://news.ycombinator.com/item?id=50737994"
+    },
+    {
+      "author": "fishtoaster",
+      "text": "Everything in engineering is tradeoffs- usually time vs some other good, but it varies.  Physical engineers have to solve similar constraint problems around tradeoffs with cost, speed, safety, aesthetics, and more.  If you think you're not making tradeoffs, you're not an engineer. Most employees need to use some proxy for whether they made the right tradeoff.  Feedback from coworkers, superiors, or customers are one such proxy. One of my favorite things about seed stage startups, though, is that you're exposed through the proxies pretty directly to the only[0] thing that matters: does the company survive and prosper or does it die?  No matter what anyone else says to you about your work, the market is the ultimate grader. [0] with a base floor of \"...while still being reasonably ethical\"",
+      "at": "2026-12-03T00:13:02.000Z",
+      "url": "https://news.ycombinator.com/item?id=50738673"
+    },
+    {
+      "author": "fishtoaster",
+      "text": "No, I'm afraid you do not.  That would be a bad-faith interpretation of what I've described.",
+      "at": "2026-12-03T00:04:44.000Z",
+      "url": "https://news.ycombinator.com/item?id=50738583"
+    },
+    {
+      "author": "viraptor",
+      "text": "> full e2e testing (...) Now those are zero and so we can have it for free! Full e2e testing turns a 2min ci run into a 40min ci run for many applications. Which impacts rollbacks and iteration speed. I wouldn't classify that as zero cost even with agents.",
+      "at": "2026-12-03T00:18:12.000Z",
+      "url": "https://news.ycombinator.com/item?id=50738736"
+    },
+    {
+      "author": "dist-epoch",
+      "text": "> from code review to intent review to nothing according to HN lore your company is on the verge of imploding due to a mountain of slop",
+      "at": "2026-12-02T20:30:44.000Z",
+      "url": "https://news.ycombinator.com/item?id=50735597"
+    }
+  ],
+  "comments_complete": true
+}

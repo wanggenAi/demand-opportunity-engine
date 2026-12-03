@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50729761",
+  "collected_at": "2026-12-03T00:23:08.912326+00:00",
+  "source": {
+    "author": "sqwishai",
+    "children": [],
+    "created_at": "2026-12-02T14:55:22.000Z",
+    "created_at_i": 1796223322,
+    "id": 50729761,
+    "options": [],
+    "parent_id": null,
+    "points": 3,
+    "story_id": 50729761,
+    "text": "We are open sourcing ippon so that you can run the latest and greatest decision models locally on your mac’s gpu and Neural accelerators with ease.<p>Numbers on an M5 Pro:<p>• Down to 15 ms for 100 tokens of text, 39 ms for 10 s of audio, 249 ms for a 1 MP image, and under 1 s for a 4 s 720p video.<p>• On average over every model and workload we timed: 4x faster than the models’ own code (up to 41x), 3.4x faster than llama.cpp (up to 24x), 55% faster than oMLX (up to 11x) and 34% faster than Ollama (up to 2.9x), on the same models.<p>• Its answers stay up to 16x closer to the creators’ own code than Ollama’s on the same weights.<p>• 45% less memory than Ollama on average (up to 68% less).<p>• With 16 agents sharing one model, ippon answers up to 70% more of their questions per second than Ollama, and 8x more than the models’ own servers.<p>Two of the models are our own, with open weights on Hugging Face. On one question about a 100-token message:<p>• 15 ms (the fastest) – Kettei Dot, 78.8% on JevBench at just 0.9B: <a href=\"https:&#x2F;&#x2F;huggingface.co&#x2F;Sqwish&#x2F;Kettei-Dot\" rel=\"nofollow\">https:&#x2F;&#x2F;huggingface.co&#x2F;Sqwish&#x2F;Kettei-Dot</a>.<p>• 57 ms – Kettei Core, 89.6% on JevBench at 3.7B: <a href=\"https:&#x2F;&#x2F;huggingface.co&#x2F;Sqwish&#x2F;Kettei-Core\" rel=\"nofollow\">https:&#x2F;&#x2F;huggingface.co&#x2F;Sqwish&#x2F;Kettei-Core</a>.<p>Against each creator’s own code, on the same question:<p>• 72 ms, 6.6x faster – Jeff-1.1-Qwen-4B.<p>• 58 ms, 6.3x faster – pplx-decider flash v1.3.<p>• 25 ms, 6x faster – GLiDE 2B, and 3.8x on GLiDE 9B.<p>• 155 ms, 4.2x faster – elephant-1 9B.<p>• 61 ms, 3.4x faster – Torchcast 4B.<p>• 99 ms, 2.1x faster – Kev 9B, against its own MLX server, and 22% faster than Ollama.<p>• 34 ms, 78% faster – Strands-Decider E2B.<p>It works with Claude Code, Codex, Cursor, OpenCode, Pi and Hermes, and has an MCP server.<p>try it out:<p>curl -fsSL <a href=\"https:&#x2F;&#x2F;sqwish.ai&#x2F;ippon&#x2F;install.sh\" rel=\"nofollow\">https:&#x2F;&#x2F;sqwish.ai&#x2F;ippon&#x2F;install.sh</a> | sh<p>demo videos on HF community blog – <a href=\"https:&#x2F;&#x2F;huggingface.co&#x2F;blog&#x2F;Sqwish&#x2F;ippon\" rel=\"nofollow\">https:&#x2F;&#x2F;huggingface.co&#x2F;blog&#x2F;Sqwish&#x2F;ippon</a><p>How it works + charts – <a href=\"https:&#x2F;&#x2F;sqwish.ai&#x2F;blog&#x2F;ippon\" rel=\"nofollow\">https:&#x2F;&#x2F;sqwish.ai&#x2F;blog&#x2F;ippon</a>",
+    "title": "Show HN: Ippon – run decision models on Mac GPUs and Neural Accelerators",
+    "type": "story",
+    "url": "https://github.com/sqwishai/ippon/"
+  },
+  "comments": [],
+  "comments_complete": true
+}

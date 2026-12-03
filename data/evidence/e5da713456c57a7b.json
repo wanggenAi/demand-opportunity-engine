@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45955",
-  "collected_at": "2026-12-01T19:10:46.268873+00:00",
+  "collected_at": "2026-12-03T00:23:08.912326+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/45955",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -50,9 +50,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 2,
+    "comments": 4,
     "created_at": "2026-12-01T16:01:39Z",
-    "updated_at": "2026-12-01T19:08:04Z",
+    "updated_at": "2026-12-02T10:48:37Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "NONE",
@@ -106,6 +106,18 @@
       "text": "Hi! I'd like to work on this if it's open for a community contribution.\n\nConfirmed on current `master` in `packages/@n8n/ai-utilities/src/utils/n8n-binary-loader.ts`: `getLoader()` creates the temp file with `tmpFile({ prefix: 'epub-loader-' })` (L133) but drops the returned `cleanup`, and `processItemByKey()` declares `cleanupTmpFile` as `const ... = undefined` (L220), so `cleanupTmpFileIfNeeded()` (L235) never runs anything.\n\nPlan:\n1. Have `getLoader()` return the `cleanup` from `tmpFile()` together with the loader for the EPUB-from-Blob case.\n2. In `processItemByKey()`, run the cleanup in a `finally`, so the file is also deleted when loading or splitting throws.\n3. Tests in `src/__tests__/utils/n8n-binary-loader.test.ts`: the temp file is removed after an EPUB is loaded, it's removed when the loader throws, and no cleanup runs for other file types or when the EPUB already comes from a file path.\n",
       "at": "2026-12-01T19:08:03Z",
       "url": "https://github.com/n8n-io/n8n/issues/45955#issuecomment-7322241075"
+    },
+    {
+      "author": "anascherif",
+      "text": "Thanks for logging it.\n\n@Murad-khan-professional thanks for the interest. I reported this one and already have the fix ready, so I'll take it as offered in the report.\n\nI have a local n8n 2.49.9 setup that reproduces the bug (3 EPUBs leave 3 `epub-loader-` files), so I can verify the fix end to end. The PR will also include a unit regression test that fails on `master`. I'll open it as soon as a team member confirms.\n",
+      "at": "2026-12-02T07:37:50Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45955#issuecomment-7338414754"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "I traced the current source at `packages/@n8n/ai-utilities/src/utils/n8n-binary-loader.ts`: `getLoader()` creates the EPUB temp file at line 133, while `processItemByKey()` initializes `cleanupTmpFile` to `undefined` and later passes it to cleanup. That matches the reported leak. Since the reporter says they already have a reproducer and fix ready, the most useful next step is for them to open the PR with the `finally` cleanup and regression test they described; no additional reproduction details seem necessary.",
+      "at": "2026-12-02T10:48:37Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45955#issuecomment-7343012602"
     }
   ],
   "comments_complete": true

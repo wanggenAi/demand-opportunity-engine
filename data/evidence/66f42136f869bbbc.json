@@ -1,0 +1,128 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45995",
+  "collected_at": "2026-12-03T00:23:08.912326+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/45995",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/45995/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/45995/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/45995/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/45995",
+    "id": 6731837189,
+    "node_id": "I_kwDOC4Q8Qs8AAAABkT-vBQ",
+    "number": 45995,
+    "title": "One Simple API node still offers retired Instagram and Spotify actions",
+    "user": {
+      "login": "pablius",
+      "id": 81463,
+      "node_id": "MDQ6VXNlcjgxNDYz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/81463?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/pablius",
+      "html_url": "https://github.com/pablius",
+      "followers_url": "https://api.github.com/users/pablius/followers",
+      "following_url": "https://api.github.com/users/pablius/following{/other_user}",
+      "gists_url": "https://api.github.com/users/pablius/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/pablius/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/pablius/subscriptions",
+      "organizations_url": "https://api.github.com/users/pablius/orgs",
+      "repos_url": "https://api.github.com/users/pablius/repos",
+      "events_url": "https://api.github.com/users/pablius/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/pablius/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-01T22:13:55Z",
+    "updated_at": "2026-12-01T22:24:49Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug description\nThe built-in One Simple API node still offers two Social Profile operations whose OneSimpleAPI endpoints are retired:\n\n| n8n operation | Retired endpoint |\n| --- | --- |\n| Instagram profile (`instagramProfile`) | `/api/instagram_profile` |\n| Spotify artist profile (`spotifyArtistProfile`) | `/api/spotify_profile` |\n\nOneSimpleAPI returns HTTP 410 for both. The legacy Instagram alias `/api/beta/instagram_profile` also returns 410. The n8n node did not use this alias.\n\n### To reproduce\n1. Add a One Simple API node and select Social Profile.\n2. Choose Instagram or Spotify and execute the node with valid credentials.\n\n### Expected behavior\nRemove both actions from the picker. Existing saved workflows that reference them should get a clear retirement error without making an HTTP request. Leave other operations unchanged.\n\nFix: #45089.",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/45995/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/45995/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @pablius,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9889\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9889](https://linear.app/n8n/issue/GHC-9889)",
+      "at": "2026-12-01T22:14:08Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45995#issuecomment-7327467697"
+    }
+  ],
+  "comments_complete": true
+}

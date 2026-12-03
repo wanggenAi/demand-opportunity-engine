@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50730448",
+  "collected_at": "2026-12-03T00:23:08.912326+00:00",
+  "source": {
+    "author": "mzpkdev",
+    "children": [],
+    "created_at": "2026-12-02T15:35:35.000Z",
+    "created_at_i": 1796225735,
+    "id": 50730448,
+    "options": [],
+    "parent_id": null,
+    "points": 1,
+    "story_id": 50730448,
+    "text": "Novadeck is an open-source app that runs Claude Code, Codex, Antigravity, OpenCode and Pi in terminals, on your own subs<p>I often run 4-6 Claude sessions at the same time, working with them on stuff in parallel. Some of that work overlaps, making me a copy-paste human automaton. Most of the existing setups I&#x27;ve tried either forced me into fixed workflows or kept writing its glue into ~&#x2F;.claude and editing my CLAUDE.md.<p>How it solves this is that it installs for you an MCP + hooks (least invasive method I found for each harness) that are noop outside of Novadeck. All it does is exposes a few MCP tools for your agents to use freely, whenever there&#x27;s a reason to. So no skills you need to invoke in specific order or bloaty CLAUDE.md fighting with your existing setup. This makes agents aware of what&#x27;s happening outside of their session, with tools to act upon it.<p>So, when I&#x27;m running multiple Claude sessions, and they start hogging my CPU or stalling whole CI by taking up my macOS Github runners to themselves (serious issue, GH offers only 5 for free), they now know what&#x27;s up and are able to work it out without my involvement.<p>I know that everyone has a different setup and ways of working, that&#x27;s why I&#x27;ve tried to make everything flexible and opt-in. One of my colleagues who&#x27;s using Novadeck has a whole pseudo-org of nested teams with fixed roles, and with top-lead doing reports of his weekly work, while I&#x27;m running it role-less and often running multiple separate teams working on refactors and audits.<p>To try it on macOS or x86_64 Linux:<p><pre><code>  curl -fsSL https:&#x2F;&#x2F;novadeck.dev&#x2F;install.sh | sh\n</code></pre>\nIf you&#x27;d rather not pipe a script into sh, Windows and portable builds are at <a href=\"https:&#x2F;&#x2F;novadeck.dev&#x2F;download\" rel=\"nofollow\">https:&#x2F;&#x2F;novadeck.dev&#x2F;download</a>. No account, no telemetry. You need at least one of the agent CLIs installed.<p>So, script them with fixed roles and pipelines, or let them figure it out?",
+    "title": "Show HN: Desktop app where my coding agents sort it out without me",
+    "type": "story",
+    "url": "https://github.com/novadeck-org/novadeck"
+  },
+  "comments": [],
+  "comments_complete": true
+}

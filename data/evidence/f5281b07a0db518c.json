@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/45979",
-  "collected_at": "2026-12-01T19:10:46.268873+00:00",
+  "collected_at": "2026-12-03T00:23:08.912326+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/45979",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -35,6 +35,17 @@
     },
     "labels": [
       {
+        "id": 5176033697,
+        "node_id": "LA_kwDOC4Q8Qs8AAAABNIQBoQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/Needs%20Feedback",
+        "name": "Needs Feedback",
+        "color": "34F826",
+        "default": false,
+        "description": "Waiting for further input or clarification.",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
         "id": 9542225587,
         "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
         "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
@@ -50,18 +61,18 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 1,
+    "comments": 3,
     "created_at": "2026-12-01T18:34:39Z",
-    "updated_at": "2026-12-01T18:34:50Z",
+    "updated_at": "2026-12-02T10:08:08Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "CONTRIBUTOR",
     "issue_field_values": [],
     "type": null,
     "status": {
-      "id": 2,
-      "name": "Backlog",
-      "category": "backlog"
+      "id": 8,
+      "name": "In review",
+      "category": "started"
     },
     "active_lock_reason": null,
     "sub_issues_summary": {
@@ -100,6 +111,18 @@
       "text": "Hey @radiant-alex,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9886\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9886](https://linear.app/n8n/issue/GHC-9886)",
       "at": "2026-12-01T18:34:48Z",
       "url": "https://github.com/n8n-io/n8n/issues/45979#issuecomment-7321169205"
+    },
+    {
+      "author": "Bensonluo",
+      "text": "Thanks for the detailed report — the root cause holds up against current `master`, confirmed by reading the code (not executed on my side):\n\n- `packages/nodes-base/nodes/Microsoft/AzureCosmosDb/descriptions/item/Item.resource.ts` (Delete L56 / Get L82 / Update L155) builds the URL as `=/colls/{{ toPathSegment($parameter[\"container\"]) }}/docs/{{ toPathSegment($parameter[\"item\"]) }}`, and `toPathSegment` is `encodeURIComponent` (`packages/workflow/src/url.ts` L21). That wrapping arrived in #43761 (Bundle/2.x, merged 2026-11-13, before the 2.49.0 release on 2026-11-17).\n- `packages/nodes-base/credentials/MicrosoftAzureCosmosDbSharedKeyApi.credentials.ts` L74 takes `url.pathname.split('/').filter(Boolean)` as-is, and L89–L95 feed those still-encoded segments into `resourceId` and then the HMAC payload. Cosmos DB signs the decoded resource link (the server-side payload quoted in the error message above shows the decoded form), so any item ID or container name whose characters `encodeURIComponent` changes fails the signature check.\n- `test/credentials/sharedKey.test.ts` mocks `createHmac` to a constant and only asserts the shape of the `authorization` header, so the signed payload is never checked — which is how the regression got through.\n\nMinimal fix I'd propose — decode each path segment before `resourceId` is assembled (L74):\n\n```ts\nconst pathSegments = url.pathname\n\t.split('/')\n\t.filter(Boolean)\n\t.map((segment) => {\n\t\ttry {\n\t\t\treturn decodeURIComponent(segment);\n\t\t} catch {\n\t\t\treturn segment;\n\t\t}\n\t});\n```\n\nThe request URL stays percent-encoded; only the signature is computed over the decoded link. The `try/catch` prevents a malformed `%` sequence from throwing `URIError`.\n\nTest plan: extend `test/credentials/sharedKey.test.ts` to capture the `createHmac().update` payload and assert it contains the decoded resource link for (a) an item ID like `entity||12345`, (b) a container name containing a space, and (c) a plain unencoded ID (unchanged behaviour). Fails on current `master`, passes with the change.\n\nTwo things I'd like the team to decide before I open a PR:\n\n1. CONTRIBUTING lists \"Identity, access, and credentials\" as in-house. This change stays inside one community node's credential class in `nodes-base` (the same file was contributed with the node in #14156) and does not touch credential storage or encryption — is that okay to submit as a community PR, or would you rather take it from here?\n2. If you prefer the bare `decodeURIComponent` one-liner from the issue over the guarded version, I'll go with that.\n\nI'll have the fix and the regression test ready locally in the meantime; if a community PR is welcome I'll open it as a draft, and step aside if you'd rather handle it internally.\n",
+      "at": "2026-12-01T21:22:58Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45979#issuecomment-7326169336"
+    },
+    {
+      "author": "yens1",
+      "text": "@Bensonluo Thank you for digging into this and confirming the root cause. Since this touches a credential class and is a regression affecting existing workflows, we'll take the fix internally so we can get it out quickly. ",
+      "at": "2026-12-02T09:27:56Z",
+      "url": "https://github.com/n8n-io/n8n/issues/45979#issuecomment-7340939087"
     }
   ],
   "comments_complete": true
