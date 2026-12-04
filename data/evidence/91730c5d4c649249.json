@@ -1,0 +1,118 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46330",
+  "collected_at": "2026-12-04T03:07:36.898211+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46330",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46330/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46330/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46330/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46330",
+    "id": 6776592493,
+    "node_id": "I_kwDOC4Q8Qs8AAAABk-qYbQ",
+    "number": 46330,
+    "title": "Custom data: a key over 50 characters can't be updated once there are 10 keys",
+    "user": {
+      "login": "Pushkal-Gupta",
+      "id": 161060351,
+      "node_id": "U_kgDOCZmV_w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/161060351?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Pushkal-Gupta",
+      "html_url": "https://github.com/Pushkal-Gupta",
+      "followers_url": "https://api.github.com/users/Pushkal-Gupta/followers",
+      "following_url": "https://api.github.com/users/Pushkal-Gupta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Pushkal-Gupta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Pushkal-Gupta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Pushkal-Gupta/subscriptions",
+      "organizations_url": "https://api.github.com/users/Pushkal-Gupta/orgs",
+      "repos_url": "https://api.github.com/users/Pushkal-Gupta/repos",
+      "events_url": "https://api.github.com/users/Pushkal-Gupta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Pushkal-Gupta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-03T19:23:11Z",
+    "updated_at": "2026-12-03T20:12:11Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nCustom execution data can hold up to 10 keys, and keys longer than 50 characters get cut down to 50. Both work fine on their own, but not together.\n\nOnce there are 10 keys, updating a key that is longer than 50 characters does nothing. The old value stays and there's no warning. With fewer than 10 keys the same update works.\n\nThe limit check looks for the full key, but the value is saved under the shortened key. So the full key is never found, and the update looks like an 11th key:\n\nhttps://github.com/n8n-io/n8n/blob/7b845e2b34dde4298f604830d7a14e80932525d5/packages/core/src/execution-engine/node-execution-context/utils/execution-metadata.ts#L18-L24\n\nhttps://github.com/n8n-io/n8n/blob/7b845e2b34dde4298f604830d7a14e80932525d5/packages/core/src/execution-engine/node-execution-context/utils/execution-metadata.ts#L54\n\n### To Reproduce\n\n1. Add a Code node that returns two items: `[{ json: { v: 'first' } }, { json: { v: 'second' } }]`.\n2. Add an Execution Data node after it, set to **Save Highlight Data**, with 10 keys:\n   - 9 short keys, like `key1` to `key9`, with any value.\n   - `customer_order_reference_from_the_old_billing_system_id` (55 characters) with the value `{{ $json.v }}`.\n3. Add an Edit Fields (Set) node after that, with an Object field set to `{{ $execution.customData.getAll() }}`.\n4. Run the workflow. In the Edit Fields output, the long key (cut to 50 characters) shows `first`.\n5. Remove one of the short keys and run it again. Now it shows `second`.\n\n### Expected behavior\n\nThe long key keeps the last value written, `second`, the same as with fewer keys or with short keys.\n\n### Debug Info\n\nFound while reading the code. I checked it on `master` with a unit test.\n\n### Environment\n\n- Operating System: macOS (platform independent)\n- n8n Version: 3.5.0 (`master`)\n- Node.js Version: 24.x\n- Database: n/a\n- Execution mode: n/a\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46330/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46330/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @Pushkal-Gupta,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9898\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9898](https://linear.app/n8n/issue/GHC-9898)",
+      "at": "2026-12-03T19:23:22Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46330#issuecomment-7389617919"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The source at the linked commit supports the reported ordering issue. `setWorkflowExecutionMetadata` checks `key in metadata` and the 10-key limit before applying `key.slice(0, KEY_MAX_LENGTH)`. Once 10 entries exist, a long key that truncates to an existing stored key is still treated as new and the update returns early. The lookup/count should use the normalized key (after the string/type validation) so writes and updates agree on the same key.",
+      "at": "2026-12-03T20:05:19Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46330#issuecomment-7390697478"
+    },
+    {
+      "author": "Pushkal-Gupta",
+      "text": "Thanks for checking! Yes, that's exactly the issue. I've opened #46331 with the fix. It now checks the limit against the shortened key, which is also the key that gets saved.\n\nI kept the check in its original place, before key validation, though. Moving it after validation could cause invalid keys to start throwing errors once there are already 10 keys, whereas they're simply skipped today. I wanted to keep that behaviour unchanged and avoid introducing an unrelated change in this PR.",
+      "at": "2026-12-03T20:12:11Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46330#issuecomment-7390872636"
+    }
+  ],
+  "comments_complete": true
+}

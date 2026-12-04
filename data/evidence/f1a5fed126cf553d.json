@@ -1,0 +1,118 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46087",
+  "collected_at": "2026-12-04T03:07:36.898211+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46087",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46087/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46087/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46087/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46087",
+    "id": 6746870983,
+    "node_id": "I_kwDOC4Q8Qs8AAAABkiUUxw",
+    "number": 46087,
+    "title": "`Always Output Data` with Filter Node output nothing",
+    "user": {
+      "login": "fs-ez",
+      "id": 361706982,
+      "node_id": "U_kgDOFY815g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/361706982?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/fs-ez",
+      "html_url": "https://github.com/fs-ez",
+      "followers_url": "https://api.github.com/users/fs-ez/followers",
+      "following_url": "https://api.github.com/users/fs-ez/following{/other_user}",
+      "gists_url": "https://api.github.com/users/fs-ez/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/fs-ez/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/fs-ez/subscriptions",
+      "organizations_url": "https://api.github.com/users/fs-ez/orgs",
+      "repos_url": "https://api.github.com/users/fs-ez/repos",
+      "events_url": "https://api.github.com/users/fs-ez/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/fs-ez/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-02T14:15:04Z",
+    "updated_at": "2026-12-04T02:49:31Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nAlways Output Data does not output data with new update :\n\n<img width=\"253\" height=\"104\" alt=\"image\" src=\"https://github.com/user-attachments/assets/0273c9a2-a69c-4dc2-90de-083a9647fa17\" />\n\n### To Reproduce\n\n```\n{\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"options\": {\n            \"caseSensitive\": true,\n            \"leftValue\": \"\",\n            \"typeValidation\": \"strict\",\n            \"version\": 4\n          },\n          \"conditions\": [\n            {\n              \"id\": \"3f81d460-cc21-4c67-a501-cabe5c287a71\",\n              \"leftValue\": \"={{ $json[\\\"Perfect Match\\\"] }}\",\n              \"rightValue\": false,\n              \"operator\": {\n                \"type\": \"boolean\",\n                \"operation\": \"equals\"\n              }\n            }\n          ],\n          \"combinator\": \"and\"\n        },\n        \"options\": {}\n      },\n      \"type\": \"n8n-nodes-base.filter\",\n      \"typeVersion\": 2.4,\n      \"position\": [\n        960,\n        -240\n      ],\n      \"id\": \"0a807388-5b28-4912-bb5d-85527fad6b2c\",\n      \"name\": \"Filter1\",\n      \"alwaysOutputData\": true\n    }\n  ],\n  \"connections\": {\n    \"Filter1\": {\n      \"main\": [\n        []\n      ]\n    }\n  },\n  \"pinData\": {},\n  \"meta\": {\n    \"templateCredsSetupCompleted\": true,\n    \"aiBuilderAssisted\": true,\n    \"builderVariant\": \"mcp\",\n    \"instanceId\": \"24d44718dc0edc95a13aae1622608f832b636aa0e30b4e58e92e297f1c1cfee0\"\n  }\n}\n```\n\n### Expected behavior\n\nTo alway output an empty json like in 2.X version\n\n### Debug Info\n\n```\n# Debug info\n\n## core\n\n- n8nVersion: 3.4.2\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.13.0\n- nodeEnv: production\n- database: sqlite\n- executionMode: regular\n- concurrency: -1\n- license: enterprise (production)\n- consumerId: f7073216-ac59-411a-8c3b-29a19ba54de0\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n## pruning\n\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\n## client\n\n- userAgent: mozilla/5.0 (x11; linux x86_64; rv:161.0) gecko/20100101 firefox/161.0\n- isTouchDevice: false\n\n## cluster\n\n- instanceCount: 1\n- versions: 3.4.2\n- instances:\n  - instanceKey: 62c28dfc-a5be-4bd6-a2b6-0bd30c63bd3a, hostId: main-465393b54fd3, instanceType: main, instanceRole: leader, version: 3.4.2\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2026-12-02T14:12:51.484Z\n```\n\n### Operating System\n\nDocker latest version\n\n### n8n Version\n\n3.4.2\n\n### Node.js Version\n\n26.13.0\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46087/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46087/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @fs-ez,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9891\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9891](https://linear.app/n8n/issue/GHC-9891)",
+      "at": "2026-12-02T14:15:16Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46087#issuecomment-7348238974"
+    },
+    {
+      "author": "V-vumika",
+      "text": "Hi! I'd love to look into this issue and submit a PR to restore the expected `alwaysOutputData` behavior on the Filter node when no items match. Since this is already tracked internally (`GHC-9891`), could the maintainers confirm if it's open for a community PR?",
+      "at": "2026-12-02T17:21:48Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46087#issuecomment-7353224057"
+    },
+    {
+      "author": "jfleewebmgr",
+      "text": "Just updated my n8n version (self-hosted) and a few of my workflows broke (production, stage, dev).  Is there an ETA for fix?  Thanks.",
+      "at": "2026-12-04T02:49:31Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46087#issuecomment-7399378518"
+    }
+  ],
+  "comments_complete": true
+}

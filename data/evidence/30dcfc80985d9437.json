@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46210",
+  "collected_at": "2026-12-04T03:07:36.898211+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46210",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46210/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46210/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46210/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46210",
+    "id": 6766112767,
+    "node_id": "I_kwDOC4Q8Qs8AAAABk0qv_w",
+    "number": 46210,
+    "title": "otel.configure hook not invoked on n8n 3.0.1; works on 2.49.0",
+    "user": {
+      "login": "bhaskarna-git",
+      "id": 364351251,
+      "node_id": "U_kgDOFbePEw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/364351251?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/bhaskarna-git",
+      "html_url": "https://github.com/bhaskarna-git",
+      "followers_url": "https://api.github.com/users/bhaskarna-git/followers",
+      "following_url": "https://api.github.com/users/bhaskarna-git/following{/other_user}",
+      "gists_url": "https://api.github.com/users/bhaskarna-git/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/bhaskarna-git/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/bhaskarna-git/subscriptions",
+      "organizations_url": "https://api.github.com/users/bhaskarna-git/orgs",
+      "repos_url": "https://api.github.com/users/bhaskarna-git/repos",
+      "events_url": "https://api.github.com/users/bhaskarna-git/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/bhaskarna-git/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-03T10:17:25Z",
+    "updated_at": "2026-12-03T10:21:37Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nExpected: The documented hook runs once at startup and registers an outbound baggage mapper.\nObserved on 3.0.1: The hook file loads, but its configure callback doesn’t run. The HTTP Request node sends traceparent, but no mapper-generated baggage.\nComparison: The same hook works on 2.49.0 and the provided managed-credential prototype reporting 2.50.0.\nReproduction: Exact image digest, minimal hook, environment settings, workflow, and sanitized capture/logs. Include N8N_OTEL_TRACES_PRODUCTION_ONLY=false for manual testing.\nQuestion: Is a fix/backport or a different configuration required for 3.0.1?\n\n\n### To Reproduce\n\n1. Start a clean instance using n8nio/n8n:3.0.1.\n2. Mount a JavaScript hook containing:\n`console.log('[repro] hook file loaded');\n\nmodule.exports = {\n  otel: {\n    configure: [\n      async (api) => {\n        console.log('[repro] otel.configure called');\n        api.registerOutboundBaggageMapper(() => ({\n          'repro.source': 'n8n-hook',\n        }));\n      },\n    ],\n  },\n};`\n\n\n3. Set these environment variables, pointing the hook path to the mounted file:\n\n`\nEXTERNAL_HOOK_FILES=/test/otel-hook.js\nN8N_OTEL_ENABLED=true\nN8N_OTEL_TRACES_INJECT_OUTBOUND=true\nN8N_OTEL_TRACES_PRODUCTION_ONLY=false\nOTEL_PROPAGATORS=tracecontext,baggage\n`\n\n4. Start n8n normally, then execute a Manual Trigger → HTTP Request workflow through the editor. Target a local HTTP receiver that records headers.\n5. Check startup logs and the receiver’s captured headers.\n6. Repeat with n8nio/n8n:2.49.0, using a separate database/user directory.\nExpected: Both hook messages appear, and the request contains baggage: repro.source=n8n-hook.\n\nOur Earlier Observation: On 3.0.1, the hook file loaded but configure did not run; traceparent arrived without mapper-generated baggage. On 2.49.0, the callback ran and baggage arrived.\n\nexact image digest and sanitized logs:\nFor 3.0.1:\n`docker logs n8n-otel-baggage-server 2>&1 \\\n  | grep -E '\\[otel-hook\\]|Version:|OpenTelemetry'`\n\n`[otel-hook] module loaded\nFailed to connect to OpenTelemetry OTLP endpoint during startup\nVersion: 3.0.1`\n \nFor 2.49.0:\n`docker logs n8n-otel-249-server 2>&1 \\\n  | grep -E '\\[otel-hook\\]|Version:|OpenTelemetry'`\n\n`[otel-hook] module loaded\n[otel-hook] configure called\nFailed to connect to OpenTelemetry OTLP endpoint during startup\nVersion: 2.49.0`\n\n\n\n### Expected behavior\n\n  The documented hook runs once at startup and registers an outbound baggage mapper for latest version.\n\n\n### Debug Info\n\nrefer the reproduce section\n\nAffected environment: n8n 3.0.1, Node.js v26.12.1, Docker image n8nio/n8n:3.0.1\nComparison environment: n8n 2.49.0, Node.js v26.13.0, Docker image n8nio/n8n:2.49.0. The hook ran successfully in this environment.\n\n\n\n### Operating System\n\nLinux (Docker on macOS)\n\n### n8n Version\n\n3.0.1\n\n### Node.js Version\n\nv26.12.1\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46210/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46210/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @bhaskarna-git,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9894\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9894](https://linear.app/n8n/issue/GHC-9894)",
+      "at": "2026-12-03T10:17:33Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46210#issuecomment-7375020778"
+    }
+  ],
+  "comments_complete": true
+}

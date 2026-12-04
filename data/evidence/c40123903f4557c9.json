@@ -1,0 +1,118 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46252",
+  "collected_at": "2026-12-04T03:07:36.898211+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46252",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46252/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46252/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46252/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46252",
+    "id": 6768968033,
+    "node_id": "I_kwDOC4Q8Qs8AAAABk3ZBYQ",
+    "number": 46252,
+    "title": "Importing a published Workflow with \"n8n import:workflow\" does not create Webhooks for Stripe",
+    "user": {
+      "login": "karli2000",
+      "id": 675365,
+      "node_id": "MDQ6VXNlcjY3NTM2NQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/675365?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/karli2000",
+      "html_url": "https://github.com/karli2000",
+      "followers_url": "https://api.github.com/users/karli2000/followers",
+      "following_url": "https://api.github.com/users/karli2000/following{/other_user}",
+      "gists_url": "https://api.github.com/users/karli2000/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/karli2000/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/karli2000/subscriptions",
+      "organizations_url": "https://api.github.com/users/karli2000/orgs",
+      "repos_url": "https://api.github.com/users/karli2000/repos",
+      "events_url": "https://api.github.com/users/karli2000/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/karli2000/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-03T12:54:19Z",
+    "updated_at": "2026-12-03T14:05:31Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nWhen i export workflows that are published and working from an instance via:\n\n`n8n export:workflow `\n\nand then import it into a new n8n server (where the credentials are already the same for the imported workflows) via:\n\n`n8n import:workflow --activeState=fromJson`\n\nand one of this workflow uses a **Stripe Webhook** this Webhook is not createdon Stripe, even when it looks active, i need to unpublish and publish the workflow again to get the warning that it will set a webhook on Stripe, which it then does.\n\n### To Reproduce\n\n1. Create a workflow with a Stripe Webhook, give it a a name and publish it\n2. Write down the ID of the workflow\n3. Export the Workflow with `n8n export:workflow --id <ID OF WORKFLOW> --output=<FILENAME>`\n4. on a different n8n server make sure the same credentials for Stripe are set with the same name\n5. Import the workflow on this different n8n instance with `import:workflow --activeState=fromJson --input=<FILENAME>`\n6. **In the new instance the workflow is set to \"published\" but on Stripe the Webhook is not created and not getting executed**\n\n### Expected behavior\n\nDuring import the Webhook should be created in Stripe to make sure it works the same as before\n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 2.49.7\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.13.0\n- nodeEnv: production\n- database: postgres\n- executionMode: scaling (single-main)\n- concurrency: -1\n- license: enterprise (production)\n- consumerId: c923aeac-6acd-40d3-b985-dacfd3abf54e\n\n## storage\n\n- success: none\n- error: all\n- progress: false\n- manual: true\n- binaryMode: database\n\n## pruning\n\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\n## client\n\n- userAgent: mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/158.0.0.0 safari/537.36\n- isTouchDevice: false\n\n## cluster\n\n- instanceCount: 2\n- versions: 2.49.7\n- instances:\n  - instanceKey: 96145fb1-1795-4b28-b265-b7abf38f33b4, hostId: main-4788a27865b0, instanceType: main, instanceRole: leader, version: 2.49.7\n  - instanceKey: cfce987d-ea29-4370-8b68-af9174ff94ac, hostId: worker-dce37c086d86, instanceType: worker, instanceRole: unset, version: 2.49.7\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2026-12-03T12:52:17.457Z\n\n### Operating System\n\nUbuntu 26.04\n\n### n8n Version\n\n2.49.7\n\n### Node.js Version\n\n26.13.0\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nqueue\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46252/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46252/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @karli2000,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9895\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9895](https://linear.app/n8n/issue/GHC-9895)",
+      "at": "2026-12-03T12:54:27Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46252#issuecomment-7379021531"
+    },
+    {
+      "author": "Murad-khan-professional",
+      "text": "Hi! I'd like to work on this if it's open for a community contribution.\n\nI think the cause is in the Stripe Trigger node, not the import itself. The exported workflow keeps the node's static data, including `webhookId` from the original instance. On activation, `checkExists` (`packages/nodes-base/nodes/Stripe/StripeTrigger.node.ts` L858-L887) only asks Stripe whether that endpoint ID exists. With the same Stripe account it does exist (it still belongs to the original instance and points at its URL), so `checkExists` returns true and `create` never runs for the new instance.\n\nPlan:\n1. In `checkExists`, compare the endpoint's `url` with `this.getNodeWebhookUrl('default')`. If it points somewhere else, clear the stored `webhookId`/`webhookSecret`/`webhookEvents` and return false, so a new endpoint is created. The other instance's endpoint is left alone, since it may still be in use. Affinity, Cisco Webex and Autopilot triggers already compare the URL the same way.\n2. Tests in `__tests__/StripeTrigger.node.test.ts`: an existing endpoint with a different URL makes `checkExists` return false and clears the static data; an endpoint with the matching URL still returns true.\n\nThat should also cover moving an instance to a new domain. Unpublishing and publishing again already works because deactivation clears the static data.\n",
+      "at": "2026-12-03T13:41:47Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46252#issuecomment-7380227515"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The source supports the stale-ID explanation: `checkExists()` GETs the stored `/webhook_endpoints/{webhookId}` and treats any successful response as the current workflow’s endpoint; it does not compare the returned endpoint URL with `getNodeWebhookUrl(\"default\")`. If the imported static data retains an ID that still exists in the same Stripe account, activation can therefore skip creation even when that endpoint targets the original instance. Checking the fetched URL before returning true would address this case; retain the existing not-found cleanup and avoid deleting the old endpoint, which may still serve the source instance.",
+      "at": "2026-12-03T14:05:31Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46252#issuecomment-7380873411"
+    }
+  ],
+  "comments_complete": true
+}

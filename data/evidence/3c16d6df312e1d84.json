@@ -1,0 +1,66 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50740481",
+  "collected_at": "2026-12-04T03:07:36.898211+00:00",
+  "source": {
+    "author": "kaydub",
+    "children": [
+      {
+        "author": "sph",
+        "children": [
+          {
+            "author": "kaydub",
+            "children": [],
+            "created_at": "2026-12-03T15:54:56.000Z",
+            "created_at_i": 1796313296,
+            "id": 50747679,
+            "options": [],
+            "parent_id": 50741723,
+            "points": null,
+            "story_id": 50736864,
+            "text": "I&#x27;ll post up a couple more of these software projects in the coming months. I know the market is saturated with personal finance apps, but I really like mine and it&#x27;s been one of my most immediately useful so that will probably get posted up next.<p>Gotten a little too cold for woodworking right now but I try to get 1-3 decent projects done every year.<p>I just like making things, all types of things.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-03T06:51:26.000Z",
+        "created_at_i": 1796280686,
+        "id": 50741723,
+        "options": [],
+        "parent_id": 50740481,
+        "points": null,
+        "story_id": 50736864,
+        "text": "I found your blog and I appreciate the irony of juxtaposing vibecoded apps with woodworking.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-03T03:47:53.000Z",
+    "created_at_i": 1796269673,
+    "id": 50740481,
+    "options": [],
+    "parent_id": 50737494,
+    "points": null,
+    "story_id": 50736864,
+    "text": "I&#x27;ve created quite a few things. But I don&#x27;t make &quot;software factories&quot; or &quot;dark factories&quot;<p>I don&#x27;t buy into all the snakeoil bullshit. I&#x27;ve axed all skills, I only keep a couple MCPs (and honestly, that&#x27;s just at work, personally I don&#x27;t) and I sure as fuck don&#x27;t bother with &quot;factories&quot;. Specs? Bigass markdown files? Nah, I don&#x27;t mess with all that. Compaction? Who cares, just keep guiding the robot.<p>They&#x27;re obsessing over &quot;dark factories&quot; at my job. I don&#x27;t believe it&#x27;s a real thing, but we&#x27;ve all gotta row in the same direction, so it is what it is. I still build most things how I&#x27;ve been doing them for a while with LLMs. I talk to it and guide it, tell it where to lookup info or give it specifics on what to do and we walk through getting it done. I typically manage 3-6 agents at once actively, but sometimes I look and find out I have 15+ sessions that I let hang. I don&#x27;t bother keeping them around, I just kill the sessions. If it&#x27;s important, we&#x27;ll figure it out later.<p>I&#x27;m building tons of stuff fast enough with just an LLM and the vendor&#x27;s harness (agy for gemini, claude for anthropic, codex for chatgpt, opencode for GLM but only on very rare occasions). But I do have 15 years experience as a software engineer&#x2F;sre&#x2F;devops engineer&#x2F;infosec engineer.<p>It definitely feels like lots of people are doing rain dances and when it happens to rain they say &quot;see! it worked!&quot;<p>And I&#x27;m tired of it.<p>I&#x27;ve built the following personal projects so far. These are done and I actively use them:<p>- A lightweight google analytics copy running in AWS serverless. I just don&#x27;t need or want full fledged google analytics and it&#x27;s pretty much free to run. Apigw + lambda + s3 + athena + dynamodb.<p>- A vacation app. Plan your vacation, take pics on vacation in the app, use it while on vacation for scheduling, keep all your pics. Honestly though, the biggest &quot;feature&quot; is I can forward my flight, hotel, car rental, restaurant reservation emails to it and it parses them. Again, serverless&#x2F;cloud native. Apigw + lambda + cloudfront + s3 + ses + sqs&#x2F;sns + dynamodb. The frontend is svelte (or vue? I can&#x27;t even remember I go between the two). Backend is all python 3.x lambdas. Everything terraformed. Mobile is on flutter.<p>- Copycat Monarch. Way back I wanted to use one of these finance&#x2F;budgeting apps, but back then they used your actual bank credentials and screen scraped. So I never circled back and relied on a spreadsheet or my mediawiki instance or Amex&#x27;s shitty tagging since. LLMs got me most the way through building it before I realized monarch did most of what I built. But I added some things they don&#x27;t have, or at least, I don&#x27;t think they have. I hate to keep copying the email ingestion pattern, but for this I forward all my amazon receipts and then it auto-categorizes those purchases (after ingesting my amazon purchase history csv). Also, serverless&#x2F;cloud native. Same services as the vacation app. Mobile flutter app I&#x27;ll probably get started soon.<p>- An &quot;Opportunity lab&quot; I call it. It&#x27;s like a CRM hooked up to twilio. I thought (and still kinda think) LLMs are going to open up a lot of opportunities for small founder ran SaaS, B2B or B2C software businesses. I started calling places for &quot;hypothesis&quot; I have on idea, but god do I hate cold calling and talking to people. It&#x27;s very awkward. Probably something I SHOULD put more time in but I digress. The tech is kinda cool. I was planning on recording the calls and running them through AI to get notes but I just don&#x27;t like calling so never got around to it.<p>A bunch of games. None besides the scribbl clone I&#x27;d say are &quot;finished&quot; but they&#x27;re all in decent playable state. If anything they&#x27;re almost all just &quot;demos&quot;:<p>- scribbl.io clone with a couple extra features (we do an online happy hour at work and scribbl was a favorite because we suck at drawing, but sometimes we&#x27;d forget to take screenshots, so I did the clone and it records what you do so you can keep your drawings and look at them later). It&#x27;s a big buggy, but not terrible. Especially when you consider I made it 9&#x2F;2025 on whatever model was out then (sonnet 3.5? 4.5?) and only spent a couple hours on it. This actually runs ON a server with MySQL backing it. I had it lying around running my mediawiki so I threw this on that same box.<p>- 2d top down naval game in godot. Simple game. I made the art assets myself but it doesn&#x27;t look good. I just wanted to tinker and this is what came out. It works but it&#x27;s nowhere near finished. It&#x27;s only a single level, but there are multiple ships, aircraft, pirate coves, etc. I&#x27;m going to make it a 10x10 grid of &quot;levels&quot;. The very first map I painted in godot, and it was bad, but a buddy from work talked about one of their games and how they made a map generator and a lightbulb went off. So I remade the first level with a map generator, way better than my hand drawn map (and I updated art so it looks better, but still shit)<p>- Multiplayer firefighter game. This is another one for our happy hour. It&#x27;s a single country&#x2F;forest map. Trees, a single shitty drawn house (yeah, the houses really need a lot of work), sheds, bushes&#x2F;brush. Players spawn in as firefighters. Originally the gameloop was supposed to be everyone works together as a team to put out a big fire, but as I was building it I setup a debug mode that allowed me to set fires. So it&#x27;s become a little different, and I think I need some more mechanics, but everyone spawns and ONE firefighter is actually an arson. That arson&#x27;s goal is to set the map on fire. The firefighters have to put it out before 10minutes runs out. Also runs on the same server as the scribbl.io clone.<p>- I started an in-browser sim-tower clone. Just something I fiddle with on occasion. Game mechanics and concept are about 70% there. It&#x27;s just not THAT fun so I didn&#x27;t<p>At work I built our secrets management platform. We store all our secrets encrypted in SSM but we had some tech debt (which I won&#x27;t go over in detail here) and not a lot of good options to meet our business needs. We&#x27;ve also had acquisitions and mergers so our footprint is more than just AWS these days. I started this in June 2026, got it done by Sept 2026. Migration is taking a little longer than expected, but to be fair, I had a ton of feature requests come in and I found edge cases unaccounted for that I had to build out other features for. We&#x27;ll have 80% of our secrets in AWS in it before EOY. Next year we pull in Azure and GCP secrets. It&#x27;s nothing really special tbh, a frontend with rbac for putting secrets into cloud native encrypted secret storage with rotations and some other automation &quot;built-in&quot;<p>And then I have a graveyard of a ton of projects. Some AI psychosis driven (like the llm telling me, &quot;yeah, that&#x27;s a great idea, you could easily sell that to X&quot; only for me to call a bunch of X after half-building only to find out they have no want&#x2F;need for it). Some I&#x27;d start building and then find someone already built what I need (the biggest example being that I wanted a workshop layout app, started building one with llm, then found one that was everything I needed). And plenty that I just got bored with or started and realized I hadn&#x27;t really figured it out yet so I (temporarily) abandoned it.<p>I have a blog detailing some of these things, but I feel like when I post it I get shadow-banned. Same goes for direct links to these apps, not that you could get into them anyways. If you&#x27;re interested, feel free to DM me for details.",
+    "title": null,
+    "type": "comment",
+    "url": null
+  },
+  "comments": [
+    {
+      "author": "sph",
+      "text": "I found your blog and I appreciate the irony of juxtaposing vibecoded apps with woodworking.",
+      "at": "2026-12-03T06:51:26.000Z",
+      "url": "https://news.ycombinator.com/item?id=50741723"
+    },
+    {
+      "author": "kaydub",
+      "text": "I'll post up a couple more of these software projects in the coming months. I know the market is saturated with personal finance apps, but I really like mine and it's been one of my most immediately useful so that will probably get posted up next. Gotten a little too cold for woodworking right now but I try to get 1-3 decent projects done every year. I just like making things, all types of things.",
+      "at": "2026-12-03T15:54:56.000Z",
+      "url": "https://news.ycombinator.com/item?id=50747679"
+    }
+  ],
+  "comments_complete": true
+}

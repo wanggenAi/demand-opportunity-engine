@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50747466",
+  "collected_at": "2026-12-04T03:07:36.898211+00:00",
+  "source": {
+    "author": "VintageData",
+    "children": [],
+    "created_at": "2026-12-03T15:43:07.000Z",
+    "created_at_i": 1796312587,
+    "id": 50747466,
+    "options": [],
+    "parent_id": null,
+    "points": 1,
+    "story_id": 50747466,
+    "text": "Hi, I&#x27;m Jens, solo dev of DepthField Photo. I have been building software for 30 years and DepthField Photo is the futuristic-UI image editor I always wanted (someone else) to build.<p>From mid-2025 I worked on an online world for AI agents and needed to create a ton of 2D assets with generative AI, so I began building tools for generating my character sprites, locations, and items, and found that I enjoyed working on the genAI tools more than the world itself. So I pivoted in March, and the result became DepthField.<p>DepthField Photo combines layer-based photo editing with filters, RAW, local depth-aware features etc. and generative AI with the latest image models.<p>It also sees what&#x27;s in the image, segments and classifies what you click, and shows recommendations for contextual tools&#x2F;edits. So when you click a dog, it will offer &#x27;Brighten fur&#x27; as an option, whereas clicking a film camera will get you &#x27;Crisp product shot&#x27; and &#x27;Change color&#x27;. The recommendations are all made 100% locally using EfficientViT-SAM and SigLIP 2 with a curated vocabulary, so nothing is sent to the cloud unless the user chooses to make an AI edit.<p>Everything works offline except the cloud AI models, which are available either via a managed service or zero-markup BYOK to your own account on Fal, Replicate, WavespeedAI, Runware, Google AI Studio, or OpenAI. It supports open file formats like OpenRaster, and its own format (.dfp) is open and fully documented.<p>The stack: Svelte SPA in a Tauri shell, closed source. The compositor runs on WebGPU and stores each layer as 256x256 px tiles, so it can work with 100+ megapixel documents without having to load all the data onto one giant canvas. The Rust side runs on-device ML through ONNX Runtime’s Core ML provider and native Core ML. For each local model I measured performance on Neural Engine and the GPU and picked the winner. It also uses Apple’s Vision, Core Image and PDFKit through objc2 and a small Swift dylib.<p>The code is agent-written but with human architecture and oversight. The codebase is around 440k SLoC with 16k test cases taking up 190k SLoC, so almost half the codebase is tests. Test coverage is close to 90%, by design.<p>It runs on Apple Silicon, macOS 26+.<p>To try it: Free trial, no email, card, or account, download on <a href=\"https:&#x2F;&#x2F;depthfield.photo&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;depthfield.photo&#x2F;</a>. After the trial it&#x27;s $69 once ($29 until Dec 31st), which covers 2 Macs.<p>A learning along the way: Not everything should run on the native Neural Engine. The depth model (Depth Anything v2 Small) was 20% faster on ANE, but compiling it for ANE took 150-200 seconds on the first startup after install, which made all the depth features unavailable for several minutes for no good reason. Moving it from ONNX Runtime&#x27;s Core ML provider on the Neural Engine to native Core ML on the GPU eliminated that wait.<p>I would love to hear from anyone who uses generative AI -- what is your workflow between purely AI generators and more traditional editing? What&#x27;s hard, missing, or annoying? What would the ideal workflow look like to you?<p>And if you are curious about any of the technical details or anything else, ask away!",
+    "title": "Show HN: DepthField Photo – a Mac photo editor that knows what you clicked",
+    "type": "story",
+    "url": "https://depthfield.photo/"
+  },
+  "comments": [],
+  "comments_complete": true
+}

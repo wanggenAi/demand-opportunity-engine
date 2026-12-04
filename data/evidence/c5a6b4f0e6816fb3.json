@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50753293",
+  "collected_at": "2026-12-04T03:07:36.898211+00:00",
+  "source": {
+    "author": "suyashsrijan",
+    "children": [],
+    "created_at": "2026-12-03T22:19:48.000Z",
+    "created_at_i": 1796336388,
+    "id": 50753293,
+    "options": [],
+    "parent_id": null,
+    "points": 1,
+    "story_id": 50753293,
+    "text": "I made this for personal use but I thought I&#x27;d make it available for others too.<p>Basically I kept running out of space on my 512 GB Mac. I switch worktrees a lot when I&#x27;m reviewing or testing changes so I&#x27;d end up with a separate build folder for each one and spend a few minutes rebuilding the same deps.<p>So I made Warm to let my worktrees share a build cache. It uses a filesystem feature called block cloning so the copies of your build caches share disk space until files change (and only those changed files occupy extra space). It&#x27;s also really useful when I am working with coding agents e.g. to try two approaches in parallel each in its own worktree.<p>In my work project I was able to cut builds from taking 5 mins to 1 min and use over 50% less disk space.<p>Now if you&#x27;re using a different build system like Bazel or etc you probably don&#x27;t need this tool as they already offer a shared cache feature, but I didn&#x27;t want to change build systems nor want to make others do it.<p>This is also a general-purpose, cross-platform (macOS and Linux) tool so you can use it with other languages and systems like Rust, TypeScript and etc so it&#x27;s a single tool across all your various projects. It&#x27;s quite customisable as well and can be easily integrated into your workflows, especially if you&#x27;re using AI agents.<p>If you have any thoughts or feedback or if this tool helps you please let me know, thanks!",
+    "title": "Show HN: I cut build time and disk use for coding agents in Git worktrees",
+    "type": "story",
+    "url": "https://github.com/theblixguy/warm-worktrees"
+  },
+  "comments": [],
+  "comments_complete": true
+}

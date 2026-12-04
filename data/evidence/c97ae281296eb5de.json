@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50755165",
+  "collected_at": "2026-12-04T03:07:36.898211+00:00",
+  "source": {
+    "author": "preg_match",
+    "children": [],
+    "created_at": "2026-12-04T01:31:01.000Z",
+    "created_at_i": 1796347861,
+    "id": 50755165,
+    "options": [],
+    "parent_id": 50754398,
+    "points": null,
+    "story_id": 50733083,
+    "text": "&gt; PHP has types, did you not know that?<p>Yes I know that, please don&#x27;t be an asshole. As I&#x27;ve said I work on a 10 million line plus PHP monolith every day. Yes, arrays are used extensively, we don&#x27;t use classes for everything.<p>Classes also don&#x27;t save you, because classes are just arrays with more steps. You can absolutely dynamically add properties to classes. Should you? No. In a legacy codebase that&#x27;s 20+ years old do people do that? <i>yes</i>.<p>&gt; That&#x27;s the only explanation I can think of for your LLM being incapable of reading 500 lines of PHP code.<p>There&#x27;s a lot of other stuff going on in those 500 lines. It&#x27;s not like 500 lines of code translates into 500 lines worth of tokens. And you know that!<p>The LLM has to reason and think about the code. 500 lines of code could be enough to pollute the context enough.<p>&gt; What about PHP do you think makes LLMs &quot;reason from scratch every time&quot;?<p>The fact that if you want to understand parts of the behavior, you have to read the code. The type system is too weak. The semantics too flexible.<p>Consider the following:<p><pre><code>    function someFunc(): array\n    {\n      &#x2F;&#x2F;&#x2F;... some hundred lines of code, nesting, etc\n      $date ??= &#x27;&#x27;;\n    }\n\n</code></pre>\nIs date defined here? What&#x27;s the type of date? Is it a datetime, an array, a string, what? In every other language, you would know just by reading that singular line. In PHP, you can&#x27;t. You need to read the entire function.<p>What if $date was set 3 levels of nesting deep? It&#x27;s function-scoped, so now it&#x27;s defined. Now we have to reason about <i>what runtime conditions can cause $date to be defined or undefined?</i><p>In C#, you don&#x27;t have to do that reasoning. At all.<p>That&#x27;s ONE tiny feature of PHP that makes it harder to statically analyze. ONE. There&#x27;s hundreds of PHP features like this that just don&#x27;t exist in other languages. Dynamic includes are another. I have seen classes that light up like a christmas tree in the editor. Errors, which should be criticals, everywhere.<p>But guess what. The class works and isn&#x27;t buggy. That&#x27;s not even possible in 99% of languages. But in PHP, it is, because we&#x27;re including random files in different code paths and that&#x27;s defining and setting variables for us.<p>Each of these features is, in it of itself, bad for static analysis and therefore bad for LLMs. But when you combine them together, it gets worse, more than the sum of its parts. Because now there are permutations, combinations of evil things.<p>PHP is just not a good language for LLMs, period. It&#x27;s my experience in a very large codebase, which I can almost assure you is larger and more complex than whatever you&#x27;re working on. It MIGHT work if you only stick to the most modern features and work in small codebases with tightly defined conventions. It does not work in the applications I work on. Well, I mean, it works, but just obviously not as well as dotnet or Java.",
+    "title": null,
+    "type": "comment",
+    "url": null
+  },
+  "comments": [],
+  "comments_complete": true
+}

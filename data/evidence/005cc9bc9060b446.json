@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50749574",
+  "collected_at": "2026-12-04T03:07:36.898211+00:00",
+  "source": {
+    "author": "kazinator",
+    "children": [],
+    "created_at": "2026-12-03T17:43:37.000Z",
+    "created_at_i": 1796319817,
+    "id": 50749574,
+    "options": [],
+    "parent_id": 50748846,
+    "points": null,
+    "story_id": 50736409,
+    "text": "That specific example would always be<p><pre><code>  (foo\n     bar\n     baz\n     quux)\n</code></pre>\nOnce we separate even the first argument on its own line, we have made clear that that is where the division is, and given up on more detail: it&#x27;s some kind of operator with arguments.<p>If the list is quoted then:<p><pre><code>  &#x27;(foo\n    bar\n    baz\n    quux)\n</code></pre>\nThe ambiguity is if you have this:<p><pre><code>   (foo bar\n     ... )\n</code></pre>\nIf foo is a function<p><pre><code>  (foo bar \n       baz\n       quux)\n\n</code></pre>\nIf it is a macro with a trailing body of forms (&quot;implicit progn&quot; in CL parlance) then we don&#x27;t know, without the macro definition, how many of the initial arguments are not part of those forms:<p><pre><code>  (foo bar\n    baz\n    quux)\n</code></pre>\nor<p><pre><code>  (foo bar\n       baz\n    quux)\n\n</code></pre>\nor<p><pre><code>   (foo bar\n        baz\n        quux)\n</code></pre>\nA good solution to all this is parinfer: specifically indent -&gt; parens mode. That is to say, manually or semi-automatically control indent, and let parentheses be inferred.<p>The above issues are all symptoms of the assumption that the programmer controls parentheses, leaving the indentation to be figured out.<p>But parentheses are the aspect of the code that can only be one way, whereas indentation has latitudes that mean nothing to the machine but visually indicate semantics.<p>So, switch roles: let the machine deal with the parentheses. Then there is no problem to be solved whatsoever that requires declaration info or execution of functions.<p>The downside is that if we have a correct inference from parentheses to indentation, it can help to spot errors. For instance, if you write:<p><pre><code>  (pattern-match pattern\n                 body1\n                 body2)\n</code></pre>\nand the indentation jumps to this:<p><pre><code>  (pattern-match pattern\n                 body1\n    body2)\n</code></pre>\nthen you have an instant reminder that you forgot to write the expression to be analyzed by the pattern, causing your first body form to be interpreted as that.<p>To me, that is minor, and I&#x27;m willing to throw it under the bus by controlling indentation.<p>Parens inference from indentation is not perfect, though! This is illustrated best by <i>cond</i>. If you have a <i>cond</i> clause like this:<p><pre><code>   ((condition ...)\n      form\n      form)\n</code></pre>\nparinfer wants to do this:<p><pre><code>   ((condition\n      form\n      form))\n</code></pre>\nbecause the forms are indented, they are assumed to be constituents of the condition expression.  The fix for that is to just learn to embrace:<p><pre><code>   (cond\n     ((condition)\n      form\n      form)\n     ((condition)\n      form\n      form))\n</code></pre>\nOnly problem with that is working with your legacy code where you have the indentation.",
+    "title": null,
+    "type": "comment",
+    "url": null
+  },
+  "comments": [],
+  "comments_complete": true
+}
