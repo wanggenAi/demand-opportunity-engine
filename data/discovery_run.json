@@ -1,11 +1,11 @@
 {
-  "observed_at": "2026-12-04T03:07:36.898211+00:00",
+  "observed_at": "2026-12-05T10:38:35.424263+00:00",
   "config": "data/discovery_config.json",
   "adapters": [
     {
       "source": "Hacker News",
       "refreshed": true,
-      "collected": 25,
+      "collected": 21,
       "errors": []
     },
     {
@@ -21,19 +21,19 @@
       "source_family": "public founder/operator job community",
       "access_method": "Discourse public category/topic JSON",
       "url": "https://community.n8n.io/c/jobs/13.json?order=created",
-      "records_inspected": 17,
-      "primary_pages_opened": 11,
-      "verified_buyer_requests": 7,
-      "explicit_commercial_signals": 7,
-      "collected": 11,
+      "records_inspected": 16,
+      "primary_pages_opened": 10,
+      "verified_buyer_requests": 6,
+      "explicit_commercial_signals": 6,
+      "collected": 10,
       "errors": [],
       "limitations": [
         "Two newest-topic pages, not complete market coverage; max 200 extra replies per topic. Incomplete competition remains UNKNOWN unless observed high.",
         "Last activity is not publication time. Only substantive buyer-authored follow-ups can renew a lead."
       ],
       "evidence_snapshots": [
-        "data/evidence/f5663f332d6bc9b1.json#sha256=ea1717ddbe4cb79431748e861f20c6bd012e324f86761bd705eabdc8e1073b95",
-        "data/evidence/d9f0be47fa047f2c.json#sha256=9955e1e994a3f24485b0e57533a7511ec20681ebe6473e322bfa20dfce11e87f"
+        "data/evidence/f5663f332d6bc9b1.json#sha256=7e77f74d6d5ca4052d64cdf6efc443f8774734bc2bbc485c5efb55ce94ca3c79",
+        "data/evidence/d9f0be47fa047f2c.json#sha256=46ffbdf33573e19bcbc6806fe7fa954a0721cb394ed43eeb4de4f0c85de2e110"
       ]
     },
     {
@@ -51,24 +51,37 @@
         "Legal warning - Hey, thanks for using Remotive's API, we appreciate it! Please note that API documentation and access is granted so that developers can share our jobs further. Please do not submit Remotive jobs to third Party websites, including but not limited to: Jooble, Neuvoo, Google Jobs, LinkedIn Jobs. Please link back to the URL found on Remotive AND mention Remotive as a source in order to Remotive to get traffic from your listing. If you don't do that, we'll terminate your API access, sorry! Jobs displayed are delayed by 24 hours, the goal being that jobs are attributed to Remotive on various platforms. Displaying our jobs in order to collect signups/email addresses to show a listing constitutes a breach of our terms of services. We offer a private, paid-for API, please email us at hello(at)remotive(dot)io for more information (starting budget is $5k/mo). Please find out terms of services on https://remotive.com/api-documentation. Please note that there is absolutely no need to request Remotive Job data too frequently. Typically, you only need to GET Remotive job data through this API a couple of times a day (we advise max. 4 times a day). Our data is not changing much faster than that anyway. Note that excessive requests will be blocked. Many thanks (Rodolphe & the Remotive team!)"
       ],
       "evidence_snapshots": [
-        "data/evidence/071898d5d7cef09e.json#sha256=4fcc78323c6dcaa7fb76bcfee1e533abc8a0bef93a61b017e2c83cc0c99281bb"
+        "data/evidence/071898d5d7cef09e.json#sha256=dde2655092ca1fb1fb70e848447f4893f5c420f9818cc9f29c0c6e7d334303d6"
       ]
     },
     {
       "source_family": "public procurement/RFQ",
       "access_method": "bounded public HTTP page inspection",
       "url": "https://www.contractsfinder.service.gov.uk/Search/Results?keywords=automation",
-      "records_inspected": 0,
+      "records_inspected": 20,
       "primary_pages_opened": 0,
       "verified_buyer_requests": 0,
       "explicit_commercial_signals": 0,
       "collected": 0,
-      "errors": [],
+      "errors": [
+        {
+          "url": "https://www.contractsfinder.service.gov.uk/notice/98f10fc8-603a-4e79-a08b-1a9c7fd2fdb7",
+          "error": "HTTPError: HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://www.contractsfinder.service.gov.uk/notice/35073b98-1bc9-497d-9396-81dcb9daa105",
+          "error": "HTTPError: HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://www.contractsfinder.service.gov.uk/notice/a88e2d07-2c23-4b0a-b3c5-e020347451dc",
+          "error": "HTTPError: HTTP Error 403: Forbidden"
+        }
+      ],
       "limitations": [
         "Search returned procurement notices; up to three detail pages attempted. No buyer request promoted: eligibility, exact remote scope, submission deadline and award status require manual verification."
       ],
       "evidence_snapshots": [
-        "data/evidence/50e3af0542f19c3a.json#sha256=d8c2a5c54763153a64d66645a44e8df0ef3eee44865d7407865706afbc99233f"
+        "data/evidence/50e3af0542f19c3a.json#sha256=6e6df56560a947c67d9baffb3be0291e8b5de7d3a87710d28dbd301632e00e73"
       ]
     },
     {
@@ -121,35 +134,35 @@
         "No structured primary buyer requests extracted; static shell is not commercial proof. No login or anti-bot evasion."
       ],
       "evidence_snapshots": [
-        "data/evidence/b5d67d420401a4bb.json#sha256=f3e59e4b653e92e427d5aa4f02cfea42cb22dd57f382edd3c7fe9980f0539e62"
+        "data/evidence/b5d67d420401a4bb.json#sha256=011bfb6217314a4f4ed14b02eab474e76fbe46ded9c689bf8f66c488b7dc3611"
       ]
     },
     {
       "source_family": "freelance project marketplace (Freelancer)",
       "access_method": "bounded public HTTP/JSON; no authenticated endpoint",
       "url": "https://www.freelancer.com/jobs/product-sourcing/",
-      "records_inspected": 13,
-      "primary_pages_opened": 3,
-      "verified_buyer_requests": 3,
-      "explicit_commercial_signals": 3,
-      "collected": 3,
+      "records_inspected": 14,
+      "primary_pages_opened": 2,
+      "verified_buyer_requests": 2,
+      "explicit_commercial_signals": 2,
+      "collected": 2,
       "errors": [],
       "limitations": [
         "Public bidCount includes competitors; only first 20 proposals may be visible. Employer identity often unresolved. Task budget is not agreement to our pilot."
       ],
       "evidence_snapshots": [
-        "data/evidence/abf73d1fa5782498.json#sha256=3bd1a02d1e75ce32ed30037a33a3f6aac1717da8b4952dfbb38079dabe7e8b87",
-        "data/evidence/d3b6db8c9ead2c5e.json#sha256=d485eddeb1c64bb6e1cc4c9303a028d7b123dde65c584ac567a768a4dda51aab",
-        "data/evidence/5635668d122a3e89.json#sha256=c7c538807b6f9426714e6bf3496bf104963763f86e01521ea1e0dff673dddaab",
-        "data/evidence/7c1bee5749b7a01d.json#sha256=3657c1941115a4050c530658ba479cec4a6d07f6f0c36bafc8c733b80168a468"
+        "data/evidence/abf73d1fa5782498.json#sha256=871d69954e8a3a5a1f771aa298cb5d980c59941ec5903b160293c11b9a47ba6f",
+        "data/evidence/d3b6db8c9ead2c5e.json#sha256=25103b9c73945073cde292041238bd2ff461f1e5d8017eb81d1d51f9920b6fa8",
+        "data/evidence/5635668d122a3e89.json#sha256=2a63ff4fd9bbb688d16fa22e509f4217cbf623ad455259c0544346d38dd89267"
       ],
       "records": [],
       "opportunity_ids": [
         "d3b6db8c9ead2c5e",
-        "5635668d122a3e89",
-        "7c1bee5749b7a01d"
+        "5635668d122a3e89"
       ],
       "inspected_keys": [
+        "/projects/amazon/elite-amazon-product-hunter-top",
+        "/projects/alibaba/alibaba-supplier-vetting-assistant",
         "/projects/sourcing/china-sourcing-agent-for-french",
         "/projects/sourcing/source-premium-raw-indonesian-hair",
         "/projects/amazon/amazon-india-seller-setup-management",
@@ -161,7 +174,6 @@
         "/projects/research/bilingual-sourcing-agent",
         "/projects/3d-modelling/radio-prototype-development-china",
         "/projects/manufacturing/find-doll-manufacturer-master-doll",
-        "/projects/recruitment/china-pcb-sourcing-recruiter",
         "/projects/market-analysis/lection-produits-commerce-rentable"
       ]
     },
@@ -179,11 +191,23 @@
         "A different query/category on Freelancer does not count as another independent family."
       ],
       "evidence_snapshots": [
-        "data/evidence/eb34b643617bda88.json#sha256=d2cc002c72c0b01e00cb9a9a916069d28767d3d81f4f4767fe6cc547f0538e64"
+        "data/evidence/eb34b643617bda88.json#sha256=d5d279cda3437b15f2eade8d1b1b9d0e796b1fb2c0a97543b47d14aa168e0fd5"
       ],
       "records": [],
       "opportunity_ids": [],
       "inspected_keys": [
+        "/projects/api-integration/enhance-digichakshu-with-new-modules",
+        "/projects/ai-agents/build-claude-powered-office-automation",
+        "/projects/software-development/automated-property-matching-software",
+        "/projects/nodejs/razorpay-gateway-same-business-name",
+        "/projects/saas-development/all-one-small-business-saas",
+        "/projects/mern/razorpay-autopay-trial-integration",
+        "/projects/payment-gateway-integration/digital-wallet-setup-integration",
+        "/projects/api-integration/create-website",
+        "/projects/python/build-powered-microsoft-teams-app",
+        "/projects/n8n/email-google-automation",
+        "/projects/api-integration/urgent-whmcs-wordpress-integration",
+        "/projects/android-app-development/hellodoctor-android-app-development",
         "/projects/scrapy/high-volume-people-data-scraper",
         "/projects/automation/tiktok-slideshow-publisher-for-pozea",
         "/projects/web-development/youth-counseling-support-platform",
@@ -194,7 +218,6 @@
         "/projects/ai-automation/claude-shopify-dropshipping-automation",
         "/projects/ios/gradient-uncertain-end-google-calendar",
         "/projects/automation/gmail-email-pdf-automation",
-        "/projects/sap/sap-hana-upgrade-implementation-experts",
         "/projects/ai-automation/soc-automation-engineer-needed",
         "/projects/api-integration/meta-whatsapp-verification-templates",
         "/projects/api-integration/commerce-site-with-shipping",
@@ -204,8 +227,6 @@
         "/projects/api-integration/bulk-email-whatsapp-outreach",
         "/projects/web-development/multilingual-web-software-extension",
         "/projects/api-integration/direct-primary-care-site-build",
-        "/projects/api-integration/haul-storage-unit-payment-link",
-        "/projects/desktop-application/real-time-match-analysis-tool",
         "/projects/api-integration/automate-rent-collection-workflow",
         "/projects/web-development/freight-dispatch-website-portal",
         "/projects/chatbot-development/social-media-auto-reply-chatbot",
@@ -223,16 +244,7 @@
         "/projects/web-development/build-custom-real-estate-management",
         "/projects/ai-chatbot-development/wordpress-support-chatbot",
         "/projects/ai-automation/operations-manager-property-management",
-        "/projects/technical-writing/api-documentation-restructure",
-        "/projects/shopify-site/complete-commerce-website-development",
-        "/projects/power-automate/copilot-dataverse-chatbot-integration",
-        "/projects/api-integration/real-time-cricket-scores-app",
-        "/projects/api-integration/meta-whatsapp-embedded-signup-setup",
-        "/projects/php/php-portal-updates-revenue-sharing",
-        "/projects/ai-development/whatsapp-support-assistant-setup",
-        "/projects/ai-automation/whatsapp-order-automation",
-        "/projects/computer-vision/python-video-frame-extraction-web",
-        "/projects/api-integration/indeed-zoho-recruit-integration"
+        "/projects/technical-writing/api-documentation-restructure"
       ]
     },
     {
@@ -240,52 +252,56 @@
       "access_method": "bounded public HTTP/JSON; no authenticated endpoint",
       "url": "https://community.shopify.com/latest.json",
       "records_inspected": 30,
-      "primary_pages_opened": 1,
+      "primary_pages_opened": 3,
       "verified_buyer_requests": 0,
       "explicit_commercial_signals": 0,
-      "collected": 1,
+      "collected": 3,
       "errors": [],
       "limitations": [
         "Latest activity is not original publication; support questions are PRODUCT_SIGNAL, not SALES. No more than four primary topics per run."
       ],
       "evidence_snapshots": [
-        "data/evidence/bda5dc3c1eb46ea5.json#sha256=7ace443fce939b410eaea3fda2f668d59d93021388fe289bbf5f2d142acae449",
-        "data/evidence/806519a96b1592ed.json#sha256=cf07a742f2f9ee0dea8854a79cfdc6242f42a660483856defcaa6ee715d27244"
+        "data/evidence/bda5dc3c1eb46ea5.json#sha256=4a395f7e8250fd20fcb8c64da22c221ac59696c04cafc014f3355ba1b53a6050",
+        "data/evidence/377220e713367da4.json#sha256=37b424e1611c58aa5db1a04d53000282c99465c506d6b8476d23fe3e25a03900",
+        "data/evidence/0662515085b17d1e.json#sha256=ebddad07a351f4cc3e9eb0ef0eb36ab2a27c42852ee06dab88ee8e4a5b47ddcb",
+        "data/evidence/e4a1cf133b438df1.json#sha256=fedd049cc3988e5cb070defefb508858d20731ad2c719db62b11c4cd59566909"
       ],
       "records": [],
       "opportunity_ids": [
-        "cb3b4aaafa9590d6"
+        "c5bce2388ef074bb",
+        "b8377ca6e760c851",
+        "34fed4e827c1af6a"
       ],
       "inspected_keys": [
         "355460",
-        "728341",
-        "727684",
-        "628728",
-        "569631",
-        "728322",
-        "728274",
-        "711641",
-        "725463",
-        "727681",
-        "412868",
-        "728353",
-        "726803",
-        "149408",
-        "267783",
-        "361437",
-        "214805",
-        "173796",
-        "726793",
-        "225522",
-        "728335",
+        "729000",
+        "728980",
+        "728224",
+        "728949",
+        "728177",
+        "729080",
+        "729083",
+        "416660",
+        "717253",
         "728212",
-        "728340",
-        "673243",
-        "348252",
-        "728339",
-        "728331",
-        "728315",
-        "726629",
+        "726777",
+        "725646",
+        "728341",
+        "724128",
+        "729008",
+        "728322",
+        "713119",
+        "729055",
+        "729016",
+        "588938",
+        "187980",
+        "722750",
+        "724112",
+        "727684",
+        "210431",
+        "615359",
+        "724167",
+        "722682",
         "727451"
       ]
     },
@@ -303,12 +319,12 @@
         "Only server-rendered public pages. robots disallows /api/ and sign-in; neither used. Founder self-promotion is not a buyer."
       ],
       "evidence_snapshots": [
-        "data/evidence/6548833164b0e7c9.json#sha256=b6eee4987cf34a846e88692883d58c1a3d4371aba092aa8231a1c9e7bef462b3",
-        "data/evidence/5122dfbc99fc1aea.json#sha256=68ea52988897c6c6a4cf438a0a95dfe4d9229f72d8a316e9df41584f5e5494b2"
+        "data/evidence/6548833164b0e7c9.json#sha256=1a7176c6c9a6d93f826ec16b450f6956d31435b768236087324cfe5ca65291cd",
+        "data/evidence/30e521217922d2ee.json#sha256=165ab3b2f9da17b4f84ce9dac40b79147cbd8443725b8e22ff266c1adfa57ee4"
       ],
       "records": [
         {
-          "url": "https://www.indiehackers.com/post/1-month-in-after-quitting-my-job-how-do-i-get-my-first-users-4PgrM0B2pH9SZpXnq6Om",
+          "url": "https://www.indiehackers.com/post/how-to-use-ai-to-find-profitable-looking-micro-niches-in-crowded-software-markets-1A6dF5iPWIGRns3stFsM",
           "author_body": "Author body unresolved; no buyer promotion",
           "metadata": [
             {
@@ -316,17 +332,23 @@
               "@type": "Article",
               "mainEntityOfPage": {
                 "@type": "WebPage",
-                "@id": "https://www.indiehackers.com/post/1-month-in-after-quitting-my-job-how-do-i-get-my-first-users-4PgrM0B2pH9SZpXnq6Om"
+                "@id": "https://www.indiehackers.com/post/how-to-use-ai-to-find-profitable-looking-micro-niches-in-crowded-software-markets-1A6dF5iPWIGRns3stFsM"
               },
-              "headline": "1 month in after quitting my job: How do I get my first users?",
-              "datePublished": "2026-12-02T11:49:08.049Z",
-              "dateModified": "2026-12-02T11:49:08.049Z",
+              "headline": "How to use AI to find profitable-looking micro-niches in crowded software markets ",
+              "image": [
+                {
+                  "@type": "ImageObject",
+                  "url": "https://storage.googleapis.com/indie-hackers.appspot.com/post-images/1A6dF5iPWIGRns3stFsM/AZp02VbfnOfF14zM6juIlJ9Qsyl2/sasun-bughdaryan-YAvWBOm_SaA-unsplash.jpg"
+                }
+              ],
+              "datePublished": "2026-12-04T14:06:44.773Z",
+              "dateModified": "2026-12-04T14:06:44.773Z",
               "author": [
                 {
                   "@type": "Person",
-                  "name": "Anushkagc",
+                  "name": "Aytekin Tank",
                   "sameAs": [
-                    "https://www.indiehackers.com/Anushkagc"
+                    "https://www.indiehackers.com/aytekin"
                   ]
                 }
               ],
@@ -339,7 +361,8 @@
                   "width": 152,
                   "height": 152
                 }
-              }
+              },
+              "thumbnailUrl": "https://storage.googleapis.com/indie-hackers.appspot.com/post-images/1A6dF5iPWIGRns3stFsM/AZp02VbfnOfF14zM6juIlJ9Qsyl2/sasun-bughdaryan-YAvWBOm_SaA-unsplash.jpg"
             }
           ],
           "decision": "Discussion/seller/product research only; no paid buyer or complete competition/contact evidence"
@@ -347,34 +370,34 @@
       ],
       "opportunity_ids": [],
       "inspected_keys": [
+        "/post/239-people-redeemed-a-free-month-of-my-stock-app-and-0-paid-4-started-a-store-trial-and-2-paid-qhFTNeWrvhSL9VuEfXN2",
+        "/post/six-months-ten-apps-zero-revenue-what-i-got-wrong-ZD1AgPvc1xmiuZWRLXhw",
+        "/post/i-paused-all-ads-signups-went-from-106-a-week-to-7-VfV3L9VSL8PJCY5iRWxF",
+        "/post/i-built-a-japan-trip-planner-because-friends-kept-asking-what-to-do-when-they-visit-traffic-is-coming-in-money-isnt-IyNNVJv2bypzPOKH4KYr",
+        "/post/12-days-selling-csv-cleaning-excel-templates-0-sales-and-my-honest-numbers-ydoy09ICaG6i7KBZvX9O",
+        "/post/building-apps-for-boring-businesses-yzSFv09PMzeauH68yrpe",
+        "/post/my-aso-rewrite-moved-nothing-in-4-months-Uka3nN85AMtdsghVdsRE",
         "/post/i-launched-pricerules-today-a-pricing-api-for-b2b-stores-jPWN5Kt4RoH5IxOo6zGe",
-        "/post/i-spent-55-on-reddit-ads-282-clicks-34-visits-0-people-tried-my-tool-heres-what-i-changed-A9kOjLkDshRZvgR5HHqD",
-        "/post/my-first-show-hn-died-in-0-minutes-heres-what-i-d-do-differently-SYPOXgYNUwdkfsk4IKRD",
-        "/post/28-years-as-an-engineer-day-1-as-an-indie-hacker-i6EoRIMkEeAkh1LcbP87",
-        "/post/i-built-a-flat-rate-crm-for-small-teams-my-product-hunt-launch-got-1-upvote-heres-what-i-m-trying-next-yEhRSS8AQ91tV9VOj9z4",
-        "/post/we-checked-2-598-sites-from-startup-backlink-lists-only-130-had-a-free-form-we-could-use-without-a-login-FRRucRqFFvsvbNd2TtvS",
-        "/post/launched-today-exactsizekb-compress-to-the-exact-kb-a-form-asks-for-nothing-more-9KKVkR0qF0BOcmP8AiJI",
-        "/post/our-site-is-ready-for-ai-search-but-ai-answers-still-show-look-alike-apps-what-actually-gets-a-new-name-cited-0lXyyyf7qodQ5GP9elDl",
-        "/post/1-month-in-after-quitting-my-job-how-do-i-get-my-first-users-4PgrM0B2pH9SZpXnq6Om",
+        "/post/same-sales-same-5-8-plan-two-answers-4-100-or-5-600-our-commission-rule-never-said-which-tier-it-meant-TmapbBaaOmzQTVKvbmVk",
+        "/post/numbers/the-money-sheet-a-social-media-scheduler-passes-6m-arr-and-more-UemAXa3stY4tPCaSFGsK",
+        "/post/numbers/marc-lous-hackathon-leader-grew-a-9-550-revenue-lead-to-about-16-000-88AL6sGwwNgvYzntoefL",
         "/post/launches/openai-puts-up-100k-in-api-credits-for-a-chatgpt-plugin-hackathon-fSO4a9URQLj6IrMBzChX",
         "/post/case-studies/a-founder-says-listings-inside-ai-apps-like-chatgpt-helped-him-reach-6m-arr-r3SJ1utbhpCJ1ac3ab1M",
+        "/post/numbers/marc-lous-newsletter-tool-passed-4k-mrr-in-50-days-he-says-ZU8zKHvB1kAxjx0qSQAE",
         "/post/news/warren-buffett-died-at-96-airbnbs-ceo-shared-notes-from-their-lunch-mghv071jVlfAxUoTsfal",
-        "/post/numbers/the-leader-in-marc-lous-hackathon-passes-30-000-on-its-revenue-board-0PHkxxbUOACdLJCa1c94",
-        "/post/launches/google-says-its-new-voice-model-starts-answering-over-3x-faster-than-the-old-one-dILlpYOpi1lYjAGPWkNy",
-        "/post/numbers/a-founder-is-third-on-marc-lous-hackathon-board-a-day-after-his-launch-c52mxziwQqKWRmVPgTlt",
-        "/post/i-built-a-japan-trip-planner-because-friends-kept-asking-what-to-do-when-they-visit-traffic-is-coming-in-money-isnt-IyNNVJv2bypzPOKH4KYr",
-        "/post/your-enterprise-buyer-will-ask-where-your-code-goes-so-should-you-nqeOqevKSPmDY1W3nO4J",
-        "/post/12-days-selling-csv-cleaning-excel-templates-0-sales-and-my-honest-numbers-ydoy09ICaG6i7KBZvX9O",
-        "/post/why-saas-companies-dont-switch-affiliate-tools-from-the-sales-calls-i-ve-had-so-far-RAxqSMxASnhV79yntbDc",
-        "/post/i-built-a-tweet-deleter-you-pay-for-once-YTykbvJmnYZhK1m2R4HD",
-        "/post/same-sales-same-5-8-plan-two-answers-4-100-or-5-600-our-commission-rule-never-said-which-tier-it-meant-TmapbBaaOmzQTVKvbmVk",
-        "/post/no-network-no-capital-how-commenting-on-linkedin-built-a-2m-pipeline-and-the-free-tool-that-came-out-of-it-NuZA8RcMoodD3QABDUtr",
-        "/post/building-apps-for-boring-businesses-yzSFv09PMzeauH68yrpe",
-        "/post/i-built-a-battery-checker-that-reads-a-windows-report-without-uploading-it-four-real-reports-shaped-every-rule-in-it-YR4Nz8eRvIDYkz6Io0aL",
-        "/post/from-1-game-to-7-what-i-learned-adding-fortnite-cs2-deadlock-valorant-marvel-rivals-and-overwatch-to-my-clip-tool-Ul6u665tyUVr1fSoH9sm",
-        "/post/numbers/gemini-4s-cheapest-model-at-full-effort-can-cost-more-than-a-pricier-one-4NtKgYVOIRsN5iqmqgHA",
-        "/post/exits/substack-and-a-rival-newsletter-platform-reportedly-explored-a-sale-a1aqXjjZzHuqP9Nj95Dl",
-        "/post/news/a-founders-ai-agents-decided-to-drop-vercel-and-three-other-tools-19weXylE4FmsXgy0LbTm"
+        "/post/what-if-online-practice-actually-simulated-real-work-y3ePKM1a6FUyojj81htF",
+        "/post/chatgpt-linked-google-maps-in-88-of-the-local-answers-we-saved-for-nationwide-businesses-it-was-16-JwuBdEpHqkDeXI4QCYhS",
+        "/post/how-do-you-decide-a-new-tool-is-worth-a-second-visit-CXANSg5u5jU4SoNjpY7w",
+        "/post/i-built-a-shopify-cart-recovery-app-and-my-first-real-finding-was-about-api-versions-not-carts-Wr5oa6uZq91fWMQLL57B",
+        "/post/should-everyone-on-a-4-person-team-bring-in-at-least-one-user-who-stays-my-team-says-no-GzkPqTZZa7MWRF9GvzdT",
+        "/post/launched-website-kits-for-local-businesses-P5H7tcAtm0hqB2ll8kgN",
+        "/post/why-i-built-a-29-mo-cold-email-platform-after-getting-tired-of-paying-extra-for-warmup-placement-tests-and-contact-caps-n7JaT8DdwX8RiuGYslMq",
+        "/post/build-log-7-i-moved-every-scheduled-job-into-one-overnight-queue-MzmjAqwX5syuktcWTvUO",
+        "/post/how-to-use-ai-to-find-profitable-looking-micro-niches-in-crowded-software-markets-1A6dF5iPWIGRns3stFsM",
+        "/post/vibe-coding-stuck-how-to-get-your-app-back-when-the-ai-breaks-it-u9gyZhd0dyHwz1MiIV9g",
+        "/post/case-studies/bootstrapping-mailbluster-to-700k-by-fixing-our-own-email-bill-LlbO4UB4PuPMBC50OARy",
+        "/post/pricing/gpt-6-2-astra-now-uses-up-chatgpt-plan-limits-40-faster-than-last-week-3aiobEfq6zQmIoLxFgVh",
+        "/post/exits/substack-and-a-rival-newsletter-platform-reportedly-explored-a-sale-a1aqXjjZzHuqP9Nj95Dl"
       ]
     },
     {
@@ -391,22 +414,22 @@
         "Physical goods buyers do not automatically buy research. Contact requires platform sign-in; no access bypass. No bid-count visibility => UNKNOWN."
       ],
       "evidence_snapshots": [
-        "data/evidence/3914e4f508c84945.json#sha256=4e3e5ffee8e6ae83f21c98ead43ebd48528c6c54f32d5320bca0078b0f2b0319",
-        "data/evidence/ddb07ba7b1dc0851.json#sha256=74a578c2bd7992c0d02fd6fdc4ad94fb6876aa0878f1fe56f542e41652783b5d",
-        "data/evidence/32106562468eda74.json#sha256=9f097bbfc88cb5ab732029bc12b42050a1e7762f8fb5b031d244a401dc70fef8"
+        "data/evidence/3914e4f508c84945.json#sha256=b04bb15cdca7900cdf13915a25daedd6a1eb024ec5f810869f19edbef04e541c",
+        "data/evidence/33957aad19973f10.json#sha256=3a62e30cb19a72f1667004c564b4bd0b2fef9e42fb7415c06c3a141bddf74497",
+        "data/evidence/d09e292d380050e3.json#sha256=c2edb365e7b2b7c86a42a53e0c3679acb8f73c942d9fce10d0f5a442d4691249"
       ],
       "records": [
         {
-          "url": "https://importer1.tradekey.com/buyoffer/Henley-Shorts-3880155.html",
-          "primary_excerpt": "Last Updated: Posted on: 02 Dec 2026 Time Left: 28D 20H Payment Terms: T/T, L/C, D/A, D/P, Western Union, Money Gram Quote Now Buyer Information To view this buyer's contact information please Sign In Now! Not a member yet? It takes less than a minute to Join FREE now! RFQ Details We are interested in Henley shorts. Please share your available styles and clarify fabric composition, sizing, colours, construction and packing. Product photographs and prices for the proposed styles would be useful. Refine by popular tags Henley shorts shorts Home Premium Services Sell Offers Tradeshows Buyers About Sitemap Products Advertise Companies Country Search Trade Alerts Contact Us Adhesive Tapes Connect with us: Privacy Policy - Terms of Service - Intellectual Property Policy Copyright © 2026 TradeKey.com Created in 0.07926 seconds Join Free Already on TradeKey? Sign In * Required Fields * I am a: Buyer Seller * Name: * Email: Your email will be used to sign-in to TradeKey.com * Password: Show Password (6 - 20 characters) * Company Name: * Country: Select Country Afghanistan Aland Islands Albania Algeria American Samoa Andorra Angola Anguilla Antigua and Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahamas Bahrain Bangladesh Barbados Belarus Belgium Belize Benin Bermuda Bhutan Bolivia Bosnia Herzegovina Botswana Brazil British Virgin Islands Brunei Bulgaria Burkina Faso Burundi Cambodia Cameroon Canada Cape Verde Cayman Islands Central African Republic Chad Chile China Christmas Island Colombia Comoros Congo Congo (DRC) Cook Islands Costa Rica Cote d'Ivoire Croatia Cyprus Czech Republic Denmark Djibouti Dominica Dominican Republic East Timor Ecuador Egypt El Salvador Equatorial Guinea Eritrea Estonia Ethiopia Falkland Islands Faroe Islands Fiji Finland France French Guiana French Polynesia Gabon Gambia Georgia Germany Ghana Gibraltar Greece Greenland Grenada Guadeloupe Guam Guatemala Guernsey Guinea Guinea-Bissau Guyana Haiti Honduras Hong Kong Hungary Iceland India Indonesia Iraq Ireland Isle of Man Israel Italy Jamaica Japan Jersey Jordan Kazakhstan Kenya Ki",
+          "url": "https://importer1.tradekey.com/buyoffer/Adhesive-Rolls-3880197.html",
+          "primary_excerpt": "Last Updated: Posted on: 02 Dec 2026 Time Left: 27D 13H Payment Terms: T/T, L/C, D/A, D/P, Western Union, Money Gram Quote Now Buyer Information To view this buyer's contact information please Sign In Now! Not a member yet? It takes less than a minute to Join FREE now! RFQ Details We are interested in adhesive rolls. Please clarify the roll type and provide details of the backing, adhesive, width, length, thickness, intended application and packaging. Share technical specifications and prices for the options available. Refine by popular tags adhesive rolls adhesive tape Home Premium Services Sell Offers Tradeshows Buyers About Sitemap Products Advertise Companies Country Search Trade Alerts Contact Us Adhesive Tapes Connect with us: Privacy Policy - Terms of Service - Intellectual Property Policy Copyright © 2026 TradeKey.com Created in 0.0677 seconds Join Free Already on TradeKey? Sign In * Required Fields * I am a: Buyer Seller * Name: * Email: Your email will be used to sign-in to TradeKey.com * Password: Show Password (6 - 20 characters) * Company Name: * Country: Select Country Afghanistan Aland Islands Albania Algeria American Samoa Andorra Angola Anguilla Antigua and Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahamas Bahrain Bangladesh Barbados Belarus Belgium Belize Benin Bermuda Bhutan Bolivia Bosnia Herzegovina Botswana Brazil British Virgin Islands Brunei Bulgaria Burkina Faso Burundi Cambodia Cameroon Canada Cape Verde Cayman Islands Central African Republic Chad Chile China Christmas Island Colombia Comoros Congo Congo (DRC) Cook Islands Costa Rica Cote d'Ivoire Croatia Cyprus Czech Republic Denmark Djibouti Dominica Dominican Republic East Timor Ecuador Egypt El Salvador Equatorial Guinea Eritrea Estonia Ethiopia Falkland Islands Faroe Islands Fiji Finland France French Guiana French Polynesia Gabon Gambia Georgia Germany Ghana Gibraltar Greece Greenland Grenada Guadeloupe Guam Guatemala Guernsey Guinea Guinea-Bissau Guyana Haiti Honduras Hong Kong Hungary Iceland India Indonesia Iraq Ireland Isle of Man Israel Italy Jamaica Japan J",
           "decision": "Physical goods RFQ; not a commissioned China research service; contact gated and competition unknown",
           "buyer": true,
           "published_at": "2026-12-02T00:00:00+00:00",
           "date_precision": "day; original posted date, not crawl date"
         },
         {
-          "url": "https://importer1.tradekey.com/buyoffer/LED-Panel-Lights-3880153.html",
-          "primary_excerpt": "Last Updated: Posted on: 02 Dec 2026 Time Left: 28D 20H Payment Terms: T/T, L/C, D/A, D/P, Western Union, Money Gram Quote Now Buyer Information To view this buyer's contact information please Sign In Now! Not a member yet? It takes less than a minute to Join FREE now! RFQ Details We are sourcing LED panel lights and would like to compare your available configurations. Please outline panel dimensions, wattage, colour temperature, lumen output, mounting options and driver details. Include product documentation, packing and your quotation. Refine by popular tags LED panel lights LED lighting Home Premium Services Sell Offers Tradeshows Buyers About Sitemap Products Advertise Companies Country Search Trade Alerts Contact Us Adhesive Tapes Connect with us: Privacy Policy - Terms of Service - Intellectual Property Policy Copyright © 2026 TradeKey.com Created in 0.08348 seconds Join Free Already on TradeKey? Sign In * Required Fields * I am a: Buyer Seller * Name: * Email: Your email will be used to sign-in to TradeKey.com * Password: Show Password (6 - 20 characters) * Company Name: * Country: Select Country Afghanistan Aland Islands Albania Algeria American Samoa Andorra Angola Anguilla Antigua and Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahamas Bahrain Bangladesh Barbados Belarus Belgium Belize Benin Bermuda Bhutan Bolivia Bosnia Herzegovina Botswana Brazil British Virgin Islands Brunei Bulgaria Burkina Faso Burundi Cambodia Cameroon Canada Cape Verde Cayman Islands Central African Republic Chad Chile China Christmas Island Colombia Comoros Congo Congo (DRC) Cook Islands Costa Rica Cote d'Ivoire Croatia Cyprus Czech Republic Denmark Djibouti Dominica Dominican Republic East Timor Ecuador Egypt El Salvador Equatorial Guinea Eritrea Estonia Ethiopia Falkland Islands Faroe Islands Fiji Finland France French Guiana French Polynesia Gabon Gambia Georgia Germany Ghana Gibraltar Greece Greenland Grenada Guadeloupe Guam Guatemala Guernsey Guinea Guinea-Bissau Guyana Haiti Honduras Hong Kong Hungary Iceland India Indonesia Iraq Ireland Isle of Man Israel ",
+          "url": "https://importer1.tradekey.com/buyoffer/Sugar-3880195.html",
+          "primary_excerpt": "Last Updated: Posted on: 02 Dec 2026 Time Left: 27D 13H Payment Terms: T/T, L/C, D/A, D/P, Western Union, Money Gram Quote Now Buyer Information To view this buyer's contact information please Sign In Now! Not a member yet? It takes less than a minute to Join FREE now! RFQ Details Please provide an offer for sugar, identifying the type and grade, relevant quality parameters, packaging, available quantity and price basis. A product specification or typical analysis would be useful. Refine by popular tags sugar bulk sugar Home Premium Services Sell Offers Tradeshows Buyers About Sitemap Products Advertise Companies Country Search Trade Alerts Contact Us Adhesive Tapes Connect with us: Privacy Policy - Terms of Service - Intellectual Property Policy Copyright © 2026 TradeKey.com Created in 0.09615 seconds Join Free Already on TradeKey? Sign In * Required Fields * I am a: Buyer Seller * Name: * Email: Your email will be used to sign-in to TradeKey.com * Password: Show Password (6 - 20 characters) * Company Name: * Country: Select Country Afghanistan Aland Islands Albania Algeria American Samoa Andorra Angola Anguilla Antigua and Barbuda Argentina Armenia Aruba Australia Austria Azerbaijan Bahamas Bahrain Bangladesh Barbados Belarus Belgium Belize Benin Bermuda Bhutan Bolivia Bosnia Herzegovina Botswana Brazil British Virgin Islands Brunei Bulgaria Burkina Faso Burundi Cambodia Cameroon Canada Cape Verde Cayman Islands Central African Republic Chad Chile China Christmas Island Colombia Comoros Congo Congo (DRC) Cook Islands Costa Rica Cote d'Ivoire Croatia Cyprus Czech Republic Denmark Djibouti Dominica Dominican Republic East Timor Ecuador Egypt El Salvador Equatorial Guinea Eritrea Estonia Ethiopia Falkland Islands Faroe Islands Fiji Finland France French Guiana French Polynesia Gabon Gambia Georgia Germany Ghana Gibraltar Greece Greenland Grenada Guadeloupe Guam Guatemala Guernsey Guinea Guinea-Bissau Guyana Haiti Honduras Hong Kong Hungary Iceland India Indonesia Iraq Ireland Isle of Man Israel Italy Jamaica Japan Jersey Jordan Kazakhstan Kenya Kiribati Kuwait Kyrg",
           "decision": "Physical goods RFQ; not a commissioned China research service; contact gated and competition unknown",
           "buyer": true,
           "published_at": "2026-12-02T00:00:00+00:00",
@@ -415,47 +438,47 @@
       ],
       "opportunity_ids": [],
       "inspected_keys": [
+        "https://importer1.tradekey.com/buyoffer/Adhesive-Rolls-3880197.html",
+        "https://importer1.tradekey.com/buyoffer/Sugar-3880195.html",
+        "https://importer1.tradekey.com/buyoffer/Bermain-XT-300-Drill-Bit-3880193.html",
+        "https://importer1.tradekey.com/buyoffer/A7-And-A8-Aluminum-Ingots-3880191.html",
+        "https://importer1.tradekey.com/buyoffer/Swimming-Pool-Lighting-3880189.html",
+        "https://importer1.tradekey.com/buyoffer/Sulphur-Granules-3880187.html",
+        "https://importer1.tradekey.com/buyoffer/Tissue-Rewinding-Machine-3880185.html",
+        "https://importer1.tradekey.com/buyoffer/Computer-Motherboards-3880183.html",
+        "https://importer1.tradekey.com/buyoffer/T-Shirts-3880181.html",
+        "https://importer1.tradekey.com/buyoffer/Mobile-Phones-3880179.html",
+        "https://importer1.tradekey.com/buyoffer/Denim-Fabric-3880177.html",
+        "https://importer1.tradekey.com/buyoffer/Fitness-Equipment-3880175.html",
+        "https://importer1.tradekey.com/buyoffer/Babywear-And-Finished-Garments-3880173.html",
+        "https://importer1.tradekey.com/buyoffer/Kitchenware-And-Cookware-3880171.html",
+        "https://importer1.tradekey.com/buyoffer/Charcoal-3880169.html",
+        "https://importer1.tradekey.com/buyoffer/Coconut-3880167.html",
+        "https://importer1.tradekey.com/buyoffer/Aromatic-Leaves-Herbs-And-Spices-3880165.html",
+        "https://importer1.tradekey.com/buyoffer/Vegetables-3880163.html",
+        "https://importer1.tradekey.com/buyoffer/Fishmeal-3880161.html",
+        "https://importer1.tradekey.com/buyoffer/Leather-Jackets-3880159.html",
+        "https://importer1.tradekey.com/buyoffer/Roland-Printer-3880157.html",
         "https://importer1.tradekey.com/buyoffer/Henley-Shorts-3880155.html",
         "https://importer1.tradekey.com/buyoffer/LED-Panel-Lights-3880153.html",
         "https://importer1.tradekey.com/buyoffer/STOCKLOT-GARMENTS-MADE-FOR-UNITED-KINGDOM-3880149.html",
-        "https://importer1.tradekey.com/buyoffer/Coconut-Tree-In-Richards-Bay-3880147.html",
-        "https://importer1.tradekey.com/buyoffer/Tyre-Wire-Steel-Scrap-3880145.html",
-        "https://importer1.tradekey.com/buyoffer/Wood-Pellets-3880135.html",
-        "https://importer1.tradekey.com/buyoffer/Agricultural-Urea-3880133.html",
-        "https://importer1.tradekey.com/buyoffer/Used-Tires-3880131.html",
-        "https://importer1.tradekey.com/buyoffer/Petroleum-Coke-3880129.html",
-        "https://importer1.tradekey.com/buyoffer/Oshibori-Hand-Towels-3880127.html",
-        "https://importer1.tradekey.com/buyoffer/Nano-Silica-3880125.html",
-        "https://importer1.tradekey.com/buyoffer/Dental-Bibs-3880123.html",
-        "https://importer1.tradekey.com/buyoffer/Hail-Protection-Car-Cover-Tent-3880121.html",
-        "https://importer1.tradekey.com/buyoffer/American-Footballs-3880119.html",
-        "https://importer1.tradekey.com/buyoffer/Forged-Piston-3880117.html",
-        "https://importer1.tradekey.com/buyoffer/White-EPDM-Granules-3880115.html",
-        "https://importer1.tradekey.com/buyoffer/White-Mineral-Oil-3880113.html",
-        "https://importer1.tradekey.com/buyoffer/Baby-Diapers-And-Sanitary-Pads-3880111.html",
-        "https://importer1.tradekey.com/buyoffer/Asphalt-Plant-3880109.html",
-        "https://importer1.tradekey.com/buyoffer/Crane-3880107.html",
-        "https://importer1.tradekey.com/buyoffer/Bakery-Equipment-And-Machinery-3880105.html",
-        "https://importer1.tradekey.com/buyoffer/Nylon-Twine-3880103.html",
-        "https://importer1.tradekey.com/buyoffer/Jerry-Cans-3880101.html",
-        "https://importer1.tradekey.com/buyoffer/Candy-3880099.html",
-        "https://importer1.tradekey.com/buyoffer/Glass-Bottles-For-Sauce-3880097.html"
+        "https://importer1.tradekey.com/buyoffer/Coconut-Tree-In-Richards-Bay-3880147.html"
       ]
     }
   ],
-  "unique_refreshed": 64,
+  "unique_refreshed": 60,
   "info_edge_refresh": [
     {
       "id": "5409f529cb2b0f7b",
       "url": "https://community.n8n.io/t/assistant-credits-top-up-now-available/318075",
-      "checked_at": "2026-12-04T03:07:36.898211+00:00",
+      "checked_at": "2026-12-05T10:38:35.424263+00:00",
       "refreshed": false,
       "reason": "event expired; no publication rejuvenation"
     },
     {
       "id": "edge-haiku-2026-10-07",
       "url": "https://www.anthropic.com/claude-haiku-5-5",
-      "checked_at": "2026-12-04T03:07:36.898211+00:00",
+      "checked_at": "2026-12-05T10:38:35.424263+00:00",
       "refreshed": false,
       "reason": "event expired; no publication rejuvenation"
     }

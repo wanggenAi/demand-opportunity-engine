@@ -1,0 +1,236 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50767278",
+  "collected_at": "2026-12-05T10:38:35.424263+00:00",
+  "source": {
+    "author": "qlong-seattle",
+    "children": [
+      {
+        "author": "reddmachine",
+        "children": [
+          {
+            "author": "qlong-seattle",
+            "children": [
+              {
+                "author": "qlong-seattle",
+                "children": [],
+                "created_at": "2026-12-04T22:13:13.000Z",
+                "created_at_i": 1796422393,
+                "id": 50767652,
+                "options": [],
+                "parent_id": 50767639,
+                "points": null,
+                "story_id": 50767278,
+                "text": "Oh I forgot -- Rust also play a key role here to make everything efficient :)",
+                "title": null,
+                "type": "comment",
+                "url": null
+              }
+            ],
+            "created_at": "2026-12-04T22:12:39.000Z",
+            "created_at_i": 1796422359,
+            "id": 50767639,
+            "options": [],
+            "parent_id": 50767399,
+            "points": null,
+            "story_id": 50767278,
+            "text": "The key is bypassing the dependency. Temporal heavily relies on databases. For self-hosting, you usually have to use Potgres or MySQL.<p>Dex only writes to S3 for persistence(so that another node and recover, and it&#x27;s optional). Once the write goes through, then apply to local RocksDB. So all the reads happen locally.<p>If you have hosted Temporal before, you will realize that how much DB resources it is consuming. Say a workflow with a single step, it turns to history:\n1. WorkflowTaskScheduled\n2. WorkflowTaskStarted\n3. WorkflowTaskCompleted + ActivityTaskScheduled (Same write batch)\n4. ActivityTaskScheduled\n5. ActivityTaskStarted\n6. ActivityTaskCompleted + WorkflowTaskScheduled<p>There are 6 batches of history events to write. Each batch is two transactions:\n1. write to history tables (history nodes + history trees. I rewrote this part since Cadence, still being used today)\n2. write to multiple mutableState tables as a single BIG transaction. This includes writing history metadata, timer &amp; transfer tasks<p>And then for reads:\n1. History events has to be re-read from DB for every replay\n2. Timers &amp; transfer tasks have to be fetch independently for every shard, even idle\n3. Mutable state needs to be read almost everywhere, so Temporal has to cache it as &quot;mutable state cache&quot;. This is also extremely heavy and hard to operate because of memory consumption.  they also need history event cache, because some of the mutable state read also involve reading certain special history events. In certain edge cases, read can get stale results even today there is an edge case.<p>Now compared to this, Dex:\n1. All writes to S3 in a 50ms batch window across the whole instance. So network IO &amp; S3 cost is minimized. And it&#x27;s scalable and easy to operate.\n2. All reads are local.<p>The disk size is also a problem in Temporal. You need to be careful not to blow up the postgres&#x2F;MySQL instance disk. In Dex, you never need to worry. History is alwasy offloaded to S3 which has infinite space. And because Dex doesn&#x27;t replay history, it&#x27;s only read only for WebUI or time-travel fork (like Temproal reset but more advanced).<p>Hope that helps. I also have a short video for this:\n<a href=\"https:&#x2F;&#x2F;www.youtube.com&#x2F;shorts&#x2F;b0IyH3H5DpE\" rel=\"nofollow\">https:&#x2F;&#x2F;www.youtube.com&#x2F;shorts&#x2F;b0IyH3H5DpE</a><p>There are too many technical details, if you are interested, I can go deeper.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-04T21:51:09.000Z",
+        "created_at_i": 1796421069,
+        "id": 50767399,
+        "options": [],
+        "parent_id": 50767278,
+        "points": null,
+        "story_id": 50767278,
+        "text": "Thank you for making this open source. Can you talk more about how it&#x27;s more efficient than Temporal?",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "euvj",
+        "children": [
+          {
+            "author": "seizethecheese",
+            "children": [],
+            "created_at": "2026-12-04T22:01:08.000Z",
+            "created_at_i": 1796421668,
+            "id": 50767512,
+            "options": [],
+            "parent_id": 50767490,
+            "points": null,
+            "story_id": 50767278,
+            "text": "This account having 1 karma, being the second comment before the article hits front page, and the comment itself suggests someone asked for upvotes and comments on this thread.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-04T21:58:21.000Z",
+        "created_at_i": 1796421501,
+        "id": 50767490,
+        "options": [],
+        "parent_id": 50767278,
+        "points": null,
+        "story_id": 50767278,
+        "text": "The zero-dependency approach is what caught my attention. Less infrastructure to manage is a pretty compelling selling point for small teams. Congrats on the launch!",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "lynxdi",
+        "children": [],
+        "created_at": "2026-12-04T22:17:40.000Z",
+        "created_at_i": 1796422660,
+        "id": 50767703,
+        "options": [],
+        "parent_id": 50767278,
+        "points": null,
+        "story_id": 50767278,
+        "text": "Awesome product! Testing now, very impressive!",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "taoist_shi",
+        "children": [],
+        "created_at": "2026-12-04T23:20:32.000Z",
+        "created_at_i": 1796426432,
+        "id": 50768259,
+        "options": [],
+        "parent_id": 50767278,
+        "points": null,
+        "story_id": 50767278,
+        "text": "Great work! What&#x27;s the difference between Dex and LangGraph&#x27;s durable execution?",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "adarb",
+        "children": [],
+        "created_at": "2026-12-04T23:37:20.000Z",
+        "created_at_i": 1796427440,
+        "id": 50768401,
+        "options": [],
+        "parent_id": 50767278,
+        "points": null,
+        "story_id": 50767278,
+        "text": "Let&#x27;s go!",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "yuanbao2000",
+        "children": [],
+        "created_at": "2026-12-05T00:02:56.000Z",
+        "created_at_i": 1796428976,
+        "id": 50768609,
+        "options": [],
+        "parent_id": 50767278,
+        "points": null,
+        "story_id": 50767278,
+        "text": "We’ve been using it and it’s been great so far. Awesome work!",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "linxabc",
+        "children": [],
+        "created_at": "2026-12-05T06:28:42.000Z",
+        "created_at_i": 1796452122,
+        "id": 50770891,
+        "options": [],
+        "parent_id": 50767278,
+        "points": null,
+        "story_id": 50767278,
+        "text": "Great work and thanks for open source it! Durable execution is super important for AI agents, Dex looks like is built for that. I love the clean, lightweighted architecture design.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-04T21:39:40.000Z",
+    "created_at_i": 1796420380,
+    "id": 50767278,
+    "options": [],
+    "parent_id": null,
+    "points": 13,
+    "story_id": 50767278,
+    "text": "Hi HN - I am Long here with my co-founder Zane Zheng. \nToday we want to share our durable execution engine. We launched it  last month, then a few companies using it production now and gave us really good feedback.<p><a href=\"https:&#x2F;&#x2F;github.com&#x2F;superdurable&#x2F;dex\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;superdurable&#x2F;dex</a><p>It&#x27;s zero dependencies. You can use Object Storage like S3 or just local disk only. The sever is built in Rust, with only 22MB in size, and only requires tens of MB memory to run (so you can run in a device).<p>It&#x27;s easy to operate - single binary with S3 dependency. Efficient &amp; performt (67K read actions or 10K write actions per second on a 16 core ec2 instance).<p>It&#x27;s a different programming framework that I worked on for 6 years since iWF( <a href=\"https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=34686216\">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=34686216</a> which I shared here 4 years ago) -- A comment there was &quot;needing to spin up an unfamiliar database (elastic) is pretty much a show stopper for me.&quot;\nNow you don&#x27;t need it. \nYou don&#x27;t even need Temporal (iWF was built on Temporal first which I got lots of questions why)<p>Dex doesn&#x27;t replay your code(No Replay). It&#x27;s unlike other &quot;Durable Execution&quot; frameworks that let you author the workflow as a single function. I did this intentionally because after building &amp; supporting Cadence &amp; Temporal for a decade, I believe that&#x27;s not the future.<p>Without replay, code won&#x27;t run into non deterministic error, won&#x27;t have history size &amp; length performance issue, data can cache more efficiently in disk, etc etc. \nSee more: <a href=\"https:&#x2F;&#x2F;docs.superdurable.io&#x2F;evaluate-dex&#x2F;dex-vs-temporal&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;docs.superdurable.io&#x2F;evaluate-dex&#x2F;dex-vs-temporal&#x2F;</a><p>And today in AI era, it should matter less for the code looks like a fluent&#x2F;monolithic function or not. Dex provides the same durable execution that Temporal can, and even more and better:\n1. The workflow can be visualized directly in a graph. Funny that this is today the most loved features from our current users -- simply they don&#x27;t review code line by line anymore, reviewing the digram is a lot easier\n2. Can store more data, requires less workaround and glues with other storage systems.\n3. Much more efficient.\n4. Time travel is more friendly to use (not coupling with workflowTask) and more options. \n5. ofc, no need to versioning, or worker versions, continueAsNew, history size &amp; lenght &amp; event payload limits. etc.<p>It&#x27;s Sustainable Use license like N8N&#x2F;ElasticSearch. You are free to use for any business as long as you don&#x27;t sell it to compete with us(like AWS would do).<p>It&#x27;s hard to know the future for OSS projects today in this AI era. Although we got great feedback from early users, we make zero $$ for now. But still, this is my only passion in the last 6 years. There is still a long way to go -- e.g. move syncing attributes to standby node, support multiple active nodes for diffenret partitions, etc). If you have any suggestions, feel free to leave your comments.<p>I hope you can give it a try!",
+    "title": "Show HN: Dex by SuperDurable – Lightweight Durable Execution Zero Dependencies",
+    "type": "story",
+    "url": "https://superdurable.io/"
+  },
+  "comments": [
+    {
+      "author": "reddmachine",
+      "text": "Thank you for making this open source. Can you talk more about how it's more efficient than Temporal?",
+      "at": "2026-12-04T21:51:09.000Z",
+      "url": "https://news.ycombinator.com/item?id=50767399"
+    },
+    {
+      "author": "qlong-seattle",
+      "text": "The key is bypassing the dependency. Temporal heavily relies on databases. For self-hosting, you usually have to use Potgres or MySQL. Dex only writes to S3 for persistence(so that another node and recover, and it's optional). Once the write goes through, then apply to local RocksDB. So all the reads happen locally. If you have hosted Temporal before, you will realize that how much DB resources it is consuming. Say a workflow with a single step, it turns to history:\n1. WorkflowTaskScheduled\n2. WorkflowTaskStarted\n3. WorkflowTaskCompleted + ActivityTaskScheduled (Same write batch)\n4. ActivityTaskScheduled\n5. ActivityTaskStarted\n6. ActivityTaskCompleted + WorkflowTaskScheduled There are 6 batches of history events to write. Each batch is two transactions:\n1. write to history tables (history nodes + history trees. I rewrote this part since Cadence, still being used today)\n2. write to multiple mutableState tables as a single BIG transaction. This includes writing history metadata, timer & transfer tasks And then for reads:\n1. History events has to be re-read from DB for every replay\n2. Timers & transfer tasks have to be fetch independently for every shard, even idle\n3. Mutable state needs to be read almost everywhere, so Temporal has to cache it as \"mutable state cache\". This is also extremely heavy and hard to operate because of memory consumption.  they also need history event cache, because some of the mutable state read also involve reading certain special history events. In certain edge cases, read can get stale results even today there is an edge case. Now compared to this, Dex:\n1. All writes to S3 in a 50ms batch window across the whole instance. So network IO & S3 cost is minimized. And it's scalable and easy to operate.\n2. All reads are local. The disk size is also a problem in Temporal. You need to be careful not to blow up the postgres/MySQL instance disk. In Dex, you never need to worry. History is alwasy offloaded to S3 which has infinite space. And because Dex doesn't replay history, it's only read only for WebUI or time-travel fork (like Temproal reset but more advanced). Hope that helps. I also have a short video for this:\n https://www.youtube.com/shorts/b0IyH3H5DpE  There are too many technical details, if you are interested, I can go deeper.",
+      "at": "2026-12-04T22:12:39.000Z",
+      "url": "https://news.ycombinator.com/item?id=50767639"
+    },
+    {
+      "author": "qlong-seattle",
+      "text": "Oh I forgot -- Rust also play a key role here to make everything efficient :)",
+      "at": "2026-12-04T22:13:13.000Z",
+      "url": "https://news.ycombinator.com/item?id=50767652"
+    },
+    {
+      "author": "euvj",
+      "text": "The zero-dependency approach is what caught my attention. Less infrastructure to manage is a pretty compelling selling point for small teams. Congrats on the launch!",
+      "at": "2026-12-04T21:58:21.000Z",
+      "url": "https://news.ycombinator.com/item?id=50767490"
+    },
+    {
+      "author": "seizethecheese",
+      "text": "This account having 1 karma, being the second comment before the article hits front page, and the comment itself suggests someone asked for upvotes and comments on this thread.",
+      "at": "2026-12-04T22:01:08.000Z",
+      "url": "https://news.ycombinator.com/item?id=50767512"
+    },
+    {
+      "author": "lynxdi",
+      "text": "Awesome product! Testing now, very impressive!",
+      "at": "2026-12-04T22:17:40.000Z",
+      "url": "https://news.ycombinator.com/item?id=50767703"
+    },
+    {
+      "author": "taoist_shi",
+      "text": "Great work! What's the difference between Dex and LangGraph's durable execution?",
+      "at": "2026-12-04T23:20:32.000Z",
+      "url": "https://news.ycombinator.com/item?id=50768259"
+    },
+    {
+      "author": "adarb",
+      "text": "Let's go!",
+      "at": "2026-12-04T23:37:20.000Z",
+      "url": "https://news.ycombinator.com/item?id=50768401"
+    },
+    {
+      "author": "yuanbao2000",
+      "text": "We’ve been using it and it’s been great so far. Awesome work!",
+      "at": "2026-12-05T00:02:56.000Z",
+      "url": "https://news.ycombinator.com/item?id=50768609"
+    },
+    {
+      "author": "linxabc",
+      "text": "Great work and thanks for open source it! Durable execution is super important for AI agents, Dex looks like is built for that. I love the clean, lightweighted architecture design.",
+      "at": "2026-12-05T06:28:42.000Z",
+      "url": "https://news.ycombinator.com/item?id=50770891"
+    }
+  ],
+  "comments_complete": true
+}

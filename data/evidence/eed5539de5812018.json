@@ -1,0 +1,152 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46472",
+  "collected_at": "2026-12-05T10:38:35.424263+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46472",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46472/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46472/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46472/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46472",
+    "id": 6799841441,
+    "node_id": "I_kwDOC4Q8Qs8AAAABlU1YoQ",
+    "number": 46472,
+    "title": "XML node reuses the first item's expression-resolved Property Name",
+    "user": {
+      "login": "Muawiya-contact",
+      "id": 178013839,
+      "node_id": "U_kgDOCpxGjw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/178013839?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Muawiya-contact",
+      "html_url": "https://github.com/Muawiya-contact",
+      "followers_url": "https://api.github.com/users/Muawiya-contact/followers",
+      "following_url": "https://api.github.com/users/Muawiya-contact/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Muawiya-contact/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Muawiya-contact/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Muawiya-contact/subscriptions",
+      "organizations_url": "https://api.github.com/users/Muawiya-contact/orgs",
+      "repos_url": "https://api.github.com/users/Muawiya-contact/repos",
+      "events_url": "https://api.github.com/users/Muawiya-contact/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Muawiya-contact/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 5,
+    "created_at": "2026-12-04T19:33:39Z",
+    "updated_at": "2026-12-05T07:43:18Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Summary\n\nThe XML node resolves an expression in **Property Name** using item 1, then reuses that resolved value for subsequent items. This makes a valid per-item expression fail as soon as later items use a different property name.\n\n## Reproduction\n\n1. Create a workflow: **Manual Trigger -> Code -> XML**.\n2. Configure the Code node as **Run Once for All Items** with:\n\n```js\nreturn [\n  { json: { propertyName: \"firstXml\", firstXml: \"<first>one</first>\" } },\n  { json: { propertyName: \"secondXml\", secondXml: \"<second>two</second>\" } },\n];\n```\n\n3. Configure XML:\n   - **Mode:** `XML to JSON`\n   - **Property Name:** expression `{{ $json.propertyName }}`\n4. Execute the workflow.\n\n## Actual behavior\n\nThe Code node emits two items. The XML node processes the first item, then fails on the second with:\n\n```text\nItem has no JSON property called \"firstXml\"\n```\n\nThe local editor visibly shows the XML node failed while the Code node completed with two items.\n\n## Expected behavior\n\nThe XML node should resolve **Property Name** for each input item. The expected output is two parsed items: one from `firstXml` and one from `secondXml`.\n\n## Investigation\n\nIn `packages/nodes-base/nodes/Xml/Xml.node.ts`, `dataPropertyName` is read before the item loop with index `0` and then reused within the loop. Resolving it using the current item index inside the loop appears to preserve normal fixed values while making expressions behave per item.\n\n## Environment\n\n- n8n development checkout, current `master`\n- Node.js v26.13.1\n- Local editor and backend\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46472/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46472/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @Muawiya-contact,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9903\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9903](https://linear.app/n8n/issue/GHC-9903)",
+      "at": "2026-12-04T19:33:49Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46472#issuecomment-7422064107"
+    },
+    {
+      "author": "Muawiya-contact",
+      "text": "I have reproduced this in the local editor and isolated a minimal fix plus regression test. Could a maintainer confirm that a community PR limited to per-item Property Name resolution in the XML node is welcome? I will wait for guidance before opening it.",
+      "at": "2026-12-04T19:36:41Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46472#issuecomment-7422137442"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The source matches the reported failure: `dataPropertyName` is resolved once with item index `0` before the loop, while the XML-to-JSON branch reads that same value for every item. Resolving the parameter with `itemIndex` inside the loop should address expression-based property names while keeping fixed names unchanged. One detail to cover in the regression test: the JSON-to-XML branch uses the same parameter to choose its output key, so the per-item resolution should preserve that behavior too.",
+      "at": "2026-12-04T20:05:10Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46472#issuecomment-7422806017"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "I checked the current `Xml.node.ts`: `dataPropertyName` is resolved once with index `0`, then reused in both per-item branches. The XML-to-JSON failure in the report follows from that. The fix should resolve it with `itemIndex` inside the loop; please also cover JSON-to-XML with an expression that varies by item, since that branch uses the same parameter as its output key.",
+      "at": "2026-12-04T21:05:18Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46472#issuecomment-7424210410"
+    },
+    {
+      "author": "Muawiya-contact",
+      "text": "@goutham-valugula Thanks for checking the code path and pointing out the JSON-to-XML case. I will include coverage for both directions. @CharlieKolb Could you please confirm whether a small community PR for this fix is welcome? I will keep it limited to the per-item resolution and regression tests.",
+      "at": "2026-12-05T07:43:18Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46472#issuecomment-7434343058"
+    }
+  ],
+  "comments_complete": true
+}

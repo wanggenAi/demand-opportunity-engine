@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46478",
+  "collected_at": "2026-12-05T10:38:35.424263+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46478",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46478/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46478/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46478/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46478",
+    "id": 6802551643,
+    "node_id": "I_kwDOC4Q8Qs8AAAABlXazWw",
+    "number": 46478,
+    "title": "[Bug]: Standalone Agents with Microsoft Foundry GPT-6 models fail — function tools + reasoning_effort not supported in Chat Completions",
+    "user": {
+      "login": "cristianobaez",
+      "id": 37706198,
+      "node_id": "MDQ6VXNlcjM3NzA2MTk4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/37706198?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/cristianobaez",
+      "html_url": "https://github.com/cristianobaez",
+      "followers_url": "https://api.github.com/users/cristianobaez/followers",
+      "following_url": "https://api.github.com/users/cristianobaez/following{/other_user}",
+      "gists_url": "https://api.github.com/users/cristianobaez/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/cristianobaez/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/cristianobaez/subscriptions",
+      "organizations_url": "https://api.github.com/users/cristianobaez/orgs",
+      "repos_url": "https://api.github.com/users/cristianobaez/repos",
+      "events_url": "https://api.github.com/users/cristianobaez/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/cristianobaez/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-04T22:26:22Z",
+    "updated_at": "2026-12-04T22:26:33Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nIn n8n 3.4.1, the standalone Agents feature (Agents tab / Agent Builder — NOT the AI Agent node in a workflow) fails with Microsoft Foundry GPT-6 deployments when function tools are used.\nThe same credential and setup works with a GPT-5.6 deployment, but fails with GPT-6 family deployments (Luna, Astra).\nExact error with the gpt-6-luna deployment:\nFunction tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. To use function tools, use /v1/responses or set reasoning_effort to ‘none’.\nThe error indicates the standalone Agent Builder sends the request through /v1/chat/completions with function tools and a reasoning_effort value that GPT-6 models do not accept in that combination. There is no option in the standalone Agent Builder (or in the credential editor) to switch to the Responses API or to set reasoning_effort to none.\nRelated forum post (same issue, with community replies): https://community.n8n.io/t/n8n-3-4-1-standalone-agents-microsoft-foundry-models-fail-with-function-tools-and-reasoning-effort/332674\n\n### To Reproduce\n\nTo reproduce\n1.  Create or open an agent in the standalone Agents tab.\n2.  Select Microsoft Foundry as the model provider.\n3.  Select a Microsoft Foundry API Key credential (endpoint type: Microsoft Foundry, endpoint https://<resource>.openai.azure.com/openai/v1, API key auth).\n4.  Select the gpt-6-luna deployment.\n5.  Send a test message to the agent.\n6.  The error above is returned.\nUsing the same credential with a GPT-5.6 Sol deployment works.\n\n### Expected behavior\n\nExpected behavior\nStandalone Agents should work with Microsoft Foundry GPT-6 deployments, either by:\n•  exposing a reasoning_effort setting in the standalone Agent Builder (and defaulting to none for GPT-6 Luna in Chat Completions, where function calling is only supported with reasoning_effort: \"none\"), or\n•  routing standalone Agents to /v1/responses instead of /v1/chat/completions when function tools are used with GPT-6 models.\nNote: gpt-6-astra does not accept reasoning_effort: \"none\" and requires the Responses API for tool calling, so the Responses route is needed for Astra in any case.\n\n### Debug Info\n\nN/a\n\n### Operating System\n\nLinux Ubuntu \n\n### n8n Version\n\n3.4.1\n\n### Node.js Version\n\nN/a\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46478/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46478/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @cristianobaez,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9904\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9904](https://linear.app/n8n/issue/GHC-9904)",
+      "at": "2026-12-04T22:26:32Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46478#issuecomment-7425939857"
+    }
+  ],
+  "comments_complete": true
+}

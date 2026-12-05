@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/Expensify/App/issues/108617",
-  "collected_at": "2026-12-04T03:07:36.898211+00:00",
+  "collected_at": "2026-12-05T10:38:35.424263+00:00",
   "source": {
     "url": "https://api.github.com/repos/Expensify/App/issues/108617",
     "repository_url": "https://api.github.com/repos/Expensify/App",
@@ -66,6 +66,28 @@
         "description": "Item broken or needs improvement.",
         "archived_at": null,
         "archived_by": null
+      },
+      {
+        "id": 3184150925,
+        "node_id": "MDU6TGFiZWwzMTg0MTUwOTI1",
+        "url": "https://api.github.com/repos/Expensify/App/labels/Overdue",
+        "name": "Overdue",
+        "color": "D93F0B",
+        "default": false,
+        "description": "",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 10231856568,
+        "node_id": "LA_kwDOEQqHYc8AAAACYd29uA",
+        "url": "https://api.github.com/repos/Expensify/App/labels/Melvin%20Triage",
+        "name": "Melvin Triage",
+        "color": "921457",
+        "default": false,
+        "description": "Automatic AI Analysis of an issue",
+        "archived_at": null,
+        "archived_by": null
       }
     ],
     "state": "open",
@@ -115,9 +137,9 @@
       }
     ],
     "milestone": null,
-    "comments": 15,
+    "comments": 16,
     "created_at": "2026-12-02T06:01:43Z",
-    "updated_at": "2026-12-03T13:37:32Z",
+    "updated_at": "2026-12-05T04:14:04Z",
     "closed_at": null,
     "assignee": {
       "login": "yuwenmemon",
@@ -160,10 +182,10 @@
       "blocking": 0,
       "total_blocking": 0
     },
-    "body": "**Original issue:** https://github.com/Expensify/Expensify/issues/705389\n**Backend dependency:** https://github.com/Expensify/Integration-Server/pull/9773 adds `nonReimbursableTransactionIDs` to the QuickBooks Online export action.\n\n## Problem\n\nWhen a report exports more than one company card expense to QuickBooks Online, the export message links \"company card expenses\" to the generic QuickBooks Expenses page (`https://qbo.intuit.com/app/expenses`). That page opens none of the exported transactions, so the admin has to search QuickBooks for each one.\n\n## Solution\n\nWhen the export message has more than one `nonReimbursableUrls` entry, \"company card expenses\" opens the export message's thread. The thread shows a table with one row per exported company card expense: merchant, amount, and an external-link icon. Each row opens the QuickBooks record of that expense. Show the first 20 rows, then a **Show all** row that expands the table. The approved mockups are in the original issue.\n\n## Data\n\nThe `EXPORTINTEGRATION` action's `originalMessage` gets `nonReimbursableTransactionIDs: string[][]`, aligned by index with `nonReimbursableUrls`. Entry `i` lists the `transactionID`s of the expenses in the QuickBooks record at `nonReimbursableUrls[i]`.\n\n```json\n\"nonReimbursableUrls\": [\n  \"https://qbo.intuit.com/app/expense?txnId=31337\",\n  \"https://qbo.intuit.com/app/expense?txnId=31338\"\n],\n\"nonReimbursableTransactionIDs\": [\n  [\"1111111111111111111\"],\n  [\"2222222222222222222\", \"3333333333333333333\"]\n]\n```\n\n- One QuickBooks record can hold several expenses (split expenses on one card charge, or a bill), so several rows can share a URL.\n- A report can have up to 500 expenses, so the table can have up to 500 rows.\n- Transaction IDs are strings.\n\n## Implementation notes\n\n- Add the optional field to `OriginalMessageExportIntegration` in `src/types/onyx/OriginalMessage.ts`.\n- `getExportIntegrationActionFragments()` in `src/libs/ReportActionsUtils.ts` falls back to `QBO_EXPENSES_URL` when there is more than one URL.\n- Keep today's behavior when the field is missing (exports made before the backend change) and when there is only one URL.\n- Apply this to the QuickBooks Online and Intuit Enterprise Suite labels. Other integrations keep their list links until their exporters send the same field.\n- Classic does not change. It keeps the generic link.\n- Build the table from the report's transactions in Onyx and the mapping above. No backend comment is posted in the thread.\n\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022128008806530799223\">https://www.upwork.com/jobs/~022128008806530799223</a></li>\n        <li>Upwork Job ID: 2128008806530799223</li>\n        <li>Last Price Increase: 2026-12-02</li>\n    </ul>\n</details>",
+    "body": "**Original issue:** https://github.com/Expensify/Expensify/issues/705389\n**Backend dependency:** https://github.com/Expensify/Integration-Server/pull/9773 adds `nonReimbursableTransactionIDs` to the QuickBooks Online export action.\n\n## Problem\n\nWhen a report exports more than one company card expense to QuickBooks Online, the export message links \"company card expenses\" to the generic QuickBooks Expenses page (`https://qbo.intuit.com/app/expenses`). That page opens none of the exported transactions, so the admin has to search QuickBooks for each one.\n\n## Solution\n\nWhen the export message has more than one `nonReimbursableUrls` entry, \"company card expenses\" opens the export message's thread. The thread shows a table with one row per exported company card expense: merchant, amount, and an external-link icon. Each row opens the QuickBooks record of that expense. Show the first 20 rows, then a **Show all** row that expands the table. The approved mockups are in the original issue.\n\n## Data\n\nThe `EXPORTINTEGRATION` action's `originalMessage` gets `nonReimbursableTransactionIDs: string[][]`, aligned by index with `nonReimbursableUrls`. Entry `i` lists the `transactionID`s of the expenses in the QuickBooks record at `nonReimbursableUrls[i]`.\n\n```json\n\"nonReimbursableUrls\": [\n  \"https://qbo.intuit.com/app/expense?txnId=31337\",\n  \"https://qbo.intuit.com/app/expense?txnId=31338\"\n],\n\"nonReimbursableTransactionIDs\": [\n  [\"1111111111111111111\"],\n  [\"2222222222222222222\", \"3333333333333333333\"]\n]\n```\n\n- One QuickBooks record can hold several expenses (split expenses on one card charge, or a bill), so several rows can share a URL.\n- A report can have up to 500 expenses, so the table can have up to 500 rows.\n- Transaction IDs are strings.\n\n## Implementation notes\n\n- Add the optional field to `OriginalMessageExportIntegration` in `src/types/onyx/OriginalMessage.ts`.\n- `getExportIntegrationActionFragments()` in `src/libs/ReportActionsUtils.ts` falls back to `QBO_EXPENSES_URL` when there is more than one URL.\n- Keep today's behavior when the field is missing (exports made before the backend change) and when there is only one URL.\n- Apply this to the QuickBooks Online and Intuit Enterprise Suite labels. Other integrations keep their list links until their exporters send the same field.\n- Classic does not change. It keeps the generic link.\n- Build the table from the report's transactions in Onyx and the mapping above. No backend comment is posted in the thread.\n\n<details><summary>Upwork Automation - Do Not Edit</summary>\n    <ul>\n        <li>Upwork Job URL: <a href=\"https://www.upwork.com/jobs/~022128008806530799223\">https://www.upwork.com/jobs/~022128008806530799223</a></li>\n        <li>Upwork Job ID: 2128008806530799223</li>\n        <li>Last Price Increase: 2026-12-02</li>\n    </ul>\n</details>\n\n<details><summary>Issue Owner</summary>Current Issue Owner: @thelullabyy</details>",
     "reactions": {
       "url": "https://api.github.com/repos/Expensify/App/issues/108617/reactions",
-      "total_count": 0,
+      "total_count": 1,
       "+1": 0,
       "-1": 0,
       "laugh": 0,
@@ -171,7 +193,7 @@
       "confused": 0,
       "heart": 0,
       "rocket": 0,
-      "eyes": 0
+      "eyes": 1
     },
     "timeline_url": "https://api.github.com/repos/Expensify/App/issues/108617/timeline",
     "performed_via_github_app": null,
@@ -269,6 +291,12 @@
       "text": "✅ Contributor details stored successfully. Thank you for contributing to Expensify!",
       "at": "2026-12-03T13:37:17Z",
       "url": "https://github.com/Expensify/App/issues/108617#issuecomment-7380105877"
+    },
+    {
+      "author": "melvin-bot[bot]",
+      "text": "Investigation Progress:\n- [x] Step 1: Extract symptoms and identifiers\n- [x] Step 2: Form hypothesis\n- [x] Step 3: Pre-fetch context and scan related issues\n- [x] Step 4: Gather evidence with researchers\n- [x] Step 5: Evaluate evidence\n- [x] Step 6: Challenge the hypothesis\n- [x] Step 7: Assess production confirmation\n- [x] Step 8: Prepare structured analysis\n\nThe code confirms the generic-link fallback. Two important qualifications emerged: adding the TypeScript field alone cannot change runtime behavior, and reading Onyx does not guarantee the mapped transactions are loaded on a cold thread entry. Backend dependency verification was blocked by repository access (HTTP 403); no scoped production identifiers were supplied.## Proposal\n\n### What is the root cause of that problem?\n\n**Confidence: Medium — confirmed in App code, not reproduced at runtime.**\n\nFor multiple company-card export URLs, QuickBooks Online and Intuit Enterprise Suite fall through to the generic QuickBooks Expenses page. The App does not consume the new transaction-to-URL mapping or render the requested breakdown.\n\n<details>\n<summary>Code evidence</summary>\n\n- The multi-URL branch explicitly substitutes the generic URL: [ReportActionsUtils.ts:3841–3885](https://github.com/Expensify/App/blob/2fb81d9cf46f608ede068330ce57ca2a9c6e2035/src/libs/ReportActionsUtils.ts#L3841-L3885).\n- The normal renderer supports external links, not opening this thread: [ExportIntegration.tsx:53–78](https://github.com/Expensify/App/blob/2fb81d9cf46f608ede068330ce57ca2a9c6e2035/src/components/ReportActionItem/ExportIntegration.tsx#L53-L78).\n- Actions with reasoning use a separate HTML renderer whose handler recognizes only Explain before falling back to ordinary link opening: [ReportActionItemMessageWithExplain.tsx:73–89](https://github.com/Expensify/App/blob/2fb81d9cf46f608ede068330ce57ca2a9c6e2035/src/pages/inbox/report/ReportActionItemMessageWithExplain.tsx#L73-L89).\n\nThe missing TypeScript field is a typing gap, **not itself the runtime cause**: the original-message reader returns the payload without stripping undeclared fields ([ReportActionMessageUtils.ts:19–31](https://github.com/Expensify/App/blob/2fb81d9cf46f608ede068330ce57ca2a9c6e2035/src/libs/ReportActionMessageUtils.ts#L19-L31)). Adding the type alone would not fix navigation.\n\n</details>\n\n### What changes do you think we should make in order to solve the problem?\n\n1. Add optional `nonReimbursableTransactionIDs?: string[][]`. Enable thread navigation only for QBO/Intuit Enterprise Suite actions with multiple URLs and usable mapping. Preserve legacy, single-URL, and other-integration behavior.\n2. Support the internal thread link in **both** message renderers. Reuse existing open/create-thread behavior; do not assume `childReportID` exists or invoke Explain.\n3. Render the table only in the export action’s own thread. Flatten each mapping group against its corresponding URL, keeping IDs as strings and allowing several rows to share a URL.\n4. Display merchant, correctly signed/localized amount, and external-link icon. Show 20 rows initially, then **Show all**, supporting 500 expenses.\n5. Verify cold-entry transaction availability before treating the implementation as complete. Missing transactions must not silently disappear or become zero-dollar rows.\n\n<details>\n<summary>Implementation boundaries and verification</summary>\n\n- Existing thread creation/navigation: [Report/index.ts:3144–3192](https://github.com/Expensify/App/blob/2fb81d9cf46f608ede068330ce57ca2a9c6e2035/src/libs/actions/Report/index.ts#L3144-L3192).\n- Suitable table boundary: below the ancestor actions and above the replies divider, gated by the **immediate parent** being the eligible export action: [ReportActionItemParentAction.tsx:123–147](https://github.com/Expensify/App/blob/2fb81d9cf46f608ede068330ce57ca2a9c6e2035/src/pages/inbox/report/ReportActionItemParentAction.tsx#L123-L147).\n- Transaction subscriptions only read cached data; they do not establish completeness: [useReportTransactionsCollection.ts:8–17](https://github.com/Expensify/App/blob/2fb81d9cf46f608ede068330ce57ca2a9c6e2035/src/hooks/useReportTransactionsCollection.ts#L8-L17).\n- Preserve refund signs using existing expense-display conventions: [TotalCell.tsx:48–55](https://github.com/Expensify/App/blob/2fb81d9cf46f608ede068330ce57ca2a9c6e2035/src/components/TransactionItemRow/DataCells/TotalCell.tsx#L48-L55).\n\nTests should cover both labels/renderers, absent/existing threads, legacy fallbacks, shared URLs, large string IDs, 20/21/500 rows, refunds, missing transactions, and no table in parent or nested threads.\n\n**Limitations:** No runtime test was performed. The backend dependency’s status could not be verified because repository access returned HTTP 403. Cold-thread hydration remains unconfirmed; no scoped production identifiers were supplied.\n\n</details>\n\n### What alternative solutions did you explore? (Optional)\n\nDirect navigation to `childReportID` fails when no thread exists. Posting a breakdown comment conflicts with the requested client-derived table. Neither is needed.\n\n---\n**Next Steps for Contributor+ team:**\n**To accept:** `@MelvinBot implement [this](https://github.com/Expensify/App/issues/108617)` to create a draft PR.\n**To refine:** `@MelvinBot <your feedback>`\n**To reject:** Explain why you are rejecting Melvin's proposal.\n\n\n---\n_[view run](https://github.com/Expensify/melvin/actions/runs/47320280960)_\n",
+      "at": "2026-12-04T11:00:02Z",
+      "url": "https://github.com/Expensify/App/issues/108617#issuecomment-7409483811"
     }
   ],
   "comments_complete": true

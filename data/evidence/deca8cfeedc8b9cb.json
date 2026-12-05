@@ -1,0 +1,112 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46387",
+  "collected_at": "2026-12-05T10:38:35.424263+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46387",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46387/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46387/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46387/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46387",
+    "id": 6790869235,
+    "node_id": "I_kwDOC4Q8Qs8AAAABlMRw8w",
+    "number": 46387,
+    "title": "Agents: Microsoft Foundry (Entra ID) credentials are rejected (\"apiKey or Entra OAuth2 is required\") because the agents runtime still requires a stored token that #39377 removed",
+    "user": {
+      "login": "Vuko89",
+      "id": 55959906,
+      "node_id": "MDQ6VXNlcjU1OTU5OTA2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/55959906?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Vuko89",
+      "html_url": "https://github.com/Vuko89",
+      "followers_url": "https://api.github.com/users/Vuko89/followers",
+      "following_url": "https://api.github.com/users/Vuko89/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Vuko89/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Vuko89/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Vuko89/subscriptions",
+      "organizations_url": "https://api.github.com/users/Vuko89/orgs",
+      "repos_url": "https://api.github.com/users/Vuko89/repos",
+      "events_url": "https://api.github.com/users/Vuko89/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Vuko89/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-04T11:16:36Z",
+    "updated_at": "2026-12-04T12:17:19Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nA Microsoft Foundry (Entra ID) credential (`azureEntraCognitiveServicesOAuth2Api`) can't be used by standalone Agents. In the Agent Builder, the Azure OpenAI / Microsoft Foundry provider shows **\"Couldn't load models, try again\"** and gives no reason. The server log shows the real error:\n\n```json\n{\"level\":\"warn\",\"message\":\"Live model list failed\",\"metadata\":{\"error\":\"[\\n  {\\n    \\\"code\\\": \\\"custom\\\",\\n    \\\"path\\\": [\\n      \\\"apiKey\\\"\\n    ],\\n    \\\"message\\\": \\\"apiKey or Entra OAuth2 is required\\\"\\n  }\\n]\",\"file\":\"agent-model-catalog.service.js\",\"function\":\"logLiveLookupFailure\",\"provider\":\"azure-openai\"}}\n```\n\nThe same credential works in the **Microsoft Foundry Chat Model** node: the \"From List\" deployment picker loads the project's deployments, and model calls succeed. On the Azure side, the app registration has the Foundry User role, and the project deployments API returns 200 for it.\n\n### Root cause (from reading the code)\n\n- `packages/@n8n/agents/src/runtime/model/provider-credentials.ts`: `hasAzureEntraToken()` only returns true when the credential has a stored `oauthTokenData.access_token` (\"A stored Entra OAuth2 access token proves the credential was connected\"). `isAzureEntraCredential()` is `!hasAzureApiKey(creds) && hasAzureEntraToken(creds)`.\n- `packages/@n8n/agents/src/runtime/model/credential-field-mapping.ts`: the `azure-openai` mapper passes the OAuth fields (`clientId`, `clientSecret`, `accessTokenUrl`, …) only when `isAzureEntraCredential()` is true. If no token is stored, the mapped credential has neither an API key nor Entra fields, so the `superRefine` in the schema fails with `apiKey or Entra OAuth2 is required`.\n- `packages/@n8n/agents/src/runtime/model/model-factory.ts`: `createEntraTokenProvider()` also throws `Azure Entra OAuth2 credential is not connected` when `oauthTokenData.access_token` is missing. From the code, the same check therefore applies at run time, not only in the model selector.\n\nThese checks conflict with the credential change in **#39377** (\"Make the Azure Entra credential sign in as the app\", merged 2026-09-25). That PR switched the credential to the client-credentials grant. It also removed the Connect button and dropped the presence check on the stored token. Its description says the stored token \"is only ever read as a presence check\". The docs say the same: *\"The Connect button and the scope settings no longer show. The stored sign-in token is no longer used.\"*\n\n**#40218** (\"Wire Entra OAuth2 into agent Azure OpenAI runtime\", merged 2026-10-08) then added Entra support to the agents runtime and reintroduced that presence check. **#41892** (Foundry deployments in the Agents model selector) builds on the same validation.\n\nAs a result, any Entra credential created after #39377 never gets `oauthTokenData` through the Foundry nodes, and Agents always reject it.\n\n### Workaround\n\nRun one **HTTP Request** node with *Authentication: Predefined Credential Type → Microsoft Foundry (Entra ID)* against any endpoint of the resource, for example `GET {endpoint}/openai/v1/models`. The core client-credentials path in `packages/core/src/execution-engine/node-execution-context/utils/request-helpers/oauth.ts` (\"if it's the first time using the credentials, get the access token and save it into the DB\") stores `oauthTokenData`. After that, the Agent model selector lists the deployments right away.\n\n### To Reproduce\n\n1. Create a **Microsoft Foundry (Entra ID)** credential:\n   - Endpoint Type: Microsoft Foundry\n   - Endpoint: `https://<resource>.services.ai.azure.com/openai/v1`\n   - Project: `<project>`\n   - Tenant ID, Client ID, Client Secret of an app registration with the Foundry User role on the resource.\n2. Optional check: in a workflow, add a Microsoft Foundry Chat Model node with this credential. The \"From List\" deployment picker works.\n3. In a team project, create an Agent. In the Model field, choose the Azure OpenAI / Microsoft Foundry provider and select the credential.\n4. The selector shows \"Couldn't load models, try again\", and the server log shows the `Live model list failed` warning above.\n\n### Expected behavior\n\n- Agents treat an Entra credential as Entra based on its fields (client ID and secret, tenant or token URL), not on whether a token is stored. This would match `N8nOAuth2TokenCredential` in the Foundry nodes, which mints a token without that check.\n- The model selector surfaces the failure reason instead of a generic \"Couldn't load models, try again\". Today it can only be found in the server logs.\n\n### Debug Info\n\n- n8n version: 2.47.7\n- Platform: docker (self-hosted), single main instance\n- Node.js: 26.13.0\n- Database: postgres\n- Execution mode: regular\n- The same checks are present in the source of 2.50.7, 3.4.4, 3.5.3 and `master`. I compared the code; I didn't run those versions.\n\n### Operating System\n\nDocker (self-hosted, Kubernetes)\n\n### n8n Version\n\n2.47.7\n\n### Node.js Version\n\n26.13.0\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46387/reactions",
+      "total_count": 1,
+      "+1": 1,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46387/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @Vuko89,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9900\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9900](https://linear.app/n8n/issue/GHC-9900)",
+      "at": "2026-12-04T11:16:45Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46387#issuecomment-7409875140"
+    },
+    {
+      "author": "V-vumika",
+      "text": "Hi! Thanks for such a thorough breakdown of the `#39377` vs `#40218` token check mismatch across `provider-credentials.ts`, `credential-field-mapping.ts`, and `model-factory.ts`. Since this is tracked internally under `GHC-9900`, could the maintainers confirm if it's open for a community PR? I'd be happy to investigate a fix and tests once the team confirms the preferred direction.\n",
+      "at": "2026-12-04T12:17:19Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46387#issuecomment-7411226116"
+    }
+  ],
+  "comments_complete": true
+}

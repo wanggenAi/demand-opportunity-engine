@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/TychoHenzen/write-off/issues/98",
-  "collected_at": "2026-12-04T03:07:36.898211+00:00",
+  "collected_at": "2026-12-05T10:38:35.424263+00:00",
   "source": {
     "url": "https://api.github.com/repos/TychoHenzen/write-off/issues/98",
     "repository_url": "https://api.github.com/repos/TychoHenzen/write-off",
@@ -72,9 +72,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 0,
+    "comments": 1,
     "created_at": "2026-12-04T01:27:56Z",
-    "updated_at": "2026-12-04T01:38:41Z",
+    "updated_at": "2026-12-05T08:25:03Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "OWNER",
@@ -92,12 +92,12 @@
       "percent_completed": 0
     },
     "issue_dependencies_summary": {
-      "blocked_by": 0,
-      "total_blocked_by": 0,
+      "blocked_by": 2,
+      "total_blocked_by": 2,
       "blocking": 0,
       "total_blocking": 0
     },
-    "body": "<!-- archon:spec kind=feature -->\n\n## Request\n\n> ## Idea\n>\n> Build milestone 6 of the GDD's plan, the content milestone. It adds more makers and roles, size Classes 3 and 4, all three zones, and the neighbours. The owner also put the hazardous channel, and claims and traps, into this milestone.\n>\n> ## Context\n>\n> - The owner asked to add the remaining phases from `docs/MVP_PROMPT.md` and `docs/GDD.md` to the backlog.\n> - The milestone list under \"Scope and risks\" in `docs/GDD.md` gives item 6 as \"Content. More makers and roles, Classes 3 and 4, all three zones, the neighbours.\"\n> - `docs/MVP_PROMPT.md` lists \"other roles and makers, Classes 3 and 4, the other zones, neighbours\" as work for milestones 4 to 7, outside the MVP.\n> - The MVP prompt also lists six systems as work for milestones 4 to 7 without saying which milestone takes each: claims and traps, crew remains, the hazardous and data channels, station modules and automation, upgrades, and contracts. I offered the owner four placements, and the owner answered \"A seems fine\". Option A folds the six into the milestones: station modules and automation, upgrades and contracts go to milestone 4, crew remains and the data channel go to milestone 5, and the hazardous channel, claims and traps go to milestone 6.\n> - The GDD describes this milestone's added systems under \"Materials and sorting > Special channels\", \"Shuttle and tractor beam > Claims\", and \"Station and progression > Standing\", which says disliked neighbours set traps.\n> - The GDD describes the makers under \"World and setting > Manufacturers (first four)\", the size classes under \"Procedural ships > Size classes\", the three zones under \"Shuttle and tractor beam > Flying the ring\", and the neighbours under \"World and setting > Who is out there\".\n> - The GDD's risk table warns that neighbour traps could feel unfair. Its answer is that a careful close scan always shows every trap.\n> - Start this milestone only after the owner has played milestone 5 and said go.\n\n## Goal\n\nA player can sell a reactor core through the hazmat channel, to a licensed handler for a bounty or to a broker for more.\n\n## Examples\n\n### E11: A reactor core has buyers\n\nThe hazmat locker is the station's locker for hazardous salvage such as reactor cores. The player puts a reactor core from a wreck in the hazmat locker. The licensed handler offers a bounty for it. The broker, who asks no questions, offers more than the handler (design decision 1).\n\nWithout this change, a reactor core has nowhere to go.\n\nSource: \"Licensed handler pays a bounty; the broker pays more and asks nothing\" (`docs/GDD.md:201`)\n\n## Design decisions\n\n1. Hazardous prices: the broker's offer beats the handler's bounty by a share set in a data file.\n2. Split from #62, which held all of milestone 6 and was too long for plain examples. Its E11 is here.\n\n## Acceptance criteria\n\n- [ ] E11: a reactor core in the hazmat locker gets a bounty and a higher broker offer\n\n## Out of scope\n\n- Starting before the owner has played milestone 5 (#61) and said go.\n- The check that every generated ship passes the validation pass, which the issues that add makers, roles, classes and zones carry.\n- Makers, roles, Classes 3 and 4, the ring's bands and the neighbours, which other issues split from #62 carry.\n\n## Implementation notes\n\n### supersedes\n\n```json\n[62]\n```\n",
+    "body": "<!-- archon:spec kind=feature -->\n\n## Request\n\n> ## Idea\n>\n> Build milestone 6 of the GDD's plan, the content milestone. It adds more makers and roles, size Classes 3 and 4, all three zones, and the neighbours. The owner also put the hazardous channel, and claims and traps, into this milestone.\n>\n> ## Context\n>\n> - The owner asked to add the remaining phases from `docs/MVP_PROMPT.md` and `docs/GDD.md` to the backlog.\n> - The milestone list under \"Scope and risks\" in `docs/GDD.md` gives item 6 as \"Content. More makers and roles, Classes 3 and 4, all three zones, the neighbours.\"\n> - `docs/MVP_PROMPT.md` lists \"other roles and makers, Classes 3 and 4, the other zones, neighbours\" as work for milestones 4 to 7, outside the MVP.\n> - The MVP prompt also lists six systems as work for milestones 4 to 7 without saying which milestone takes each: claims and traps, crew remains, the hazardous and data channels, station modules and automation, upgrades, and contracts. I offered the owner four placements, and the owner answered \"A seems fine\". Option A folds the six into the milestones: station modules and automation, upgrades and contracts go to milestone 4, crew remains and the data channel go to milestone 5, and the hazardous channel, claims and traps go to milestone 6.\n> - The GDD describes this milestone's added systems under \"Materials and sorting > Special channels\", \"Shuttle and tractor beam > Claims\", and \"Station and progression > Standing\", which says disliked neighbours set traps.\n> - The GDD describes the makers under \"World and setting > Manufacturers (first four)\", the size classes under \"Procedural ships > Size classes\", the three zones under \"Shuttle and tractor beam > Flying the ring\", and the neighbours under \"World and setting > Who is out there\".\n> - The GDD's risk table warns that neighbour traps could feel unfair. Its answer is that a careful close scan always shows every trap.\n> - Start this milestone only after the owner has played milestone 5 and said go.\n\n## Goal\n\nA player can sell a reactor core through the hazmat channel, to a licensed handler for a bounty or to a broker for more.\n\n## Examples\n\n### E11: A reactor core has buyers\n\nThe hazmat locker is the station's locker for hazardous salvage such as reactor cores. The player puts a reactor core from a wreck in the hazmat locker. The licensed handler offers a bounty for it. The broker, who asks no questions, offers more than the handler (design decision 1).\n\nWithout this change, a reactor core has nowhere to go.\n\nSource: \"Licensed handler pays a bounty; the broker pays more and asks nothing\" (`docs/GDD.md:201`)\n\n## Design decisions\n\n1. Hazardous prices: the broker's offer beats the handler's bounty by a share set in a data file.\n2. Split from #62, which held all of milestone 6 and was too long for plain examples. Its E11 is here.\n3. Blocked by #59 and #61: a reactor core needs the Tender's selling (#59) and the broker (#61) before it has buyers.\n\n## Acceptance criteria\n\n- [ ] E11: a reactor core in the hazmat locker gets a bounty and a higher broker offer\n\n## Out of scope\n\n- Starting before the owner has played milestone 5 (#61) and said go.\n- The check that every generated ship passes the validation pass, which the issues that add makers, roles, classes and zones carry.\n- Makers, roles, Classes 3 and 4, the ring's bands and the neighbours, which other issues split from #62 carry.\n\n## Implementation notes\n\n### supersedes\n\n```json\n[62]\n```\n\n",
     "reactions": {
       "url": "https://api.github.com/repos/TychoHenzen/write-off/issues/98/reactions",
       "total_count": 0,
@@ -116,6 +116,13 @@
     "pinned_comment": null,
     "score": 1.0
   },
-  "comments": [],
+  "comments": [
+    {
+      "author": "TychoHenzen",
+      "text": "## Spec approved\n\n<!-- pbi-spec-approved -->\n\nExamples: 954e80b3abf323b7ee1bfa099f0b90fbb98449ed2dc9af57c49145fd245b91cf\nExample intro: 0d19ab46319785768005536313f02bd3b9b779aaed82eeac5bf7a7f796ad3ef1\nExample E11: 57610f641dc72e1e415d0ff7535f65136819e8958d91db9e20819ba9eb01e289",
+      "at": "2026-12-05T08:24:55Z",
+      "url": "https://github.com/TychoHenzen/write-off/issues/98#issuecomment-7434868016"
+    }
+  ],
   "comments_complete": true
 }

@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46466",
+  "collected_at": "2026-12-05T10:38:35.424263+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46466",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46466/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46466/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46466/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46466",
+    "id": 6797030246,
+    "node_id": "I_kwDOC4Q8Qs8AAAABlSJzZg",
+    "number": 46466,
+    "title": "Always output data not working after update",
+    "user": {
+      "login": "giulianonora",
+      "id": 81854649,
+      "node_id": "MDQ6VXNlcjgxODU0NjQ5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/81854649?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/giulianonora",
+      "html_url": "https://github.com/giulianonora",
+      "followers_url": "https://api.github.com/users/giulianonora/followers",
+      "following_url": "https://api.github.com/users/giulianonora/following{/other_user}",
+      "gists_url": "https://api.github.com/users/giulianonora/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/giulianonora/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/giulianonora/subscriptions",
+      "organizations_url": "https://api.github.com/users/giulianonora/orgs",
+      "repos_url": "https://api.github.com/users/giulianonora/repos",
+      "events_url": "https://api.github.com/users/giulianonora/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/giulianonora/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-04T16:54:58Z",
+    "updated_at": "2026-12-04T16:55:12Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "\n<!-- Please follow the template below. Skip the questions that are not relevant to you. -->\n\n## Describe the problem/error/question\nAfter the update to 3.4.4 the node option \"Always output data\" is not working\n\n## What is the error message (if any)?\n\n\n## Please share your workflow/screenshots/recording\n\nhttps://github.com/user-attachments/assets/b0e3f584-d31b-4de5-b9c4-6748570faacb\n\n```\n(Select the nodes on your canvas and use the keyboard shortcuts CMD+C/CTRL+C and CMD+V/CTRL+V to copy and paste the workflow.)\n⚠️ WARNING ⚠️ If you have sensitive data in your workflow (like API keys), please remove it before sharing.\n```{\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"workflowId\": {\n          \"__rl\": true,\n          \"value\": \"1RJ4vb7FVacwTPGy\",\n          \"mode\": \"list\",\n          \"cachedResultUrl\": \"/workflow/1RJ4vb7FVacwTPGy\",\n          \"cachedResultName\": \"FreshDesk-Read Companies\"\n        },\n        \"workflowInputs\": {\n          \"mappingMode\": \"defineBelow\",\n          \"value\": {},\n          \"matchingColumns\": [],\n          \"schema\": [],\n          \"attemptToConvertTypes\": false,\n          \"convertFieldsToString\": true\n        },\n        \"options\": {}\n      },\n      \"type\": \"n8n-nodes-base.executeWorkflow\",\n      \"typeVersion\": 1.4,\n      \"position\": [\n        -432,\n        0\n      ],\n      \"id\": \"df3b4e79-61ea-4ffc-be46-7da7016279be\",\n      \"name\": \"Call 'FreshDesk-Read Companies'\",\n      \"alwaysOutputData\": true,\n      \"executeOnce\": true\n    }\n  ],\n  \"connections\": {\n    \"Call 'FreshDesk-Read Companies'\": {\n      \"main\": [\n        []\n      ]\n    }\n  },\n  \"pinData\": {},\n  \"meta\": {\n    \"instanceId\": \"593d35d67fd3c1e4c16aa8d0c097770287f7403925019cf9dbb3374bcb71f148\"\n  }\n}\n\n\n## Share the output returned by the last node\n<!-- If you need help with data transformations, please also share your expected output. -->\n\n\n## Debug info\n\n### core\n\n- n8nVersion: 3.4.4\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.13.0\n- nodeEnv: production\n- database: postgres\n- executionMode: regular\n- concurrency: -1\n- license: enterprise (production)\n\n### storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n### pruning\n\n- enabled: true\n- maxAge: 480 hours\n- maxCount: 10000 executions\n\n### client\n\n- userAgent: mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/158.0.0.0 safari/537.36 edg/158.0.0.0\n- isTouchDevice: false\n\nGenerated at: 2026-12-04T16:51:28.687Z",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46466/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46466/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @giulianonora,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9902\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9902](https://linear.app/n8n/issue/GHC-9902)",
+      "at": "2026-12-04T16:55:10Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46466#issuecomment-7418156582"
+    }
+  ],
+  "comments_complete": true
+}
