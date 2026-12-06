@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50776066",
+  "collected_at": "2026-12-06T10:18:25.742127+00:00",
+  "source": {
+    "author": "stibuallen2",
+    "children": [],
+    "created_at": "2026-12-05T18:02:40.000Z",
+    "created_at_i": 1796493760,
+    "id": 50776066,
+    "options": [],
+    "parent_id": null,
+    "points": 3,
+    "story_id": 50776066,
+    "text": "I use AI coding agents for almost all my side projects and I kept running into usage limits.<p>At some point, I started to look at what my tokens were actually being used for. A surprising amount was just passing tests, repetitive logs, huge JSON responses and terminal output that the agent didn&#x27;t actually need.<p>I tried some existing tools that address this problem. Although it helped reduce token consumption, I wasn&#x27;t very satisfied with their reliability in my own testing.<p>My biggest concern was that: what happens when the information being removed is the exact information the agent needs?<p>So I started building Pithio.<p>It&#x27;s an open-source tool that runs locally and compresses the output that AI agents read. The difference I wanted was that the agent should know when something has been omitted and be able to retrieve the original details when needed.<p>While benchmarking , I noticed something interesting. In some workloads, reducing the amount of context actually improved answer accuracy.<p>Here are some of my initial results using Claude Haiku:<p>*Developer tool outputs (171 questions):*\n- 29% fewer input tokens\n- Accuracy went from 86.5% to 91.8%<p>*System logs (54 questions):*\n- 60% fewer input tokens\n- Accuracy went from 57.4% to 74.1%<p>These are initial benchmark results, not a claim that compression always improves accuracy. I&#x27;ve made the methodology publicly available  in my website so others can check it out.<p>Pithio supports terminal output, logs, JSON, CSV, web pages and MCP tools, with integration options for Claude Code, Codex and custom agents.<p>I first built it for myself as a simple terminal application, but decided to open-source it since I believe other developers might be facing this same problem.<p>GitHub: <a href=\"https:&#x2F;&#x2F;github.com&#x2F;allenjoseph05&#x2F;pithio\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;allenjoseph05&#x2F;pithio</a><p>Website: <a href=\"https:&#x2F;&#x2F;pithio.dev&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;pithio.dev&#x2F;</a><p>I&#x27;m still in the early stages and would really appreciate technical feedback especially from people who have used similar tools.<p>What would make you trust a context compression tool enough to use it in your daily coding workflow?<p>And if you&#x27;ve encountered such cases where existing tools removed important information, I&#x27;d love to hear about them and use those cases to improve Pithio. I know the application might not be perfect and there is always a room for improvement, hence I don&#x27;t want to make any guaranteed claim and would really appreciate feedbacks and improve it. Thank you in advance.",
+    "title": "Show HN: Fewer AI tokens. Better context. No silent information loss",
+    "type": "story",
+    "url": "https://github.com/allenjoseph05/pithio"
+  },
+  "comments": [],
+  "comments_complete": true
+}

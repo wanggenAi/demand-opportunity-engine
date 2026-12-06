@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46490",
-  "collected_at": "2026-12-05T10:38:35.424263+00:00",
+  "collected_at": "2026-12-06T10:18:25.742127+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/46490",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -72,9 +72,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 1,
+    "comments": 3,
     "created_at": "2026-12-05T04:32:52Z",
-    "updated_at": "2026-12-05T04:45:24Z",
+    "updated_at": "2026-12-06T04:10:47Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "CONTRIBUTOR",
@@ -179,6 +179,18 @@
       "text": "Hey @santastabber,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9908\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9908](https://linear.app/n8n/issue/GHC-9908)",
       "at": "2026-12-05T04:33:06Z",
       "url": "https://github.com/n8n-io/n8n/issues/46490#issuecomment-7431919293"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The current source already appears to enforce the 64-character limit in `buildMcpToolName` (`nodes/mcp/McpClientTool/utils.ts`): it builds the prefixed name, truncates the sanitized server prefix to the remaining space, and keeps the tool name intact. Could you check whether this issue reproduces against a revision before that change, or share the exact commit where the reported 65-character name still reaches the model? That would help distinguish a regression from a stale reproduction.",
+      "at": "2026-12-06T02:05:22Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46490#issuecomment-7449674352"
+    },
+    {
+      "author": "santastabber",
+      "text": "@goutham-valugula I checked [the helper on `master` at `a6dfac0049baf`](https://github.com/n8n-io/n8n/blob/a6dfac0049baf88b8835ea2a9fa961eb3fcb49aa/packages/@n8n/nodes-langchain/nodes/mcp/McpClientTool/utils.ts#L121-L131). The prefix does get trimmed. I ran these two calls with the same server name.\n\n```js\nbuildMcpToolName('example_mcp_server', 'lookup_' + 'x'.repeat(50)).length // 64\nbuildMcpToolName('example_mcp_server', 'lookup_' + 'x'.repeat(58)).length // 65\n```\n\nIn the second case, the tool name itself is 65 characters. `maxPrefixLen` is `-2`, so the helper returns the original name unchanged. The [MCP toolkit registers that value as the tool name](https://github.com/n8n-io/n8n/blob/a6dfac0049baf88b8835ea2a9fa961eb3fcb49aa/packages/@n8n/nodes-langchain/nodes/mcp/shared/runtime.ts#L172-L178).\n\nThe regression test in #46491 uses a mocked MCP client. It checks that the model-facing name fits in 64 characters and that `tools/call` still sends the original name to the server.",
+      "at": "2026-12-06T04:10:46Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46490#issuecomment-7451279017"
     }
   ],
   "comments_complete": true
