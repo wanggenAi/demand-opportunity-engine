@@ -1,0 +1,128 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46504",
+  "collected_at": "2026-12-07T11:29:14.430845+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46504",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46504/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46504/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46504/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46504",
+    "id": 6825960654,
+    "node_id": "I_kwDOC4Q8Qs8AAAABltvkzg",
+    "number": 46504,
+    "title": "test(e2e): \"should allow shared user to edit shared workflow\" passes without the edit being saved",
+    "user": {
+      "login": "ashwink-tech",
+      "id": 16290315,
+      "node_id": "MDQ6VXNlcjE2MjkwMzE1",
+      "avatar_url": "https://avatars.githubusercontent.com/u/16290315?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ashwink-tech",
+      "html_url": "https://github.com/ashwink-tech",
+      "followers_url": "https://api.github.com/users/ashwink-tech/followers",
+      "following_url": "https://api.github.com/users/ashwink-tech/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ashwink-tech/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ashwink-tech/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ashwink-tech/subscriptions",
+      "organizations_url": "https://api.github.com/users/ashwink-tech/orgs",
+      "repos_url": "https://api.github.com/users/ashwink-tech/repos",
+      "events_url": "https://api.github.com/users/ashwink-tech/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ashwink-tech/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 10081993897,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACWO8EqQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:lifecycle",
+        "name": "team:lifecycle",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Lifecycle & Governance team",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-06T11:05:42Z",
+    "updated_at": "2026-12-06T11:14:35Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nThe e2e test \"should allow shared user to edit shared workflow\" (packages/quality/testing/playwright/tests/e2e/sharing/workflow-sharing.spec.ts) adds a Code node as the shared member, then checks that the canvas shows 2 nodes. The canvas shows that count before anything reaches the server. The test ends before the 1.5 s autosave fires, so the member's PATCH /rest/workflows/:id is never sent while the test runs. If a regression made the server reject a shared member's save, this test would still pass.\n\n### To Reproduce\n\n1. Run the test against n8n 2.50.7 on SQLite.\n2. Watch the requests the browser sends: no PATCH /rest/workflows/:id goes out before the test ends. I checked this on two runs.\n3. Make that save fail, for example by answering it with a 500. The test passes anyway, because nothing in it waits for the save.\n\n### Expected behavior\n\nThe test should wait for the autosave, check that it succeeded, and check that the node is still there after a reload:\n\n```ts\nconst saved = memberN8n.canvas.waitForSaveWorkflowCompleted({ timeout: 20000 });\nawait memberN8n.canvas.addNode('Code', { action: 'Code in JavaScript', closeNDV: true });\nawait expect(memberN8n.canvas.getCanvasNodes()).toHaveCount(2);\nexpect((await saved).ok()).toBe(true);\n\nawait memberN8n.page.reload();\nawait expect(memberN8n.canvas.getCanvasNodes()).toHaveCount(2);\n```\n\nThe wait starts before addNode, which takes a few seconds, so it needs a longer timeout than the helper's 5 s default. With this change the test passes as before, and fails when the member's save returns 500. I'm happy to open the PR.\n\nI found this with mustfail (https://github.com/ashwink-tech/mustfail), which reruns a Playwright suite with faked API failures to show which tests notice.\n\n### Debug Info\n\nn/a, this is about a test in the repo, not runtime behaviour\n\n### Operating System\n\nLinux\n\n### n8n Version\n\n2.50.7\n\n### Node.js Version\n\n24.23.0\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46504/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46504/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @ashwink-tech,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9911\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9911](https://linear.app/n8n/issue/GHC-9911)",
+      "at": "2026-12-06T11:05:58Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46504#issuecomment-7456343606"
+    }
+  ],
+  "comments_complete": true
+}

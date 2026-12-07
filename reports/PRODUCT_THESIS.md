@@ -7,7 +7,7 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 
 ## workflow_reliability — UNVALIDATED CLUSTER
 
-- independent_demand_count: 171
+- independent_demand_count: 175
 - payment_evidence_count: 3
 - platforms: ['GitHub', 'Hacker News', 'Shopify Community', 'n8n Community']
 - communities: ['Agenta-AI/agenta', "Ask HN: What's your current AI agentic setup?", 'Ask/Show HN', 'BuidlGuidl/ethevals', 'Codeberg.org Not Reachable', 'Commerce operator forum', 'Nasdaq erases all 2026 gains as AI sell-off dampens Anthropic’s second day', 'Should governments slow frontier AI? Jacob Coxon and Robin Hanson debate [video]', "Show HN: Glassbrain – Read your agent's brain, know what your agent knows", '[dead]', 'farmmer938-lgtm/autonomous-zero-baht', 'n8n Jobs', 'n8n-io/n8n', 'useagenthq/useagent']
@@ -20,19 +20,19 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://github.com/n8n-io/n8n/issues/46557
+  - https://news.ycombinator.com/item?id=50790942
+  - https://github.com/n8n-io/n8n/issues/46535
+  - https://news.ycombinator.com/item?id=50784899
+  - https://github.com/n8n-io/n8n/issues/46503
   - https://github.com/n8n-io/n8n/issues/46490
-  - https://github.com/n8n-io/n8n/issues/46478
-  - https://news.ycombinator.com/item?id=50763257
-  - https://github.com/n8n-io/n8n/issues/46387
-  - https://github.com/n8n-io/n8n/issues/46330
-  - https://github.com/n8n-io/n8n/issues/46252
 
 ## supplier_sourcing — UNVALIDATED CLUSTER
 
-- independent_demand_count: 23
+- independent_demand_count: 24
 - payment_evidence_count: 2
-- platforms: ['GitHub', 'Shopify Community']
-- communities: ['AddisonJPratt/CAD-ADE', 'Anita-1908/ANITA-KUMARI', 'Commerce operator forum', 'Luminous-Dynamics/symtropy', 'gary23w/f-ck_data_brokers', 'n8n-io/n8n', 'zack-hum/coffee-intelligence-v1.1']
+- platforms: ['GitHub', 'Hacker News', 'Shopify Community']
+- communities: ['AddisonJPratt/CAD-ADE', 'Anita-1908/ANITA-KUMARI', 'Ask/Show HN', 'Commerce operator forum', 'Luminous-Dynamics/symtropy', 'gary23w/f-ck_data_brokers', 'n8n-io/n8n', 'zack-hum/coffee-intelligence-v1.1']
 - repeated_pain: supplier sourcing
 - current_alternatives: Manual research, spreadsheets and existing service providers.
 - productization_potential: Needs a narrower job-to-be-done and payment evidence.
@@ -42,16 +42,16 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://news.ycombinator.com/item?id=50783599
   - https://github.com/Anita-1908/ANITA-KUMARI/issues/136
   - https://community.shopify.com/t/replacing-stocky-for-physical-retail-does-anything-handle-supplier-pdf-margin-repricing-changed-price-shelf-tags/728335
   - https://github.com/gary23w/f-ck_data_brokers/issues/9
   - https://github.com/Luminous-Dynamics/symtropy/issues/6735
   - https://community.shopify.com/t/whats-the-messiest-supplier-file-youve-ever-had-to-import/714937
-  - https://community.shopify.com/t/two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing/714773
 
 ## browser_automation — UNVALIDATED CLUSTER
 
-- independent_demand_count: 17
+- independent_demand_count: 18
 - payment_evidence_count: 1
 - platforms: ['GitHub', 'Hacker News', 'Shopify Community']
 - communities: ['After a year of tinkering, my factory is finally running smoothly', 'Commerce operator forum', 'Understanding Email Encryption (2025)', 'datnguyenquy94/news-radar', 'n8n-io/n8n', 'useagenthq/useagent', 'yaojiejia/agents-radar']
@@ -64,12 +64,12 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://github.com/n8n-io/n8n/issues/46504
   - https://news.ycombinator.com/item?id=50740481
   - https://github.com/n8n-io/n8n/issues/46143
   - https://community.shopify.com/t/product-page-shows-old-inventory-quantity-for-30-min-after-an-order-admin-is-correct/722750
   - https://github.com/n8n-io/n8n/issues/44776
   - https://github.com/n8n-io/n8n/issues/44603
-  - https://github.com/n8n-io/n8n/issues/43958
 
 ## voice_agent_qa — UNVALIDATED CLUSTER
 

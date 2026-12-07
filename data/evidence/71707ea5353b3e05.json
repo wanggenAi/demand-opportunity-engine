@@ -1,0 +1,136 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46503",
+  "collected_at": "2026-12-07T11:29:14.430845+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46503",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46503/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46503/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46503/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46503",
+    "id": 6825784730,
+    "node_id": "I_kwDOC4Q8Qs8AAAABltk1mg",
+    "number": 46503,
+    "title": "The trigger node \"Email Trigger (IMAP)\" failed at runtime and was deactivated",
+    "user": {
+      "login": "ZedPrg",
+      "id": 49227803,
+      "node_id": "MDQ6VXNlcjQ5MjI3ODAz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/49227803?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ZedPrg",
+      "html_url": "https://github.com/ZedPrg",
+      "followers_url": "https://api.github.com/users/ZedPrg/followers",
+      "following_url": "https://api.github.com/users/ZedPrg/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ZedPrg/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ZedPrg/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ZedPrg/subscriptions",
+      "organizations_url": "https://api.github.com/users/ZedPrg/orgs",
+      "repos_url": "https://api.github.com/users/ZedPrg/repos",
+      "events_url": "https://api.github.com/users/ZedPrg/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ZedPrg/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 6,
+    "created_at": "2026-12-06T10:47:15Z",
+    "updated_at": "2026-12-07T11:11:05Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nA temporary connection failure causes the Email trigger to be permanently deactivated, even though the event description itself states that it will make further attempts. I have been observing this behavior for about 2 months; previously, it did not get deactivated.\nEmail Trigger (IMAP) node version 2.2\nEvent description:\nerror\nmessage:The trigger node \"Email Trigger (IMAP)\" failed at runtime and was deactivated\ntimestamp:1796471195699\nname:WorkflowActivationError\ndescription:The IMAP server closed the connection without reporting an error, usually because the server (or a proxy/firewall) periodically closes long-lived connections, or was temporarily unavailable. n8n will automatically retry reactivating the workflow.\ncontext:{empty object}\ncause\nname:NodeOperationError\nmessage:IMAP connection closed unexpectedly\nmode:trigger\n\n### To Reproduce\n\n1. Create and setup email trigger (IMAP):\n{\n  \"nodes\": [\n    {\n      \"parameters\": {\n        \"format\": \"resolved\",\n        \"options\": {\n          \"customEmailConfig\": \"[\\\"UNSEEN\\\"]\",\n          \"forceReconnect\": 60\n        }\n      },\n      \"type\": \"n8n-nodes-base.emailReadImap\",\n      \"typeVersion\": 2.2,\n      \"position\": [\n        -2240,\n        1152\n      ],\n      \"id\": \"52bc80be-efc6-4965-ad9f-2dcacf544aff\",\n      \"name\": \"Email Trigger (IMAP)\",\n      \"retryOnFail\": true,\n      \"maxTries\": 5,\n      \"waitBetweenTries\": 1000,\n      \"credentials\": {\n        \"imap\": {\n          \"id\": \"nG9Cybq0ZQjKvMVY\",\n          \"name\": \"email\"\n        }\n      },\n      \"notes\": \"\"\n    }\n  ],\n  \"connections\": {\n    \"Email Trigger (IMAP)\": {\n      \"main\": [\n        []\n      ]\n    }\n  },\n  \"pinData\": {},\n  \"meta\": {\n    \"templateCredsSetupCompleted\": true,\n    \"instanceId\": \"30070f8554c9f94992ee0bc075cd07067504ecd3d2879bbef684d3dfc4ddc97c\"\n  }\n}\n2. Publish them \n3. Wait for (initiate) connection to IMAP server lost.\n\n### Expected behavior\n\nIt should keep trying to connect and not deactivate.\n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 3.4.4\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.13.0\n- nodeEnv: production\n- database: postgres\n- executionMode: regular\n- concurrency: -1\n- license: enterprise (production)\n- consumerId: 8ea44fd2-1f36-4b14-b6e1-f03ce5102bd7\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n## pruning\n\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\n## client\n\n- userAgent: mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/157.0.0.0 safari/537.36 edg/157.0.0.0\n- isTouchDevice: false\n\n## cluster\n\n- instanceCount: 1\n- versions: 3.4.4\n- instances:\n  - instanceKey: 397693db-aa87-423f-b9b4-55037e302971, hostId: main-n8n.app.navidata.cz, instanceType: main, instanceRole: leader, version: 3.4.4\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2026-12-06T10:43:23.899Z\n\n### Operating System\n\nUbuntu 26.4/docker\n\n### n8n Version\n\n3.4.4\n\n### Node.js Version\n\n26.13.0\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46503/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46503/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @ZedPrg,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9910\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9910](https://linear.app/n8n/issue/GHC-9910)",
+      "at": "2026-12-06T10:47:23Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46503#issuecomment-7456114393"
+    },
+    {
+      "author": "Dineshjnld",
+      "text": "Hi, is this open for a community contribution? I’d like to reproduce the Email Trigger disconnect with a test IMAP server and check whether the published workflow reconnects after the server comes back. If the team confirms it’s available, I can use that reproduction for a regression test. Thanks!",
+      "at": "2026-12-06T14:57:53Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46503#issuecomment-7459438565"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "One detail that may help isolate this: the report says the description promises automatic reactivation, but the event is already a `WorkflowActivationError` and says the trigger was deactivated. Can you share the server-side log around that timestamp, including whether a retry/reactivation was scheduled and its outcome? Also, does the workflow return to active after the IMAP server is reachable again without a manual publish? That would distinguish a failed reconnect loop from a failure to schedule reactivation.",
+      "at": "2026-12-06T15:05:23Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46503#issuecomment-7459548958"
+    },
+    {
+      "author": "ZedPrg",
+      "text": "No, the trigger is deactivated and the workflow enters the \"Partial Publish\" state. The trigger won't work until I publish again.\n\nWhich server-side log do you mean? IMAP server? This event is not logged on the IMAP server—it was offline, and no further attempts were made after it came back online.",
+      "at": "2026-12-06T21:18:55Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46503#issuecomment-7465132057"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "Thanks, that clarifies the behavior: the workflow stays in Partial Publish and no reconnect attempt occurs after the IMAP server returns. I meant the n8n main-process log, not the IMAP server log. Since the issue event is a `WorkflowActivationError`, could you share the n8n log lines around the event timestamp (2026-12-06 10:26:35 UTC), especially any scheduled retry or activation error? That should show whether reactivation was queued and failed, or never scheduled.",
+      "at": "2026-12-06T23:05:13Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46503#issuecomment-7466696094"
+    },
+    {
+      "author": "ZedPrg",
+      "text": "2026-12-05T11:46:35.647008290Z [n8n] Email Read Imap: Connection closed unexpectedly\n2026-12-05T11:46:35.706091166Z [n8n] The trigger node \"Email Trigger (IMAP)\" failed at runtime and was deactivated\n2026-12-05T11:46:35.706187831Z [n8n] IMAP connection closed unexpectedly\n2026-12-05T11:46:35.706204849Z [n8n] NodeOperationError: IMAP connection closed unexpectedly\n2026-12-05T11:46:35.706293922Z [n8n]     at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file++++home+runner+_work+n8n+n8n+packages+nodes-base/node_modules/n8n-nodes-base/nodes/EmailReadImap/connection-events.ts:15:4\n2026-12-05T11:46:35.706316070Z [n8n]     at /usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+imap@file++++home+runner+_work+n8n+n8n+packages+@n8n+imap/node_modules/@n8n/imap/src/imap-simple.ts:237:37\n2026-12-05T11:46:35.706326107Z [n8n]     at ImapSimple.report (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+imap@file++++home+runner+_work+n8n+n8n+packages+@n8n+imap/node_modules/@n8n/imap/src/imap-simple.ts:224:30)\n2026-12-05T11:46:35.706336106Z [n8n]     at ImapSimple.reportClose (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+imap@file++++home+runner+_work+n8n+n8n+packages+@n8n+imap/node_modules/@n8n/imap/src/imap-simple.ts:237:8)\n2026-12-05T11:46:35.706346254Z [n8n]     at ImapSimple.restore (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+imap@file++++home+runner+_work+n8n+n8n+packages+@n8n+imap/node_modules/@n8n/imap/src/imap-simple.ts:379:8)\n2026-12-05T11:46:35.706355791Z [n8n]     at processTicksAndRejections (node:internal/process/task_queues:104:5)\n2026-12-05T11:46:35.706364402Z [n8n] \n2026-12-05T11:46:53.581319130Z [n8n] Failed to reactivate trigger node \"Email Trigger (IMAP)\" of workflow \"Faktura Extrakce – IMAP + OCR + QR + AI Agent\" after a runtime failure\n2026-12-05T11:46:53.581947249Z [n8n] There was a problem activating the workflow: \"Command failed\"\n2026-12-05T11:46:53.582006452Z [n8n] WorkflowActivationError: There was a problem activating the workflow: \"Command failed\"\n2026-12-05T11:46:53.582018285Z [n8n]     at ActiveWorkflowTriggers.startTriggers (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/active-workflow-triggers.ts:251:11)\n2026-12-05T11:46:53.582030785Z [n8n]     at processTicksAndRejections (node:internal/process/task_queues:104:5)\n2026-12-05T11:46:53.582040748Z [n8n]     at ActiveWorkflowTriggers.addTriggers (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/active-workflow-triggers.ts:181:4)\n2026-12-05T11:46:53.582050229Z [n8n]     at /usr/local/lib/node_modules/n8n/src/workflows/triggers/non-webhook-trigger-registrar.ts:148:6\n2026-12-05T11:46:53.582058785Z [n8n]     at NoopTracing.startSpan (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/observability/tracing/noop-tracing.ts:63:10)\n2026-12-05T11:46:53.582068266Z [n8n]     at Tracing.startSpan (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/observability/tracing/tracing.ts:78:10)\n2026-12-05T11:46:53.582077395Z [n8n]     at NonWebhookTriggerRegistrar.register (/usr/local/lib/node_modules/n8n/src/workflows/triggers/non-webhook-trigger-registrar.ts:135:3)\n2026-12-05T11:46:53.582086266Z [n8n]     at /usr/local/lib/node_modules/n8n/src/workflows/triggers/workflow-trigger-activator.ts:1051:7\n2026-12-05T11:46:53.582094617Z [n8n]     at retryTriggerActivation (/usr/local/lib/node_modules/n8n/src/workflows/triggers/trigger-activation-retry.ts:30:4)\n2026-12-05T11:46:53.582103006Z [n8n]     at WorkflowTriggerActivator.recoverFromRuntimeTriggerFailure (/usr/local/lib/node_modules/n8n/src/workflows/triggers/workflow-trigger-activator.ts:1047:4)\n2026-12-05T11:46:53.582162653Z [n8n] \n2026-12-05T11:46:53.582324910Z [n8n] Command failed\n2026-12-05T11:46:53.582348687Z [n8n] Error: Command failed\n2026-12-05T11:46:53.582357983Z [n8n]     at ImapFlow.settleRequest (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/imapflow@1.7.1_patch_hash=9a2144a656c11ce1dbc8a0400e46e4fb575dc28be8b461e612cecf31be6f8025/node_modules/imapflow/lib/imap-flow.js:1312:27)\n2026-12-05T11:46:53.582367817Z [n8n]     at ImapFlow.handleResponse (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/imapflow@1.7.1_patch_hash=9a2144a656c11ce1dbc8a0400e46e4fb575dc28be8b461e612cecf31be6f8025/node_modules/imapflow/lib/imap-flow.js:1240:32)\n2026-12-05T11:46:53.582377131Z [n8n]     at processTicksAndRejections (node:internal/process/task_queues:104:5)\n2026-12-05T11:46:53.582385483Z [n8n]     at ImapFlow.reader (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/imapflow@1.7.1_patch_hash=9a2144a656c11ce1dbc8a0400e46e4fb575dc28be8b461e612cecf31be6f8025/node_modules/imapflow/lib/imap-flow.js:1040:31)\n2026-12-05T11:46:53.582394575Z [n8n] \n2026-12-05T11:46:57.158372869Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-05T11:48:00.673347155Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-05T11:50:10.752698408Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-05T11:54:20.700309339Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-05T12:02:31.197491753Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-05T12:18:40.804297073Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-05T12:30:40.220137755Z [n8n] [license SDK] cert state: expiresAt=2026-12-15T12:30:40.017Z terminatesAt=2050-12-19T13:09:39.057Z issuedAt=2026-12-05T12:30:40.110Z msToExpiry=863999799 msToTermination=758594338839 isValid=true isRenewalDue=false detachedEntitlementsCount=0 entitlements=1 enabledFeatures=6\n2026-12-05T12:30:40.220697966Z [n8n] [license SDK] license successfully renewed (cause=auto, expiresAt: 2026-12-08T12:24:25.771Z -> 2026-12-15T12:30:40.017Z, entitlements: 1 -> 1)\n2026-12-05T12:50:51.098127480Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-05T13:55:02.467992849Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-05T16:03:11.688638689Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-05T19:45:39.632091682Z [n8n] Pruning old insights data\n2026-12-05T20:03:12.774853815Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-06T00:03:13.742083681Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-06T04:03:14.646098881Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-06T08:03:15.735103784Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-06T11:01:38.832566860Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-06T11:02:47.558289518Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-06T11:04:56.592091688Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-06T11:09:20.901992962Z [n8n] Workflow partially published; some triggers failed to activate\n2026-12-06T11:17:26.606179905Z [n8n] Workflow partially published; some triggers failed to activate",
+      "at": "2026-12-07T11:11:05Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46503#issuecomment-7480152479"
+    }
+  ],
+  "comments_complete": true
+}

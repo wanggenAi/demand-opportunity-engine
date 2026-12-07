@@ -1,0 +1,118 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46535",
+  "collected_at": "2026-12-07T11:29:14.430845+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46535",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46535/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46535/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46535/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46535",
+    "id": 6836707637,
+    "node_id": "I_kwDOC4Q8Qs8AAAABl3_hNQ",
+    "number": 46535,
+    "title": "Filter node with \"Always Output Data\" returns empty instead of `{}` in 3.4.4 when all items are discarded",
+    "user": {
+      "login": "luka-mimi",
+      "id": 186544900,
+      "node_id": "U_kgDOCx5zBA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/186544900?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/luka-mimi",
+      "html_url": "https://github.com/luka-mimi",
+      "followers_url": "https://api.github.com/users/luka-mimi/followers",
+      "following_url": "https://api.github.com/users/luka-mimi/following{/other_user}",
+      "gists_url": "https://api.github.com/users/luka-mimi/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/luka-mimi/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/luka-mimi/subscriptions",
+      "organizations_url": "https://api.github.com/users/luka-mimi/orgs",
+      "repos_url": "https://api.github.com/users/luka-mimi/repos",
+      "events_url": "https://api.github.com/users/luka-mimi/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/luka-mimi/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-07T02:31:48Z",
+    "updated_at": "2026-12-07T08:24:56Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nAfter PR #37055 (`fix(core)!: Check all node outputs when using \"Always Output Data\" before adding an empty object`), the **Filter** node no longer outputs an empty item `{}` when **Always Output Data** is enabled and all input items are filtered out.\n\n### Root Cause\n1. In `packages/nodes-base/nodes/Filter/V2/FilterV2.node.ts`, the Filter node declares only **1** visible output (`outputs: [NodeConnectionTypes.Main]`), while `execute()` returns **2** arrays:\n   ```ts\n   return [keptItems, discardedItems];\n   ```\n2. In `packages/core/src/execution-engine/workflow-execute.ts`, `ensureAlwaysOutputData()` checks all elements of `nodeSuccessData`:\n   ```ts\n   const hasOutputData =\n       !!nodeSuccessData && nodeSuccessData.some((outputData) => !!outputData?.length);\n   ```\n3. When no items match the filter condition, `keptItems` (index `0`, the only connectable output) is `[]`, while `discardedItems` (index `1`, not connectable on the canvas) is non-empty. `hasOutputData` evaluates to `true`, so `{ json: {} }` is never added to `nodeSuccessData[0]`.\n\nAdditionally, `AlwaysOutputDataMultiOutputRule` checks `countMainOutputs(description.outputs) > 1`, so Filter nodes are not flagged by the v3 migration check either.\n\n### To Reproduce\n\n1. Create a workflow with a **Manual Trigger**, **Edit Fields**, **Split Out**, and **Filter** node (or paste the workflow JSON below).\n2. Set `list` to `[{ \"value\": 2 }]` so that no items match the Filter condition (`$json.value === 3`).\n3. Enable **Always Output Data** on the **Filter** node.\n4. Execute the workflow.\n5. Observe that the **Filter** node outputs 0 items (`[]`) instead of `[{}]`.\n\n<details>\n<summary>Minimal reproduction workflow JSON</summary>\n\n```json\n{\n  \"nodes\": [\n    {\n      \"parameters\": {},\n      \"type\": \"n8n-nodes-base.manualTrigger\",\n      \"typeVersion\": 1,\n      \"position\": [0, -128],\n      \"id\": \"d0380216-8102-4f72-8a6d-283401d4c347\",\n      \"name\": \"When clicking ‘Execute workflow’\"\n    },\n    {\n      \"parameters\": {\n        \"assignments\": {\n          \"assignments\": [\n            {\n              \"id\": \"a49c6a07-efa3-4a83-bc69-a00458aa9c9d\",\n              \"name\": \"list\",\n              \"value\": \"={{ [{value:2}] }}\",\n              \"type\": \"array\"\n            }\n          ]\n        },\n        \"options\": {}\n      },\n      \"type\": \"n8n-nodes-base.set\",\n      \"typeVersion\": 3.5,\n      \"position\": [224, -128],\n      \"id\": \"49065e4b-e21d-4536-b26c-e0ac2a176eb4\",\n      \"name\": \"Edit Fields\"\n    },\n    {\n      \"parameters\": {\n        \"fieldToSplitOut\": \"list\",\n        \"options\": {}\n      },\n      \"type\": \"n8n-nodes-base.splitOut\",\n      \"typeVersion\": 1.1,\n      \"position\": [448, -128],\n      \"id\": \"cf99e257-7523-4b75-ade5-d47e9509495d\",\n      \"name\": \"Split Out\"\n    },\n    {\n      \"parameters\": {\n        \"conditions\": {\n          \"options\": {\n            \"caseSensitive\": false,\n            \"leftValue\": \"\",\n            \"typeValidation\": \"strict\",\n            \"version\": 4\n          },\n          \"conditions\": [\n            {\n              \"id\": \"fc594224-5df9-4c60-b871-8d845e801ee5\",\n              \"leftValue\": \"={{ $json.value }}\",\n              \"rightValue\": 3,\n              \"operator\": {\n                \"type\": \"number\",\n                \"operation\": \"equals\"\n              }\n            }\n          ],\n          \"combinator\": \"and\"\n        },\n        \"options\": {\n          \"ignoreCase\": true\n        }\n      },\n      \"type\": \"n8n-nodes-base.filter\",\n      \"typeVersion\": 2.4,\n      \"position\": [672, -128],\n      \"id\": \"72886fc6-35c2-41e6-96ff-2b73fc39b627\",\n      \"name\": \"Filter\",\n      \"alwaysOutputData\": true,\n      \"onError\": \"continueRegularOutput\"\n    }\n  ],\n  \"connections\": {\n    \"When clicking ‘Execute workflow’\": {\n      \"main\": [[{ \"node\": \"Edit Fields\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Edit Fields\": {\n      \"main\": [[{ \"node\": \"Split Out\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Split Out\": {\n      \"main\": [[{ \"node\": \"Filter\", \"type\": \"main\", \"index\": 0 }]]\n    },\n    \"Filter\": {\n      \"main\": [[]]\n    }\n  }\n}\n```\n\n</details>\n\n### Expected behavior\n\nBecause the Filter node only has one main output (`Kept`), when **Always Output Data** is enabled and no items match the condition, it should output a single empty item (`[ { json: {} } ]`) instead of being suppressed by the hidden `discardedItems` array at output index 1.\n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 3.4.4\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.13.0\n- nodeEnv: production\n- database: postgres\n- executionMode: scaling (multi-main)\n- concurrency: -1\n- license: enterprise (production)\n- consumerId: 91dd5fce-af6b-400a-b1ab-cb3ab247178b\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: s3\n\n## pruning\n\n- enabled: true\n- maxAge: 4000 hours\n- maxCount: 1500000 executions\n\n## client\n\n- userAgent: mozilla/5.0 (macintosh; intel mac os x 10_15_7) applewebkit/537.36 (khtml, like gecko) chrome/158.0.0.0 safari/537.36\n- isTouchDevice: false\n\n## security\n\n- secureCookie: false\n\n## cluster\n\n- instanceCount: 14\n- versions: 3.4.4\n- instances:\n  - instanceKey: d63d015d-d1b8-44e8-b768-683759fe7085, hostId: worker-n8n-worker-76fdf889dc-w248x, instanceType: worker, instanceRole: unset, version: 3.4.4\n  - instanceKey: ed0f0c28-6167-4004-98e7-24c7945b0e8a, hostId: worker-n8n-worker-76fdf889dc-btqcl, instanceType: worker, instanceRole: unset, version: 3.4.4\n  - instanceKey: c9311175-6650-4513-b3be-d42fcd494793, hostId: worker-n8n-worker-76fdf889dc-f4qzr, instanceType: worker, instanceRole: unset, version: 3.4.4\n  - instanceKey: 010b20c6-5d88-4542-9b19-098c470dfc0b, hostId: worker-n8n-worker-76fdf889dc-9p6pv, instanceType: worker, instanceRole: unset, version: 3.4.4\n  - instanceKey: 5fb7dce9-e437-4a0e-a179-7f5611aa5b41, hostId: worker-n8n-worker-76fdf889dc-lxqbk, instanceType: worker, instanceRole: unset, version: 3.4.4\n  - instanceKey: 6fc6f3b9-1789-440e-a6bf-3f47e5f2e62b, hostId: worker-n8n-worker-76fdf889dc-nz6vv, instanceType: worker, instanceRole: unset, version: 3.4.4\n  - instanceKey: f80cca00-cee1-4835-b27c-b248fd23b1af, hostId: worker-n8n-worker-76fdf889dc-rp9z2, instanceType: worker, instanceRole: unset, version: 3.4.4\n  - instanceKey: cc51198e-bf89-42ab-a527-c7e410446bce, hostId: worker-n8n-worker-76fdf889dc-jkgsg, instanceType: worker, instanceRole: unset, version: 3.4.4\n  - instanceKey: 7e1e92e5-d2ad-40ab-a9ee-6a3cc6d91c84, hostId: worker-n8n-worker-76fdf889dc-9zhl4, instanceType: worker, instanceRole: unset, version: 3.4.4\n  - instanceKey: ec2accf9-204a-4258-90b7-4d5507b3563e, hostId: worker-n8n-worker-76fdf889dc-2hqbc, instanceType: worker, instanceRole: unset, version: 3.4.4\n  - instanceKey: 9d967180-0061-4cfc-94b3-68c0107ddf29, hostId: webhook-n8n-webhook-86b98d74d8-m7z44, instanceType: webhook, instanceRole: unset, version: 3.4.4\n  - instanceKey: 18fd181c-2820-4545-81f9-c01fb859c403, hostId: main-n8n-main-7488d8f84d-gst27, instanceType: main, instanceRole: follower, version: 3.4.4\n  - instanceKey: 4ce5da46-b2c2-4436-a555-714a95aa1c77, hostId: main-n8n-main-7488d8f84d-gqfvp, instanceType: main, instanceRole: leader, version: 3.4.4\n  - instanceKey: 82da5e74-a5a4-429a-852e-1c0437ab98bd, hostId: main-n8n-main-7488d8f84d-t56kl, instanceType: main, instanceRole: follower, version: 3.4.4\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2026-12-07T02:29:19.911Z\n\n### Operating System\n\ndocker\n\n### n8n Version\n\n3.4.4\n\n### Node.js Version\n\n26.13.0\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nqueue\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46535/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46535/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @luka-mimi,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9913\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9913](https://linear.app/n8n/issue/GHC-9913)",
+      "at": "2026-12-07T02:31:57Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46535#issuecomment-7469911447"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The key fix point seems to be `ensureAlwaysOutputData`: its `some(...)` check treats the non-empty discarded-items array as output, even though Filter exposes only the kept-items output. Could this check be scoped to the node’s connectable outputs (or otherwise distinguish Filter’s internal discarded array) before adding `{ json: {} }`? That would preserve the documented behavior for this single-output node without changing the issue’s reproduction.",
+      "at": "2026-12-07T06:05:23Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46535#issuecomment-7473427440"
+    },
+    {
+      "author": "luka-mimi",
+      "text": "> The key fix point seems to be `ensureAlwaysOutputData`: its `some(...)` check treats the non-empty discarded-items array as output, even though Filter exposes only the kept-items output. Could this check be scoped to the node’s connectable outputs (or otherwise distinguish Filter’s internal discarded array) before adding `{ json: {} }`? That would preserve the documented behavior for this single-output node without changing the issue’s reproduction.\n\n+1, scoping the check to connectable outputs (while still accounting for continueErrorOutput) makes total sense.",
+      "at": "2026-12-07T08:24:56Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46535#issuecomment-7476202489"
+    }
+  ],
+  "comments_complete": true
+}

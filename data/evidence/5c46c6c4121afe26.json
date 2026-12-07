@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46500",
-  "collected_at": "2026-12-06T10:18:25.742127+00:00",
+  "collected_at": "2026-12-07T11:29:14.430845+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/46500",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -50,18 +50,18 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 1,
+    "comments": 2,
     "created_at": "2026-12-06T00:55:57Z",
-    "updated_at": "2026-12-06T00:56:14Z",
+    "updated_at": "2026-12-07T10:44:05Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "NONE",
     "issue_field_values": [],
     "type": null,
     "status": {
-      "id": 2,
-      "name": "Backlog",
-      "category": "backlog"
+      "id": 8,
+      "name": "In review",
+      "category": "started"
     },
     "active_lock_reason": null,
     "sub_issues_summary": {
@@ -100,6 +100,12 @@
       "text": "Hey @pcbeingused33,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9909\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9909](https://linear.app/n8n/issue/GHC-9909)",
       "at": "2026-12-06T00:56:13Z",
       "url": "https://github.com/n8n-io/n8n/issues/46500#issuecomment-7448774435"
+    },
+    {
+      "author": "abhi12337",
+      "text": "Until the default changes, existing nodes can be fixed by hand:\n\n1. **The date.** Google Cloud's \"Model versions and lifecycle\" page lists `gemini-2.5-flash` (released June 17, 2025) with retirement date October 20, 2026 and replacement model ID \"gemini-3.8-flash or gemini-3.5-flash-lite\". It gives the same date for `gemini-2.5-pro` and `gemini-2.5-flash-lite`, so nodes where those were typed by hand need the same change. For errors caused by a model reaching its retirement date, its quick fix is: \"Update your application to point to the recommended upgrades. Test all mission critical features to make sure everything works as expected.\"\n   https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions\n2. **Where to change it in n8n.** n8n's docs for this node: Model Name: \"Enter the name of the model to use for completions, for example gemini-2.5-flash.\" It's a plain text field (`type: 'string'` in `LmChatGoogleVertex.node.ts`), so typing one of the replacement IDs is the change. The node's own hint in that file says: \"Choose a stable Gemini model from the Vertex model list for the configured project and location.\"\n   https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.lmchatgooglevertex/\n\nSide note for the fix: that n8n docs page still uses `gemini-2.5-flash` as its example, so it may need the same update.\n\nI keep a calendar of model retirement dates copied from the vendors' pages (OpenAI, Claude, Gemini), including the Vertex AI rows: https://aireviewready.in/models/retirement-calendar/?s=ghvertexflash\n\nDisclosure: that's my site (AI Review Ready, free error-fix pages). The quotes above are from Google Cloud's and n8n's own pages, linked.\n",
+      "at": "2026-12-07T10:44:05Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46500#issuecomment-7479505561"
     }
   ],
   "comments_complete": true

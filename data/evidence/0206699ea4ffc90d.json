@@ -1,0 +1,66 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50792734",
+  "collected_at": "2026-12-07T11:29:14.430845+00:00",
+  "source": {
+    "author": "eithed",
+    "children": [
+      {
+        "author": "TeMPOraL",
+        "children": [
+          {
+            "author": "eithed",
+            "children": [],
+            "created_at": "2026-12-07T10:15:08.000Z",
+            "created_at_i": 1796638508,
+            "id": 50793410,
+            "options": [],
+            "parent_id": 50793144,
+            "points": null,
+            "story_id": 50750056,
+            "text": "Exactly; and then it references these rules when writing new code, so if it hallucinated the rules &#x2F; inferred what the code does incorrectly, then it will not re-evaluate the rules against the code - it will just assume that the comment &#x2F; documentation is right.<p>One of the guardrails I&#x27;ve in my pipeline is to, before a push is attempted, read the comment &#x2F; documentation it has left. Many times this step will fail 3 allowed times because it cannot rephrase the comment it has left on what the code actually does.<p>It&#x27;s a constant battle of verification.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-07T09:33:03.000Z",
+        "created_at_i": 1796635983,
+        "id": 50793144,
+        "options": [],
+        "parent_id": 50792734,
+        "points": null,
+        "story_id": 50750056,
+        "text": "Yes, Claude seems to have a persistent problem with &quot;append only mentality&quot; in general.<p>Outside of direct code - e.g. writing playbooks, rulesets, prompts, etc. - it just loves to add rules for everything, and then iterating on it, add modifications to the rules as new rules, backing them up with quotes from the chat, and then adding examples and counter-examples as more rule-clarifying rules and counter-rules.<p>It&#x27;s a persistent problem I saw since at least 4.8. It quickly scales the resulting artifact beyond my willingness to read it, and then soon after, beyond its own ability to handle effectively.<p>Fable 5.2 does the same now, just yesterday I had to force it to halve the HIG I&#x27;m building due to accumulation of rule-extending-rules.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-07T08:31:07.000Z",
+    "created_at_i": 1796632267,
+    "id": 50792734,
+    "options": [],
+    "parent_id": 50792627,
+    "points": null,
+    "story_id": 50750056,
+    "text": "I&#x27;m working with Opus 5.5 on ultra high - it cannot produce code a code that meets ADRs that it was given. When reviewing it will regularly find issues with its own code. It will not follow a plan it produced. And after all of this when I manually look at the PR it still doesn&#x27;t match ADRs - I&#x27;m talking here about simple things: don&#x27;t leave comments where you narrate code that you found and how you changed it (Claude just loves to do this), don&#x27;t create methods more than x lines long. And I&#x27;m not even starting when the requirements are vaguely defined.<p>You could argue whether these things matter if the code it produced does a thing it was meant to do.",
+    "title": null,
+    "type": "comment",
+    "url": null
+  },
+  "comments": [
+    {
+      "author": "TeMPOraL",
+      "text": "Yes, Claude seems to have a persistent problem with \"append only mentality\" in general. Outside of direct code - e.g. writing playbooks, rulesets, prompts, etc. - it just loves to add rules for everything, and then iterating on it, add modifications to the rules as new rules, backing them up with quotes from the chat, and then adding examples and counter-examples as more rule-clarifying rules and counter-rules. It's a persistent problem I saw since at least 4.8. It quickly scales the resulting artifact beyond my willingness to read it, and then soon after, beyond its own ability to handle effectively. Fable 5.2 does the same now, just yesterday I had to force it to halve the HIG I'm building due to accumulation of rule-extending-rules.",
+      "at": "2026-12-07T09:33:03.000Z",
+      "url": "https://news.ycombinator.com/item?id=50793144"
+    },
+    {
+      "author": "eithed",
+      "text": "Exactly; and then it references these rules when writing new code, so if it hallucinated the rules / inferred what the code does incorrectly, then it will not re-evaluate the rules against the code - it will just assume that the comment / documentation is right. One of the guardrails I've in my pipeline is to, before a push is attempted, read the comment / documentation it has left. Many times this step will fail 3 allowed times because it cannot rephrase the comment it has left on what the code actually does. It's a constant battle of verification.",
+      "at": "2026-12-07T10:15:08.000Z",
+      "url": "https://news.ycombinator.com/item?id=50793410"
+    }
+  ],
+  "comments_complete": true
+}
