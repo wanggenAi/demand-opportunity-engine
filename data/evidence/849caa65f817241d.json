@@ -1,0 +1,134 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46585",
+  "collected_at": "2026-12-08T13:09:35.287280+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46585",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46585/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46585/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46585/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46585",
+    "id": 6845366805,
+    "node_id": "I_kwDOC4Q8Qs8AAAABmAQCFQ",
+    "number": 46585,
+    "title": "HTTP Request node sends the request without credentials, and without an error, when Generic Auth Type is missing or invalid",
+    "user": {
+      "login": "SyedMuhammadAliAsghar",
+      "id": 274228368,
+      "node_id": "U_kgDOEFhkkA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/274228368?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/SyedMuhammadAliAsghar",
+      "html_url": "https://github.com/SyedMuhammadAliAsghar",
+      "followers_url": "https://api.github.com/users/SyedMuhammadAliAsghar/followers",
+      "following_url": "https://api.github.com/users/SyedMuhammadAliAsghar/following{/other_user}",
+      "gists_url": "https://api.github.com/users/SyedMuhammadAliAsghar/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/SyedMuhammadAliAsghar/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/SyedMuhammadAliAsghar/subscriptions",
+      "organizations_url": "https://api.github.com/users/SyedMuhammadAliAsghar/orgs",
+      "repos_url": "https://api.github.com/users/SyedMuhammadAliAsghar/repos",
+      "events_url": "https://api.github.com/users/SyedMuhammadAliAsghar/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/SyedMuhammadAliAsghar/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-07T11:57:57Z",
+    "updated_at": "2026-12-08T09:06:07Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Bug Description\n\nWhen the HTTP Request node (v3+) has `authentication` set to `genericCredentialType` but the `genericAuthType` parameter is empty or holds a value that is not one of the supported generic types, the node loads no credential and sends the request unauthenticated. No error or warning is raised, so the only symptom is a 401/403 (or an anonymous response) from the target API.\n\nThis is easy to hit when a workflow is created or edited through the public API or by code generation: setting `nodeCredentialType: \"httpHeaderAuth\"` (the parameter used for predefined credentials) instead of `genericAuthType: \"httpHeaderAuth\"` leaves `genericAuthType` empty. The credential is attached to the node and looks correct in the UI, but its header is never sent.\n\nThe cause is the `if / else if` chain in `HttpRequestV3.node.ts` that picks the credential by `genericCredentialType`: it has no final `else`, so an unknown value falls through and the request continues with no auth.\n\n## To Reproduce\n\n1. Create a Header Auth credential (Name `X-Api-Key`, any value).\n2. Create a workflow through the public API with an HTTP Request node whose parameters include `\"authentication\": \"genericCredentialType\"` and `\"nodeCredentialType\": \"httpHeaderAuth\"` (no `genericAuthType`), and `credentials: { httpHeaderAuth: { id, name } }`.\n3. Point the URL at a request inspector such as https://httpbin.org/headers and run the node.\n4. The response shows no `X-Api-Key` header. The execution succeeds with no error.\n\n## Expected behavior\n\nThe node should fail with a clear error, for example `Unsupported generic auth type \"\"`, instead of silently sending an unauthenticated request.\n\n## Operating System\n\nLinux (Docker)\n\n## n8n Version\n\n2.36.9 (the code path is unchanged on master)\n\n## Node.js Version\n\n22\n\n## Database\n\nPostgreSQL\n\n## Execution mode\n\nmain (default)\n\n## Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46585/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46585/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @SyedMuhammadAliAsghar,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9917\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9917](https://linear.app/n8n/issue/GHC-9917)",
+      "at": "2026-12-07T11:58:07Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46585#issuecomment-7481283440"
+    },
+    {
+      "author": "Hellowkeke",
+      "text": "Great catch—we have seen this exact silent-auth failure happen whenever workflows are provisioned via the n8n REST API or generated programmatically (since `predefinedCredentialType` uses `nodeCredentialType`, whereas `genericCredentialType` expects `genericAuthType`).\n\nUntil `HttpRequestV3.node.ts` throws on an empty/unknown `genericAuthType`, a small pre-deploy JSON lint check in your workflow-provisioning pipeline catches this before anything goes live:\n\n```js\nconst VALID_GENERIC_AUTH = new Set([\n  'httpBasicAuth',\n  'httpHeaderAuth',\n  'httpBearerAuth',\n  'httpCustomAuth',\n  'httpQueryAuth',\n  'oAuth1Api',\n  'oAuth2Api',\n]);\n\nfor (const node of workflow.nodes ?? []) {\n  if (node.type === 'n8n-nodes-base.httpRequest' && node.parameters?.authentication === 'genericCredentialType') {\n    const authType = node.parameters?.genericAuthType;\n    if (!VALID_GENERIC_AUTH.has(authType)) {\n      throw new Error(`Node \"${node.name}\": missing or invalid genericAuthType=\"${authType}\" (nodeCredentialType=${node.parameters?.nodeCredentialType})`);\n    }\n    if (!node.credentials?.[authType]) {\n      throw new Error(`Node \"${node.name}\": genericAuthType=\"${authType}\" has no matching key in node.credentials`);\n    }\n  }\n}\n```\n\nAlso worth verifying in the generated JSON that `typeVersion` matches the node's credential parameter convention and that critical HTTP nodes aren't silently continuing on 401/403 (`onError: \"continueRegularOutput\"` without checking status codes).\n\nFor anyone building or scoping production n8n client workflows (retry/DLQ patterns, auth validation & margin/error-budget modeling), I also put together a free n8n workflow cost & blueprint toolkit here: https://agentquote-calc.netlify.app/?utm_source=github&utm_medium=comment&utm_campaign=daily_ops\n",
+      "at": "2026-12-08T09:06:07Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46585#issuecomment-7511820241"
+    }
+  ],
+  "comments_complete": true
+}

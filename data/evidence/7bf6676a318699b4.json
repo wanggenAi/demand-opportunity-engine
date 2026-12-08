@@ -1,0 +1,1227 @@
+{
+  "source_api_url": "https://community.shopify.com/t/730403.json",
+  "collected_at": "2026-12-08T13:09:35.287280+00:00",
+  "source": {
+    "post_stream": {
+      "posts": [
+        {
+          "id": 1962229,
+          "username": "mehul.thakor",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/m/7993a0/{size}.png",
+          "created_at": "2026-12-08T07:36:04.557Z",
+          "cooked": "<p>You can update Shopify product information in bulk using the native bulk editor or a compatible CSV import workflow.</p>\n<p>Before applying large updates, export the original product data and verify that your spreadsheet contains the correct product and variant identifiers.</p>\n<p>I also recommend testing a few products first and reviewing the results before processing the entire catalog.</p>",
+          "post_number": 1,
+          "post_type": 1,
+          "posts_count": 5,
+          "updated_at": "2026-12-08T07:36:04.557Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 12,
+          "readers_count": 11,
+          "score": 32.4,
+          "yours": false,
+          "topic_id": 730403,
+          "topic_slug": "how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel",
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "bookmarked": false,
+          "actions_summary": [
+            {
+              "id": 2,
+              "count": 2
+            }
+          ],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1655432,
+          "hidden": false,
+          "trust_level": 0,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel/730403/1",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "calendar_details": [],
+          "reactions": [
+            {
+              "id": "heart",
+              "type": "emoji",
+              "count": 2
+            }
+          ],
+          "current_user_reaction": null,
+          "reaction_users_count": 2,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null,
+          "can_vote": false
+        },
+        {
+          "id": 1962375,
+          "username": "mrashid_1",
+          "avatar_template": "/user_avatar/community.shopify.com/mrashid_1/{size}/297217_2.png",
+          "created_at": "2026-12-08T10:27:30.493Z",
+          "cooked": "<p>Good starting points. A few specific traps I would add, because these are the ones that actually corrupt a catalog:</p>\n<p><strong>1. Excel silently reformats identifiers.</strong> SKUs and barcodes with leading zeros (<code>001234</code>) lose the zeros, long barcodes get turned into scientific notation, and values like <code>1-2</code> or <code>MAR-01</code> can become dates. Format those columns as Text <em>before</em> opening the CSV, or import through Data &gt; From Text/CSV and set the column types manually.</p>\n<p><strong>2. The handle is the identity, not the title.</strong> If you change a handle during an update import, Shopify treats it as a different product rather than renaming the existing one — and the old URL then needs a redirect. Keep handles untouched in update files unless a URL change is intentional.</p>\n<p><strong>3. Variant and image rows are not spare rows.</strong> A product with 5 variants and 4 images spans multiple rows in the export. Deleting the “empty-looking” rows, or sorting the sheet by one column without expanding the selection, scrambles which price/SKU/image belongs to which variant. Never sort a product CSV casually.</p>\n<p><strong>4. Blank is not always “leave unchanged.”</strong> Depending on the column, an empty cell in an overwrite import can clear the existing value (tags and description are common casualties). If you are only updating prices, trim the file to the columns you actually need plus the identifiers, instead of re-importing the full export.</p>\n<p><strong>5. Inventory is a separate file.</strong> Quantities live in the inventory CSV by location, not in the product CSV. Updating one and assuming the other followed is a classic source of “why is this still out of stock?”</p>\n<p>My usual routine: full export as a dated backup, edit a copy, import 3–5 products first (including one with variants and one with multiple images), check the storefront and admin, then run the rest in batches. If something does go wrong, that dated export is your rollback — re-importing it restores the previous values far faster than fixing products one by one.</p>\n<p>What size catalog are you working with? The batching advice changes a bit once you are past a few thousand variants.</p>",
+          "post_number": 2,
+          "post_type": 1,
+          "posts_count": 5,
+          "updated_at": "2026-12-08T10:27:30.493Z",
+          "reply_count": 1,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 4,
+          "readers_count": 3,
+          "score": 20.8,
+          "yours": false,
+          "topic_id": 730403,
+          "topic_slug": "how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel",
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": "Shopify Partner",
+          "title_is_group": true,
+          "bookmarked": false,
+          "actions_summary": [
+            {
+              "id": 2,
+              "count": 1
+            }
+          ],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1324227,
+          "hidden": false,
+          "trust_level": 2,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel/730403/2",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [
+            {
+              "id": "heart",
+              "type": "emoji",
+              "count": 1
+            }
+          ],
+          "current_user_reaction": null,
+          "reaction_users_count": 1,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1962447,
+          "username": "mehul.thakor",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/m/7993a0/{size}.png",
+          "created_at": "2026-12-08T10:57:37.312Z",
+          "cooked": "<p>Thanks for sharing these detailed insights! Really valuable additions, especially regarding Excel’s automatic formatting, product handles, variant rows and empty cell behavior.</p>\n<p>We’re currently working with Shopify catalogs containing around 7,500 products, so data validation, batch processing and safe recovery are particularly important for us.</p>\n<p>I completely agree with testing a small batch before processing the entire catalog.</p>\n<p>For catalogs of this size, what batch size would you recommend to maintain reliability and minimize import failures?</p>",
+          "post_number": 3,
+          "post_type": 1,
+          "posts_count": 5,
+          "updated_at": "2026-12-08T10:57:37.312Z",
+          "reply_count": 1,
+          "reply_to_post_number": 2,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 3,
+          "readers_count": 2,
+          "score": 5.6,
+          "yours": false,
+          "topic_id": 730403,
+          "topic_slug": "how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel",
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "reply_to_user": {
+            "id": 1324227,
+            "username": "mrashid_1",
+            "avatar_template": "/user_avatar/community.shopify.com/mrashid_1/{size}/297217_2.png"
+          },
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1655432,
+          "hidden": false,
+          "trust_level": 0,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel/730403/3",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1962503,
+          "username": "mrashid_1",
+          "avatar_template": "/user_avatar/community.shopify.com/mrashid_1/{size}/297217_2.png",
+          "created_at": "2026-12-08T11:22:04.129Z",
+          "cooked": "<p>For 7,500 products, my practical sweet spot is <strong>500–1,000 products per file</strong> — so roughly 8–15 batches for your catalog. Here’s the reasoning and the routine around it:</p>\n<p><strong>Why not one big file:</strong> Shopify will accept it, but if row 6,000 has a bad image URL or a malformed variant, the import report is painful to work through, and re-running means re-processing everything. Smaller batches mean a failure costs you one batch, not the whole job.</p>\n<p><strong>Why not tiny batches:</strong> Below ~250 products, the overhead of import → wait for email report → verify dominates, and you multiply the chances of a manual mistake (wrong file, skipped batch).</p>\n<p><strong>The routine I’d use at your size:</strong></p>\n<ol>\n<li><strong>Split by handle ranges, not randomly</strong> — e.g. alphabetical chunks of handles. That makes it trivial to know exactly which products a batch covered if you need to roll back or re-run.</li>\n<li><strong>Name files by batch and date</strong> — <code>products_2026-12-08_batch01_A-C.csv</code>, etc. Keep the untouched full export alongside as <code>backup_original_2026-12-08.csv</code>.</li>\n<li><strong>Pilot batch first</strong> — 3–5 products including your ugliest cases: many variants, many images, leading-zero SKUs, compare-at prices. Verify on the storefront, not just in admin.</li>\n<li><strong>Then 500–1,000 per batch</strong>, waiting for each import email before starting the next. If a batch reports errors, fix only the failed rows in a small correction file rather than re-importing the whole batch.</li>\n<li><strong>Spot-check after each batch</strong> — open 2–3 products from that batch, check price/variants/images, and confirm product count moved as expected (Products list count before vs after).</li>\n<li><strong>Inventory separately, same batching</strong> — quantities by location in the inventory CSV, matched to the same handle ranges, so product and inventory batches stay in sync.</li>\n</ol>\n<p>One size-specific caution: with 7,500 products, avoid editing the master file in Excel with formulas across the whole sheet — a single fill-down mistake replicates thousands of times before you notice. Make changes in a copy, and use filters/COUNTIF checks (e.g. count of blank handles, duplicate handles) as a pre-import sanity pass.</p>\n<p>If your updates are mostly prices/tags rather than full product data, you can safely push toward 1,000–1,500 per batch, since fewer columns means fewer failure modes. Full overwrites with images and variants, stay at 500.</p>",
+          "post_number": 4,
+          "post_type": 1,
+          "posts_count": 5,
+          "updated_at": "2026-12-08T11:22:04.129Z",
+          "reply_count": 1,
+          "reply_to_post_number": 3,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 3,
+          "readers_count": 2,
+          "score": 5.6,
+          "yours": false,
+          "topic_id": 730403,
+          "topic_slug": "how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel",
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": "Shopify Partner",
+          "title_is_group": true,
+          "reply_to_user": {
+            "id": 1655432,
+            "username": "mehul.thakor",
+            "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/m/7993a0/{size}.png"
+          },
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1324227,
+          "hidden": false,
+          "trust_level": 2,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel/730403/4",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1962564,
+          "username": "mehul.thakor",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/m/7993a0/{size}.png",
+          "created_at": "2026-12-08T11:50:10.461Z",
+          "cooked": "<p>Thanks for the detailed explanation! The recommendation of 500–1,000 products per batch makes sense, especially when managing large catalogs with multiple variants and images.</p>\n<p>I particularly appreciate your suggestions about splitting batches by handle ranges, maintaining dated backups and retrying only failed records instead of re-importing entire batches.</p>\n<p>We’ll consider these practices when improving our bulk data management and validation workflows.</p>\n<p>Really appreciate your time and practical insights. This discussion will also be helpful for other Shopify merchants managing large product catalogs!</p>",
+          "post_number": 5,
+          "post_type": 1,
+          "posts_count": 5,
+          "updated_at": "2026-12-08T11:50:10.461Z",
+          "reply_count": 0,
+          "reply_to_post_number": 4,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 2,
+          "readers_count": 1,
+          "score": 0.4,
+          "yours": false,
+          "topic_id": 730403,
+          "topic_slug": "how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel",
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "reply_to_user": {
+            "id": 1324227,
+            "username": "mrashid_1",
+            "avatar_template": "/user_avatar/community.shopify.com/mrashid_1/{size}/297217_2.png"
+          },
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1655432,
+          "hidden": false,
+          "trust_level": 0,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel/730403/5",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        }
+      ],
+      "stream": [
+        1962229,
+        1962375,
+        1962447,
+        1962503,
+        1962564
+      ]
+    },
+    "timeline_lookup": [
+      [
+        1,
+        0
+      ]
+    ],
+    "user_badges": {
+      "users": {
+        "1324227": {
+          "id": 1324227,
+          "badge_ids": [
+            113,
+            119,
+            124
+          ]
+        }
+      },
+      "badges": {
+        "131": {
+          "id": 131,
+          "name": "1000 Accepted Solutions",
+          "slug": "1000-accepted-solutions",
+          "description": "You're a member of the 1000 accepted solutions club!",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 1
+        },
+        "19": {
+          "id": 19,
+          "name": "Good Topic",
+          "slug": "good-topic",
+          "description": "Received 25 likes on a topic",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 3,
+          "badge_type_id": 2
+        },
+        "7": {
+          "id": 7,
+          "name": "Good Post",
+          "slug": "good-reply",
+          "description": "Received 25 likes on a reply",
+          "icon": "reply",
+          "image_url": null,
+          "badge_grouping_id": 3,
+          "badge_type_id": 2
+        },
+        "113": {
+          "id": 113,
+          "name": "500 Posts",
+          "slug": "500-posts",
+          "description": "Congratulations on reaching the 500 post milestone!",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 1
+        },
+        "110": {
+          "id": 110,
+          "name": "50 Posts",
+          "slug": "50-posts",
+          "description": "Way to go! You've posted 50 times in the Shopify Community",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 3
+        },
+        "114": {
+          "id": 114,
+          "name": "1000 Posts",
+          "slug": "1000-posts",
+          "description": "You're a member of the 1000 posts club!",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 1
+        },
+        "111": {
+          "id": 111,
+          "name": "100 Posts",
+          "slug": "100-posts",
+          "description": "100 posts! Thanks for being an engaged member of the Shopify Community",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 2
+        },
+        "46": {
+          "id": 46,
+          "name": "Aficionado",
+          "slug": "aficionado",
+          "description": "Visited 100 consecutive days",
+          "icon": "far-eye",
+          "image_url": null,
+          "badge_grouping_id": 2,
+          "badge_type_id": 2
+        },
+        "32": {
+          "id": 32,
+          "name": "Gives Back",
+          "slug": "gives-back",
+          "description": "Has 100 liked posts and gave 100 likes",
+          "icon": "heart",
+          "image_url": null,
+          "badge_grouping_id": 2,
+          "badge_type_id": 2
+        },
+        "112": {
+          "id": 112,
+          "name": "250 Posts",
+          "slug": "250-posts",
+          "description": "250 posts! Thanks for being an engaged member of the Shopify Community",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 2
+        },
+        "109": {
+          "id": 109,
+          "name": "25 Posts",
+          "slug": "25-posts",
+          "description": "With 25 posts submitted, you help keep the conversations going",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 3
+        },
+        "119": {
+          "id": 119,
+          "name": "100 Likes",
+          "slug": "100-likes",
+          "description": "Your contributions have earned you 100 likes",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 2
+        },
+        "122": {
+          "id": 122,
+          "name": "1000 Likes",
+          "slug": "1000-likes",
+          "description": "You're a member of the 1000 likes club!",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 1
+        },
+        "129": {
+          "id": 129,
+          "name": "250 Accepted Solutions",
+          "slug": "250-accepted-solutions",
+          "description": "250 accepted solutions! Thank you for being so helpful",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 2
+        },
+        "135": {
+          "id": 135,
+          "name": "Power User 2024",
+          "slug": "power-user-2024",
+          "description": "Most participating users within 2024",
+          "icon": "ranking-star",
+          "image_url": null,
+          "badge_grouping_id": 6,
+          "badge_type_id": 3
+        },
+        "126": {
+          "id": 126,
+          "name": "50 Accepted Solutions",
+          "slug": "50-accepted-solutions",
+          "description": "Your knowledge has resulted in 50 accepted solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 3
+        },
+        "120": {
+          "id": 120,
+          "name": "250 Likes",
+          "slug": "250-likes",
+          "description": "Your expertise has earned you 250 likes!",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 2
+        },
+        "125": {
+          "id": 125,
+          "name": "25 Accepted Solutions",
+          "slug": "25-accepted-solutions",
+          "description": "Your guidance has resulted in 25 accepted solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 3
+        },
+        "3": {
+          "id": 3,
+          "name": "Regular",
+          "slug": "regular",
+          "description": "Awarded at Trust Level 3. Recognized for regular contributions as a trusted user.",
+          "icon": "user",
+          "image_url": null,
+          "badge_grouping_id": 4,
+          "badge_type_id": 2
+        },
+        "121": {
+          "id": 121,
+          "name": "500 Likes",
+          "slug": "500-likes",
+          "description": "Congratulations on obtaining 500 likes!",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 1
+        },
+        "118": {
+          "id": 118,
+          "name": "50 Likes",
+          "slug": "50-likes",
+          "description": "Your contributions have earned you 50 likes",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 3
+        },
+        "127": {
+          "id": 127,
+          "name": "75 Accepted Solutions",
+          "slug": "75-accepted-solutions",
+          "description": "Your expertise has resulted in 75 accepted solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 2
+        },
+        "130": {
+          "id": 130,
+          "name": "500 Accepted Solutions",
+          "slug": "500-accepted-solutions",
+          "description": "Your valuable contributions have resulted in 500 accepted solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 1
+        },
+        "116": {
+          "id": 116,
+          "name": "10 Likes",
+          "slug": "10-likes",
+          "description": "You've received 10 likes",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 3
+        },
+        "124": {
+          "id": 124,
+          "name": "10 Accepted Solutions",
+          "slug": "10-accepted-solutions",
+          "description": "10 of your replies have been accepted as solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 3
+        },
+        "108": {
+          "id": 108,
+          "name": "10 Posts",
+          "slug": "10-posts",
+          "description": "Thanks for being an active member and posting 10 times",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 3
+        },
+        "117": {
+          "id": 117,
+          "name": "25 Likes",
+          "slug": "25-likes",
+          "description": "With 25 likes, your posts are popular",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 3
+        },
+        "128": {
+          "id": 128,
+          "name": "100 Accepted Solutions",
+          "slug": "100-accepted-solutions",
+          "description": "Congratulations! You've provided 100 accepted solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 2
+        }
+      }
+    },
+    "suggested_topics": [],
+    "tags": [
+      {
+        "id": 4775,
+        "name": "shopify-apps",
+        "slug": "shopify-apps"
+      },
+      {
+        "id": 2135,
+        "name": "third-party-apps",
+        "slug": "third-party-apps"
+      },
+      {
+        "id": 4404,
+        "name": "apps",
+        "slug": "apps"
+      }
+    ],
+    "tags_descriptions": {},
+    "fancy_title": "How to Safely Bulk Update Shopify Product Data Using CSV and Excel",
+    "id": 730403,
+    "title": "How to Safely Bulk Update Shopify Product Data Using CSV and Excel",
+    "posts_count": 5,
+    "created_at": "2026-12-08T07:36:04.433Z",
+    "views": 24,
+    "reply_count": 3,
+    "like_count": 3,
+    "last_posted_at": "2026-12-08T11:50:10.461Z",
+    "visible": true,
+    "closed": false,
+    "archived": false,
+    "has_summary": false,
+    "archetype": "regular",
+    "slug": "how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel",
+    "category_id": 95,
+    "word_count": 976,
+    "deleted_at": null,
+    "user_id": 1655432,
+    "featured_link": null,
+    "pinned_globally": false,
+    "pinned_at": null,
+    "pinned_until": null,
+    "image_url": null,
+    "slow_mode_seconds": 0,
+    "draft": null,
+    "draft_key": "topic_730403",
+    "draft_sequence": null,
+    "unpinned": null,
+    "pinned": false,
+    "current_post_number": 1,
+    "highest_post_number": 5,
+    "deleted_by": null,
+    "actions_summary": [
+      {
+        "id": 8,
+        "count": 0,
+        "hidden": false,
+        "can_act": false
+      },
+      {
+        "id": 1002,
+        "count": 0,
+        "hidden": false,
+        "can_act": false
+      },
+      {
+        "id": 4,
+        "count": 0,
+        "hidden": false,
+        "can_act": false
+      },
+      {
+        "id": 7,
+        "count": 0,
+        "hidden": false,
+        "can_act": false
+      },
+      {
+        "id": 1001,
+        "count": 0,
+        "hidden": false,
+        "can_act": false
+      },
+      {
+        "id": 10,
+        "count": 0,
+        "hidden": false,
+        "can_act": false
+      }
+    ],
+    "chunk_size": 20,
+    "bookmarked": false,
+    "topic_timer": {
+      "id": 3164,
+      "execute_at": "2027-06-06T11:50:10.461Z",
+      "duration_minutes": 259200,
+      "based_on_last_post": true,
+      "status_type": "close",
+      "category_id": null
+    },
+    "message_bus_last_id": 32,
+    "participant_count": 2,
+    "show_read_indicator": false,
+    "thumbnails": null,
+    "slow_mode_enabled_until": null,
+    "board_memberships": [],
+    "related_topics": [
+      {
+        "fancy_title": "Easy way to upload content (bulk) via Excel",
+        "id": 354086,
+        "title": "Easy way to upload content (bulk) via Excel",
+        "slug": "easy-way-to-upload-content-bulk-via-excel",
+        "posts_count": 8,
+        "reply_count": 6,
+        "highest_post_number": 0,
+        "image_url": null,
+        "created_at": "2024-09-01T16:37:58.000Z",
+        "last_posted_at": "2024-09-04T12:20:53.000Z",
+        "bumped": true,
+        "bumped_at": "2024-09-04T12:20:53.000Z",
+        "archetype": "regular",
+        "unseen": false,
+        "pinned": false,
+        "unpinned": null,
+        "excerpt": "Hi All, \nIs there an easy way to upload content (bulk) via Excel. The Basic Bulk tool that Shopify provides is personally not working for me. So i hope you guys have some advice for me. Via an App is also possible / an o&hellip;",
+        "visible": true,
+        "closed": false,
+        "archived": false,
+        "bookmarked": null,
+        "liked": null,
+        "tags": [
+          {
+            "id": 4021,
+            "name": "troubleshooting",
+            "slug": "troubleshooting"
+          },
+          {
+            "id": 5078,
+            "name": "product-page",
+            "slug": "product-page"
+          },
+          {
+            "id": 3645,
+            "name": "metafields",
+            "slug": "metafields"
+          }
+        ],
+        "tags_descriptions": {},
+        "like_count": 0,
+        "views": 727,
+        "category_id": 133,
+        "featured_link": null,
+        "op_like_count": 0,
+        "has_accepted_answer": true,
+        "posters": [
+          {
+            "extras": null,
+            "description": "Original Poster",
+            "user": {
+              "id": 1339187,
+              "username": "TOC-MR",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/90db22/{size}.png",
+              "primary_group_name": "merchant",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": "latest",
+            "description": "Most Recent Poster, Accepted Answer",
+            "user": {
+              "id": 119951,
+              "username": "Ablestar_Daniel",
+              "avatar_template": "/user_avatar/community.shopify.com/ablestar_daniel/{size}/41124_2.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 2
+            }
+          }
+        ]
+      },
+      {
+        "fancy_title": "How can I bulk update product details like price and images?",
+        "id": 304390,
+        "title": "How can I bulk update product details like price and images?",
+        "slug": "how-can-i-bulk-update-product-details-like-price-and-images",
+        "posts_count": 4,
+        "reply_count": 1,
+        "highest_post_number": 4,
+        "image_url": null,
+        "created_at": "2024-03-11T14:25:23.000Z",
+        "last_posted_at": "2024-12-12T22:24:26.000Z",
+        "bumped": true,
+        "bumped_at": "2024-12-12T22:24:26.000Z",
+        "archetype": "regular",
+        "unseen": false,
+        "pinned": false,
+        "unpinned": null,
+        "excerpt": "Hi All! \nis there any way, perhaps by uploading csv files, to massively update 100 products by changing the price, variant images and perhaps adding variants? \nhow can I do? \nthanks! \nFranco",
+        "visible": true,
+        "closed": false,
+        "archived": false,
+        "bookmarked": null,
+        "liked": null,
+        "tags": [
+          {
+            "id": 4021,
+            "name": "troubleshooting",
+            "slug": "troubleshooting"
+          }
+        ],
+        "tags_descriptions": {},
+        "like_count": 1,
+        "views": 662,
+        "category_id": 95,
+        "featured_link": null,
+        "op_like_count": 0,
+        "has_accepted_answer": true,
+        "posters": [
+          {
+            "extras": null,
+            "description": "Original Poster",
+            "user": {
+              "id": 897236,
+              "username": "Franco82",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/f/779978/{size}.png",
+              "primary_group_name": "shopifystaff",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster, Accepted Answer",
+            "user": {
+              "id": 986498,
+              "username": "PageFly-Theodor",
+              "avatar_template": "/user_avatar/community.shopify.com/pagefly-theodor/{size}/196956_2.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Recent Poster",
+            "user": {
+              "id": 1118557,
+              "username": "deepaksharma",
+              "avatar_template": "/user_avatar/community.shopify.com/deepaksharma/{size}/384470_2.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": "latest",
+            "description": "Most Recent Poster",
+            "user": {
+              "id": 1457349,
+              "username": "markwn",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/m/ad7895/{size}.png",
+              "primary_group_name": "shopifystaff",
+              "trust_level": 1
+            }
+          }
+        ]
+      },
+      {
+        "fancy_title": "Update Produkte via CSV",
+        "id": 10594,
+        "title": "Update Produkte via CSV",
+        "slug": "update-produkte-via-csv",
+        "posts_count": 2,
+        "reply_count": 0,
+        "highest_post_number": 0,
+        "image_url": null,
+        "created_at": "2020-04-02T05:18:33.000Z",
+        "last_posted_at": "2020-04-02T08:03:25.000Z",
+        "bumped": true,
+        "bumped_at": "2020-04-02T08:03:25.000Z",
+        "archetype": "regular",
+        "unseen": false,
+        "pinned": false,
+        "unpinned": null,
+        "excerpt": "hi Leute, \ngibt es eine Möglichkeit Produkte via CSV upzudaten, bei mir gehts vor allem um Optionen die zum Beispiel fehlen, bitte keine teuren Apps vorschlagen \nDanke",
+        "visible": true,
+        "closed": false,
+        "archived": false,
+        "bookmarked": null,
+        "liked": null,
+        "tags": [],
+        "tags_descriptions": {},
+        "like_count": 0,
+        "views": 85,
+        "category_id": 110,
+        "featured_link": null,
+        "op_like_count": 0,
+        "has_accepted_answer": false,
+        "posters": [
+          {
+            "extras": null,
+            "description": "Original Poster",
+            "user": {
+              "id": 173212,
+              "username": "secondpassion",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/s/ba9def/{size}.png",
+              "primary_group_name": "merchant",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": "latest",
+            "description": "Most Recent Poster",
+            "user": {
+              "id": 135383,
+              "username": "ICHMIRMICH",
+              "avatar_template": "/user_avatar/community.shopify.com/ichmirmich/{size}/157514_2.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 1
+            }
+          }
+        ]
+      },
+      {
+        "fancy_title": "Bulk edit products, manipulate data any way you like for free!",
+        "id": 382619,
+        "title": "Bulk edit products, manipulate data any way you like for free!",
+        "slug": "bulk-edit-products-manipulate-data-any-way-you-like-for-free",
+        "posts_count": 1,
+        "reply_count": 0,
+        "highest_post_number": 0,
+        "image_url": null,
+        "created_at": "2024-12-24T08:54:49.000Z",
+        "last_posted_at": "2024-12-24T08:54:49.000Z",
+        "bumped": false,
+        "bumped_at": "2024-12-24T08:54:49.000Z",
+        "archetype": "regular",
+        "unseen": false,
+        "pinned": false,
+        "unpinned": null,
+        "excerpt": "Hi . I like to share a simple solution to edit any data of products. I needed to change all prices of 5 variants of 200 products. I didn’t want to do it manually in the shopify bulk editor and didn’t want to by an app, t&hellip;",
+        "visible": true,
+        "closed": false,
+        "archived": false,
+        "bookmarked": null,
+        "liked": null,
+        "tags": [
+          {
+            "id": 4021,
+            "name": "troubleshooting",
+            "slug": "troubleshooting"
+          }
+        ],
+        "tags_descriptions": {},
+        "like_count": 0,
+        "views": 133,
+        "category_id": 95,
+        "featured_link": null,
+        "op_like_count": 0,
+        "has_accepted_answer": false,
+        "posters": [
+          {
+            "extras": "latest single",
+            "description": "Original Poster, Most Recent Poster",
+            "user": {
+              "id": 1361692,
+              "username": "Turtlebite",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/c57346/{size}.png",
+              "primary_group_name": "shopifystaff",
+              "trust_level": 1
+            }
+          }
+        ]
+      },
+      {
+        "fancy_title": "Upload product import CSV via API",
+        "id": 60483,
+        "title": "Upload product import CSV via API",
+        "slug": "upload-product-import-csv-via-api",
+        "posts_count": 9,
+        "reply_count": 5,
+        "highest_post_number": 0,
+        "image_url": null,
+        "created_at": "2021-08-20T06:00:13.000Z",
+        "last_posted_at": "2023-03-24T16:59:52.000Z",
+        "bumped": true,
+        "bumped_at": "2023-03-24T16:59:52.000Z",
+        "archetype": "regular",
+        "unseen": false,
+        "pinned": false,
+        "unpinned": null,
+        "excerpt": "Is it possible to upload a product import CSV file via API to Shopify, and initiate a product import, so I can do mass product CRUD without using thousands of requests? I’m developing an online based PIM/DAM system for a&hellip;",
+        "visible": true,
+        "closed": false,
+        "archived": false,
+        "bookmarked": null,
+        "liked": null,
+        "tags": [],
+        "tags_descriptions": {},
+        "like_count": 3,
+        "views": 706,
+        "category_id": 115,
+        "featured_link": null,
+        "op_like_count": 1,
+        "has_accepted_answer": false,
+        "posters": [
+          {
+            "extras": null,
+            "description": "Original Poster",
+            "user": {
+              "id": 536475,
+              "username": "Axolotl_King",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/a/aeb1de/{size}.png",
+              "primary_group_name": "shopifystaff",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 367479,
+              "username": "Zworthkey",
+              "avatar_template": "/user_avatar/community.shopify.com/zworthkey/{size}/261275_2.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 111234,
+              "username": "csam",
+              "avatar_template": "/user_avatar/community.shopify.com/csam/{size}/379981_2.png",
+              "flair_name": "shopifyretired",
+              "flair_group_id": 56,
+              "primary_group_name": "shopifyretired",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": null,
+            "description": "Recent Poster",
+            "user": {
+              "id": 716870,
+              "username": "marcussmithcp",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/m/fbc32d/{size}.png",
+              "primary_group_name": "merchant",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": "latest",
+            "description": "Most Recent Poster",
+            "user": {
+              "id": 855473,
+              "username": "Claire221",
+              "avatar_template": "/user_avatar/community.shopify.com/claire221/{size}/107421_2.png",
+              "primary_group_name": "merchant",
+              "trust_level": 1
+            }
+          }
+        ]
+      }
+    ],
+    "summarizable": true,
+    "has_cached_summary": true,
+    "ai_summary": {
+      "id": 1934776,
+      "summarized_text": "The discussion covers safe bulk updates to a Shopify catalog of about 7,500 products using the native editor or CSV imports. The key safeguards are to keep a dated full export as a backup, preserve product handles unless a URL change is intended, and verify identifiers before editing. Excel can alter SKUs and barcodes, while careless sorting or deleting rows can mismatch variant and image data. Blank cells may clear existing values, so update files should include only necessary columns; inventory quantities are managed separately by location.\n\nFor this catalog size, the recommended approach is 500–1,000 products per file, split into identifiable handle ranges. Test 3–5 representative products first, then import batches sequentially, review Shopify’s import report, and spot-check products in both the admin and storefront. Correct failed rows in a small file rather than re-importing a whole batch. Smaller, simpler updates such as prices or tags may support batches of 1,000–1,500; full updates involving variants and images should stay closer to 500. The merchant plans to consider these practices, but no implementation or final batch size has been reported.",
+      "algorithm": "gpt-6-luna",
+      "outdated": false,
+      "created_at": "2026-12-08T07:41:06.438Z",
+      "updated_at": "2026-12-08T11:52:08.825Z"
+    },
+    "is_category_expert_question": null,
+    "has_livestream": null,
+    "livestream_chat_active": false,
+    "valid_reactions": [
+      "heart",
+      "+1",
+      "laughing",
+      "open_mouth",
+      "clap",
+      "confetti_ball",
+      "hugs"
+    ],
+    "has_accepted_answer": false,
+    "shared_issue_count": 0,
+    "can_create_shared_issue": false,
+    "shared_issue_visible": true,
+    "can_vote": false,
+    "details": {
+      "can_edit": false,
+      "notification_level": 1,
+      "participants": [
+        {
+          "id": 1655432,
+          "username": "mehul.thakor",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/m/7993a0/{size}.png",
+          "post_count": 3,
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 0
+        },
+        {
+          "id": 1324227,
+          "username": "mrashid_1",
+          "avatar_template": "/user_avatar/community.shopify.com/mrashid_1/{size}/297217_2.png",
+          "post_count": 2,
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 2
+        }
+      ],
+      "created_by": {
+        "id": 1655432,
+        "username": "mehul.thakor",
+        "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/m/7993a0/{size}.png"
+      },
+      "last_poster": {
+        "id": 1655432,
+        "username": "mehul.thakor",
+        "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/m/7993a0/{size}.png"
+      }
+    },
+    "bookmarks": []
+  },
+  "comments": [
+    {
+      "author": "mrashid_1",
+      "text": "Good starting points. A few specific traps I would add, because these are the ones that actually corrupt a catalog: \n  1. Excel silently reformats identifiers.  SKUs and barcodes with leading zeros ( 001234 ) lose the zeros, long barcodes get turned into scientific notation, and values like  1-2  or  MAR-01  can become dates. Format those columns as Text  before  opening the CSV, or import through Data > From Text/CSV and set the column types manually. \n  2. The handle is the identity, not the title.  If you change a handle during an update import, Shopify treats it as a different product rather than renaming the existing one — and the old URL then needs a redirect. Keep handles untouched in update files unless a URL change is intentional. \n  3. Variant and image rows are not spare rows.  A product with 5 variants and 4 images spans multiple rows in the export. Deleting the “empty-looking” rows, or sorting the sheet by one column without expanding the selection, scrambles which price/SKU/image belongs to which variant. Never sort a product CSV casually. \n  4. Blank is not always “leave unchanged.”  Depending on the column, an empty cell in an overwrite import can clear the existing value (tags and description are common casualties). If you are only updating prices, trim the file to the columns you actually need plus the identifiers, instead of re-importing the full export. \n  5. Inventory is a separate file.  Quantities live in the inventory CSV by location, not in the product CSV. Updating one and assuming the other followed is a classic source of “why is this still out of stock?” \n My usual routine: full export as a dated backup, edit a copy, import 3–5 products first (including one with variants and one with multiple images), check the storefront and admin, then run the rest in batches. If something does go wrong, that dated export is your rollback — re-importing it restores the previous values far faster than fixing products one by one. \n What size catalog are you working with? The batching advice changes a bit once you are past a few thousand variants.",
+      "at": "2026-12-08T10:27:30.493Z",
+      "url": "https://community.shopify.com/t/how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel/730403/2"
+    },
+    {
+      "author": "mehul.thakor",
+      "text": "Thanks for sharing these detailed insights! Really valuable additions, especially regarding Excel’s automatic formatting, product handles, variant rows and empty cell behavior. \n We’re currently working with Shopify catalogs containing around 7,500 products, so data validation, batch processing and safe recovery are particularly important for us. \n I completely agree with testing a small batch before processing the entire catalog. \n For catalogs of this size, what batch size would you recommend to maintain reliability and minimize import failures?",
+      "at": "2026-12-08T10:57:37.312Z",
+      "url": "https://community.shopify.com/t/how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel/730403/3"
+    },
+    {
+      "author": "mrashid_1",
+      "text": "For 7,500 products, my practical sweet spot is  500–1,000 products per file  — so roughly 8–15 batches for your catalog. Here’s the reasoning and the routine around it: \n  Why not one big file:  Shopify will accept it, but if row 6,000 has a bad image URL or a malformed variant, the import report is painful to work through, and re-running means re-processing everything. Smaller batches mean a failure costs you one batch, not the whole job. \n  Why not tiny batches:  Below ~250 products, the overhead of import → wait for email report → verify dominates, and you multiply the chances of a manual mistake (wrong file, skipped batch). \n  The routine I’d use at your size:  \n \n  Split by handle ranges, not randomly  — e.g. alphabetical chunks of handles. That makes it trivial to know exactly which products a batch covered if you need to roll back or re-run. \n  Name files by batch and date  —  products_2026-12-08_batch01_A-C.csv , etc. Keep the untouched full export alongside as  backup_original_2026-12-08.csv . \n  Pilot batch first  — 3–5 products including your ugliest cases: many variants, many images, leading-zero SKUs, compare-at prices. Verify on the storefront, not just in admin. \n  Then 500–1,000 per batch , waiting for each import email before starting the next. If a batch reports errors, fix only the failed rows in a small correction file rather than re-importing the whole batch. \n  Spot-check after each batch  — open 2–3 products from that batch, check price/variants/images, and confirm product count moved as expected (Products list count before vs after). \n  Inventory separately, same batching  — quantities by location in the inventory CSV, matched to the same handle ranges, so product and inventory batches stay in sync. \n \n One size-specific caution: with 7,500 products, avoid editing the master file in Excel with formulas across the whole sheet — a single fill-down mistake replicates thousands of times before you notice. Make changes in a copy, and use filters/COUNTIF checks (e.g. count of blank handles, duplicate handles) as a pre-import sanity pass. \n If your updates are mostly prices/tags rather than full product data, you can safely push toward 1,000–1,500 per batch, since fewer columns means fewer failure modes. Full overwrites with images and variants, stay at 500.",
+      "at": "2026-12-08T11:22:04.129Z",
+      "url": "https://community.shopify.com/t/how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel/730403/4"
+    },
+    {
+      "author": "mehul.thakor",
+      "text": "Thanks for the detailed explanation! The recommendation of 500–1,000 products per batch makes sense, especially when managing large catalogs with multiple variants and images. \n I particularly appreciate your suggestions about splitting batches by handle ranges, maintaining dated backups and retrying only failed records instead of re-importing entire batches. \n We’ll consider these practices when improving our bulk data management and validation workflows. \n Really appreciate your time and practical insights. This discussion will also be helpful for other Shopify merchants managing large product catalogs!",
+      "at": "2026-12-08T11:50:10.461Z",
+      "url": "https://community.shopify.com/t/how-to-safely-bulk-update-shopify-product-data-using-csv-and-excel/730403/5"
+    }
+  ],
+  "comments_complete": true
+}

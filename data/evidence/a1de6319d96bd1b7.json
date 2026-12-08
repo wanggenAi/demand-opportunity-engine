@@ -1,0 +1,66 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50801595",
+  "collected_at": "2026-12-08T13:09:35.287280+00:00",
+  "source": {
+    "author": "0EveningStudy",
+    "children": [
+      {
+        "author": "vladkens",
+        "children": [
+          {
+            "author": "0EveningStudy",
+            "children": [],
+            "created_at": "2026-12-08T01:42:21.000Z",
+            "created_at_i": 1796694141,
+            "id": 50803263,
+            "options": [],
+            "parent_id": 50802513,
+            "points": null,
+            "story_id": 50801595,
+            "text": "I use Qwen3-ASR 0.6B. It&#x27;s the best of the three for Chinese, especially when I mix English in. Fun-ASR-Nano is pretty close on pure Chinese, but it is weaker on mixed English.SenseVoice is way smaller and faster (and CTC, so easier if you need timestamps).",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-08T00:06:40.000Z",
+        "created_at_i": 1796688400,
+        "id": 50802513,
+        "options": [],
+        "parent_id": 50801595,
+        "points": null,
+        "story_id": 50801595,
+        "text": "I see you ship SenseVoice, Qwen3-ASR and Fun-ASR-Nano for the voice input. I&#x27;m the author of wavo, a local speech-to-text engine in Rust, and for Chinese I only have Whisper models for now. Which of these three works best for Chinese in your experience? I&#x27;d like to add one to wavo.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-07T22:29:54.000Z",
+    "created_at_i": 1796682594,
+    "id": 50801595,
+    "options": [],
+    "parent_id": null,
+    "points": 7,
+    "story_id": 50801595,
+    "text": "Hi everyone. I have several coding agents on my computer (Claude Code, Codex, Devin, Kiro, Antigravity, etc.), and switching between them got really annoying.<p>I don&#x27;t really like tools that proxy your account out and put it into their own custom agent framework. I always feel that each vendor&#x27;s official harness is probably the best for their own models, and switching to an external wrapper just feels uncomfortable. Plus Antigravity bans accounts for proxying anyway (which is honestly the main reason).<p>At first I wanted to use T3 Code, since it doesn&#x27;t do that. But:<p>1. I don&#x27;t really like heavy Electron + Node apps like that.<p>2. It injects several of its own orchestration instructions, browser tool prompts, runtime notes, and MCPs, and has no switch to turn them off. I already maintain my own setup for multi-agent shared memory and cross-calling, and I don&#x27;t want any built-in prompts or tools from a client messing with my workflow.<p>There basically wasn&#x27;t any product that fit what I wanted.<p>So following T3 Code&#x27;s UI style, I built a lightweight client in Rust called <i>Verre</i>, for Win &#x2F; Mac &#x2F; Linux under the MIT license.<p>What I think are Verre&#x27;s main pros:<p>- Around a dozen MB single binary: the main app is a ~13.5 MB executable, and uses 40-70 MB of RAM in the background. As long as you already have official CLIs like Claude Code, Codex, Cursor, Antigravity, DeepSeek, etc. installed on your machine, it works right away when you open it (22 built-in + custom ACP). The left sidebar automatically imports history from each tool, and your existing CLAUDE.md, config.toml, hooks, skills, and custom gateways all work as-is.<p>- No prompt or MCP injection.<p>- See all linked child sessions for every thread: in my workflow I sometimes have Claude Code call &quot;codex exec&quot; on the command line in the background to help review code. Verre can recognize that parent-child relationship automatically, and clicking it opens the child session&#x27;s live output on the right side.<p>- Supports remote control from a phone or browser over LAN or Tailscale.<p>- There is no built-in IDE, browser, or anything like that. All of its own data is only written to ~&#x2F;.verre. Exiting is very clean too: if background tasks haven&#x27;t finished yet, it warns you before closing, and once you quit the whole child process tree gets cleaned up automatically.<p>Feel free to download and try it.",
+    "title": "Show HN: Verre, a 14MB Rust UI for Claude Code, Codex, and ACP CLIs",
+    "type": "story",
+    "url": "https://github.com/EveningStudy/verre"
+  },
+  "comments": [
+    {
+      "author": "vladkens",
+      "text": "I see you ship SenseVoice, Qwen3-ASR and Fun-ASR-Nano for the voice input. I'm the author of wavo, a local speech-to-text engine in Rust, and for Chinese I only have Whisper models for now. Which of these three works best for Chinese in your experience? I'd like to add one to wavo.",
+      "at": "2026-12-08T00:06:40.000Z",
+      "url": "https://news.ycombinator.com/item?id=50802513"
+    },
+    {
+      "author": "0EveningStudy",
+      "text": "I use Qwen3-ASR 0.6B. It's the best of the three for Chinese, especially when I mix English in. Fun-ASR-Nano is pretty close on pure Chinese, but it is weaker on mixed English.SenseVoice is way smaller and faster (and CTC, so easier if you need timestamps).",
+      "at": "2026-12-08T01:42:21.000Z",
+      "url": "https://news.ycombinator.com/item?id=50803263"
+    }
+  ],
+  "comments_complete": true
+}

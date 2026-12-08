@@ -1,0 +1,134 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46673",
+  "collected_at": "2026-12-08T13:09:35.287280+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46673",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46673/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46673/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46673/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46673",
+    "id": 6864662685,
+    "node_id": "I_kwDOC4Q8Qs8AAAABmSpwnQ",
+    "number": 46673,
+    "title": "Baserow node: Get Many uses the first input item’s Limit and Return All for every item",
+    "user": {
+      "login": "yyydddkkk",
+      "id": 142072937,
+      "node_id": "U_kgDOCHfcaQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/142072937?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/yyydddkkk",
+      "html_url": "https://github.com/yyydddkkk",
+      "followers_url": "https://api.github.com/users/yyydddkkk/followers",
+      "following_url": "https://api.github.com/users/yyydddkkk/following{/other_user}",
+      "gists_url": "https://api.github.com/users/yyydddkkk/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/yyydddkkk/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/yyydddkkk/subscriptions",
+      "organizations_url": "https://api.github.com/users/yyydddkkk/orgs",
+      "repos_url": "https://api.github.com/users/yyydddkkk/repos",
+      "events_url": "https://api.github.com/users/yyydddkkk/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/yyydddkkk/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-08T06:48:20Z",
+    "updated_at": "2026-12-08T12:05:27Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nBaserow Get Many evaluates the Limit and Return All parameters against the first input item for every request. Expressions that resolve to different values on subsequent items have no effect. This can silently omit rows from the result.\n\n### To Reproduce\n\n1. Create a Baserow table with at least three rows.\n2. Send two input items to a Baserow node, for example `[{\"limit\":1},{\"limit\":3}]`.\n3. Select Row > Get Many and the same table for both items. Leave Return All off. Set Limit to the expression `{{ $json.limit }}`.\n4. Execute the workflow and inspect the results for each input item.\n5. To check Return All as well, use a table with more than 100 rows. Set Return All to an expression that evaluates to false for the first item and true for the second. Set Limit to 1.\n\nAn isolated execution of the actual Baserow node with mocked API responses returned one row per input item in both cases. The mock returned three rows on the first page and one row on the second. Expected counts were `[1, 3]` for different limits and `[1, 4]` when the second input set Return All to true. Actual counts were `[1, 1]` in both cases.\n\n### Expected behavior\n\nResolve Limit and Return All for the current input item. Return one row for the first item and three rows for the second item in the limit example. When the second item sets Return All to true, fetch all pages for that item.\n\n### Debug Info\n\nThe Get Many loop passes no item index to `baserowApiRequestAllItems`. The helper reads both parameters with index 0: [GenericFunctions.ts](https://github.com/n8n-io/n8n/blob/c14595685cf7823e95d598dfeebafce6ddec9e1c/packages/nodes-base/nodes/Baserow/GenericFunctions.ts#L170-L185).\n\nPass the current index from the node loop into the helper. Add regression tests for different limits and for Return All on the second item.\n\nVerification was a source-level Node.js execution using mocked Baserow responses and workflow helpers, not a live Baserow instance. AI assistance was used to identify and verify the issue.\n\n### Environment\n\n- OS: Linux x86_64\n- n8n Version: master at `c14595685c` (source checkout)\n- Node.js Version: 24.22.1\n- Database: Not used in the isolated check\n- Execution mode: Direct node execution with mock context\n- Hosting: Local source checkout\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46673/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46673/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @yyydddkkk,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9919\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9919](https://linear.app/n8n/issue/GHC-9919)",
+      "at": "2026-12-08T06:48:27Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46673#issuecomment-7508698062"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The issue’s reproduction isolates the item-index mismatch: the Get Many loop handles each input item, but `baserowApiRequestAllItems` reads `limit` and `returnAll` at index 0. Passing the current loop index into that helper should make both settings resolve per item. Regression coverage should assert the two-item `[1, 3]` limit case and a later item enabling Return All.",
+      "at": "2026-12-08T12:05:27Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46673#issuecomment-7516340695"
+    }
+  ],
+  "comments_complete": true
+}

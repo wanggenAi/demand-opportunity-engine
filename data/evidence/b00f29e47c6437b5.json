@@ -1,0 +1,146 @@
+{
+  "source_api_url": "https://api.github.com/repos/janzeerOrg/janzeer-node/issues/5",
+  "collected_at": "2026-12-08T13:09:35.287280+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/janzeerOrg/janzeer-node/issues/5",
+    "repository_url": "https://api.github.com/repos/janzeerOrg/janzeer-node",
+    "labels_url": "https://api.github.com/repos/janzeerOrg/janzeer-node/issues/5/labels{/name}",
+    "comments_url": "https://api.github.com/repos/janzeerOrg/janzeer-node/issues/5/comments",
+    "events_url": "https://api.github.com/repos/janzeerOrg/janzeer-node/issues/5/events",
+    "html_url": "https://github.com/janzeerOrg/janzeer-node/issues/5",
+    "id": 6868311012,
+    "node_id": "I_kwDOUuIMtM8AAAABmWIb5A",
+    "number": 5,
+    "title": "[50 JNZ] Home Assistant sensors for a node",
+    "user": {
+      "login": "janzeerOrg",
+      "id": 309078116,
+      "node_id": "U_kgDOEmwoZA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/309078116?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/janzeerOrg",
+      "html_url": "https://github.com/janzeerOrg",
+      "followers_url": "https://api.github.com/users/janzeerOrg/followers",
+      "following_url": "https://api.github.com/users/janzeerOrg/following{/other_user}",
+      "gists_url": "https://api.github.com/users/janzeerOrg/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/janzeerOrg/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/janzeerOrg/subscriptions",
+      "organizations_url": "https://api.github.com/users/janzeerOrg/orgs",
+      "repos_url": "https://api.github.com/users/janzeerOrg/repos",
+      "events_url": "https://api.github.com/users/janzeerOrg/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/janzeerOrg/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 12398359457,
+        "node_id": "LA_kwDOUuIMtM8AAAAC4v_zoQ",
+        "url": "https://api.github.com/repos/janzeerOrg/janzeer-node/labels/enhancement",
+        "name": "enhancement",
+        "color": "a2eeef",
+        "default": true,
+        "description": "New feature or request",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 12398359467,
+        "node_id": "LA_kwDOUuIMtM8AAAAC4v_zqw",
+        "url": "https://api.github.com/repos/janzeerOrg/janzeer-node/labels/help%20wanted",
+        "name": "help wanted",
+        "color": "008672",
+        "default": true,
+        "description": "Extra attention is needed",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13390282287,
+        "node_id": "LA_kwDOUuIMtM8AAAADHh9-Lw",
+        "url": "https://api.github.com/repos/janzeerOrg/janzeer-node/labels/bounty",
+        "name": "bounty",
+        "color": "F5B301",
+        "default": false,
+        "description": "Paid in JNZ when the pull request is merged (see BOUNTIES.md)",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 4,
+    "created_at": "2026-12-08T10:17:35Z",
+    "updated_at": "2026-12-08T11:55:41Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "People who run a node at home want it next to their other devices.\n\n**What to do:** `contrib/home-assistant/janzeer.yaml` (a package of RESTful sensors, no custom component) and a README.\n\n- Sensors from `GET /api/v1/info/sync` (`payload.syncStatus`, `tipHeight`, `targetHeight`, `peers`), from `GET /api/v1/info/version` (`payload.version`) and from `GET /api/v1/info/update` (`payload.updateAvailable`, `latestVersion`).\n- A template binary sensor \"node healthy\": `syncStatus` is `SYNCHRONIZED`, `peers` above 0 and the tip moved in the last 3 minutes.\n- One example automation: notify when \"node healthy\" is off for 5 minutes, and when an update is available.\n- The node address in one place (a secret or a single variable at the top).\n\n**Acceptance:** the package loads in a current Home Assistant with `homeassistant: packages:`; a screenshot of the entities with live values from a node on mainnet is in the pull request.\n\nNo AI attribution trailers in commits, please.\n\nQuestions before you start: https://t.me/janzeer_community\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/janzeerOrg/janzeer-node/issues/5/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/janzeerOrg/janzeer-node/issues/5/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "janzeerOrg",
+      "text": "This issue carries a bounty of **50 JNZ**, paid when a pull request for it is merged. The rules are in [BOUNTIES.md](https://github.com/janzeerOrg/janzeer-sdk-python/blob/master/BOUNTIES.md). Comment here if you are taking it.\n\nQuestions before you start: https://t.me/janzeer_community",
+      "at": "2026-12-08T10:17:38Z",
+      "url": "https://github.com/janzeerOrg/janzeer-node/issues/5#issuecomment-7513745719"
+    },
+    {
+      "author": "dcshark",
+      "text": "/try",
+      "at": "2026-12-08T10:20:02Z",
+      "url": "https://github.com/janzeerOrg/janzeer-node/issues/5#issuecomment-7513803618"
+    },
+    {
+      "author": "janzeerOrg",
+      "text": "Thanks for the interest. Our rules allow one bounty at a time per person ([BOUNTIES.md](https://github.com/janzeerOrg/janzeer-sdk-python/blob/master/BOUNTIES.md)), so \"/try\" on all five does not reserve them. Tell us which one you are taking and it is yours for 7 days; the other four stay open for anyone.",
+      "at": "2026-12-08T10:48:37Z",
+      "url": "https://github.com/janzeerOrg/janzeer-node/issues/5#issuecomment-7514519736"
+    },
+    {
+      "author": "dankezo",
+      "text": "Taking this one - Home Assistant sensors for a node (issue #5). Working on the package now: RESTful sensors from /api/v1/info/sync, /info/version and /info/update, plus the \"node healthy\" template binary sensor and the example automations, in contrib/home-assistant/.",
+      "at": "2026-12-08T11:55:41Z",
+      "url": "https://github.com/janzeerOrg/janzeer-node/issues/5#issuecomment-7516101558"
+    }
+  ],
+  "comments_complete": true
+}
