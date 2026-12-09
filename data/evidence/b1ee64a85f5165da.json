@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46535",
-  "collected_at": "2026-12-08T13:09:35.287280+00:00",
+  "collected_at": "2026-12-09T14:46:48.938627+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/46535",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -50,9 +50,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 3,
+    "comments": 4,
     "created_at": "2026-12-07T02:31:48Z",
-    "updated_at": "2026-12-07T08:24:56Z",
+    "updated_at": "2026-12-08T13:29:23Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "CONTRIBUTOR",
@@ -112,6 +112,12 @@
       "text": "> The key fix point seems to be `ensureAlwaysOutputData`: its `some(...)` check treats the non-empty discarded-items array as output, even though Filter exposes only the kept-items output. Could this check be scoped to the node’s connectable outputs (or otherwise distinguish Filter’s internal discarded array) before adding `{ json: {} }`? That would preserve the documented behavior for this single-output node without changing the issue’s reproduction.\n\n+1, scoping the check to connectable outputs (while still accounting for continueErrorOutput) makes total sense.",
       "at": "2026-12-07T08:24:56Z",
       "url": "https://github.com/n8n-io/n8n/issues/46535#issuecomment-7476202489"
+    },
+    {
+      "author": "xka0085-byte",
+      "text": "You pinned the Filter plus Always Output Data behaviour to the some() check on 3.4.4, and I've hit the same thing on a copy this week. Worth comparing. If you still have the minimal workflow from that issue, I'd like to diff it against my rules file and see whether the typeVersion matters here or only the setting. Happy to send back what I find either way.",
+      "at": "2026-12-08T13:29:23Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46535#issuecomment-7518491327"
     }
   ],
   "comments_complete": true

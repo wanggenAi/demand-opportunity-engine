@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46885",
+  "collected_at": "2026-12-09T14:46:48.938627+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46885",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46885/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46885/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46885/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46885",
+    "id": 6896048891,
+    "node_id": "I_kwDOC4Q8Qs8AAAABmwla-w",
+    "number": 46885,
+    "title": "Resource mapper does not reload its fields when the node's credential is set, so the first node of a type shows no fields",
+    "user": {
+      "login": "NadavOJ",
+      "id": 219829695,
+      "node_id": "U_kgDODRpVvw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/219829695?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/NadavOJ",
+      "html_url": "https://github.com/NadavOJ",
+      "followers_url": "https://api.github.com/users/NadavOJ/followers",
+      "following_url": "https://api.github.com/users/NadavOJ/following{/other_user}",
+      "gists_url": "https://api.github.com/users/NadavOJ/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/NadavOJ/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/NadavOJ/subscriptions",
+      "organizations_url": "https://api.github.com/users/NadavOJ/orgs",
+      "repos_url": "https://api.github.com/users/NadavOJ/repos",
+      "events_url": "https://api.github.com/users/NadavOJ/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/NadavOJ/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-09T13:07:27Z",
+    "updated_at": "2026-12-09T13:07:38Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nA `resourceMapper` parameter loads its fields once, when the node's parameters mount. It loads them again only when a `loadOptionsDependsOn` value changes. It never loads them again when the node's credential changes.\n\nOn a new node, `NodeCredentials` auto-selects the credential only after its usable-credentials fetch returns. By then the resource mapper has already sent `resource-mapper-fields` with no credentials, so the backend answers 500 \"Node does not have any credentials set\". The mapper stays empty until the node is closed and reopened, or a dependent parameter is changed and changed back.\n\nThis shows up on the first node of a type in a workflow. Later nodes of the same type get the credential when they are created, so their first fetch works.\n\nCode involved (master):\n- `features/ndv/parameters/components/ResourceMapper/ResourceMapper.vue`: `onMounted` calls `initFetching()` when there is no schema. The only refetch watcher is on `dependentParametersValues`, and `createRequestParams` reads `props.node.credentials`.\n- `features/ndv/parameters/components/ParameterInputList.vue`: `getDependentParametersValues` reads node parameters only, so a credential change never reaches that watcher.\n- `features/credentials/components/NodeCredentials.vue`: the auto-select watcher returns until `hasFetchedUsableCredentials`, so the credential arrives after the mapper's first request.\n\n### To Reproduce\n\n1. Use a node whose resource mapper fetches fields from an API that needs the node's credential, and whose `loadOptionsDependsOn` values all have defaults, so the mapper shows as soon as the node opens.\n2. Have exactly one credential of that type.\n3. In a new workflow, add that node as the first node of its type.\n4. The fields request fails with 500 \"Node does not have any credentials set\" and the mapper shows no fields, while the credential picker now shows the credential.\n5. Close and reopen the node: the fields load.\n\n### Expected behavior\n\nWhen the node's credential is set or changed, a resource mapper with an empty schema loads its fields again, the same way it does when a `loadOptionsDependsOn` value changes. Another option is for the mapper to wait for credential auto-selection before its first fetch.\n\n### Debug Info\n\nFound by reading the editor source on master. The packaged image was not run with debug output.\n\n### Operating System\n\nDocker (Linux)\n\n### n8n Version\n\n2.46.4\n\n### Node.js Version\n\nThe one in the official image\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46885/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46885/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @NadavOJ,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9925\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9925](https://linear.app/n8n/issue/GHC-9925)",
+      "at": "2026-12-09T13:07:35Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46885#issuecomment-7552012601"
+    }
+  ],
+  "comments_complete": true
+}

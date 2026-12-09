@@ -1,0 +1,118 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46788",
+  "collected_at": "2026-12-09T14:46:48.938627+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46788",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46788/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46788/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46788/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46788",
+    "id": 6878450031,
+    "node_id": "I_kwDOC4Q8Qs8AAAABmfzRbw",
+    "number": 46788,
+    "title": "MCP server: workflow tools' openWorldHint disagrees with the agent tools",
+    "user": {
+      "login": "kaspermuutra-dotcom",
+      "id": 256213909,
+      "node_id": "U_kgDOD0WDlQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/256213909?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/kaspermuutra-dotcom",
+      "html_url": "https://github.com/kaspermuutra-dotcom",
+      "followers_url": "https://api.github.com/users/kaspermuutra-dotcom/followers",
+      "following_url": "https://api.github.com/users/kaspermuutra-dotcom/following{/other_user}",
+      "gists_url": "https://api.github.com/users/kaspermuutra-dotcom/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/kaspermuutra-dotcom/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/kaspermuutra-dotcom/subscriptions",
+      "organizations_url": "https://api.github.com/users/kaspermuutra-dotcom/orgs",
+      "repos_url": "https://api.github.com/users/kaspermuutra-dotcom/repos",
+      "events_url": "https://api.github.com/users/kaspermuutra-dotcom/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/kaspermuutra-dotcom/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-08T18:44:44Z",
+    "updated_at": "2026-12-08T19:55:14Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nThe instance-level MCP server marks `test_workflow` and `publish_workflow` with `openWorldHint: false`, while the matching agent tools (Call Agent, Publish Agent) declare `true`. `test_workflow`'s own code notes that nodes like Execute Command and file writes run for real even with pin data, so a client is told the call stays inside n8n when it may not.\n\n`unpublish_workflow` is also `destructiveHint: false`, while Unpublish Agent is `true`.\n\nChatGPT and Claude use these hints to decide when to ask the user before a call.\n\n(Disclosure: I work on Suncly, which tests MCP servers by calling each tool and comparing what it declares with what it does.)\n\n### To Reproduce\n\n1. Connect an MCP client to an instance with instance-level MCP access enabled.\n2. Call tools/list.\n3. Compare the annotations of test_workflow / publish_workflow / unpublish_workflow with Call Agent / Publish Agent / Unpublish Agent.\n\n### Expected behavior\n\nWorkflow tools that can run nodes against outside systems declare openWorldHint the same way their agent counterparts do, and the unpublish tools agree on destructiveHint.\n\n### Debug Info\n\nFound by reading the MCP tool definitions in packages/cli/src/modules/mcp/tools on master (commit 1ccfbfc, 8 Dec 2026); applies regardless of hosting.\n\n### Operating System\n\nn/a (read from source)\n\n### n8n Version\n\nmaster @ 1ccfbfc\n\n### Node.js Version\n\nn/a\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nn8n cloud",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46788/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46788/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @kaspermuutra-dotcom,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9923\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9923](https://linear.app/n8n/issue/GHC-9923)",
+      "at": "2026-12-08T18:44:56Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46788#issuecomment-7527341097"
+    },
+    {
+      "author": "Murad-khan-professional",
+      "text": "Hi! I'd like to work on this if it's open for a community contribution.\n\nConfirmed on current `master` in `packages/cli/src/modules/mcp/tools/`: `test_workflow` (L95) and `publish_workflow` (L97) set `openWorldHint: false`, and `unpublish_workflow` (L49-L51) sets `destructiveHint: false` / `openWorldHint: false`. The agent counterparts in `agents/agent-tools.service.ts` use `openWorldHint: true` for Call Agent and Publish Agent, and `destructiveHint: true` + `openWorldHint: true` for Unpublish Agent.\n\nPlan: align the three workflow tools with their agent counterparts (`openWorldHint: true` on all three, `destructiveHint: true` on `unpublish_workflow`), and add assertions for the annotations in the existing `__tests__/*-workflow.tool.test.ts` files so they don't drift again.\n",
+      "at": "2026-12-08T19:50:35Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46788#issuecomment-7529217799"
+    },
+    {
+      "author": "kaspermuutra-dotcom",
+      "text": "Thanks @Murad-khan-professional, that plan matches what I saw. test_workflow matters most, since its own code notes that nodes run for real even with pin data.",
+      "at": "2026-12-08T19:55:13Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46788#issuecomment-7529341075"
+    }
+  ],
+  "comments_complete": true
+}

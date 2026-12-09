@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/janzeerOrg/janzeer-node/issues/5",
-  "collected_at": "2026-12-08T13:09:35.287280+00:00",
+  "collected_at": "2026-12-09T14:46:48.938627+00:00",
   "source": {
     "url": "https://api.github.com/repos/janzeerOrg/janzeer-node/issues/5",
     "repository_url": "https://api.github.com/repos/janzeerOrg/janzeer-node",
@@ -72,9 +72,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 4,
+    "comments": 6,
     "created_at": "2026-12-08T10:17:35Z",
-    "updated_at": "2026-12-08T11:55:41Z",
+    "updated_at": "2026-12-09T14:29:12Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "OWNER",
@@ -140,6 +140,18 @@
       "text": "Taking this one - Home Assistant sensors for a node (issue #5). Working on the package now: RESTful sensors from /api/v1/info/sync, /info/version and /info/update, plus the \"node healthy\" template binary sensor and the example automations, in contrib/home-assistant/.",
       "at": "2026-12-08T11:55:41Z",
       "url": "https://github.com/janzeerOrg/janzeer-node/issues/5#issuecomment-7516101558"
+    },
+    {
+      "author": "alisayfeddine",
+      "text": "Taking this one (Home Assistant sensors). Package and README are up in #9, built from the live `/info/sync`, `/info/version` and `/info/update` responses on mainnet.",
+      "at": "2026-12-09T11:58:51Z",
+      "url": "https://github.com/janzeerOrg/janzeer-node/issues/5#issuecomment-7550245362"
+    },
+    {
+      "author": "alisayfeddine",
+      "text": "This is the one I am taking — Home Assistant sensors (#5), held per the rule above. My earlier line on #4 read as though I were holding both; #9 is the claim.\n\nSince the first push I have fixed two things in the package that would have been caught in review:\n\n- `automation:` was declared twice, so the YAML loader kept the second key and dropped the first list — both automations were silently lost.\n- the health template read `states.sensor.janzeer_tip_height.last_changed`, which raises while that sensor is still `unknown` at startup.\n\nBoth are in `2147202`, the package now parses as one `rest` + one `template` + one `automation` block, and `fe91700` adds the entity card next to the raw response it was taken from, so the values in the screenshot are the payload's, not typed in.",
+      "at": "2026-12-09T14:29:12Z",
+      "url": "https://github.com/janzeerOrg/janzeer-node/issues/5#issuecomment-7554295211"
     }
   ],
   "comments_complete": true

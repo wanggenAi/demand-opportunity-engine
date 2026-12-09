@@ -1,0 +1,132 @@
+{
+  "source_api_url": "https://api.github.com/repos/Egoushka/chargehand/issues/1203",
+  "collected_at": "2026-12-09T14:46:48.938627+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/Egoushka/chargehand/issues/1203",
+    "repository_url": "https://api.github.com/repos/Egoushka/chargehand",
+    "labels_url": "https://api.github.com/repos/Egoushka/chargehand/issues/1203/labels{/name}",
+    "comments_url": "https://api.github.com/repos/Egoushka/chargehand/issues/1203/comments",
+    "events_url": "https://api.github.com/repos/Egoushka/chargehand/issues/1203/events",
+    "html_url": "https://github.com/Egoushka/chargehand/issues/1203",
+    "id": 6875071815,
+    "node_id": "I_kwDOUtKMSc8AAAABmclFRw",
+    "number": 1203,
+    "title": "Issue sweep folds exact-duplicate open issues before any run starts",
+    "user": {
+      "login": "kvvivvi[bot]",
+      "id": 366244762,
+      "node_id": "BOT_kgDOFdRzmg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/55855551?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/kvvivvi%5Bbot%5D",
+      "html_url": "https://github.com/apps/kvvivvi",
+      "followers_url": "https://api.github.com/users/kvvivvi%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/kvvivvi%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/kvvivvi%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/kvvivvi%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/kvvivvi%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/kvvivvi%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/kvvivvi%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/kvvivvi%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/kvvivvi%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 12773609179,
+        "node_id": "LA_kwDOUtKMSc8AAAAC-V3O2w",
+        "url": "https://api.github.com/repos/Egoushka/chargehand/labels/chargehand",
+        "name": "chargehand",
+        "color": "8B5CF6",
+        "default": false,
+        "description": "chargehand takes this issue",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13004153703,
+        "node_id": "LA_kwDOUtKMSc8AAAADBxujZw",
+        "url": "https://api.github.com/repos/Egoushka/chargehand/labels/size:M",
+        "name": "size:M",
+        "color": "fbca04",
+        "default": false,
+        "description": "A medium change",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13098151114,
+        "node_id": "LA_kwDOUtKMSc8AAAADDLXsyg",
+        "url": "https://api.github.com/repos/Egoushka/chargehand/labels/agent:ready",
+        "name": "agent:ready",
+        "color": "0e8a16",
+        "default": false,
+        "description": "An agent can pick this up",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13365702858,
+        "node_id": "LA_kwDOUtKMSc8AAAADHKhwyg",
+        "url": "https://api.github.com/repos/Egoushka/chargehand/labels/agent-ready",
+        "name": "agent-ready",
+        "color": "0E8A16",
+        "default": false,
+        "description": "Briefed with machine checks; waiting for the lead to release it to chargehand",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-08T15:53:57Z",
+    "updated_at": "2026-12-08T18:00:46Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Goal\nNo agent run or CI job is ever spent on a duplicate issue, whoever filed it. The issue sweep folds exact duplicates before anything picks them up.\n\nWhy: on 2026-12-07/08 one red main in Egoushka/homelab became 24 open issues with the same title (#1732, #1743 … #1863), each labelled `agent:ready`. The filer is fixed (wheelhouse#966), but any other filer (alerts, incidents, train, sweeps, bounties, scripts: ~49 files in wheelhouse, homelab, chargehand and workspace call `issue create` or POST /issues) can do the same, and only the sweep sees every issue.\n\n## Scope\n- `src/Chargehand.Automation/IssueSweep.cs`: before the verdict, group open issues by normalised title (trimmed, whitespace collapsed, case-insensitive) and author. Each newer one in a group is closed `not planned` with one comment \"Duplicate of #<oldest>\" and gets no run; labels of the newer ones that the oldest lacks are copied to it.\n- Intake: a run never starts on an issue the sweep closed as duplicate (re-read state before the start).\n- Out of scope: fuzzy matching, issues by different authors, closed issues.\n\n## Acceptance (machine-run)\n1. `IssueSweepTests`: three open issues same title same author → the two newer are closed with the comment pointing at the oldest, no run requested for them; the test fails if the dedupe is removed.\n2. Same title, different authors → nothing closed.\n3. Titles differing only in spacing/case → folded.\n4. The repo's check (format, build, the touched test project) passes.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/Egoushka/chargehand/issues/1203/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/Egoushka/chargehand/issues/1203/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

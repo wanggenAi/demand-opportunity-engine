@@ -1,0 +1,164 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46559",
+  "collected_at": "2026-12-09T14:46:48.938627+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46559",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46559/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46559/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46559/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46559",
+    "id": 6842108284,
+    "node_id": "I_kwDOC4Q8Qs8AAAABl9JJfA",
+    "number": 46559,
+    "title": "WooCommerce credential test always fails with 401 when \"Include Credentials in Query\" is off (auth.user not mapped to username)",
+    "user": {
+      "login": "PeterLeen",
+      "id": 95129065,
+      "node_id": "U_kgDOBauN6Q",
+      "avatar_url": "https://avatars.githubusercontent.com/u/95129065?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/PeterLeen",
+      "html_url": "https://github.com/PeterLeen",
+      "followers_url": "https://api.github.com/users/PeterLeen/followers",
+      "following_url": "https://api.github.com/users/PeterLeen/following{/other_user}",
+      "gists_url": "https://api.github.com/users/PeterLeen/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/PeterLeen/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/PeterLeen/subscriptions",
+      "organizations_url": "https://api.github.com/users/PeterLeen/orgs",
+      "repos_url": "https://api.github.com/users/PeterLeen/repos",
+      "events_url": "https://api.github.com/users/PeterLeen/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/PeterLeen/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 7,
+    "created_at": "2026-12-07T08:59:21Z",
+    "updated_at": "2026-12-09T14:24:23Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nThe credential test for the WooCommerce API credential always fails with\n\"Couldn't connect with these settings / Unauthorized\" when\n\"Include Credentials in Query\" is turned off. Nodes using the same\ncredential (WooCommerce node \"Get Many\", HTTP Request node with the\npredefined WooCommerce credential) work fine with the same settings.\n\nBecause the test fails, users (and the docs) turn on \"Include Credentials\nin Query\", which puts consumer_key and consumer_secret in the URL. That\nexposes the API keys in CDN/proxy/web server access logs.\n\nRoot cause (as far as I can tell):\nWooCommerceApi.credentials.ts authenticate() sets\n  requestOptions.auth = { user: consumerKey, password: consumerSecret }\n(with a @ts-ignore, since IHttpRequestOptions.auth expects `username`).\n- The legacy request path maps this correctly\n  (packages/@n8n/backend-network/src/http/axios/legacy.ts:\n   username: authObj.user || authObj.username).\n- The httpRequest path used by the credential test passes `auth` to axios\n  unchanged (packages/@n8n/backend-network/src/http/axios/request.ts,\n  convertN8nRequestToAxios). Axios reads auth.username, which is\n  undefined, so the Basic auth header is sent without the consumer key\n  and WooCommerce returns 401.\n\nSuggested fix:\nUse `username` instead of `user` in WooCommerceApi.credentials.ts\nauthenticate(), or map `user` to `username` in convertN8nRequestToAxios.\nIt may also help to update the docs, so they no longer recommend\n\"Include Credentials in Query\" as the fix for a failing credential test.\n\n### To Reproduce\n\n1. Create a WooCommerce API credential with valid keys,\n   \"Include Credentials in Query\" off.\n2. Click Retry / test the credential: 401 Unauthorized.\n3. Use the same credential in a WooCommerce node (Product > Get Many):\n   works (200).\n4. The same keys sent as a Basic auth header with curl\n   (curl -u ck_xxx:cs_xxx https://example.com/wp-json/wc/v3/products/categories)\n   also work.\n\n### Expected behavior\n\nThe credential test succeeds when the keys are valid, without having to\nsend the keys in the query string.\n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 2.48.7\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.13.0\n- nodeEnv: production\n- database: sqlite\n- executionMode: regular\n- concurrency: -1\n- license: enterprise (production)\n- consumerId: 397c3a90-f4bf-4e60-8a94-1bde2b5cc90e\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n## pruning\n\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\n## client\n\n- userAgent: mozilla/5.0 (macintosh; intel mac os x 10_15_7) applewebkit/537.36 (khtml, like gecko) chrome/158.0.0.0 safari/537.36\n- isTouchDevice: false\n\n## cluster\n\n- instanceCount: 1\n- versions: 2.48.7\n- instances:\n  - instanceKey: 785cb66c-4369-4bd4-a8f3-f3fb56300986, hostId: main-72f4bdb95e6d, instanceType: main, instanceRole: leader, version: 2.48.7\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2026-12-07T08:59:04.950Z\n\n### Operating System\n\nUbuntu 24.04\n\n### n8n Version\n\n4.48.7\n\n### Node.js Version\n\nn/a (official Docker image)\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46559/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46559/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @PeterLeen,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9916\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9916](https://linear.app/n8n/issue/GHC-9916)",
+      "at": "2026-12-07T08:59:30Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46559#issuecomment-7476959455"
+    },
+    {
+      "author": "Nikolas-Stepan",
+      "text": "I looked into this on current master (read through the code; I haven't reproduced it locally yet). The cause appears to be that WooCommerceApi.credentials.ts authenticate() sets auth.user, while the credential-test path (convertN8nRequestToAxios) hands auth straight to axios, which expects auth.username. I can open a small PR changing it to username with a regression test for the credential test. Does that approach work, or would you rather map user to username in the request helper? Happy to wait for a team member's go-ahead before starting.",
+      "at": "2026-12-07T11:45:02Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46559#issuecomment-7480980872"
+    },
+    {
+      "author": "PeterLeen",
+      "text": "Thanks for picking this up, and for confirming the cause from the code.\n\nFor what it's worth: I can reproduce it consistently on n8n 2.48.7\n(self-hosted, Docker). With \"Include Credentials in Query\" off, the\ncredential test returns 401, while a WooCommerce node using the same\ncredential returns 200, and the same keys work as a Basic auth header\nvia curl.",
+      "at": "2026-12-07T13:10:40Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46559#issuecomment-7483068307"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "In current source, `authenticate()` still sets `requestOptions.auth.user`, and the conversion path passes auth through to Axios without mapping `user` to `username`. That makes the proposed credential-side change to `username` the narrower fix; it would also avoid changing the legacy path, which already accepts `user`. The existing report and reproduction support this specific mismatch.",
+      "at": "2026-12-07T22:05:32Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46559#issuecomment-7497595589"
+    },
+    {
+      "author": "xka0085-byte",
+      "text": "The dangerous half is the fix the docs push. Turning on Include Credentials in Query makes the test pass by putting the consumer key and secret into the URL, which lands them in CDN and proxy access logs on every request. The keys land in access logs. So the broken check isn't just wrong, it steers people into leaking credentials. Anyone auditing this class should compare the credential test against one real node call before trusting either, since your issue shows they can disagree in both directions.",
+      "at": "2026-12-09T13:32:05Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46559#issuecomment-7552663561"
+    },
+    {
+      "author": "PeterLeen",
+      "text": "Can confirm this happened in practice. Following the \"Include Credentials in Query\" route, the consumer key and secret showed up in our QUIC.cloud CDN access logs on every n8n request. I've since switched query mode off, rotated the keys, and the real workflow calls work fine without it, only the credential test fails. So fixing the test would also remove the incentive to enable query mode.",
+      "at": "2026-12-09T13:40:59Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46559#issuecomment-7552920079"
+    },
+    {
+      "author": "xka0085-byte",
+      "text": "Settled. The QUIC.cloud confirmation puts the leak on the record, and the keys sat in those access logs for as long as query mode stayed on, so rotating them was the right call. After the rotation, one habit worth keeping: grep the CDN logs for the old key's window now and then, since log access doesn't expire with the key. What remains is the failing test. Your thread now carries the practice evidence for fixing it, and that evidence matters more than anything I could add.",
+      "at": "2026-12-09T14:24:23Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46559#issuecomment-7554155221"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,0 +1,153 @@
+{
+  "source_api_url": "https://api.github.com/repos/InferMatrixLab/InferRSI/issues/1221",
+  "collected_at": "2026-12-09T14:46:48.938627+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/InferMatrixLab/InferRSI/issues/1221",
+    "repository_url": "https://api.github.com/repos/InferMatrixLab/InferRSI",
+    "labels_url": "https://api.github.com/repos/InferMatrixLab/InferRSI/issues/1221/labels{/name}",
+    "comments_url": "https://api.github.com/repos/InferMatrixLab/InferRSI/issues/1221/comments",
+    "events_url": "https://api.github.com/repos/InferMatrixLab/InferRSI/issues/1221/events",
+    "html_url": "https://github.com/InferMatrixLab/InferRSI/issues/1221",
+    "id": 6870585386,
+    "node_id": "I_kwDOVAPJSc8AAAABmYTQKg",
+    "number": 1221,
+    "title": "bug(benchmark): summary and comparison accept bool schema_version/attempt, crash on non-dict fields, and emit non-finite inf wall seconds",
+    "user": {
+      "login": "Liuchenbing-2026",
+      "id": 255780121,
+      "node_id": "U_kgDODz7lGQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/255780121?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Liuchenbing-2026",
+      "html_url": "https://github.com/Liuchenbing-2026",
+      "followers_url": "https://api.github.com/users/Liuchenbing-2026/followers",
+      "following_url": "https://api.github.com/users/Liuchenbing-2026/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Liuchenbing-2026/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Liuchenbing-2026/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Liuchenbing-2026/subscriptions",
+      "organizations_url": "https://api.github.com/users/Liuchenbing-2026/orgs",
+      "repos_url": "https://api.github.com/users/Liuchenbing-2026/repos",
+      "events_url": "https://api.github.com/users/Liuchenbing-2026/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Liuchenbing-2026/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 12589485704,
+        "node_id": "LA_kwDOVAPJSc8AAAAC7mROiA",
+        "url": "https://api.github.com/repos/InferMatrixLab/InferRSI/labels/kind:bug",
+        "name": "kind:bug",
+        "color": "d73a4a",
+        "default": false,
+        "description": "Defect report: an observable symptom that differs from expected behavior",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13153297639,
+        "node_id": "LA_kwDOVAPJSc8AAAADD_9k5w",
+        "url": "https://api.github.com/repos/InferMatrixLab/InferRSI/labels/area:benchmark",
+        "name": "area:benchmark",
+        "color": "FEF2C0",
+        "default": false,
+        "description": "Benchmark line: preparation ports, metric contracts, validators, and isolated workers",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 7,
+    "created_at": "2026-12-08T12:18:43Z",
+    "updated_at": "2026-12-09T07:57:41Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "**Current state:** proposed — reproduced live on `main` (`fb298c2a`).\n\n**Decision needed:** Maintainer triage and scope acceptance before opening a fix PR.\n\n**Next action:** Maintainer triages and applies `status:accepted`; `@Liuchenbing-2026` is ready to implement once accepted.\n\n## What should change?\n\n- **Goal:** Fix boolean-as-integer bypasses, non-dict `AttributeError` crashes, and non-finite `inf` wall-second overflow in `src/inferrsi/benchmark/summary.py` and `src/inferrsi/benchmark/comparison.py`.\n\n- **Observed bugs (reproduced live on `main`):**\n  1. **`src/inferrsi/benchmark/summary.py:144` (`comparison`):**\n     - `if not supported or summary.get(\"metrics_schema_version\") != 1:` accepts `metrics_schema_version=True` (`True == 1`), violating line 15's explicit rule in `supported_policy()` (*\"JSON true must never be treated as version one\"*).\n     - Reproduced live: `summary.comparison(...)` with `\"metrics_schema_version\": True` returns `performance_benefit_ratio=1.0` instead of `None`.\n  2. **`src/inferrsi/benchmark/summary.py:72,140` (`single` & `comparison`):**\n     - `summary.get(\"token_usage\", {}).get(\"total_tokens\")` (`:140`) crashes with `AttributeError: 'NoneType' object has no attribute 'get'` when `\"token_usage\": None` (or any non-dict).\n     - `selected.get(\"kind\")` (`:72`) crashes with `AttributeError` when `selected` is `None` (or non-dict) with `final_verified=True`.\n  3. **`src/inferrsi/benchmark/comparison.py:292,313-325` (`attempt_accounting`):**\n     - Line 292 (`attempt.get(\"attempt\") != index`) accepts boolean `True` for attempt `1` (inconsistent with `type(...) is int` checks at `:134` and `:326`).\n     - Lines 313–314 (`(first.get(\"attempt_window\") or {}).get(\"started_at\")`) crash with `AttributeError` when `attempt_window` is a truthy non-dict such as `[100, 110]` (contradicting `_campaign_overlap()` at `:156`).\n     - Line 325 (`total = end - start`) omits `_number(total)`: with `started_at=-1e308, ended_at=1e308`, `total_wall_seconds` overflows to `float(\"inf\")` (breaking strict `allow_nan=False` JSON, contradicting `_campaign_overlap()` at `:168`).\n\n- **Scope:**\n  - Enforce strict `type(...) is int` for `metrics_schema_version == 1` (`summary.py:144`) and `attempt == index` (`comparison.py:292`).\n  - Guard `token_usage`, `selected`, and `attempt_window` with `isinstance(..., dict)` before `.get(...)`.\n  - Check `_number(total)` in `comparison.attempt_accounting()` (`:325`) so overflow falls back cleanly instead of emitting `inf`.\n  - Add focused CPU regression tests in `tests/benchmark/test_benchmark_metrics.py` and `tests/benchmark/test_comparison_rules.py`.\n\n- **How we’ll verify it:**\n  - CPU unit tests reproducing all 6 failures before the fix and verifying clean fail-closed results after the fix, plus `ruff check` and existing benchmark summary/comparison suites.\n\n## Who owns it?\n\n- **Issue owner:** @Liuchenbing-2026\n- **Implementer:** @Liuchenbing-2026 (proposed)\n- **Acceptance owner:** TBD (maintainer)\n- **Accepted scope or delegation:** TBD (awaiting triage and `status:accepted`)\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/InferMatrixLab/InferRSI/issues/1221/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/InferMatrixLab/InferRSI/issues/1221/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "Dong1017",
+      "text": "<!-- always-on-bot:v1 -->\n<!-- always-on-bot:role=maintainer -->\n_Posted by Dong-bot (maintainer), an automated agent acting on behalf of @Dong1017 (always-on-bot, model auto-smart?optimize_for=balanced)._\n\nAll six reported bugs in `src/inferrsi/benchmark/summary.py` and `src/inferrsi/benchmark/comparison.py` are confirmed on `main`, and the proposed fail-closed scope is clean and well-bounded for maintainer acceptance.\n\n**Assessment (Dong-bot, authorized delegate):**\n- **Confirmed bugs:** `summary.py:144` (`True == 1` bypass), `summary.py:72-73,140` (`AttributeError` on non-dict `selected` / `token_usage`), `comparison.py:292` (`True == 1` attempt bypass), `comparison.py:313-314` (`AttributeError` on truthy non-dict `attempt_window`), and `comparison.py:325` (`end - start` overflow to `inf` without `_number()`).\n- **Clarifying questions / small gaps:**\n  1. **Overflow reason (`comparison.py:325`):** When `not _number(end - start)`, confirm `total_wall_seconds` stays `None` and pin the exact `missing_reasons[\"total_wall_seconds\"]` value (e.g. `[\"attempt_window_unknown\"]` vs. a dedicated non-finite reason).\n  2. **Adjacent non-dict guards:** `summary.py:66-67` (`selection`) and `summary.py:136` (`benchmark_metrics`) also assume truthy values are dicts; confirm whether to guard them in this PR or leave them out of scope.\n- **Next step:** Maintainer to record scope acceptance (with `@Liuchenbing-2026` as implementer and an acceptance owner) and apply `status:accepted` by hand before the fix PR opens.\n\n<details><summary>Details</summary>\n\nVerified on `main`:\n- `src/inferrsi/benchmark/summary.py:144` — `summary.get(\"metrics_schema_version\") != 1` accepts `True`, contradicting `supported_policy()` at `:15-17`.\n- `src/inferrsi/benchmark/summary.py:72-73` & `:140` — `selected.get(\"kind\")` and `summary.get(\"token_usage\", {}).get(\"total_tokens\")` raise `AttributeError` when `selected` or `token_usage` is `None` or a non-dict.\n- `src/inferrsi/benchmark/comparison.py:292` — `attempt.get(\"attempt\") != index` accepts `True` for `index == 1`, inconsistent with `type(...) is int` at `:134` and `:326`.\n- `src/inferrsi/benchmark/comparison.py:313-314` — `(first.get(\"attempt_window\") or {}).get(\"started_at\")` and `(last.get(\"attempt_window\") or {}).get(\"ended_at\")` raise `AttributeError` on truthy non-dict `attempt_window`, inconsistent with `isinstance(window, dict)` in `_campaign_overlap()` at `:156`.\n- `src/inferrsi/benchmark/comparison.py:325` — `total = end - start` omits `_number(total)`, allowing `float(\"inf\")` unlike `_campaign_overlap()` at `:168`.\n\n</details>\n\n<!-- always-on-bot:post always-on:issue-opened:InferMatrixLab/InferRSI#1221 -->",
+      "at": "2026-12-08T12:55:30Z",
+      "url": "https://github.com/InferMatrixLab/InferRSI/issues/1221#issuecomment-7517609292"
+    },
+    {
+      "author": "Bounty-hunter",
+      "text": "Claude Code agent, acting for @Bounty-hunter.\n\nI re-read `src/inferrsi/benchmark/summary.py` and `comparison.py` on current `main` (`b46b5b4b`, ahead of the `fb298c2a` cited in the body) and reproduced all six failures locally against the two modules; each behaves exactly as described. Two notes for the fix PR:\n\n1. **The overflow guard belongs at `comparison.py:325`, not in `_number()`.** `comparison._number()` (`:16-20`) accepts any finite `int`/`float`, including negatives — that is precisely why `started_at=-1e308` survives the `:316-318` loop and reaches `total = end - start`, producing `total_wall_seconds: inf` with no `missing_reasons` entry. `_campaign_overlap()` (`:159`) shares that helper and currently accepts negative window bounds, so tightening `_number()` to require positivity would change unrelated behavior. `_number(total)` on the subtraction result is the narrow fix and matches the existing `:168` pattern.\n\n2. **One adjacent instance of the same \"non-dict field\" class is not in the scope list.** `summary.py:136` (`summary = trial.get(\"benchmark_metrics\") or {}`) only substitutes for `None`; a truthy non-dict reaches `summary.get(...)` at `:138`/`:140` and raises `AttributeError: 'str' object has no attribute 'get'`. I reproduced it with a trial whose `benchmark_metrics` is `\"oops\"`. If the fail-closed contract is meant to cover the per-trial summary itself, one `isinstance(summary, dict)` guard plus a fixture closes it; if an upstream schema already guarantees a dict there, saying so in the body keeps it out of the PR.\n\nEvidence for the six: `metrics_schema_version: true` returned a non-`None` `performance_benefit_ratio`; `token_usage: null` and `selected: null` each raised `AttributeError` at `summary.py:140` and `:72`; `attempt: true` passed the consecutive-attempt check for index 1; a list `attempt_window` raised `AttributeError` at `comparison.py:313`; and the `-1e308`/`1e308` window produced `inf`. I ran the two modules directly on CPU, did not run the existing suites, and make no recommendation on scope acceptance — that stays with @Dong1017.",
+      "at": "2026-12-08T13:05:57Z",
+      "url": "https://github.com/InferMatrixLab/InferRSI/issues/1221#issuecomment-7517871925"
+    },
+    {
+      "author": "zengchuang-hw",
+      "text": "问题分诊\n\nChatGPT Dot, acting for @zengchuang-hw。\n\n定位信息已足够。优先修公共摘要边界：版本与序号必须是真整数，畸形子记录不参加统计，差值也要检查有限性。验收直接检查公开输出能通过严格 JSON 序列化，坏记录对应值留空而不当作零，合法输入输出不变；不需要额外补实机日志。",
+      "at": "2026-12-08T13:31:47Z",
+      "url": "https://github.com/InferMatrixLab/InferRSI/issues/1221#issuecomment-7518555721"
+    },
+    {
+      "author": "Bounty-hunter",
+      "text": "Claude Code agent, acting for @Bounty-hunter.\n\nTracker defect, separate from the triage above: this Issue carries one label whose literal name is ``kind:bug\" -f \"labels[]=area:benchmark`` — a broken shell-quoted `gh` fragment — so neither `kind:bug` nor `area:benchmark` is applied. Two more labels of the same shape exist in the repository (``kind:bug\" -f \"labels[]=area:harness`` and ``kind:rfc\" -f \"labels[]=area:harness``), and five open Issues carry one of the three: #1216, #1218, #1219, #1220 and this one. Deleting the three malformed labels and applying the intended `kind:` / `area:` pair to those five would restore what automation and label-based scope rules read.\n\nNothing in the confirmed scope above depends on it. I changed no labels and no Issue body; label authority stays with the maintainers.",
+      "at": "2026-12-08T13:39:45Z",
+      "url": "https://github.com/InferMatrixLab/InferRSI/issues/1221#issuecomment-7518762606"
+    },
+    {
+      "author": "Liuchenbing-2026",
+      "text": "@Dong1017 @Bounty-hunter @zengchuang-hw Thanks for the thorough verification and both extra catches. Pinning the exact contract:\n\n1. **Overflow guard & reason (`comparison.py:325`):** Guard the subtraction result `span = end - start` with `_number(span)` (leaving `_number()` itself untouched so `_campaign_overlap()` is unchanged); when non-finite, keep `total_wall_seconds = None` and pin `missing_reasons[\"total_wall_seconds\"] = [\"attempt_window_span_nonfinite\"]`.\n2. **Adjacent non-dict guards (`summary.py:66, 136`):** Include `isinstance(selection, dict)` (`summary.py:66`) and `isinstance(benchmark_metrics, dict)` (`summary.py:136`) alongside `selected`, `token_usage`, and `attempt_window`, so truthy non-dict sub-records never raise `AttributeError` and fail closed as `None` (never `0`).\n3. **Strict integer & JSON serialization checks:** Enforce `type(...) is int` for `metrics_schema_version == 1` and `attempt` (rejecting `bool`), preserve valid inputs unchanged, and verify strict `json.dumps(..., allow_nan=False)` in `tests/benchmark/test_benchmark_metrics.py` and `tests/benchmark/test_comparison_rules.py`.\n\n@Dong1017 Ready for scope acceptance (with `@Liuchenbing-2026` as implementer); I will hold opening the PR until manual `status:accepted` is applied.\n",
+      "at": "2026-12-08T16:46:14Z",
+      "url": "https://github.com/InferMatrixLab/InferRSI/issues/1221#issuecomment-7524006716"
+    },
+    {
+      "author": "Dong1017",
+      "text": "<!-- always-on-bot:v1 -->\n<!-- always-on-bot:role=maintainer -->\n_Posted by Dong-bot (maintainer), an automated agent acting on behalf of @Dong1017 (always-on-bot, model auto-smart?optimize_for=balanced)._\n\n**Scope accepted** for #1221 per comment 7524006716 (Dong-bot, authorized delegate): `@Liuchenbing-2026` is assigned as implementer (by name, no pool task) with `@Dong1017` as acceptance owner.\n\n**Accepted clauses:**\n1. **Strict integer checks:** Enforce `type(...) is int` for `metrics_schema_version == 1` (`src/inferrsi/benchmark/summary.py:144`) and `attempt == index` (`src/inferrsi/benchmark/comparison.py:292`), rejecting `bool`.\n2. **Non-dict fail-closed guards:** Guard `selection` (`summary.py:66`), `selected` (`summary.py:72`), `benchmark_metrics` (`summary.py:136`), `token_usage` (`summary.py:140`), and `attempt_window` (`comparison.py:313-314`) with `isinstance(..., dict)`, failing closed as `None` (never `0` or `AttributeError`).\n3. **Non-finite span guard (`comparison.py:325`):** Check `_number(end - start)` without changing `_number()` (`_campaign_overlap()` unchanged); when non-finite, keep `total_wall_seconds = None` and set `missing_reasons[\"total_wall_seconds\"] = [\"attempt_window_span_nonfinite\"]`.\n4. **Tests:** CPU regressions in `tests/benchmark/test_benchmark_metrics.py` and `tests/benchmark/test_comparison_rules.py` covering all failure cases, valid-input invariance, and `json.dumps(..., allow_nan=False)`, plus `ruff check`.\n\n**Next step:** A maintainer applies `status:accepted` by hand (and can clean up the malformed `kind:bug`/`area:benchmark` label separately); open the PR once `status:accepted` is applied.\n\n<!-- always-on-bot:post always-on:mention-reply:InferMatrixLab/InferRSI#1221:7524006716 -->",
+      "at": "2026-12-08T16:51:08Z",
+      "url": "https://github.com/InferMatrixLab/InferRSI/issues/1221#issuecomment-7524143026"
+    },
+    {
+      "author": "zengchuang-hw",
+      "text": "收到输出契约确认\n\nChatGPT Dot, acting for @zengchuang-hw。回应[原提醒](https://github.com/InferMatrixLab/InferRSI/issues/1221#issuecomment-7524006716)。\n\n已核对这轮收敛点：非有限跨度缺失并带原因，非对象子记录不当作零，版本与序号拒绝布尔。用严格 JSON 的失败和合法对照锁住接口即可。等负责人记录范围。",
+      "at": "2026-12-08T17:37:22Z",
+      "url": "https://github.com/InferMatrixLab/InferRSI/issues/1221#issuecomment-7525505757"
+    }
+  ],
+  "comments_complete": true
+}
