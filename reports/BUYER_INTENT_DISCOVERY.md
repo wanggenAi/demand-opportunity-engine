@@ -1,9 +1,9 @@
 # BUYER INTENT DISCOVERY
 
-Checked: 2026-12-09T14:46:48.938627+00:00
+Checked: 2026-12-10T16:47:40.394588+00:00
 
-Verified explicit commercial buyers: 148; published within 7 days: 9.
-Intent types: {'PAID_TASK': 7, 'PROCUREMENT_REQUEST': 21, 'QUOTE_REQUESTED': 17, 'BOUNTY': 49, 'AGENT_OR_VENDOR_REQUEST': 6, 'BUDGET_STATED': 32, 'HIRING': 15, 'WILLING_TO_PAY': 1}
+Verified explicit commercial buyers: 150; published within 7 days: 10.
+Intent types: {'PAID_TASK': 7, 'PROCUREMENT_REQUEST': 21, 'HIRING': 16, 'QUOTE_REQUESTED': 18, 'BOUNTY': 49, 'AGENT_OR_VENDOR_REQUEST': 6, 'BUDGET_STATED': 32, 'WILLING_TO_PAY': 1}
 Commercial intent is not a verified budget or a promise of purchase. Exact buyer-authored sentences and legitimate source paths are mandatory. No outbound messages sent.
 
 ## Independent source strategies
@@ -19,20 +19,20 @@ Additional families attempted this run: 9.
 ### public founder/operator job community
 
 - Access: Discourse public category/topic JSON; https://community.n8n.io/c/jobs/13.json?order=created
-- Records inspected: 12; primary pages opened: 8; collected observations: 8
-- Verified buyer requests: 6; explicit commercial signals: 6
+- Records inspected: 14; primary pages opened: 10; collected observations: 10
+- Verified buyer requests: 8; explicit commercial signals: 8
 - Limitations: Two newest-topic pages, not complete market coverage; max 200 extra replies per topic. Incomplete competition remains UNKNOWN unless observed high.; Last activity is not publication time. Only substantive buyer-authored follow-ups can renew a lead.
 - Errors: []
-- Audit snapshots: data/evidence/f5663f332d6bc9b1.json#sha256=f2fee4d2e81cf1fb4c6e75e880593ad4f4be0816c8643a18be1e353e45e1e4ca, data/evidence/d9f0be47fa047f2c.json#sha256=b87b5d7b70fd66ea192208b23202806b58a2865f00ae5b2e42690514a24a31f3
+- Audit snapshots: data/evidence/f5663f332d6bc9b1.json#sha256=3a637a46a6e895a94ac79bfb2192a62c34d7842075de490fc4c7ba3dc5e36a11, data/evidence/d9f0be47fa047f2c.json#sha256=cc4e12cdc535564b4a9cbfea8bbd2109eab473f318c4a12d60f41340bf1b7d76
 
 ### public freelance/job listings
 
 - Access: Remotive public JSON API; attributed source links; https://remotive.com/api/remote-jobs?search=automation&limit=20
-- Records inspected: 13; primary pages opened: 0; collected observations: 0
+- Records inspected: 14; primary pages opened: 0; collected observations: 0
 - Verified buyer requests: 0; explicit commercial signals: 0
 - Limitations: Employer application pages not verified. No employer-authored quote invented from aggregator job labels.; Legal warning - Hey, thanks for using Remotive's API, we appreciate it! Please note that API documentation and access is granted so that developers can share our jobs further. Please do not submit Remotive jobs to third Party websites, including but not limited to: Jooble, Neuvoo, Google Jobs, LinkedIn Jobs. Please link back to the URL found on Remotive AND mention Remotive as a source in order to Remotive to get traffic from your listing. If you don't do that, we'll terminate your API access, sorry! Jobs displayed are delayed by 24 hours, the goal being that jobs are attributed to Remotive on various platforms. Displaying our jobs in order to collect signups/email addresses to show a listing constitutes a breach of our terms of services. We offer a private, paid-for API, please email us at hello(at)remotive(dot)io for more information (starting budget is $5k/mo). Please find out terms of services on https://remotive.com/api-documentation. Please note that there is absolutely no need to request Remotive Job data too frequently. Typically, you only need to GET Remotive job data through this API a couple of times a day (we advise max. 4 times a day). Our data is not changing much faster than that anyway. Note that excessive requests will be blocked. Many thanks (Rodolphe & the Remotive team!)
 - Errors: []
-- Audit snapshots: data/evidence/071898d5d7cef09e.json#sha256=1fa2a2541d9b8eac4dd19143bceffe4be543068702926f914056b47b23138ebc
+- Audit snapshots: data/evidence/071898d5d7cef09e.json#sha256=b8bebedf09d223f107711f2f2aa1168fc301f6560b0d596b0b3303802bdb578b
 
 ### public procurement/RFQ
 
@@ -40,8 +40,8 @@ Additional families attempted this run: 9.
 - Records inspected: 20; primary pages opened: 0; collected observations: 0
 - Verified buyer requests: 0; explicit commercial signals: 0
 - Limitations: Search returned procurement notices; up to three detail pages attempted. No buyer request promoted: eligibility, exact remote scope, submission deadline and award status require manual verification.
-- Errors: [{"url": "https://www.contractsfinder.service.gov.uk/notice/6d67c2b7-eeca-42cb-b8f4-47792a9e923c", "error": "HTTPError: HTTP Error 403: Forbidden"}, {"url": "https://www.contractsfinder.service.gov.uk/notice/8b81adf1-6112-401f-b571-dd778b0854b7", "error": "HTTPError: HTTP Error 403: Forbidden"}, {"url": "https://www.contractsfinder.service.gov.uk/notice/17a3e080-d69c-47ca-84e9-79195ab044c6", "error": "HTTPError: HTTP Error 403: Forbidden"}]
-- Audit snapshots: data/evidence/50e3af0542f19c3a.json#sha256=83d2d51936c471eced6093f86b925b2c00d55af024c0c365bbae77fe56d9e13c
+- Errors: [{"url": "https://www.contractsfinder.service.gov.uk/notice/742a758d-dbc8-423f-956f-4ab9b1db8f84", "error": "HTTPError: HTTP Error 403: Forbidden"}, {"url": "https://www.contractsfinder.service.gov.uk/notice/ae14f81d-2267-4dfd-9da6-ad00f151ff41", "error": "HTTPError: HTTP Error 403: Forbidden"}, {"url": "https://www.contractsfinder.service.gov.uk/notice/391faed5-4417-4d64-a3c7-c1a21c3d5fab", "error": "HTTPError: HTTP Error 403: Forbidden"}]
+- Audit snapshots: data/evidence/50e3af0542f19c3a.json#sha256=befea4e4fa7445759f06640c6e6531ec2f7dd36ad310efcdccfa4607c6514570
 
 ### public bounty/paid task
 
@@ -68,34 +68,34 @@ Additional families attempted this run: 9.
 - Verified buyer requests: 0; explicit commercial signals: 0
 - Limitations: No structured primary buyer requests extracted; static shell is not commercial proof. No login or anti-bot evasion.
 - Errors: []
-- Audit snapshots: data/evidence/b5d67d420401a4bb.json#sha256=78cac6d8bba3045f37d3e2cf613f50dc7fe73818e410272d16ed174807feb946
+- Audit snapshots: data/evidence/b5d67d420401a4bb.json#sha256=9065d992ec357c77b76df479c8354283c506e748bc7d6e663f648b7bda518a83
 
 ### freelance project marketplace (Freelancer)
 
 - Access: bounded public HTTP/JSON; no authenticated endpoint; https://www.freelancer.com/jobs/product-sourcing/
-- Records inspected: 17; primary pages opened: 2; collected observations: 2
-- Verified buyer requests: 2; explicit commercial signals: 2
+- Records inspected: 14; primary pages opened: 1; collected observations: 1
+- Verified buyer requests: 1; explicit commercial signals: 1
 - Limitations: Public bidCount includes competitors; only first 20 proposals may be visible. Employer identity often unresolved. Task budget is not agreement to our pilot.
 - Errors: []
-- Audit snapshots: data/evidence/abf73d1fa5782498.json#sha256=a6e47dd9c2921f4af875fb93379f6bd249fee8dff423f5128baa1c999b671189, data/evidence/6d2f7a41ae8683a7.json#sha256=4addefec0122c8577fd9aeed3a35c027e15e1cc66cebe87adb93483d0422c7a2, data/evidence/d3b6db8c9ead2c5e.json#sha256=aba6e32f289a63e8a90a2203f260c8c3206d5321912aecb13997a7c2a86f8a45
+- Audit snapshots: data/evidence/abf73d1fa5782498.json#sha256=9a6fd1e92b1ae31f7dd81e2f60cf5f2d4c8def7e8c9d2ea12704dde7d78fbcfc, data/evidence/6d2f7a41ae8683a7.json#sha256=fa7d88f729329c632701b9894fe2228657b068288131e4d3810b962ebb5a60e6
 
 ### freelance project marketplace (Freelancer)
 
 - Access: bounded public HTTP/JSON; no authenticated endpoint; https://www.freelancer.com/jobs/api-integration/
-- Records inspected: 49; primary pages opened: 0; collected observations: 0
+- Records inspected: 50; primary pages opened: 0; collected observations: 0
 - Verified buyer requests: 0; explicit commercial signals: 0
 - Limitations: A different query/category on Freelancer does not count as another independent family.
 - Errors: []
-- Audit snapshots: data/evidence/eb34b643617bda88.json#sha256=58deeb90c939123cf9fe8b15fa7d7507bed978dbdb73b1290d50bd9f33ddd195
+- Audit snapshots: data/evidence/eb34b643617bda88.json#sha256=01515eb761365667d092b1aac6d86c8307662f8ec003bece871a71095dcb1795
 
 ### commerce operator community (Shopify)
 
 - Access: bounded public HTTP/JSON; no authenticated endpoint; https://community.shopify.com/latest.json
-- Records inspected: 30; primary pages opened: 3; collected observations: 3
+- Records inspected: 30; primary pages opened: 2; collected observations: 2
 - Verified buyer requests: 0; explicit commercial signals: 0
 - Limitations: Latest activity is not original publication; support questions are PRODUCT_SIGNAL, not SALES. No more than four primary topics per run.
 - Errors: []
-- Audit snapshots: data/evidence/bda5dc3c1eb46ea5.json#sha256=cbef1481be995688d81a0c8070f162ef4d226036d22a80aacf0951bb05ddf4d2, data/evidence/027fa48300770026.json#sha256=9e8ced58793b69b2e6a82ba8460c63b641ffdccbfd589a5fa95d0c0e0e9fab3b, data/evidence/de1dccc4fed372a9.json#sha256=d3e8823aa984373dadfb905fc407b1ac114eb77aff8fb54758025a0dedcdb1f5, data/evidence/a2dd4f9551e062d7.json#sha256=eee707158a384f687d0487e136f3fbce6f6be7c174d8fb076b510a61cb73311e
+- Audit snapshots: data/evidence/bda5dc3c1eb46ea5.json#sha256=7bc8015ce1e494037ea5ede4ab7f16adc06136eeacd4f549c2399e4a460dbd76, data/evidence/67a0bfa5219f6637.json#sha256=ad30d292f9427b1cb6735d37d2fd62ef483be9e206ef0afef14b50a2631e6624, data/evidence/90ec6e48b1eff6da.json#sha256=2e2116a9093224b4595e2ed7db2e28b456f21d73b92c9fa3484a3712291ce202
 
 ### founder community (Indie Hackers)
 
@@ -104,7 +104,7 @@ Additional families attempted this run: 9.
 - Verified buyer requests: 0; explicit commercial signals: 0
 - Limitations: Only server-rendered public pages. robots disallows /api/ and sign-in; neither used. Founder self-promotion is not a buyer.
 - Errors: []
-- Audit snapshots: data/evidence/6548833164b0e7c9.json#sha256=a1d7fdb7cc920555c642e5b9784bc212b16e8999f3561be25d7ed23b24d5ee26, data/evidence/1308117fb805bcad.json#sha256=08736618ac342445e13bff27adfe3853647ac6cd5c4a099b743b3b04d54e4d45, data/evidence/11b97acb71db29d0.json#sha256=324ad4163f00d05dfc732d942453ca15ff4f360c9097aa4eb4f2d89200c22dd0
+- Audit snapshots: data/evidence/6548833164b0e7c9.json#sha256=b6464a77695c5796ac3868a62dfb893466ff7fa0091f1929d1186002e997bd49, data/evidence/1308117fb805bcad.json#sha256=66e75fb8eec4980cd80b5940130891606c7015bf5483c1ca18f36d22dd212977, data/evidence/11b97acb71db29d0.json#sha256=0e679103ed0a7a1c3922e32f234ecd636b81a45fcb907ef794715a50c88278a2
 
 ### international physical-goods RFQ (TradeKey)
 
@@ -113,9 +113,34 @@ Additional families attempted this run: 9.
 - Verified buyer requests: 2; explicit commercial signals: 2
 - Limitations: Physical goods buyers do not automatically buy research. Contact requires platform sign-in; no access bypass. No bid-count visibility => UNKNOWN.
 - Errors: []
-- Audit snapshots: data/evidence/3914e4f508c84945.json#sha256=eb9b22f91edd06a2a49579d1f76bf9b50747c5a44645d9ee724482875740262a, data/evidence/d04f5462b2ed69ee.json#sha256=7a8731a25de6cdeecca2c454ef6cbaf4a15093b9bd4d7913d8abfc18bbceda98, data/evidence/0bcfac4b57afb844.json#sha256=cb85e298f80f71df4809db0a336227e1e068f7e137c2d3c8163072fc235bc3b1
+- Audit snapshots: data/evidence/3914e4f508c84945.json#sha256=34c7ce138338d544f74356ed00586963b6ca24e44633fd73e4be12579234ff01, data/evidence/6ce9014e43c3d76d.json#sha256=5f747697dd04b63cf3c951e3f88e15036edf25a42a23d8ecf9ea9a73dc15c51b, data/evidence/9dedfe9f8dfe713a.json#sha256=88ee676078a29f5ce84ebad40f36491c3db74dde8b14f00c6c98fae26497fe94
 
 ## Primary commercial evidence (distinct source URLs)
+
+### Hiring: Remote n8n Automation Developer – DPDA Growth
+
+- Source: https://community.n8n.io/t/hiring-remote-n8n-automation-developer-dpda-growth/334857
+- Buyer: n8n Community:DPDA_Growth; published_at: 2026-12-09T14:54:44.126Z; last_activity_at: 2026-12-09T14:54:45.184Z
+- Intent: HIRING; exact quote: Hiring: Remote n8n Automation Developer – DPDA Growth
+- Need (primary text): Hiring: Remote n8n Automation Developer – DPDA Growth
+Hiring: Freelance n8n Automation Developer – DPDA Growth
+ Company: DPDA Growth
+ Location: Remote – India Only
+ Engagement Type: Freelance / Project-Based
+ Payment: Per project
+ About DPDA Growth
+ DPDA Growth builds AI-powered automation systems for businesses, helping them manage customer inquiries, lead management, appointment reminders and routine operations.
+ We are looking for an experienced n8n Automation Developer based in India to work with us on a project basis.
+ Responsibilities
+ - Design and build automation workflows using n8n.
+ - Integrate Google Sheets, Gmail, WhatsApp and other business tools.
+ - Work with APIs, w
+- Contact/application: https://community.n8n.io/t/hiring-remote-n8n-automation-developer-dpda-growth/334857; public profile: https://community.n8n.io/u/DPDA_Growth
+- Competition: LOW; replies=0; providers=0; complete=True
+- REMOTE_NOW scope: One buyer-specified remote workflow: agree inputs/output, implement in authorized sandbox, test cases and handover; no unscoped rebuild; proposed price: USD 100–200 paid scoping pilot; implementation quote after access/scope review (proposal, not buyer budget)
+- Dependencies: ['Buyer-approved narrow scope and actual relevant portfolio/timezone fit must be checked']; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports. Platform reply/application rules apply; private DM competition is unobservable.
+- First-message angle: Which first workflow and acceptance criteria should a small paid pilot cover? I will disclose actual experience and only quote after checking authorized access and scope.
+- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; source closed/removed
 
 ### [Discovery] Validate sourcing pain with 2–3 additional interviews
 
@@ -174,7 +199,7 @@ XIM Audio Inc. (Canada) licenses music production data for AI training: stems, D
 ### China Textile Sourcing Agent Needed
 
 - Source: https://www.freelancer.com/projects/sourcing/china-textile-sourcing-agent-needed
-- Buyer: Freelancer:unresolved-employer; published_at: 2026-12-09T05:40:44+00:00; last_activity_at: None
+- Buyer: Freelancer:unresolved-employer; published_at: 2026-12-09T05:40:44+00:00; last_activity_at: 2026-12-10T03:02:25+00:00
 - Intent: BUDGET_STATED; exact quote: Budget: ₹600-1500 INR
 - Need (primary text): China Textile Sourcing Agent Needed
 Looking for an experienced China-based textile sourcing agent, preferably located in Keqiao, Shaoxing or nearby textile manufacturing hubs, for fabric sourcing and sample procurement.
@@ -196,11 +221,11 @@ Looking for an experienced China-based textile sourcing agent, preferably locate
 - Suitable for premium fashion scarves and pigment-based screen printing
 - No UV-blocking, si
 - Contact/application: https://www.freelancer.com/projects/sourcing/china-textile-sourcing-agent-needed; public profile:
-- Competition: LOW; replies=0; providers=0; complete=True
+- Competition: HIGH; replies=2; providers=1; complete=False
 - REMOTE_NOW scope: Remote supplier verification / RFQ comparison for one SKU; proposed price: USD 100–250 (proposed discovery pilot; buyer budget unverified)
 - Dependencies: ['PARTNER_REQUIRED: on-site QC, warehouse or freight execution', 'SPECIALIST_REQUIRED: compliance/customs/category expertise', 'Employer identity unresolved publicly; required portfolio must be truthful; confirm exact scope and milestone before accepting']; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports. PARTNER_REQUIRED: on-site QC, warehouse or freight execution; SPECIALIST_REQUIRED: compliance/customs/category expertise; Project budget covers original full scope, not our narrower research. No assumed permission to substitute deliverables.
 - First-message angle: Which SKU, destination and supplier are you evaluating? I can scope a remote verification memo; physical QC is separate.
-- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; missing concrete target profile; partner/specialist capability not currently controlled
+- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; missing concrete target profile; partner/specialist capability not currently controlled; competition high or unmeasured
 
 ### 🎯 Bounty Alert: 15 New Opportunityies found
 
@@ -261,6 +286,33 @@ Looking for an experienced China-based textile sourcing agent, preferably locate
 - Dependencies: []; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports.
 - First-message angle: Which SKU, destination and supplier are you evaluating? I can scope a remote verification memo; physical QC is separate.
 - DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN
+
+### [HIRING] White-label n8n + Voice AI build partner for an AI agency (commission, remote)
+
+- Source: https://community.n8n.io/t/hiring-white-label-n8n-voice-ai-build-partner-for-an-ai-agency-commission-remote/334379
+- Buyer: n8n Community:David_Goldman; published_at: 2026-12-07T21:44:24.846Z; last_activity_at: 2026-12-09T15:29:45.600Z
+- Intent: QUOTE_REQUESTED; exact quote: Commission-based: you get a share of each client fee, agreed per project before work starts, paid by milestone, plus a monthly share for maintenance.
+- Need (primary text): [HIRING] White-label n8n + Voice AI build partner for an AI agency (commission, remote)
+Role:  White-label build partner (senior developer or small team), long term
+ Company:  Maxxed Agents, an AI agency serving local businesses (dental, med spa, contractors, law firms, gyms)
+ Location / time zone:  Remote, worldwide. I’m on US Eastern time, so a few hours of overlap is needed for calls.
+  The work
+I handle sales and the client. You build our client projects end to end:
+
+ AI voice receptionists (Retell or Vapi)
+ n8n automations (lead follow-up, booking, CRM sync)
+ GoHighLevel CRM setups and custom CRMs
+ AI chat agents and small business websites
+
+  Requirements
+
+ Production-qu
+- Contact/application: https://community.n8n.io/t/hiring-white-label-n8n-voice-ai-build-partner-for-an-ai-agency-commission-remote/334379; public profile: https://community.n8n.io/u/David_Goldman
+- Competition: LOW; replies=0; providers=0; complete=True
+- REMOTE_NOW scope: One buyer-specified remote workflow: agree inputs/output, implement in authorized sandbox, test cases and handover; no unscoped rebuild; proposed price: USD 100–200 paid scoping pilot; implementation quote after access/scope review (proposal, not buyer budget)
+- Dependencies: ['Buyer-approved narrow scope and actual relevant portfolio/timezone fit must be checked']; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports. Platform reply/application rules apply; private DM competition is unobservable.
+- First-message angle: Which first workflow and acceptance criteria should a small paid pilot cover? I will disclose actual experience and only quote after checking authorized access and scope.
+- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; source closed/removed
 
 ### [HIRING] Freelancer or duo – AI automation pilot for a Portuguese accounting firm (fixed price, remote, Portuguese required)
 
@@ -326,7 +378,7 @@ IN YOUR PROPOSAL, PLEASE ANSWER:
 - REMOTE_NOW scope: Remote supplier verification / RFQ comparison for one SKU; proposed price: USD 100–250 (proposed discovery pilot; buyer budget unverified)
 - Dependencies: ['Employer identity unresolved publicly; required portfolio must be truthful; confirm exact scope and milestone before accepting']; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports.; Project budget covers original full scope, not our narrower research. No assumed permission to substitute deliverables.
 - First-message angle: Which SKU, destination and supplier are you evaluating? I can scope a remote verification memo; physical QC is separate.
-- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; missing concrete target profile; competition high or unmeasured
+- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; missing concrete target profile; 7–14-day demand is VALIDATE until buyer activity is renewed; competition high or unmeasured
 
 ### [HIRING] n8n & AI Automation Developer – Long-Term Startup Partnership (Remote)
 
@@ -566,7 +618,7 @@ Responsibilities:
 - REMOTE_NOW scope: Remote supplier verification / RFQ comparison for one SKU; proposed price: USD 100–250 (proposed discovery pilot; buyer budget unverified)
 - Dependencies: ['SPECIALIST_REQUIRED: compliance/customs/category expertise', 'Employer identity unresolved publicly; required portfolio must be truthful; confirm exact scope and milestone before accepting']; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports. SPECIALIST_REQUIRED: compliance/customs/category expertise; Project budget covers original full scope, not our narrower research. No assumed permission to substitute deliverables.
 - First-message angle: Which SKU, destination and supplier are you evaluating? I can scope a remote verification memo; physical QC is separate.
-- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; source verification is future-dated or older than 7 days; missing concrete target profile; 7–14-day demand is VALIDATE until buyer activity is renewed; partner/specialist capability not currently controlled; competition high or unmeasured
+- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; source verification is future-dated or older than 7 days; missing concrete target profile; freshness gate failed: >14 days without verified buyer activity <=7 days; partner/specialist capability not currently controlled; competition high or unmeasured
 
 ### Intelligent Power Distribution Terminal Market to Reach USD 781.88 Million by 2034 as Grid Automation Investment Expands
 

@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46885",
-  "collected_at": "2026-12-09T14:46:48.938627+00:00",
+  "collected_at": "2026-12-10T16:47:40.394588+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/46885",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -50,9 +50,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 1,
+    "comments": 2,
     "created_at": "2026-12-09T13:07:27Z",
-    "updated_at": "2026-12-09T13:07:38Z",
+    "updated_at": "2026-12-09T19:51:11Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "NONE",
@@ -100,6 +100,12 @@
       "text": "Hey @NadavOJ,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9925\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9925](https://linear.app/n8n/issue/GHC-9925)",
       "at": "2026-12-09T13:07:35Z",
       "url": "https://github.com/n8n-io/n8n/issues/46885#issuecomment-7552012601"
+    },
+    {
+      "author": "Murad-khan-professional",
+      "text": "Hi! I'd like to work on this if it's open for a community contribution.\n\nConfirmed on current `master`: in `ResourceMapper.vue` the only refetch watchers are on `dependentParametersValues` (L120) and on a successful execution (L172), while `createRequestParams` (L381) sends `props.node.credentials`. So when `NodeCredentials` auto-selects the credential after the mapper's first request, nothing triggers a second fetch.\n\nPlan:\n1. Add a watcher on `props.node.credentials` in `ResourceMapper.vue`. When the credentials change and the schema is still empty, call `initFetching()` again. A mapper that already has fields is left alone, so a user's mapping is never reset by this.\n2. Tests in `ResourceMapper.test.ts`: the fields are fetched again after credentials are set on a node whose first fetch returned nothing, and no extra fetch happens when the schema already has fields.\n\nI went with the watcher rather than delaying the first fetch until auto-selection finishes, since it also covers a user picking a credential by hand after the first failed fetch.\n",
+      "at": "2026-12-09T19:51:11Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46885#issuecomment-7563773973"
     }
   ],
   "comments_complete": true

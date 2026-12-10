@@ -1,0 +1,118 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46923",
+  "collected_at": "2026-12-10T16:47:40.394588+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46923",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46923/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46923/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46923/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46923",
+    "id": 6898601815,
+    "node_id": "I_kwDOC4Q8Qs8AAAABmzBPVw",
+    "number": 46923,
+    "title": "Agents: workflow tools are always deferred on the Anthropic API, model calls them without tool search and arguments are dropped (no way to opt out)",
+    "user": {
+      "login": "pedrobrambilla",
+      "id": 186592788,
+      "node_id": "U_kgDOCx8uFA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/186592788?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/pedrobrambilla",
+      "html_url": "https://github.com/pedrobrambilla",
+      "followers_url": "https://api.github.com/users/pedrobrambilla/followers",
+      "following_url": "https://api.github.com/users/pedrobrambilla/following{/other_user}",
+      "gists_url": "https://api.github.com/users/pedrobrambilla/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/pedrobrambilla/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/pedrobrambilla/subscriptions",
+      "organizations_url": "https://api.github.com/users/pedrobrambilla/orgs",
+      "repos_url": "https://api.github.com/users/pedrobrambilla/repos",
+      "events_url": "https://api.github.com/users/pedrobrambilla/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/pedrobrambilla/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-09T15:06:45Z",
+    "updated_at": "2026-12-10T13:05:47Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nWhen an n8n Agent uses an Anthropic credential whose base URL is `https://api.anthropic.com`, the Agents runtime sends every workflow tool with `defer_loading: true` plus the `tool_search_tool_bm25` tool (native tool deferral). Only n8n's own harness tools stay eager (`harnessEagerToolNames` in `packages/cli/src/modules/agents/agent-runtime-reconstruction.service.ts`: `load_skill`, `get_environment`, `write_todos`, memory and plan tools, etc.). The code comment there says \"The user's own tools (workflow, node, integration, MCP) stay deferred\", so this is by design; the problem is that it makes workflow tools unreliable with no way to opt out.\n\nBecause the model never sees the name, description or input schema of a deferred tool until it searches for it, it frequently calls the tool directly, without searching first, based only on what the instructions and skills say. It then guesses the arguments. In our case the workflow tool takes `{ turno_id, dados: { ... } }`; the model sent the fields at the top level instead of inside `dados`. The generated schema has `additionalProperties: false`, so only `turno_id` reached the sub-workflow, the call failed validation downstream, and the model retried until it gave up while telling the user it had done the action.\n\nThere is no environment variable, flag or Agent setting to turn the deferral off. The only per-tool escape in `deferLocalTools` (`providerOptions.anthropic.deferLoading: false`) is reachable from custom (code) tools, not from workflow tool refs; skill `dependencies.tools` only moves tools out of `deferredTools`, which is empty here because workflow tools are added with `agent.tool()`. The same Agent pointed at any other base URL (e.g. OpenRouter) gets the full tool definitions and does not have the problem.\n\nCode: `packages/@n8n/agents/src/runtime/loop/agent-runtime.ts` (`usesNativeToolDeferral`, `nativeToolDeferral ??= ...`) and `packages/@n8n/agents/src/runtime/model/native-tool-deferral.ts` (`deferLocalTools`). Unchanged between 2.49.7 and 3.5.5.\n\nMeasured by replaying the same real request directly against the Anthropic API, 80 runs each:\n- with deferral (what n8n sends): 46/80 tool calls missing the nested `dados` object; every failure was a call made without a prior tool search\n- same request with the full tool definitions (no deferral): 0/80\n- adding a `description` to each input field does not help (25/80), since it only arrives together with the schema after a search\n\nWorkaround we use: instruct the model to search for each tool before its first call in a turn, and put the exact call JSON in the skills. That brings it to 80/80, but it costs an extra round-trip per tool and depends on prompt compliance.\n\n### To Reproduce\n\n1. Create an Agent with an Anthropic credential (default base URL `https://api.anthropic.com`).\n2. Add a workflow tool whose input has a nested object (e.g. `{ id: string, data: { reason: string, summary: string } }`), with `inputSource: workflowInputs`.\n3. Mention the tool in the instructions/skills (\"call `notify_team` with reason and summary\").\n4. Chat with the Agent so it needs to call the tool; repeat a few dozen times.\n5. Inspect the requests: tools are sent with `defer_loading: true`; many calls skip `tool_search` and send `reason`/`summary` at the top level, which are dropped.\n\n### Expected behavior\n\nOne of:\n- an Agent-level setting (or env var) to disable native tool deferral, or a per-tool \"always load\" option for workflow tools;\n- or deferral only kicks in above a tool-count threshold, so an Agent with a handful of tools gets them eagerly (as with any other base URL);\n- or, at minimum, the tool name and description of deferred tools reach the model so it knows to search before calling.\n\n### Debug Info\n\nn8n 2.49.7, self-hosted, Docker, queue mode (main + worker), Postgres 16. Code checked identical in 3.5.5. Model: Claude via the Anthropic credential (direct API, no proxy).\n\n### Operating System\n\nUbuntu (Docker)\n\n### n8n Version\n\n2.49.7\n\n### Node.js Version\n\nbundled in the n8nio/n8n:2.49.7 image\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nqueue\n\n### Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46923/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46923/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @pedrobrambilla,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9927\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9927](https://linear.app/n8n/issue/GHC-9927)",
+      "at": "2026-12-09T15:06:58Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46923#issuecomment-7555479417"
+    },
+    {
+      "author": "sinehypernova-0718",
+      "text": "Hi @pedrobrambilla Thanks for the reporting the issue! I checked this against master and can confirm both problems, though the argument-loss mechanism is slightly different from what's described here.\n\nDeferral is real. `harnessEagerToolNames()` (`agent-runtime-reconstruction.service.ts:340`) only lists harness/core tools, and `deferLocalTools()` (`native-tool-deferral.ts:90`) has no count threshold and no way to disable deferral. Workflow, node, integration and MCP tools all go out with `defer_loading: true` on the direct Anthropic route. The per-tool `deferLoading: false` escape isn't reachable from workflow tool refs, so there's currently no opt-out. One thing worth flagging: the OpenAI route uses the same `deferLocalTools()` helper, so this isn't Anthropic-only.\n\nThe dropped arguments aren't `additionalProperties: false`. `buildWorkflowToolInputSchema()` (`workflow-tool-factory.ts:253`) returns a plain `z.object(shape)` with no `.strict()`, and every field is `.nullable().optional()` (`fieldTypeToZod`, `callable-workflow-input.ts:103`). Zod's default `parse()` drops unknown keys, so `{ turno_id, reason, summary }` becomes `{ turno_id }` and the workflow runs with `dados` missing. Stripping happens twice, in `validateToolInput()` (`tool-call-runner.ts:449`, which returns the parsed value) and again in `resolveWorkflowToolInput()` (`workflow-tool-factory.ts:297`). `additionalProperties: false` isn't set on this schema at all.\n\nTwo related notes:\n\n- `object` inputs become `z.record(z.unknown())`, so inner field names (`reason`, `summary`) are never in the schema, even when the tool is eager. Tool search alone won't tell the model what goes inside `dados`.\n- A strict schema would turn this silent truncation into a validation error naming the expected fields, which the model can retry against. It won't fix discovery on its own.\n\nI'm happy to take the strict-schema change: make workflow input schemas strict when they have no catchall (passthrough stays permissive), so a guessed call fails loudly instead of running with partial data. One behaviour change to call out: a value sent for a `fixed`/`expression` input would now be rejected rather than silently ignored. I think that's correct, but flagging it.\n\nTwo questions before I open a PR:\n\n1. Is the strict-schema fix the preferred first step, or would the team rather address the deferral config (`eagerToolNames` / threshold / per-tool opt-out) first?\n2. Should this be split into two issues, deferral configuration vs. schema strictness, since they have separate fix surfaces and different severity profiles (discoverability vs. silent data loss)?\n\nCan anyone from the team please guide me on this?",
+      "at": "2026-12-10T11:34:05Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46923#issuecomment-7584598767"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The current source supports separating this into two fix surfaces: deferral is selected in `agent-runtime.ts`, while workflow input validation and schema strictness live in the workflow tool path. One correction to the current discussion: because object inputs are represented as `z.record(z.unknown())`, strictness at the outer schema would reject unknown top-level keys but still cannot describe or validate the inner fields of `dados`. I would track eager/opt-out configuration separately from nested workflow-input schema generation; for the reported argument loss, the latter needs to preserve nested shape (or otherwise reject/retain the intended object) before a strict outer schema can help.",
+      "at": "2026-12-10T13:05:47Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46923#issuecomment-7586982302"
+    }
+  ],
+  "comments_complete": true
+}

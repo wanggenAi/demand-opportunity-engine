@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/Mobioos/hrms/issues/1395",
+  "collected_at": "2026-12-10T16:47:40.394588+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/Mobioos/hrms/issues/1395",
+    "repository_url": "https://api.github.com/repos/Mobioos/hrms",
+    "labels_url": "https://api.github.com/repos/Mobioos/hrms/issues/1395/labels{/name}",
+    "comments_url": "https://api.github.com/repos/Mobioos/hrms/issues/1395/comments",
+    "events_url": "https://api.github.com/repos/Mobioos/hrms/issues/1395/events",
+    "html_url": "https://github.com/Mobioos/hrms/issues/1395",
+    "id": 6923530447,
+    "node_id": "I_kwDOWOHOZ88AAAABnKywzw",
+    "number": 1395,
+    "title": "Setting `Party Type` and `Party` on the `Accounting Entries` on the `Journal`",
+    "user": {
+      "login": "mohammeddjebloun",
+      "id": 37653298,
+      "node_id": "MDQ6VXNlcjM3NjUzMjk4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/37653298?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mohammeddjebloun",
+      "html_url": "https://github.com/mohammeddjebloun",
+      "followers_url": "https://api.github.com/users/mohammeddjebloun/followers",
+      "following_url": "https://api.github.com/users/mohammeddjebloun/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mohammeddjebloun/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mohammeddjebloun/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mohammeddjebloun/subscriptions",
+      "organizations_url": "https://api.github.com/users/mohammeddjebloun/orgs",
+      "repos_url": "https://api.github.com/users/mohammeddjebloun/repos",
+      "events_url": "https://api.github.com/users/mohammeddjebloun/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mohammeddjebloun/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13420178395,
+        "node_id": "LA_kwDOWOHOZ88AAAADH-er2w",
+        "url": "https://api.github.com/repos/Mobioos/hrms/labels/feature-request",
+        "name": "feature-request",
+        "color": "0052cc",
+        "default": false,
+        "description": "",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-10T15:11:32Z",
+    "updated_at": "2026-12-10T15:11:32Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "> Issue d'origine : `https://github.com/frappe/hrms/issues/1395`\n> Ouverte par `maovidal` le 2024-02-05\n\n---\n\n### Is your feature request related to a problem? Please describe.\r\n\r\nThe `journal` created by `Payroll Entry` from `Salary Slip` does not set any information about the `Party Type` and `Party` on the `Accounting Entries`.\r\nPlease see:\r\n\r\n![Current Journal](https://github.com/Mobioos/hrms/assets/13444566/768e9f42-1fd7-4bff-95ce-015be5b046dc)\r\n\r\nThat information is necessary in the `Accounting` side for most cases. ie: `ERPNext` uses them in `Trial Balance for Party`. Many other already implemented reports can benefit from that info on `Accounting` module.\r\n\r\nLet me further justify it with an example: Lets say that one of the `Salary Components` is a deduction to pay a `Health Insurance`. In our country, we should track the amount collected for every one of those `Health Insurance providers` (Indeed, that applies for any of the `Salary Components`), and most of the times, every `Employee` can select the provider of those.\r\n\r\nHaving the generated `Journal`  contain that information on its `Accounting Entries` that would be easy to report for any purposes.\r\n\r\nOne way to achieve that tracking with the current version of `HRMS` is to set extra `Accounts` for every `Party` involved. But that would be cumbersome to implement as there are many combinations of `Accounts` to set on every possible `Salary Component` and subsequent `Salary Structure`. Not to mention the need to re-assign that resulting `Salary Structure` to match the  `Employee` preference of parties involved in case of a change request.\r\n\r\nMoreover, an additional benefit to address this use: the current version of `HRMS` requires that the `Account Type` is not set for the `Accounts` (BTW it seems it is not documented). Otherwise the process in some cases fails silently when generating the `Journal` (I have experienced this with the current `15.10` version). See: https://discuss.frappe.io/t/salary-isnt-posted-in-general-ledger/90677/9, #177, #280. Also, others have expresed this requirement #859.\r\n\r\n### Describe the solution you'd like\r\n\r\n\r\nMy proposal in detail:\r\n\r\n- A new `DocType` called something like `EmployeeProviderType` is just a collection of the available types of services that an `Employee` can select. ie: `Health Insurance`, `Employee Fund`, `Risks Insurance`, `Retirement Mandatory Fund`, etc... That can be set by every `ERPNext` implementator according to the local requirements.\r\n\r\n- The `Employee` can now have a table where it can be assigned rows with the above `EmployeeProviderType` and a `Supplier`. Let's calle this table: `EmployeeProviders`. That election of Supplier can be changed at any time.\r\n\r\n- On the `Salary Component`, on its `Accounts` section, along the `Account`, the `EmployeeProviderType` can be *optionally* be set by the implementor. Note: If `none` is set I would argue that the accounting entry should use the `Employee` for the `Party Type` and its `Employee` for the `Party`.\r\n\r\n- Then, when the `journal` is being created by `Payroll Entry`, the script only has to check if the `EmployeeProviderType`  is defined on the `Accounts` section of the `Salary Component` and set the `Party Type` as `Supplier` and set the `Party` to the one from `EmployeeProviders` that matches the `EmployeeProviderType`.\r\n\r\nHow does it sounds?\r\n\r\nTo me:\r\n\r\n- It won't break anything on the current implementation, as the `EmployeeProviderType` is optional.\r\n- It would set the missing information on the `Accounting Entries` used by the reports that may require them.\r\n- It would remove the bug in `HRMS` that requires `Accounts` with no `type` set.\r\n- It would provide flexibility for many use cases.\r\n \r\n\r\n### Describe the alternatives you've considered\r\n\r\nAll this could be implemented using `Frappe` customization capabilities, except for the server script that generates the `Journal` entry. If there would be any way to configure that script to accept custom fields for `Party Type` and `Party` on every `Salary Components`, that would suffice. But it would require extra steps for the implementor to deal with the sourcing of the fields when - to me - it is always about the `Parties` involved in a registry.\r\n\r\n### Additional context\r\n\r\nHere is a manually generated `Journal` with the expected `Party Type` and `Party` that would allow to use `ERPNext` reports with that info:\r\n\r\n![Desired Journal](https://github.com/Mobioos/hrms/assets/13444566/5902b1e1-18fd-4b78-bad4-11dbbe07bb55)\r\n\n\n---\n\n**`ruchamahabal`** a commenté le 2024-02-05 :\n\nhttps://github.com/Mobioos/hrms/issues/228\r\n\r\nEmployee wise accounting entries is already available\n\n---\n\n**`maovidal`** a commenté le 2024-02-05 :\n\n> Employee wise accounting entries is already available\r\n\r\nThat's right... Still it is missing that the script takes care of the rest of the entries of the `Salary Components`, not just the one related to the salary.\n\n---\n\n**`maovidal`** a commenté le 2024-02-12 :\n\nI'm trying to figure it out a way to implement the journal modifications for our use case described above without changing the current `HRMS` source code `v15.11.0`.\r\n\r\nOne way I have experimented is to use a `Server Script` whose work is to intercept the the `Journal` or its `GL Entry` via the `Validation` event, but I have to make sure that the script performs changes only for those cases where that Journal is being generated by the `Pay Roll` entry (as we should not mess up the any other Journal entry)\r\n\r\n**Edit:** I was able to solve it using that `Server Script` for the `Journal Entry` validation event. It checks over the whole `accounts` field the presence of `reference_type` with the value `Payroll Entry`. Any match, means it was produced by the Payroll, and from there, I make the adjustments to the `Party Type` and `Party` as needed for every record on `accounts`.\r\n\r\nHowever, to me it does not seem the right way to solve it as it relies on matching records, instead of providing the right content from the start. I think all of us can benefit if the `HRMS` app can provide the Journal generated with proper parameters.\r\n\r\nI don't feel confident enough to provide a proposal over the code, but if someone else is interested on this, I'm eager to learn and help.\n\n---\n\n**`maovidal`** a commenté le 2025-01-04 :\n\nA recent validation  (`https://github.com/frappe/erpnext/pull/44883`) enforcement for `accounts` that are not `payable` / `receivable` breaks the `Server Script` that we previously implemented.\r\nIn order to keep track of the `Party` (Provider)  for every kind of deduction, we have created extra `accounts` to be able to identify them. But is is not ideal, as every employee can select different providers for the multiple deductions we have.",
+    "reactions": {
+      "url": "https://api.github.com/repos/Mobioos/hrms/issues/1395/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/Mobioos/hrms/issues/1395/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

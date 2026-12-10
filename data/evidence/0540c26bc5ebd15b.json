@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/Seiraiyu/ryucad/issues/1511",
+  "collected_at": "2026-12-10T16:47:40.394588+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/Seiraiyu/ryucad/issues/1511",
+    "repository_url": "https://api.github.com/repos/Seiraiyu/ryucad",
+    "labels_url": "https://api.github.com/repos/Seiraiyu/ryucad/issues/1511/labels{/name}",
+    "comments_url": "https://api.github.com/repos/Seiraiyu/ryucad/issues/1511/comments",
+    "events_url": "https://api.github.com/repos/Seiraiyu/ryucad/issues/1511/events",
+    "html_url": "https://github.com/Seiraiyu/ryucad/issues/1511",
+    "id": 6916723822,
+    "node_id": "I_kwDOVKHoIs8AAAABnETUbg",
+    "number": 1511,
+    "title": "Mechanical component access in ryucad, like JLCCAN: search/place supplier parts (JLCMC first) with real geometry, MPN in the BOM, fastener placement, JLC manufacturing hand-off",
+    "user": {
+      "login": "stonelyd",
+      "id": 9800012,
+      "node_id": "MDQ6VXNlcjk4MDAwMTI=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/9800012?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/stonelyd",
+      "html_url": "https://github.com/stonelyd",
+      "followers_url": "https://api.github.com/users/stonelyd/followers",
+      "following_url": "https://api.github.com/users/stonelyd/following{/other_user}",
+      "gists_url": "https://api.github.com/users/stonelyd/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/stonelyd/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/stonelyd/subscriptions",
+      "organizations_url": "https://api.github.com/users/stonelyd/orgs",
+      "repos_url": "https://api.github.com/users/stonelyd/repos",
+      "events_url": "https://api.github.com/users/stonelyd/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/stonelyd/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 12694197712,
+        "node_id": "LA_kwDOVKHoIs8AAAAC9KIV0A",
+        "url": "https://api.github.com/repos/Seiraiyu/ryucad/labels/enhancement",
+        "name": "enhancement",
+        "color": "a2eeef",
+        "default": true,
+        "description": "New feature or request",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-10T09:26:57Z",
+    "updated_at": "2026-12-10T09:26:57Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Need\n\nThe most important thing is **access to purchasable mechanical components from inside ryucad**: fasteners, nuts, T-nuts, self-clinching hardware, standoffs, rubber feet, rails, extrusions, bearings and the like, each with real geometry, real dimensions and a supplier part number.\n\nThe reference is **JLCCAN** (https://jlccan.com/), JLC's free SOLIDWORKS add-in. It does hole tools, auto-fastening, drawings, BOMs and a design library, and it ties the BOM to **JLCMC** (standard parts and hardware), JLCCNC (CNC and sheet metal) and JLC3DP (3D printing) for sourcing and quotes.\n\nryueda already pulls JLC electronic parts. ryucad has nothing equivalent for mechanical parts. In BitCrucible's bc-cad 2.A (2026-12-10), every bought part (rubber feet, M3 T-nuts, M3 press-in nuts, ISO 7380 and ISO 4762 screws) was drawn as a hand-made envelope. Its JLCMC part number was found by reading catalogue PDFs and typed into ryuplm by hand. The model never knows what the part really is.\n\n## Ask, in priority order\n\n1. **A component source in ryucad: search, inspect, place.**\n   - `ryucad components search` (by kind, standard, thread, size, supplier), `components show` (dimensions, drawing, price where known, supplier URL) and `components place` (into a part or assembly as a real solid).\n   - The first source is **JLCMC** (jlcmc.com). Each series page server-renders its full model-number list with unit prices (`window.__NUXT__`), every series' catalogue PDF is served by `/api/overseasFaPlatform/product/downloadPDF?serialCode=XXXX`, and the products sitemap lists about 3.8k series. Today those tables become geometry by hand.\n   - Generated geometry for the standard families (ISO 4762/7380/10642 screws, nuts, washers, T-nuts, press-in nuts, standoffs, rubber mounts and feet, 2020/2040 extrusions), parametric from the catalogue's dimension table. Supplier STEP where it exists.\n   - Each placed part carries its **supplier and MPN**, flows into `ryucad bom`, and can be linked to a ryuplm item with its AML filled in.\n   - Offline cache (BitCrucible works offline): the catalogue entries used are pinned in the project, like deps and their lock.\n2. **Fastener intelligence, after JLCCAN's.** `hole --fastener` already knows clearance holes. Add placing the matching screw, nut or washer stack in an assembly from a hole pair (length chosen from the grip and the catalogue's lengths), plus a check for holes with no fastener and fasteners with no hole.\n3. **Manufacturing hand-off.** One command exports a made part's package for JLCCNC sheet metal or CNC, or JLC3DP: STEP, flat-pattern DXF, a drawing PDF and a quote-ready summary of material, thickness, finish, quantity and hardware insertion. Instant quoting through a JLC API can come later; the package matters first.\n4. **BOM out:** flat and indented, with supplier, MPN, unit price and extended cost, to CSV/XLSX, in the same shape JLC's tools take.\n\n## Acceptance (first cut, items 1 and 4)\n\n- `ryucad components search --supplier jlcmc --kind rubber-mount --thread M6 --diameter 20` finds `HGYG-Z-2015-M6-L18` with D 20, H 15, M6 x 18 and its price.\n- `ryucad components place HGYG-Z-2015-M6-L18 --into chassis` places a correct solid. `ryucad bom chassis` lists it with supplier JLCMC and the MPN. `ryuplm item link` fills its AML.\n- Offline, the project rebuilds from its pinned component data.\n- `EDLA-S1-M3-L8` (an ISO 4762 M3 x 8) and `TPAA-N-6-M3` (a 20-series M3 T-nut) work the same way.\n\n## Context\n\nDavid, 2026-12-10, at BitCrucible bc-cad 2.A review point 1. BitCrucible makes JLCMC its first source for bought mechanical parts. A JLCMC catalogue reader for the ryuplm catalogue is being built separately in BitCrucible (`plm/sources`, stage bc-cad:8), and could inform or be replaced by this.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/Seiraiyu/ryucad/issues/1511/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/Seiraiyu/ryucad/issues/1511/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

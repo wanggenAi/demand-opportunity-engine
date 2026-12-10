@@ -1,0 +1,136 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46949",
+  "collected_at": "2026-12-10T16:47:40.394588+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46949",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46949/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46949/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46949/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46949",
+    "id": 6901886552,
+    "node_id": "I_kwDOC4Q8Qs8AAAABm2JuWA",
+    "number": 46949,
+    "title": "Summarization Chain V2 \"Use Node Input (Binary)\" summarizes every item's file once per input item",
+    "user": {
+      "login": "abhiramshaji-cyber",
+      "id": 232398489,
+      "node_id": "U_kgDODdoemQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/232398489?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/abhiramshaji-cyber",
+      "html_url": "https://github.com/abhiramshaji-cyber",
+      "followers_url": "https://api.github.com/users/abhiramshaji-cyber/followers",
+      "following_url": "https://api.github.com/users/abhiramshaji-cyber/following{/other_user}",
+      "gists_url": "https://api.github.com/users/abhiramshaji-cyber/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/abhiramshaji-cyber/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/abhiramshaji-cyber/subscriptions",
+      "organizations_url": "https://api.github.com/users/abhiramshaji-cyber/orgs",
+      "repos_url": "https://api.github.com/users/abhiramshaji-cyber/repos",
+      "events_url": "https://api.github.com/users/abhiramshaji-cyber/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/abhiramshaji-cyber/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 6,
+    "created_at": "2026-12-09T17:37:15Z",
+    "updated_at": "2026-12-10T11:05:36Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nHope you're all doing well, and thanks for the work on the V2 Summarization Chain, being able to feed a binary file straight in without wiring a Default Data Loader is really handy.\n\nWhen the Summarization Chain (V2, versions 2 and 2.1) runs with \"Data to Summarize\" set to \"Use Node Input (Binary)\" and gets more than one input item, each item's file is loaded once per input item, so with N items every summary is built from N copies of its file.\n\n**What the code is for:** in this mode the chain turns each input item's binary file into documents and summarizes them per item. [`processItem.ts` L86-L93](https://github.com/n8n-io/n8n/blob/36e19fd1a7c8ef21147928d217e2dc4e797b010d/packages/@n8n/nodes-langchain/nodes/chains/ChainSummarization/V2/processItem.ts#L86-L93) reads the \"Input Data Field Name\" option (`options.binaryDataKey`, [node L165-L175](https://github.com/n8n-io/n8n/blob/36e19fd1a7c8ef21147928d217e2dc4e797b010d/packages/@n8n/nodes-langchain/nodes/chains/ChainSummarization/V2/ChainSummarizationV2.node.ts#L165-L175), default `data`) and builds `new N8nBinaryLoader(ctx, 'options.', binaryDataKey, textSplitter)` on the chain's own execute context.\n\n**Current behavior:**\n\n1. The chain gets N main input items, each with a binary file.\n2. For item `i`, it calls `N8nBinaryLoader.processItem(item, i)`.\n3. [`n8n-binary-loader.ts` L174-L196](https://github.com/n8n-io/n8n/blob/36e19fd1a7c8ef21147928d217e2dc4e797b010d/packages/@n8n/ai-utilities/src/utils/n8n-binary-loader.ts#L174-L196) reads `getNodeParameter('binaryMode', i, 'allInputData')`. The Summarization node has no `binaryMode` parameter (only the Default Data Loader defines one), so the fallback `allInputData` is always used.\n4. In that branch it loops over every item from `getInputData()`, which on an execute context is all N main input items, and over every binary key on each of them.\n5. Each loop step calls `processItemByKey(item, i, fileKey)`, which reads the key from the current item `i` ([L214](https://github.com/n8n-io/n8n/blob/36e19fd1a7c8ef21147928d217e2dc4e797b010d/packages/@n8n/ai-utilities/src/utils/n8n-binary-loader.ts#L214)), not from the item being looped over.\n6. So the wrong thing happens:\n   - 2 items with `data`: item 0 is summarized from `[AAA, AAA]`, item 1 from `[BBB, BBB]`. With 3 items it is 3 copies each, 9 documents in total, so N times the tokens and cost.\n   - Items with different binary names (say `data` on one, `file` on another) all fail with `The item has no binary field 'file' [item 0]`.\n   - One item holding two binaries gets both summarized, because `binaryDataKey` is never used in the `allInputData` branch.\n\nA single item with a single binary works fine, which is probably why this has stayed quiet.\n\nThe Default Data Loader sub node path looks fine to me: there the loader is wrapped by [`logWrapper` (L393-L404)](https://github.com/n8n-io/n8n/blob/36e19fd1a7c8ef21147928d217e2dc4e797b010d/packages/@n8n/ai-utilities/src/utils/log-wrapper.ts#L393-L404), which records only the current item before calling it, so `getInputData()` returns one item there.\n\n```mermaid\nflowchart TD\n    A[\"Summarization Chain V2, item i\"] --> B[\"new N8nBinaryLoader(ctx, binaryDataKey)\"]\n    B --> C{\"binaryMode parameter?\"}\n    C -->|\"not defined on this node\"| D[\"fallback allInputData\"]\n    D --> E[\"loop all N input items and their binary keys\"]\n    E --> F[\"read each key from item i\"]\n    F --> G[\"item i summarized from N copies of its file\"]\n```\n\n![N8nBinaryLoader.processItem steps](https://raw.githubusercontent.com/abhiramshaji-cyber/Architect/pr-assets/n8n/summarization-binary-loader-processitem-flow.png)\n\n`N8nBinaryLoader.processItem` in packages/@n8n/ai-utilities/src/utils/n8n-binary-loader.ts, Flow view in [Architect](https://github.com/abhiramshaji-cyber/Architect)\n\n### To Reproduce\n\nWorkflow:\n\n1. Add a Code node that returns 2 items, each with a small text file in binary `data` (for example `AAA` and `BBB`).\n2. Connect it to a Summarization Chain (default version 2.1) with \"Data to Summarize\" = \"Use Node Input (Binary)\" and any chat model.\n3. Run it and look at the model calls: each item's prompt contains its file twice. With 3 items it is three times.\n4. Rename the binary on the second item to `file` and run again: both items fail with \"The item has no binary field ...\".\n\nUnit level, in `packages/@n8n/ai-utilities`, with a mocked execute context where `getNodeParameter` returns the fallback (as on the Summarization node) and `getInputData` returns all items:\n\n```ts\nconst items = [\n  { json: {}, binary: { data: bin(\"AAA\") } },\n  { json: {}, binary: { data: bin(\"BBB\") } },\n];\nconst loader = new N8nBinaryLoader(ctx, \"options.\", \"data\");\nfor (const [i, item] of items.entries()) {\n  const docs = await loader.processItem(item, i);\n  console.log(\n    i,\n    docs.map((d) => d.pageContent),\n  );\n}\n```\n\nOutput:\n\n```\nsame key x2:   item0 [AAA, AAA]   item1 [BBB, BBB]\nsame key x3:   item0 [AAA, AAA, AAA]   item1 [BBB, BBB, BBB]   item2 [CCC, CCC, CCC]\ndifferent keys: item0 ERROR The item has no binary field 'file' [item 0]\n                item1 ERROR The item has no binary field 'data' [item 1]\none item, two keys: item0 [AAA, ZZZ]\n```\n\n### Expected behavior\n\nEach item is summarized once, from the binary field named in \"Input Data Field Name\" (`data` by default) on that item. Items with different binary names, or with extra binaries, shouldn't affect each other.\n\nI can see two ways to get there and would love to hear which you prefer, or if there's a better one:\n\n1. Have the Summarization path load only `binaryDataKey` from the current item, so it matches the option the node already shows (one file per item).\n2. Let callers pass an explicit mode to `N8nBinaryLoader` (or a default other than `allInputData` when the node has no `binaryMode` parameter), so the Default Data Loader keeps its current behavior.\n\nIs there a case where summarizing all binaries on an item is intended here? If so, option 2 with that mode seems safer. Happy to send a PR with a test once you let me know which direction you'd like, and thanks so much for taking a look!\n\n### Debug Info\n\nNot applicable, found by reading code and a unit level repro on master at commit 36e19fd1a7c8ef21147928d217e2dc4e797b010d. The bug is in the node logic, so database, execution mode and hosting shouldn't matter.\n\n### Operating System\n\nmacOS (not applicable, found by reading code and a unit level repro)\n\n### n8n Version\n\nmaster at 36e19fd1a7c8ef21147928d217e2dc4e797b010d\n\n### Node.js Version\n\n26.13.0\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46949/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46949/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @abhiramshaji-cyber,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9929\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9929](https://linear.app/n8n/issue/GHC-9929)",
+      "at": "2026-12-09T17:37:24Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46949#issuecomment-7560207244"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The loader source confirms the key issue: `processItem()` defaults a missing `binaryMode` parameter to `allInputData`, then iterates all input items and binary keys. In the Summarization V2 path it is called once for each item, so this mode can duplicate documents across items and ignore the configured binary key. An explicit per-item mode (or explicit mode argument from this node) looks like the safer fix while preserving the Default Data Loader behavior. The existing single-item case would not expose this; a regression test with two distinct items and an extra binary key should cover both duplication and key selection.",
+      "at": "2026-12-10T01:05:59Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46949#issuecomment-7571278373"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "One implementation detail to check: `N8nBinaryLoader` appears to use `getInputData()` only for `binaryMode: allInputData`, while the Summarization V2 caller does not define that parameter. Passing an explicit per-item mode from that caller would keep the Default Data Loader’s existing all-input behavior intact. The regression case should also assert that an item with both `data` and another binary only loads the configured `data` key.",
+      "at": "2026-12-10T03:05:34Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46949#issuecomment-7573537231"
+    },
+    {
+      "author": "rafaelrsi22",
+      "text": "Hi, I looked into this and I can take it if the team agrees. The behavior changed in #9802, which added binaryMode to N8nBinaryLoader with allInputData as the fallback. Before that, the Summarization Chain loaded only the configured field of the current item. I have a small fix in the V2 processItem that goes back to that, with a regression test for several items, different field names and an item with two files. One thing to confirm is that an item with two files would have only the configured field summarized again. Is that the direction you want?",
+      "at": "2026-12-10T04:48:06Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46949#issuecomment-7575393792"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "Yes—based on the node option, loading only the configured binary key from the current item is the expected behavior here. The current `processItem` caller passes `binaryDataKey` to `N8nBinaryLoader`, then calls `processItem(item, itemIndex)`; the result is passed directly as that item’s `input_documents`. That supports fixing the Summarization path without changing the Default Data Loader’s all-input mode. Please include cases with multiple items, differing binary keys, and an extra binary on one item so the configured key is the only one loaded.",
+      "at": "2026-12-10T06:05:45Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46949#issuecomment-7576869155"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The current source still shows the mismatch: `processItem()` defaults an absent `binaryMode` parameter to `allInputData`, and the Summarization V2 caller constructs the loader without defining that parameter. In that mode the loader iterates every input item and binary key, but calls `processItemByKey()` with the current item/index and each iterated key. Passing an explicit per-item mode from the Summarization caller appears to fix this while leaving the Default Data Loader mode unchanged. A useful regression case is two items with distinct content plus an extra binary on one item, asserting each result uses only its configured key.",
+      "at": "2026-12-10T11:05:36Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46949#issuecomment-7583893004"
+    }
+  ],
+  "comments_complete": true
+}

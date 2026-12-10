@@ -1,0 +1,112 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/46989",
+  "collected_at": "2026-12-10T16:47:40.394588+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/46989",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/46989/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/46989/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/46989/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/46989",
+    "id": 6915331347,
+    "node_id": "I_kwDOC4Q8Qs8AAAABnC-VEw",
+    "number": 46989,
+    "title": "Dates like 03/07/2024 are read in the server timezone instead of the workflow timezone",
+    "user": {
+      "login": "mufasil",
+      "id": 22917708,
+      "node_id": "MDQ6VXNlcjIyOTE3NzA4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/22917708?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mufasil",
+      "html_url": "https://github.com/mufasil",
+      "followers_url": "https://api.github.com/users/mufasil/followers",
+      "following_url": "https://api.github.com/users/mufasil/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mufasil/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mufasil/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mufasil/subscriptions",
+      "organizations_url": "https://api.github.com/users/mufasil/orgs",
+      "repos_url": "https://api.github.com/users/mufasil/repos",
+      "events_url": "https://api.github.com/users/mufasil/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mufasil/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-10T08:06:50Z",
+    "updated_at": "2026-12-10T08:07:25Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nDates like `03/07/2024`, `March 7, 2024` or `12/25/2026 09:00` are read in the server timezone, not in the workflow timezone.\n\nThis happens in `tryToParseDateTime()`. Luxon can't parse these strings, so the code falls back to `Date.parse()`. `Date.parse()` reads a date that has no timezone in the server timezone. The `defaultZone` argument only changes the zone of the result. It doesn't change how the string is read.\n\nThe default Docker setup hits this. The container runs in UTC and `GENERIC_TIMEZONE` defaults to `America/New_York`. There, `03/07/2024` becomes March 6 at 19:00.\n\nWhere it shows up:\n\n- `\"03/07/2024\".toDateTime()` in expressions (same result on the legacy, vm and quickjs engines)\n- If, Filter and Switch date conditions: `03/07/2024` \"is equal to\" `2024-03-07` is false, and \"is before\" is true\n- Edit Fields with a field of type Date\n- The Wait node uses the same function for \"At Specified Time\". A time like `12/25/2026 09:00` from an expression resumes 5 hours early (UTC server, New York workflow)\n\n### To Reproduce\n\n1. Run n8n on a server in UTC, for example the default Docker image.\n2. Keep the workflow timezone at America/New_York.\n3. Add an Edit Fields node with the value `{{ \"03/07/2024\".toDateTime().toISO() }}`.\n4. Execute the node. The result is `2024-03-06T19:00:00.000-05:00`.\n\n### Expected behavior\n\n`2024-03-07T00:00:00.000-05:00`, the same as `\"2024-03-07\".toDateTime()` gives. A date without a timezone should be read in the workflow timezone. A string that has its own timezone (`GMT+0100`, `EST`, `-05:00`) should keep it.\n\n### Debug Info\n\nI reproduced this on current master with `TZ=UTC` and a workflow timezone of America/New_York, on all three expression engines. I did not test it in the UI.\n\n### Operating System\n\nUbuntu 24.04\n\n### n8n Version\n\n3.6.0 (master)\n\n### Node.js Version\n\n26.13.1\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/46989/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/46989/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @mufasil,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9931\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9931](https://linear.app/n8n/issue/GHC-9931)",
+      "at": "2026-12-10T08:07:03Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46989#issuecomment-7579499354"
+    },
+    {
+      "author": "mufasil",
+      "text": "I'm working on this one. The fix and tests are up in #46990.",
+      "at": "2026-12-10T08:07:25Z",
+      "url": "https://github.com/n8n-io/n8n/issues/46989#issuecomment-7579507995"
+    }
+  ],
+  "comments_complete": true
+}

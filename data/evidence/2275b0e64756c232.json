@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47124",
+  "collected_at": "2026-12-10T16:47:40.394588+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47124",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47124/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47124/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47124/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47124",
+    "id": 6924666571,
+    "node_id": "I_kwDOC4Q8Qs8AAAABnL4Gyw",
+    "number": 47124,
+    "title": "Durable scheduler logs \"Scheduler fired a task later than its scheduled time\" every ~5 seconds on an idle single-instance setup (3.5.6)",
+    "user": {
+      "login": "ingdev-fr",
+      "id": 85113400,
+      "node_id": "MDQ6VXNlcjg1MTEzNDAw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/85113400?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ingdev-fr",
+      "html_url": "https://github.com/ingdev-fr",
+      "followers_url": "https://api.github.com/users/ingdev-fr/followers",
+      "following_url": "https://api.github.com/users/ingdev-fr/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ingdev-fr/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ingdev-fr/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ingdev-fr/subscriptions",
+      "organizations_url": "https://api.github.com/users/ingdev-fr/orgs",
+      "repos_url": "https://api.github.com/users/ingdev-fr/repos",
+      "events_url": "https://api.github.com/users/ingdev-fr/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ingdev-fr/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-10T16:04:16Z",
+    "updated_at": "2026-12-10T16:04:33Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nSince upgrading to n8n 3.5.x, the main instance logs the following message every ~5 seconds, continuously:\n\n    Scheduler fired a task later than its scheduled time\n\nThis happens on an idle, single-instance, self-hosted setup. The rate is constant: 120 messages per 10 minutes, still identical 22 minutes after a fresh container start.\n\nNo user workflow fires at that frequency: the only scheduled workflow on the instance runs weekly (Schedule Trigger, Monday 03:00). The other active workflows are webhook-triggered, and they run fine.\n\n### To Reproduce\n\n1. Self-hosted n8n 3.5.6 (Docker, regular mode, single main instance, Postgres)\n2. Start the container\n3. Run `docker compose logs -t n8n | grep \"Scheduler fired\"`: one message every ~5 s\n\nSample:\n\n    2026-12-10T15:50:09.296514072Z Scheduler fired a task later than its scheduled time\n    2026-12-10T15:50:14.508598744Z Scheduler fired a task later than its scheduled time\n\n### Expected behavior\n\nPer the @n8n/scheduler docs, the dispatch-lag warning only fires when a task is at least 30 s late. On an idle host, internal tasks should not be constantly late.\n\n\n### Debug Info\n\n- **Host load:** load average 0.07; n8n container at 0.17% CPU, 509 MiB RAM\n- **Clock:** host clock NTP-synchronized (`System clock synchronized: yes`), UTC\n- **Timezone:** `GENERIC_TIMEZONE=Europe/Paris`; adding `TZ=Europe/Paris` changed nothing\n- **Scheduler config:** no `N8N_SCHEDULER_*` variable set (defaults)\n- **Restart catch-up:** the rate is unchanged 22 minutes after a fresh start\n\n### Operating System\n\nDebian 12, Docker Engine 29.10.1, Compose 5.8.1\n\n### n8n Version\n\n3.5.6 (`n8nio/n8n:3.5.6`)\n\n### Node.js Version\n\n26.13.1\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47124/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47124/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @ingdev-fr,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9934\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9934](https://linear.app/n8n/issue/GHC-9934)",
+      "at": "2026-12-10T16:04:31Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47124#issuecomment-7592148246"
+    }
+  ],
+  "comments_complete": true
+}

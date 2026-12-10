@@ -7,7 +7,7 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 
 ## workflow_reliability — UNVALIDATED CLUSTER
 
-- independent_demand_count: 187
+- independent_demand_count: 191
 - payment_evidence_count: 3
 - platforms: ['GitHub', 'Hacker News', 'Shopify Community', 'n8n Community']
 - communities: ['Agenta-AI/agenta', "Ask HN: What's your current AI agentic setup?", 'Ask/Show HN', 'BuidlGuidl/ethevals', 'Codeberg.org Not Reachable', 'Commerce operator forum', 'Nasdaq erases all 2026 gains as AI sell-off dampens Anthropic’s second day', 'Should governments slow frontier AI? Jacob Coxon and Robin Hanson debate [video]', "Show HN: Glassbrain – Read your agent's brain, know what your agent knows", '[dead]', 'farmmer938-lgtm/autonomous-zero-baht', 'n8n Jobs', 'n8n-io/n8n', 'open-pencil/open-pencil', 'useagenthq/useagent']
@@ -20,19 +20,19 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://github.com/n8n-io/n8n/issues/47124
+  - https://github.com/n8n-io/n8n/issues/47063
+  - https://github.com/n8n-io/n8n/issues/46989
+  - https://github.com/n8n-io/n8n/issues/46949
+  - https://github.com/n8n-io/n8n/issues/46923
   - https://news.ycombinator.com/item?id=50822734
-  - https://github.com/n8n-io/n8n/issues/46885
-  - https://community.shopify.com/t/how-do-you-handle-inventory-discrepancies-after-a-shopify-stocktake/731564
-  - https://news.ycombinator.com/item?id=50813120
-  - https://github.com/n8n-io/n8n/issues/46788
-  - https://news.ycombinator.com/item?id=50812281
 
 ## supplier_sourcing — UNVALIDATED CLUSTER
 
-- independent_demand_count: 25
+- independent_demand_count: 26
 - payment_evidence_count: 2
 - platforms: ['GitHub', 'Hacker News', 'Shopify Community']
-- communities: ['AddisonJPratt/CAD-ADE', 'Anita-1908/ANITA-KUMARI', 'Ask/Show HN', 'Commerce operator forum', 'Luminous-Dynamics/symtropy', 'gary23w/f-ck_data_brokers', 'n8n-io/n8n', 'zack-hum/coffee-intelligence-v1.1']
+- communities: ['AddisonJPratt/CAD-ADE', 'Anita-1908/ANITA-KUMARI', 'Ask/Show HN', 'Commerce operator forum', 'Luminous-Dynamics/symtropy', 'Mobioos/hrms', 'gary23w/f-ck_data_brokers', 'n8n-io/n8n', 'zack-hum/coffee-intelligence-v1.1']
 - repeated_pain: supplier sourcing
 - current_alternatives: Manual research, spreadsheets and existing service providers.
 - productization_potential: Needs a narrower job-to-be-done and payment evidence.
@@ -42,12 +42,12 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://github.com/Mobioos/hrms/issues/1395
   - https://community.shopify.com/t/checklist-preparing-eu-battery-regulation-feb-18-2027-supplier-data-for-shopify-stores/730944
   - https://news.ycombinator.com/item?id=50783599
   - https://github.com/Anita-1908/ANITA-KUMARI/issues/136
   - https://community.shopify.com/t/replacing-stocky-for-physical-retail-does-anything-handle-supplier-pdf-margin-repricing-changed-price-shelf-tags/728335
   - https://github.com/gary23w/f-ck_data_brokers/issues/9
-  - https://github.com/Luminous-Dynamics/symtropy/issues/6735
 
 ## browser_automation — UNVALIDATED CLUSTER
 

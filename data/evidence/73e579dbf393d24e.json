@@ -1,0 +1,118 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47063",
+  "collected_at": "2026-12-10T16:47:40.394588+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47063",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47063/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47063/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47063/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47063",
+    "id": 6921164458,
+    "node_id": "I_kwDOC4Q8Qs8AAAABnIiWqg",
+    "number": 47063,
+    "title": "Publishing a new copy of a webhook workflow returns 409 \"conflict with one of the webhooks\" after the old copy was unpublished - works only if the old copy is archived first",
+    "user": {
+      "login": "soren-wandrup-bendixen",
+      "id": 52526814,
+      "node_id": "MDQ6VXNlcjUyNTI2ODE0",
+      "avatar_url": "https://avatars.githubusercontent.com/u/52526814?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/soren-wandrup-bendixen",
+      "html_url": "https://github.com/soren-wandrup-bendixen",
+      "followers_url": "https://api.github.com/users/soren-wandrup-bendixen/followers",
+      "following_url": "https://api.github.com/users/soren-wandrup-bendixen/following{/other_user}",
+      "gists_url": "https://api.github.com/users/soren-wandrup-bendixen/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/soren-wandrup-bendixen/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/soren-wandrup-bendixen/subscriptions",
+      "organizations_url": "https://api.github.com/users/soren-wandrup-bendixen/orgs",
+      "repos_url": "https://api.github.com/users/soren-wandrup-bendixen/repos",
+      "events_url": "https://api.github.com/users/soren-wandrup-bendixen/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/soren-wandrup-bendixen/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-10T13:20:25Z",
+    "updated_at": "2026-12-10T14:51:38Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nWhen a workflow with a **Webhook node** is replaced through the **public API** by a *new* workflow (new workflow id, same webhook path), publishing the new workflow is often refused with:\n\n```\n409 {\"message\":\"There is a conflict with one of the webhooks.\"}\n```\n\neven though the old workflow has just been **unpublished** (`POST /api/v1/workflows/{oldId}/deactivate`) and **no published workflow uses the path** any more (checked through the API right after the 409). The 409 lasts: four attempts over ~17 s were all refused. Publishing the **old** workflow again works immediately, and a new attempt a few minutes later usually succeeds.\n\n**Likely cause** (also discussed in https://community.n8n.io/t/self-conflicting-webhook-path-after-unpublish-cannot-republish-same-workflow-self-hosted-ce/329412): the publish check ignores a stored webhook registration only when it belongs to the **same workflow id**. After the old workflow is unpublished, its registration seems to stay stored for a while, so the *new* id conflicts with it, while the old id is allowed back.\n\n**Workaround that works for us:** unpublish the old workflow, **archive** it (`POST /api/v1/workflows/{oldId}/archive`), *then* create and publish the new one. First run after the change (timestamps from our deploy log):\n\n```\nunpublished old        13:04:45.326\narchiving old          13:04:45.326\narchived old           13:04:45.546\ncreated new            13:04:45.688\npublish new, attempt 1 13:04:46.000  ok\n```\n\nWith the old order (create new → unpublish old → publish new) it stopped our production deploys three times in one week. We keep the old version archived on purpose (never delete), which is why our deploys create a new workflow instead of updating in place.\n\n**Request:** either free the old workflow's webhook registration when it is unpublished, or document that the old workflow must be archived before a new workflow can take the same webhook path. A 409 body naming the workflow that still holds the path would also help a lot.\n\n### To Reproduce\n\n1. Create and publish workflow A with a Webhook node (path `my-hook`, method POST).\n2. Through the public API, create workflow B: a copy of A (new id, same path `my-hook`).\n3. `POST /api/v1/workflows/{A}/deactivate` → 200.\n4. Immediately `POST /api/v1/workflows/{B}/activate` → **409 \"There is a conflict with one of the webhooks.\"** (keeps failing for 15–20 s or more).\n5. `POST /api/v1/workflows/{A}/activate` → 200 (the old one is accepted at once).\n\nWith `POST /api/v1/workflows/{A}/archive` between steps 3 and 4, step 4 succeeds on the first attempt.\n\nIt does not happen every time (it depends on timing), but it hit the same webhook workflow on three production deploys in a row.\n\n### Expected behavior\n\nAfter workflow A is unpublished, workflow B can be published on the same webhook path straight away - or the 409 names what still holds the path and the documentation says that A must be archived first.\n\n### Debug Info\n\n```\n## core\n- n8nVersion: 3.4.3\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.13.0\n- nodeEnv: production\n- database: postgres\n- executionMode: regular\n- concurrency: -1\n- license: enterprise (production)\n\n## storage\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n## pruning\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\n## cluster\n- instanceCount: 1\n- versions: 3.4.3\n- instances: 1 x main, leader, 3.4.3\n- checks: hostid-clash, lifecycle, split-brain, version-mismatch - all succeeded\n```\n(consumer id, instance key and host id removed)\n\n### Operating System\n\nDocker image n8nio/n8n:3.4.3 (Alpine Linux base)\n\n### n8n Version\n\n3.4.3\n\n### Node.js Version\n\n26.13.0\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47063/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47063/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @soren-wandrup-bendixen,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9933\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9933](https://linear.app/n8n/issue/GHC-9933)",
+      "at": "2026-12-10T13:20:36Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47063#issuecomment-7587381543"
+    },
+    {
+      "author": "soren-wandrup-bendixen",
+      "text": "**Workaround for anyone landing here**\n\nThe old workflow's webhook registration has to be gone before a *new* workflow can take the same path - archiving the old one does that.\n\n**In the editor:** open the **old** workflow → **Unpublish** → **⋯ → Archive**. *Then* publish the new workflow - it takes the webhook path at once.\n\n**Through the public API:**\n1. `POST /api/v1/workflows/{old}/deactivate`\n2. `POST /api/v1/workflows/{old}/archive`\n3. create the new workflow\n4. `POST /api/v1/workflows/{new}/activate`\n\n**If the new one fails and you need the old one back:** `POST /api/v1/workflows/{old}/unarchive` → `POST /api/v1/workflows/{old}/activate`.\n\n(Archive and unarchive need the API key scope `workflow:delete`.)\n",
+      "at": "2026-12-10T13:23:41Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47063#issuecomment-7587465427"
+    },
+    {
+      "author": "soren-wandrup-bendixen",
+      "text": "**Update: the workaround is now confirmed in production too.**\n\nOur next production deploy replaced the same webhook workflow in the order unpublish → archive → create → publish. It went through on the first attempt - no 409, no retry - after three production deploys in a row had stopped on the 409 with the old order (create → unpublish → publish):\n\n```\nunpublished old        14:32:06.817\narchiving old          14:32:06.817\narchived old           14:32:06.909\ncreated new            14:32:07.051\npublish new, attempt 1 14:32:07.325  ok\n```\n\nThe webhook was unavailable for about half a second during the swap.\n\nSo for anyone automating deploys through the public API: archive the old workflow before publishing a new workflow on the same webhook path. A fix or a documented rule in n8n would still be very welcome.\n",
+      "at": "2026-12-10T14:51:38Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47063#issuecomment-7589997459"
+    }
+  ],
+  "comments_complete": true
+}

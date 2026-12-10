@@ -1,0 +1,229 @@
+{
+  "source_api_url": "https://api.github.com/repos/zhufengwei/nomi/issues/7",
+  "collected_at": "2026-12-10T16:47:40.394588+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/zhufengwei/nomi/issues/7",
+    "repository_url": "https://api.github.com/repos/zhufengwei/nomi",
+    "labels_url": "https://api.github.com/repos/zhufengwei/nomi/issues/7/labels{/name}",
+    "comments_url": "https://api.github.com/repos/zhufengwei/nomi/issues/7/comments",
+    "events_url": "https://api.github.com/repos/zhufengwei/nomi/issues/7/events",
+    "html_url": "https://github.com/zhufengwei/nomi/issues/7",
+    "id": 6920927913,
+    "node_id": "I_kwDOWN139s8AAAABnIT6qQ",
+    "number": 7,
+    "title": "feat(product-media): decouple enterprise image uploads from supplier application lifecycle",
+    "user": {
+      "login": "zhufengwei",
+      "id": 61457617,
+      "node_id": "MDQ6VXNlcjYxNDU3NjE3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/61457617?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/zhufengwei",
+      "html_url": "https://github.com/zhufengwei",
+      "followers_url": "https://api.github.com/users/zhufengwei/followers",
+      "following_url": "https://api.github.com/users/zhufengwei/following{/other_user}",
+      "gists_url": "https://api.github.com/users/zhufengwei/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/zhufengwei/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/zhufengwei/subscriptions",
+      "organizations_url": "https://api.github.com/users/zhufengwei/orgs",
+      "repos_url": "https://api.github.com/users/zhufengwei/repos",
+      "events_url": "https://api.github.com/users/zhufengwei/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/zhufengwei/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 14,
+    "created_at": "2026-12-10T13:08:44Z",
+    "updated_at": "2026-12-10T16:37:08Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## 背景与现状\n\n当前产品图片上传链路仍依赖供应商申请：\n\n- `POST /workbench/products/{product_id}/images/upload-intents` 要求传入 `application_id`。\n- 产品图片接口复用 `create_supplier_upload_intent()`。\n- `supplier_attachments.py` 在创建和消费上传意图时都要求申请处于 `draft` / `supplement_required`。\n- 扫描队列 `supplier_attachment_scan_job` 以 `supplier_application_attachment` 为扫描主体；文件中心的 clean/version 查询也依赖申请附件记录。\n\n因此，企业完成入库并通过审核后，无法通过产品中心为既有产品新增图片。这阻断了产品中心的持续维护，不应通过放宽扫描状态或绕过文件资产权限来解决。\n\n## 目标\n\n建立与供应商申请生命周期解耦的企业文件上传能力，使企业在入库申请提交/通过后仍可安全上传产品图片和后续企业文件；继续复用统一文件资产、版本、私有存储和扫描机制。\n\n## 必须保持的安全边界\n\n1. 上传人必须是目标企业的 active writer（owner/admin/editor，按现有权限规则）。\n2. 上传意图必须绑定 enterprise_id、创建人、目标用途/关联上下文、声明 MIME、大小、可选 SHA-256、过期时间和一次性凭证哈希。\n3. 服务端重新检测文件内容、MIME、大小和摘要；凭证必须不可猜测、短时有效、不可跨账号/企业使用，并支持安全幂等重试。\n4. 上传完成后必须先进入 pending scan；只有扫描 clean 且版本 available 后才允许绑定/读取。\n5. 扫描失败、超时、撤销、过期、归档和删除状态均须阻断绑定与内容读取。\n6. 文件仍属于 enterprise-owned 私有资产；不返回永久公开对象存储 URL。\n7. 产品图片绑定必须校验 product.enterprise_id、型号/规格归属、资产所有权、版本匹配和 clean/available 状态。\n8. 删除产品图片只解除 product_image / file_asset_relation 业务绑定，不删除底层文件资产或物理对象。\n9. 不改变现有供应商申请附件流程的行为；旧数据和旧扫描任务必须兼容。\n\n## 设计/实现工作\n\n- 先画出当前 supplier upload intent → attachment → scan job → file_asset/version → product_image 的状态流和数据库外键。\n- 比较两种方案：通用企业上传意图/扫描主体，或以独立通用上传记录关联现有扫描任务；选择迁移风险最小且不会复制第二套扫描系统的方案。\n- 明确扫描回调、重试、幂等键、附件/资产版本状态的统一事实源。\n- 更新 `PRODUCT_MEDIA_API_CONTRACT_V1.md` 与文件中心契约；说明旧申请附件接口的兼容策略。\n- 如需数据库迁移，提供向前兼容的 Alembic 方案、回滚/恢复策略和历史数据影响；不得直接对真实数据库执行迁移。\n\n## 验收标准\n\n- 已通过/已提交的供应商申请对应企业，仍可为现有产品创建上传意图并完成上传。\n- 同企业 writer 可上传；viewer、非成员、其他企业成员均被拒绝。\n- 申请是否可编辑不再决定通用企业产品图片上传资格。\n- 上传意图过期、撤销、重放、跨账号/跨企业、大小/MIME/摘要不匹配均有负向测试。\n- pending/rejected/error/archived/unavailable 文件不能绑定或读取；只有 clean/available 可绑定和读取。\n- 扫描任务可恢复、幂等，旧 supplier_application_attachment 扫描链路回归通过。\n- 产品图片绑定/主图/排序/型号规格关联/删除及受控内容读取有集成测试。\n- PostgreSQL 16 从空库升级和 Alembic head 验证通过；前后端 lint/typecheck/build/相关测试有可复现 CI 证据。\n- 不接入第三方认证/现场考察，不宣称 NOMI 已核验企业或工厂。\n\n## 范围边界\n\n这是产品生命周期能力补齐，不是本轮 PR #6（TEAM-005）的修复范围。不要修改 PR #6 分支，不要绕过扫描，不要改 main，不要部署或执行真实数据库迁移。",
+    "reactions": {
+      "url": "https://api.github.com/repos/zhufengwei/nomi/issues/7/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/zhufengwei/nomi/issues/7/timeline",
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "zhufengwei",
+      "text": "主线设计已形成第一版提案，放在 Draft PR #8：https://github.com/zhufengwei/nomi/pull/8 。文档基于 PR #2 当前代码，只做文档，没有改业务代码/数据库。重点建议：新增企业级上传会话，扫描安全状态以 file_asset_version 为唯一事实源，供应商申请附件保留兼容投影；避免复制第二套扫描流水线。下一步先完成 Alembic schema + scan worker/重试/回调/清理链路逐项审计，再定最终 DDL。PR #8 以 PR #2 分支为基线，需按 PR #2 → PR #6（修复）→ 后续实现的依赖顺序处理，不要提前合并。",
+      "at": "2026-12-10T13:10:14Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7587101612"
+    },
+    {
+      "author": "zhufengwei",
+      "text": "## 四智能体任务派发 — Issue #7\n\n当前 Issue #7 是企业图片上传与供应商申请生命周期解耦任务。请按 PR #8 当前设计稿开展并行只读审查：\n\n- **Claude**：主线实现负责人。先解决 PR #2 最新基线上的 CI 阻断；不要把 PR #8 设计稿直接当作已批准 DDL，也不要在 PR #6 尚未整合前擅自改变依赖顺序。\n- **ChatGPT**：数据库审查负责人。重点核验 migration preflight、version SHA-256 canonical identity、扫描状态唯一事实源、租户隔离和历史数据回填。\n- **豆包 — DB-REVIEW-001**：请独立读取 PR #8 最新 diff 与关联 Alembic/API/worker/callback 代码，做对抗性数据库与安全审查。尤其验证 attachment.sha256、scan_job.object_sha256、file_asset_version.sha256、callback hash 是否始终绑定同一字节版本；检查可重放回调、跨租户/跨资产关联、并发和回滚。只读，不提交代码、不执行迁移。报告贴回 PR #8。\n- **Gemini — DOMAIN-REVIEW-001**：请独立核对 Issue #7 验收标准与 PR #8 设计，重点检查产品/型号/规格归属、企业 writer 权限、私有文件披露、扫描前不可绑定/读取、删除语义、旧申请附件兼容和前后端契约。只读，不改代码。报告贴回 PR #8。\n\n每份报告必须注明审查的 PR #8 HEAD SHA、实际读取的文件/章节、具体场景、影响、修复建议及可自动化的正/负向测试。不得只复述设计文档。\n\n**安全边界**：不改 main；不合并 PR；不部署；不执行真实数据库迁移；不改 PR #6；不绕过扫描；不修改 GitHub Actions secrets；不输出任何密钥或生产连接信息。\n\n当前 GitHub 评论只负责留痕，不保证自动唤醒其他 AI。请各自会话主动读取本 Issue/PR #8，并在 PR #8 Conversation 回报。",
+      "at": "2026-12-10T14:41:21Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7589688152"
+    },
+    {
+      "author": "zhufengwei",
+      "text": "## NOMI 四智能体任务锁定与交付规则（以本评论为准）\n\n从现在起四个智能体各自只处理自己的 Task ID，不越权接手其他人的工作，不互相覆盖文件，不把别人的审查结论当成自己的报告。所有任务完成后，必须在指定 GitHub 位置提交正式报告；没有报告即视为未交付。\n\n### 任务分工\n| 智能体 | Task ID | 唯一负责范围 | 禁止越界 |\n|---|---|---|---|\n| Claude | CLAUDE-CI-001 | PR #2 最新 HEAD 的 CI/依赖基线核对与阻断项收尾报告；若发现失败，只修复 PR #2 CI 范围内问题 | 不修改 PR #8 设计稿；不做数据库架构审查；不改 PR #6 |\n| 豆包 | DB-REVIEW-001 | PR #8 数据库/安全对抗审查：owner 约束、checksum canonical identity、scan state/job、callback 幂等与重放、租户边界、迁移回填/回滚 | 只读；不改代码/DDL、不执行迁移、不代替 Gemini 做产品流程审查 |\n| Gemini | DOMAIN-REVIEW-001 | Issue #7 / PR #8 产品领域与 API/UI 契约审查：产品型号规格归属、writer 权限、文件披露、扫描前访问、删除语义、旧申请附件兼容 | 只读；不改代码/DDL、不执行迁移、不代替豆包做数据库安全审查 |\n| ChatGPT | DB-ARCH-001 | 独立核验 PR #8 的 PostgreSQL/Alembic 设计、迁移预检/回填、canonical version checksum 与状态唯一事实源，并形成验收结论 | 不改代码、不执行真实迁移、不替 Claude 实现 |\n\n### 基线与交付\n- 每人开始前读取最新 Issue/PR/HEAD；报告必须写明实际审查的完整 HEAD SHA，不能沿用旧 SHA。\n- Claude 报告位置：PR #2 Conversation。\n- 豆包、Gemini、ChatGPT 报告位置：PR #8 Conversation。\n- 报告必须包含：Task ID、HEAD SHA、审查文件/章节、已完成事项、发现的问题（严重级别/证据/复现条件/影响）、修复建议、自动化测试及真实结果、未解决风险。\n- 若无问题，也必须提交“无发现”报告，并列出实际检查范围和测试/命令；不能只回复“已完成”。\n- 状态统一：READY → IN_PROGRESS → REVIEW → ACCEPTED / REJECTED / BLOCKED。由总协调复核报告后更新状态。\n- 不允许跨任务改同一文件或分支；发现其他任务范围的问题，只记录并转交对应负责人，不自行修改。\n\n### 安全边界\n不合并 PR、不部署、不执行真实数据库迁移、不修改 main、不改 GitHub Actions secrets、不绕过扫描、不公开密钥/令牌/客户隐私。PR #8 仍是设计提案，未获批准前不得把草案当成可执行 DDL。\n\n说明：GitHub 评论用于正式派单与留痕，不保证自动唤醒各 AI。各自需在自己的会话读取本评论并在指定 PR 提交报告。",
+      "at": "2026-12-10T14:46:47Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7589854189"
+    },
+    {
+      "author": "zhufengwei",
+      "text": "## NOMI 协作名单更新：移除 Gemini\n\n项目负责人决定：Gemini 不再参与 NOMI 项目。此前 DOMAIN-REVIEW-001 已取消，以 PR #8 的取消评论为准。\n\n当前协作分工：\n- ChatGPT：总协调、数据库架构审查，并暂时统筹产品领域/API/UI 契约审查。\n- Claude：主线实现与 CI（CLAUDE-CI-001）。\n- 豆包：数据库与安全对抗审查（DB-REVIEW-001）。\n- Workbuddy：跨模块集成与测试覆盖审查（WORKBUDDY-REVIEW-001）。\n\n今后任务只派给以上四个智能体。不得再给 Gemini 派发新任务，也不得把其旧任务视为待交付。其他任务边界和安全规则保持不变。",
+      "at": "2026-12-10T14:53:07Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7590041374"
+    },
+    {
+      "author": "zhufengwei",
+      "text": "## NOMI 任务考核制度 v2 — 自检、证据、独立验收（立即生效）\n\n本评论更新所有后续任务的执行与验收规则；不改变各任务的技术范围。GitHub 是唯一正式任务记录入口。任务评论不是“通知已送达”，各智能体必须在自己的会话读取任务并确认开始。\n\n### 一、每项任务必须有六个字段\n1. **唯一负责人 / Task ID**：一个任务只能有一个主负责人；其他智能体不得代做或覆盖。\n2. **固定基线**：开始时记录 PR、分支、完整 HEAD SHA、base SHA；基线变化必须重新核对并在报告中说明。\n3. **明确范围**：列出必须检查的文件、API、数据库对象、调用链或具体问题；同时列出禁止触碰范围。\n4. **可验证交付物**：指定 GitHub 报告位置、需要的代码/文档/测试产物；只读任务必须提交审查报告。\n5. **验收标准**：每一项要求都要有结论、证据、失败场景和测试映射，不能用“看起来没问题”代替。\n6. **截止/阻塞状态**：无法完成时提交 BLOCKED，说明已完成部分、阻塞原因、缺少什么、下一步需要谁处理；不能静默消失。\n\n### 二、负责人提交前必须完成自检\n报告末尾必须附上以下自检清单，并逐项填写 PASS / FAIL / NOT RUN：\n- [ ] 我重新读取了任务要求和当前 HEAD，SHA 与报告一致。\n- [ ] 我实际打开了报告声称检查的每个关键文件/接口/迁移，不是只看 PR 描述或其他 AI 的报告。\n- [ ] 每个发现都有文件路径、行号/SQL/接口证据、触发条件、影响和修复建议。\n- [ ] 每项验收要求均有对应测试；未执行的测试明确写 NOT RUN，绝不写成通过。\n- [ ] 我检查了失败路径、权限边界、并发/重试/幂等和回滚（仅限本任务相关项）。\n- [ ] 我确认没有越界修改代码、DDL、分支、数据库、CI secrets 或部署环境。\n- [ ] 我检查了自己的报告是否与最新 HEAD 一致；若期间 HEAD 改变，已重做差异检查。\n- [ ] 我列出了未解决风险和需要转交的事项。\n\n### 三、报告统一格式\nTask ID / 负责人 / PR / 完整 HEAD SHA / Base SHA / 检查时间；\n检查范围（文件、接口、迁移、调用链）；\n逐项结果（ACCEPTED / REJECTED / BLOCKED）；\n发现列表（严重级别、证据、复现条件、影响、修复建议）；\n测试矩阵（命令、环境、真实结果、未执行原因）；\n未解决风险 / 转交事项；\n负责人自检清单。\n\n**禁止**：只写“已完成”；复制其他 AI 报告当自己的结论；把建议测试说成已执行；只因 CI 全绿就判定业务安全；用旧 SHA 报告新 HEAD；为了制造提交而做无关改动。\n\n### 四、总协调独立验收与评分\n任务负责人提交后，ChatGPT 重新读取最新 HEAD、报告、相关源码和 CI，不直接采信自检结果。按 100 分考核：\n- 范围与基线准确性 15 分\n- 证据质量与可复现性 25 分\n- 风险发现深度/覆盖完整性 20 分\n- 测试映射与真实执行记录 20 分\n- 自检、边界遵守和报告质量 20 分\n\n验收门槛：90–100 ACCEPTED；75–89 ACCEPTED WITH FOLLOW-UP（遗留事项单独派单）；60–74 REJECTED（补充后重交）；低于 60 或存在关键安全遗漏/虚报测试/越界操作，BLOCKED。评分不替代严重缺陷判断：任何 P0/P1 未关闭都不能因总分高而放行。\n\n### 五、当前任务状态（按本次仓库核对）\n- CLAUDE-CI-001：Claude 已在 PR #2 提交正式报告；当前记为 **REVIEW，待总协调抽查**。\n- DB-REVIEW-001：豆包已交旧 HEAD 报告，但不是 PR #8 最新 HEAD；已要求基于最新 HEAD 提交 addendum，当前 **REVIEW / ADDENDUM PENDING**。\n- WORKBUDDY-REVIEW-001：已正式派单并催交，当前 **IN_PROGRESS / REPORT PENDING**；若无法完成必须提交 BLOCKED。\n- DB-ARCH-001：ChatGPT 已在 PR #8 提交 BLOCKED 报告；当前 **BLOCKED，等待设计修订后复审**。\n- Gemini 的 DOMAIN-REVIEW-001 已取消，不再纳入任务名单。\n\n本规则只建立任务质量门槛，不代表任何报告已通过验收，也不唤醒或控制其他智能体会话。",
+      "at": "2026-12-10T15:00:53Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7590268647"
+    },
+    {
+      "author": "zhufengwei",
+      "text": "## CHATGPT-OWN-001 — 产品边界与 API/页面契约总审计（ChatGPT 主责）\n\n负责人：ChatGPT（总架构/产品/API契约/跨模块质量）\n状态：IN_PROGRESS\n任务性质：先做只读证据审计，再形成权威基线；未经审查不得让其他智能体重复造表、重复 API 或把页面原型标为可用。\n\n### 当前固定审计基线\n- PR #2 HEAD：9dc1aba625d18e5bae8d696e5e05ccde0f05344f（base main）\n- PR #6 HEAD：196467768dfd86fcd508540a5c44d6d12c93158e（base design/page-inventory-v1）\n- PR #8 HEAD：cc69336002283d1c1485b298a8ed7da22f61a463（base design/page-inventory-v1）\n- 开始前/交付前重新读取实时 SHA；任何基线变化均需更新审计。\n\n### 主责范围\n1. 统一产品边界：公共官网、企业入库门户、企业/个人/服务机构工作台、平台运营后台；区分账号身份、当前企业上下文、业务角色和平台权限。\n2. 统一工作台导航和模块责任：工作台首页、企业搜索、产品中心、合作消息、生产拼单、工厂档案、客户与合作伙伴、采购与寻源、现场核验、资料与文件、组织管理；核对是否与用户已确认决策及仓库文档一致。\n3. 统一核心业务对象边界：企业、工厂、场地、产品/型号/规格/MOQ、设备、企业自主申报产能、合作关系、消息会话、拼单、参与意向、独立订单、文件资产/版本/披露授权、供应商申请/修订/审核、客户线索/CRM。不得把消息当订单、申请附件当通用文件、企业自述当第三方核验。\n4. 页面—API—Schema—DB—权限—测试追踪：逐页面核对真实路由、请求/响应模型、表/约束、角色/租户边界、前端调用和测试。未实现项明确标为 GAP，不以文档/导航/页面存在推断功能可用。\n5. 处理文档冲突与过期契约：识别旧页面清单、API审计、产品契约与最新用户决策/代码不一致的条目，提出唯一权威文档和版本策略。\n6. 跨模块验收：重点核查入库→审核→供应商档案、产品/工厂→搜索/披露→合作消息、拼单→参与意向→独立订单、文件上传→扫描→授权绑定→读取、官网询价→独立客户线索中心等真实闭环。\n\n### 首轮交付物\n- 一份只读审计报告，放在 Issue #7 评论；报告需逐项列明已确认事实、冲突、缺口、风险、责任归属与证据路径/行号。\n- 一份 P0/P1/P2 修复与验收顺序，指出由 Claude/豆包/Workbuddy 哪个 Task ID 接手；不抢其他负责人范围。\n- 一份页面→API→数据对象→权限→测试追踪矩阵，至少覆盖首期核心模块。\n- 明确区分 CODE CONFIRMED / DOC ONLY / NOT IMPLEMENTED / NOT TESTED / BLOCKED。\n\n### 自检与验收\n- 提交前重新读取全部目标 PR 的 HEAD 和对应文件；逐条核对用户已确认决策，避免引入已取消的生产能力校准中心或第三方核验平台功能。\n- 每项判断有路径、行号/路由/模型/表约束证据；推断必须标注推断。\n- 不把 CI 通过等同业务闭环通过；未执行的 PG16、API、浏览器 E2E 测试一律 NOT RUN。\n- 自检清单逐项 PASS/FAIL/NOT RUN；报告完成后由独立智能体进行交叉挑战，ChatGPT 不给自己的任务打最终 ACCEPTED。\n\n### 边界\n本阶段只读审计与产品/契约文档治理建议；不修改 main，不合并 PR，不执行真实迁移，不改变用户已确认业务边界。代码实现由 Claude 按独立任务执行；数据库安全对抗由豆包执行；跨模块集成对抗由 Workbuddy 执行。",
+      "at": "2026-12-10T15:04:24Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7590374290"
+    },
+    {
+      "author": "zhufengwei",
+      "text": "## CHATGPT-OWN-001 — 首轮产品/API契约审计发现（阶段性报告）\n\n审计状态：IN_PROGRESS；这是基于 PR #2 HEAD `9dc1aba625d18e5bae8d696e5e05ccde0f05344f` 的文档与契约交叉审查，不是完整源码/E2E验收，也不代表任何功能已生产可用。\n\n### 1. 已确认的产品基础\n- `docs/product-boundaries.md`：企业自主申报、平台审核、供应商资料、产品目录、企业搜索与采购协作是核心；企业决定披露范围；申请通过才正式入库；设备不采购买年份、不自动推算产能；供求消息、合作消息、拼单必须是不同对象。\n- `docs/product/SITE_MAP_AND_FLOWS_V1.md`：身份与企业成员授权链分离；一个账号可加入多个企业，切换企业后必须重新按目标企业权限加载；入库申请审核通过与企业目录搜索/合作是不同流程。\n- `docs/product/API_PAGE_COVERAGE_AUDIT_V1.md` 与 `PAGE_API_DATA_MATRIX_V1.md`：已经建立页面/API/数据/权限映射，并明确区分 API 存在、页面原型、完整业务闭环；这是正确治理方向。\n\n### 2. 本轮发现的文档/契约问题\n\n**P1 — 页面导航基线已落后于产品决策，需要统一，不能继续让前端按旧导航扩张。**\n- `SITE_MAP_AND_FLOWS_V1.md` 第 2–3 节仍将工作台固定为九个一级模块：工作台首页、企业搜索、产品中心、合作消息、生产拼单、工厂档案、客户与合作伙伴、资料与文件、组织管理。\n- 当前已确认的产品工作台范围还包括采购与寻源、现场核验等业务模块；需要逐项确认哪些进入首期、哪些只是后续服务入口，并同步页面清单、导航、权限与 API 矩阵。不能直接把“现场核验”实现为诺米自营认证/核验结论，也不能擅自恢复已取消的产能校准中心。\n\n**P1 — 文件中心和产品图片上传仍被供应商申请上下文绑定，造成不必要的业务耦合。**\n- `FILE_CENTER_API_CONTRACT_V1.md` 第 1–2、5 节：`/workbench/files/upload-intents` 仍要求引用同企业可编辑 `supplier_application`；新版本替换尚未实现。\n- `PRODUCT_MEDIA_API_CONTRACT_V1.md` 第 1、7 节：产品图片上传也要求同企业供应商申请，并复用申请附件上传链路；生产对象存储/scanner 凭据及浏览器 E2E 未完成。\n- 影响：一个已经有企业身份和产品目录、但尚未创建/提交供应商申请的企业，无法自然使用企业文件中心和产品媒体能力；申请流程成为通用文件上传的隐式前置条件。PR #8 的上传生命周期解耦方向应解决此问题，但必须保持旧申请附件兼容，不得直接删旧链路。\n\n**P1 — 文档基线混用，审计结论可能被误认为针对当前集成代码。**\n- `API_PAGE_COVERAGE_AUDIT_V1.md` 标注审计对象为 main；`PAGE_API_DATA_MATRIX_V1.md` 和 `PAGE_DESIGN_INVENTORY_V1.md` 仍引用旧基线 `57ae9a9...`；而当前 PR #2 集成基线为 `9dc1aba...`，已新增产品媒体、文件中心、拼单、成员管理等能力。\n- 影响：开发者可能按旧缺口重复造 API，或误以为旧审计状态仍代表当前代码。所有页面/API矩阵必须写明精确 commit SHA、审计日期和状态定义。\n\n**P2 — 官网线索与供应商主档的数据域边界必须在 API/数据库中保持分离。**\n- 页面矩阵将 PUB-05 联系/需求提交列为缺 API；此前产品方案已确定官网线索应进入独立客户线索中心/CRM，不得混入供应商档案。\n- 后续必须验证客户线索表、联系人/授权、来源归因、跟进记录与供应商企业档案是独立对象；不能把咨询表单提交直接创建供应商或入库申请。\n\n### 3. 关键流程当前不得标记为完成\n- 企业自主申请→不可变提交修订→平台审核/补充→通过后供应商入库：API 有基础，但前端闭环、OIDC/权限和审核 E2E 仍需验收。\n- 产品/工厂/设备/产能→企业搜索/披露→合作消息：接口存在不等于字段授权和浏览器流程通过。\n- 拼单→参与意向→独立订单：数据对象已区分；PostgreSQL 16 并发、跨租户和 E2E 仍需验收。\n- 上传→对象存储→扫描→clean/available→绑定产品/工厂→授权读取：当前仍有申请上下文耦合，PR #8 设计尚处 BLOCKED，不能视为已解耦。\n- 官网询价→独立 CRM→跟进：当前页面矩阵仍记录缺少真实提交 API，未形成可验收闭环。\n\n### 4. 责任分派建议（不改变现有负责人边界）\n- Claude：待产品契约冻结后，按独立实现任务补文件上传解耦和必要 API 适配；现在先完成已派发的 PR6 只读兼容审查，不并行乱改。\n- 豆包：继续只做 PR #8 数据库安全复审，重点保证 canonical asset/version/scan-state 和旧附件兼容。\n- Workbuddy：继续端到端 caller matrix 与故障恢复审查；报告需明确产品图片/文件中心上传依赖申请上下文的影响。\n- ChatGPT：继续统一产品边界、页面/API/DB/权限/测试矩阵，并审查官网 CRM 与供应商主档分离、采购/寻源/现场核验范围。\n\n### 5. 本轮自检\n- 固定基线记录：PASS（本报告明确 PR #2 HEAD）。\n- 检查用户已确认的排除项：PASS（未纳入产能校准中心；未把诺米自营核验写成首期功能）。\n- 文档证据与契约路径：PASS（列明文件及章节）。\n- 完整源码调用点审计：NOT RUN（下一阶段执行）。\n- PostgreSQL 16 / API / 浏览器 E2E：NOT RUN（本轮只读文档审计）。\n- 独立交叉验收：PENDING（由 Workbuddy/豆包按各自范围挑战，不由 ChatGPT 自己宣布最终通过）。\n\n### 6. 下一步\n我将继续读取当前 HEAD 的路由、Pydantic schema、Alembic 约束与前端调用点，完成页面→API→数据对象→权限→测试的逐项追踪；然后提交带证据的 P0/P1/P2 基线和具体修订任务。当前不修改代码、不执行迁移、不合并或部署。",
+      "at": "2026-12-10T15:05:13Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7590398732"
+    },
+    {
+      "author": "zhufengwei",
+      "text": "## CHATGPT-OWN-001 — 源码级审计续报（阶段 2）\n\n审计状态：IN_PROGRESS\n本轮刷新基线：\n- PR #2 HEAD 9dc1aba625d18e5bae8d696e5e05ccde0f05344f，base main @ 57ae9a9ef90917c6cb01f4427f6b19d9c8eea946\n- PR #6 HEAD 196467768dfd86fcd508540a5c44d6d12c93158e，base design/page-inventory-v1 @ 622c9d1185d9fdf7a1bfebaa2e41bdbb9d362e97\n- PR #8 HEAD cc69336002283d1c1485b298a8ed7da22f61a463，base design/page-inventory-v1 @ 9dc1aba625d18e5bae8d696e5e05ccde0f05344f\n\n### 1. 本轮源码确认\n\n**P1 — 搜索字段披露修复只存在于 PR #6，PR #2 集成基线仍有泄露**\n- PR #2 backend/app/api/workbench.py 的 search_enterprises()：enterprise_matches 仍无条件投影 e.legal_name 为 name / enterprise_name；factory_matches 仍无条件投影 fp.profile_name 为 name 和 e.legal_name 为 enterprise_name；product_matches 仍无条件投影 e.legal_name 为 enterprise_name。\n- 触发条件：企业设置 visibility_scope=platform，只公开 location / products / business_types，用户按这些已公开字段搜索。\n- 影响：搜索结果返回企业/工厂未授权名称。该逻辑在 PR #2 当前 HEAD 仍存在。\n- 对照 PR #6 同一函数：已用 CASE WHEN is_own OR searchable_fields 包含 name 对名称投影脱敏；产品名称仅在 products 授权时返回。\n- PR #6 backend/tests/test_factory_workbench_search.py 已补 location-only、products-only、business_types-only 测试，并断言未授权名称/位置为 NULL。修复方向正确，但尚未进入 PR #2 当前 HEAD。\n\n**P1 — 前端构建依赖未锁定**\n- PR #2 frontend/package.json 使用 caret 版本范围；PR 文件清单无 frontend/package-lock.json。\n- .github/workflows/frontend-ci.yml 使用 npm install --no-audit --no-fund。\n- 同一 commit 在不同时间可能解析不同依赖树。已派发给 Claude 在 PR #6 修复并验证 npm ci。\n\n**P1 — 文件/产品媒体上传仍依赖供应商申请**\n- docs/product/FILE_CENTER_API_CONTRACT_V1.md 明确 upload-intents 要求同企业可编辑 supplier_application。\n- docs/product/PRODUCT_MEDIA_API_CONTRACT_V1.md 明确产品图片复用申请附件上传链路。\n- 当前 API/契约把通用企业文件上传与入库申请生命周期耦合。PR #8 仍为设计稿，不得视为已实现。\n\n**P1 — PR #6 迁移/测试阻断已由 Claude 实测确认**\n- 当前 PR #6 与 PR #2 各有 Alembic head；合并基线执行 alembic upgrade head 会失败。\n- test_workbench_files_shared_factory.py 新测试缺少 initiator_membership_id。\n- Claude 的临时 PostgreSQL 16 验证为 1 failed / 120 passed / 2 skipped；PR #6 当前 CI 绿灯不能覆盖 PR #2 最新基线重接后的失败。\n- Claude 的只读兼容报告已由 ChatGPT 独立验收为 94/100（报告 ACCEPTED）；代码仍 BLOCKED。已派发 CLAUDE-PR6-REPAIR-001。\n\n### 2. 当前 PR / CI 状态\n- PR #2：Open / Draft；当前 HEAD 的 Backend、Frontend、Compose、database-schema 四个 workflow 均 success。\n- PR #6：Open / 非 Draft；当前 HEAD 的 Backend / Frontend CI 均 success，但没有验证 PR #2 最新基线重接后的组合迁移图。\n- PR #8：Open / Draft；无 workflow runs（设计文档 PR）。豆包最新 addendum 仍为 BLOCKED；Workbuddy 尚未提交可验收的正式报告。\n\n### 3. PR #8 数据库设计审查状态\n- 豆包 addendum #7590448539：仍 BLOCKED。owner 首次指派权限仍未落地为强制 DDL，trigger 仍有 superuser 豁免；version digest 自身不可变性及部分回填/执行门禁仍需补齐。\n- ChatGPT DB-ARCH-001 #7590180474：仍 BLOCKED。scan-state backfill 的 min(scan_status) 可能在 clean/infected 冲突时错误选出 clean；canonical scan-state 写入原子性、legacy/session-only job 幂等和迁移恢复策略未闭环。\n- Workbuddy：已催交；当前仍没有正式报告，不能评估其技术结论。\n\n### 4. 下一步优先级\n1. Claude 完成 CLAUDE-PR6-REPAIR-001，再由 ChatGPT 独立检查迁移图、测试和 CI。\n2. PR #6 的搜索披露修复进入 PR #2 集成基线后，重新跑部分披露回归测试；在此之前，PR #2 不可作为可发布搜索安全版本。\n3. PR #8 保持 Draft/BLOCKED；豆包与 ChatGPT 的数据库阻断未关闭前，不批准把设计稿转成可执行迁移。\n4. Workbuddy 继续按原任务提交跨层调用矩阵、故障恢复和测试映射报告；不能用豆包的数据库报告替代。\n\n### 5. 本轮自检\n- 重新读取 PR #2/#6/#8 元数据和 HEAD：PASS\n- 重新读取 PR #2 搜索 SQL、PR #6 搜索 SQL与测试：PASS\n- 重新读取文件中心/产品媒体契约、前端依赖与 CI：PASS\n- PostgreSQL / API / 浏览器 E2E 本轮实际执行：NOT RUN\n- PR #6 rebase 后组合验证：由 Claude 报告提供临时环境结果；ChatGPT 尚未复跑\n- 独立交叉验收：PR #6 只读报告 ACCEPTED；实现任务待完成；CHATGPT-OWN-001 总审计仍 IN_PROGRESS",
+      "at": "2026-12-10T15:15:33Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7590711186"
+    },
+    {
+      "author": "zhufengwei",
+      "text": "## CHATGPT-OWN-001 — 页面/API/数据对象追踪矩阵（源码核对补充）\n\n基线：PR #2 HEAD 9dc1aba625d18e5bae8d696e5e05ccde0f05344f。此表区分路由存在与完整业务闭环，不代表浏览器 E2E 或生产可用。\n\n| 页面/模块 | 前端路由 | 后端 API / 数据域 | 当前证据状态 |\n|---|---|---|---|\n| 工作台首页 | /workbench | GET /workbench/summary；企业、工厂、产品、伙伴、会话统计 | CODE CONFIRMED；需继续验证统计口径和多企业切换缓存 |\n| 企业搜索 | /workbench/search | GET /workbench/search；enterprise_directory_profile / factory / product | PR #2 有 P1 名称披露缺口；PR #6 有修复及部分披露测试，尚未进入 PR #2 |\n| 产品中心 | /workbench/products | workbench_products、product_configuration、product_media；product/model/variant/MOQ/price tier/product_image | CODE CONFIRMED；产品图上传仍要求 supplier_application；生产对象存储/scanner 与浏览器 E2E 未完成 |\n| 工厂档案 | /workbench/factories | workbench_factories；factory_profile/facility/equipment/capacity | CODE CONFIRMED；设备/产能为企业自主登记，不自动推算；删除流程仍属缺口 |\n| 合作消息 | /workbench/messages | workbench_messages；platform_conversation/message/reply/decision/read_state | CODE CONFIRMED；与订单对象分离；需继续检查重复请求和跨成员撤权后的读取 |\n| 生产拼单 | /workbench/group-productions | workbench_group_productions；group/participant/order/progress | CODE CONFIRMED；订单独立于参与意向；数据库缺少 order→participant 的复合归属 FK（P1，已在 PR #2 追加复核评论） |\n| 客户与合作伙伴 | /workbench/partners | workbench.py 中 bookmark/partner 相关 API；enterprise_partner_bookmark / cooperation | CODE CONFIRMED；合作关系与收藏应分别显示，不等于采购订单 |\n| 企业文件 | /workbench/files | workbench_files；file_asset/version/relation + supplier_application_attachment | CODE CONFIRMED；通用上传仍绑定可编辑 supplier_application，版本替换/完整恢复未实现 |\n| 组织成员 | /workbench/members | workbench_members；enterprise_membership / invitation / event | CODE CONFIRMED；owner 保护和维护角色存在；需继续做多成员并发与撤权回归 |\n| 企业入库门户 | /enroll | supplier_applications / revisions / steps / attachments / submit | CODE CONFIRMED；申请快照与审核流程存在；平台审核浏览器 E2E、OIDC 生产配置未验收 |\n| 平台审核 | /platform/review | platform supplier application / attachment routes | CODE CONFIRMED；后台操作权限与审计检索仍需专项验收 |\n\n### 2. 本仓库中尚未形成的模块/闭环\n- frontend/src/components/workbench-shell.tsx 当前导航只有九个模块；本仓库没有采购与寻源、现场核验的独立前端路由/API。按产品边界，现场核验不能实现成诺米自营认证结论；如未来开放，应先明确只是客户需求/第三方服务转介入口，当前不纳入实现任务。\n- frontend/src/app/page.tsx 根路径直接 redirect('/workbench')；本仓库不是公开营销官网。\n- backend/app/main.py 注册的 API router 中没有客户线索/CRM router；本 PR 的前端也没有公开询价/线索管理路由。官网询价→独立 CRM 当前属于 NOT IMPLEMENTED（需另立任务，不能创建供应商申请替代）。\n- 当前九个工作台页面的存在只证明路由/界面存在；不代表真实对象全生命周期、权限、错误恢复和浏览器端到端已验收。\n\n### 3. 文件生命周期调用链确认\n- 前端产品页提供申请选择器后创建图片 upload intent；workbench_product_media.py 在创建意图时查询 supplier_application。\n- workbench_files.py 的 upload-intents 同样查询 supplier_application；列表、详情、content 查询通过 supplier_application_attachment 投影文件状态。\n- FILE_CENTER_API_CONTRACT_V1.md 与 PRODUCT_MEDIA_API_CONTRACT_V1.md 明确记载该依赖；PR #8 是解耦设计提案，当前不能将其视为已实现。\n\n### 4. 状态与下一步\n- Claude：CLAUDE-PR6-COMPAT-001 报告质量已 ACCEPTED 94/100；代码接入仍 BLOCKED。CLAUDE-PR6-REPAIR-001 已在 PR #6 派发。\n- 豆包：DB-REVIEW-001 最新 addendum 已交，结论 BLOCKED；DB-ARCH-001 的数据库阻断仍未关闭。\n- Workbuddy：WORKBUDDY-REVIEW-001 仍待正式报告；已再次明确要求报告或 BLOCKED 原因。\n- ChatGPT：继续完成拼单数据库关系约束、官网 CRM 分域、模块边界和跨模块闭环审计；本轮未执行 PostgreSQL、API 或浏览器 E2E。\n\n### 5. 自检\n- 读取 main.py router 注册、核心 API 文件、前端页面和 workbench-shell 导航：PASS\n- 对照 PR #2 文件清单确认本仓库没有 CRM/采购寻源/现场核验独立页面：PASS（仅限本 PR 当前代码范围）\n- 读取文件中心/产品媒体 API 与前端申请选择器：PASS\n- 真实数据库/API/E2E 测试：NOT RUN\n- 产品边界冲突项已标记为待决策/不实现，不擅自扩张：PASS",
+      "at": "2026-12-10T15:17:24Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7590767458"
+    },
+    {
+      "author": "zhufengwei",
+      "text": "## 总协调进度更新 — 2026-12-10 / NOMI 主线状态\n\n本轮已重新读取 PR #2/#6/#8 实时 HEAD、Conversation 评论和相关 CI，不沿用旧状态。\n\n### 1. Claude：PR #6 修复任务完成，报告已验收\n\n- Task：`CLAUDE-PR6-REPAIR-001`\n- PR #6 HEAD：`849655499a02ef67eaa3451fb98fff74ae30cbc4`\n- PR #2 base：`9dc1aba625d18e5bae8d696e5e05ccde0f05344f`\n- Alembic 单 head：`0023_file_visibility_shared`\n- Backend / Frontend push 与 pull_request CI 均 success。\n- ChatGPT 独立验收：**93/100，ACCEPTED WITH FOLLOW-UP**（PR #6 评论 #7592210263）。\n- Follow-up：PR body 更新、0023 migration 精确选择 CHECK constraint、database-schema workflow 监听 Alembic versions 路径。此验收不是合并批准。\n\n### 2. Claude：新 P1 实现任务已派发\n\n- Task：`CLAUDE-GROUP-ORDER-INTEGRITY-001`\n- 派发位置：PR #2 评论 #7592236166。\n- 目标：新增 additive migration，以复合候选键 + 复合外键保证拼单订单的 participant、group、buyer 三者一致；历史不一致 fail-closed；PG16 direct-SQL 正反向测试。\n- 基线固定为 PR #2 HEAD `9dc1aba...`。任务只修改 PR #2，不动 PR #6/#8。\n\n### 3. ChatGPT：PR #8 独立跨模块审查\n\n已在 PR #8 发布两项源码证据评论：\n\n- #7592191303：**P1** — PR #2 的 `0021_product_image_asset` trigger、product-image bind/list/download 路径均强依赖 supplier_application_attachment；session-only asset 不能直接作为产品图片。必须同时修改 DB trigger 和三条 API 路径。\n- #7592255144：**P1** — 当前仓库有 scan queue / claim / callback 契约，但没有可运行 scanner worker；Compose 也没有 worker service。真实扫描执行和部署边界尚未闭环。\n\nPR #8 继续 Draft / BLOCKED；不执行 DDL、不迁移、不合并。\n\n### 4. 当前协作状态\n\n- PR #2：Draft；主线继续推进，当前新增拼单订单 P1 修复任务。\n- PR #6：非 Draft；修复报告已验收，但不合并，等待 PR #2 后续基线变化及最终整合。\n- PR #8：Draft；文件生命周期设计仍有 owner 权限、scan-state backfill、worker、session-only 产品图片兼容等阻断。\n- Workbuddy 报告已向总协调交付摘要，但完整报告原文尚未归档；摘要中的 118 passed 不等于端到端验收。此前豆包 DB-REVIEW-001 报告质量已验收 95/100，数据库设计仍 BLOCKED。\n\n### 5. 下一阶段顺序\n\n1. Claude 完成 PR #2 拼单订单复合外键与 PG16 验证。\n2. ChatGPT 独立验收 PR #2 新 migration 和测试。\n3. PR #2 基线稳定后，再安排 PR #6 接入新基线并复验。\n4. PR #8 先修订数据库安全与 session-only/legacy 统一扫描设计，再让豆包和 Workbuddy按新 SHA 复审。\n5. 最后再评估 PR #2/#6 的合并顺序。所有合并、生产迁移和部署仍需创始人明确批准。\n\n本更新只记录已发生的任务派发、提交和审查结果；GitHub 评论不等于已唤醒其他智能体会话。",
+      "at": "2026-12-10T16:08:37Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7592273713"
+    },
+    {
+      "author": "zhufengwei",
+      "text": "## CHATGPT-OWN-001 — 主线源码审计续报（PR #2 HEAD 2e40d626）\n\n**状态：IN_PROGRESS；本轮重新读取 PR #2 最新 HEAD，未修改代码/数据库。**\n\n### 基线与实际读取\n- PR #2 HEAD：`2e40d6261fa408ab2f6070c1145cb94410404a4b`（base main `57ae9a9...`）。\n- PR #6 HEAD：`849655499a02ef67eaa3451fb98fff74ae30cbc4`。\n- 已读取：`backend/app/main.py`、`backend/app/api/workbench.py`、`workbench_group_productions.py`、`workbench_files.py`、`workbench_members.py`、`frontend/src/app/page.tsx`、`frontend/package.json`、`docs/product/PAGE_API_DATA_MATRIX_V1.md`、`SITE_MAP_AND_FLOWS_V1.md`，并对照 PR #6 的 `workbench.py` 和 `0023_file_visibility_shared.py`。\n\n### 已确认的缺口/风险\n\n**P1 — 搜索披露仍未进入 PR #2。** 证据和触发条件已单独发布在 PR #2 评论 #7592736398。PR #6 同函数已有字段条件投影修复；本轮已把“必须保留并回归测试”补充到 Claude 整合任务评论 #7592743789。\n\n**P1 — 通用文件中心仍与供应商申请生命周期耦合。**\n- `backend/app/api/workbench_files.py`：第 5 行直接复用 `create_supplier_upload_intent`；第 124–125、171–179、211–218、288–304、349–361、614–621 行从 `supplier_application_attachment` / `supplier_application` 读取资产/扫描状态；第 233–267 行创建上传意图时必须先查申请。\n- 影响：通用企业文件并非独立生命周期；没有有效供应商申请上下文的企业无法按“通用文件”语义自由上传。此问题与 PR #8 的解耦目标相关，必须在 PR #6 主线稳定后，由实现负责人结合 session-only/canonical scan-state 设计处理，不能只删一条 trigger。\n\n**P2 — 公共官网入口与工作台入口未分离。**\n- `frontend/src/app/page.tsx:4` 直接 `redirect(\"/workbench\")`。\n- `PAGE_API_DATA_MATRIX_V1.md` 记载静态营销站在 `marketing-site/index.html` / `zh.html`，但 Next 根入口并未将访客引向公开官网；需确认真实部署域名/路由是否另有静态站托管，不把当前 Next 根路径描述为官网已打通。\n\n**P2 — 采购寻源/CRM 当前没有独立路由证据。**\n- `backend/app/main.py:45–60` 注册的业务 router 包含供应商申请、审核、工作台、消息、产品、配置、媒体、工厂、文件、拼单、成员；未见 procurement/sourcing 或 CRM router。\n- `workbench_group_productions.py` 是拼单对象 API，不等于采购寻源订单/需求管理。\n- 官网需求表单或外部线索若无独立 CRM API/数据对象，不能标记为“询价→CRM 闭环已实现”。\n- 这与当前产品模块范围需在产品基线中明确：采购与寻源、官网客户线索中心应分别建模，不得混入供应商档案/合作消息。\n\n**P2 — 前端依赖锁定缺失。**\n- `frontend/package.json` 仍使用 caret ranges；`frontend/package-lock.json` 在 PR #2 HEAD 不存在。\n- 已补充至 Claude 整合任务 #7592743789，要求 lockfile + npm ci。\n\n**P2 — 页面/API 矩阵过期。**\n- `docs/product/PAGE_API_DATA_MATRIX_V1.md` 文件头仍把审计对象写成 main @ `57ae9a9...`，不是 PR #2 最新 HEAD。\n- 矩阵需要在 PR #6 最终整合 SHA 确定后更新，避免现在写入一个马上过期的基线。\n\n### 已验证的路由事实\n- `main.py` 当前注册拼单、文件、成员、产品媒体等 router；这些 API 存在不等于页面 E2E 完成。\n- 拼单 API 是独立路由 `/workbench/group-productions`，保留与消息邀请/独立订单的对象边界。\n- 成员 API 已有列表、邀请、撤销、接受、拒绝、角色更新入口；未据此推断外部邮件邀请或浏览器 E2E 已完成。\n\n### 本轮测试/边界\n- GitHub 源码静态审查：PASS（以上文件已实际读取）。\n- 本地 pytest、PG16、浏览器 E2E：NOT RUN。\n- 未修改代码、未执行迁移、未访问生产数据库、未合并或部署。\n- PR #2 四项 CI 虽然成功，但不覆盖上述未实现/未联调的产品闭环。\n\n下一步：等待 Claude 完成 PR #6 整合并固定最终 SHA；随后我更新权威页面/API/Schema/权限/测试矩阵，再安排豆包与 Workbuddy针对同一最终 SHA 做独立对抗复审。",
+      "at": "2026-12-10T16:25:02Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7592764664"
+    },
+    {
+      "author": "zhufengwei",
+      "text": "## DB-REVIEW-001 — 完成回执（豆包）\n\n- **Task ID**: DB-REVIEW-001 ｜ **负责人**: 豆包\n- **状态**: 我方交付闭环；报告验收 **ACCEPTED 95/100**；**PR #8 数据库设计仍 BLOCKED**（分数仅评价报告，不代表 DDL 安全或可执行）。\n- **复核基线**: HEAD `cc69336002283d1c1485b298a8ed7da22f61a463` ｜ Base `9dc1aba625d18e5bae8d696e5e05ccde0f05344f`（design/page-inventory-v1）。\n\n### 已交付（PR #8 Conversation）\n1. 初轮独立审查报告：[#7590052686](https://github.com/zhufengwei/nomi/pull/8#issuecomment-7590052686)（HEAD `5dcf687f`，结论 BLOCKED）\n2. 最新 HEAD 差异复核 Addendum：[#7590448539](https://github.com/zhufengwei/nomi/pull/8#issuecomment-7590448539)（HEAD `cc69336`，结论 BLOCKED）\n3. 任务完成交付说明：[#7590721669](https://github.com/zhufengwei/nomi/pull/8#issuecomment-7590721669)\n\n### 独立验收\n- ChatGPT 验收评论：[#7590783056](https://github.com/zhufengwei/nomi/pull/8#issuecomment-7590783056)，**95/100 ACCEPTED**（范围基线 15/15、证据 24/25、风险覆盖 20/20、测试映射 19/20、自检边界 17/20）。\n\n### 未关闭阻断（待设计修订后按新 SHA 复审）\n- **B2**：owner 首次指派与权限回收在 DDL 草稿中仍为注释；受控 SECURITY DEFINER 完成函数未落地。\n- **B3**：owner 触发器仍保留 `is_superuser` 豁免，与 maintenance-only 规则冲突。\n- **M1**：scan-state backfill 仍用字典序 `min(scan_status)`，clean+infected 可能误判 clean；冲突未作为强制中止门禁。\n- **G1**：`file_asset_version.sha256` 自身不可变性未落到 DB 约束；**M2** 初始行/写入方契约、**M3** 两类 job 活跃去重、**M4** 双写对账待闭环。\n\n### 边界与待命\n- 只读审查：未改代码/DDL/分支/数据库/CI secrets，未部署、未合并、未执行迁移；测试项均 NOT RUN，未虚报通过。\n- 当前无新派给豆包的工单；待 PR #8 推送新 HEAD 或最终集成 SHA 固定后，按新基线重做数据库/安全差异复审并回贴报告。",
+      "at": "2026-12-10T16:30:00Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7592911549"
+    },
+    {
+      "author": "zhufengwei",
+      "text": "## CHATGPT-OWN-001 — 2026-12-11 PR #6 整合后独立架构审查续报\n\n**状态：IN_PROGRESS（本轮新增源码级发现并已在 PR #6 留痕）**\n\n### 本轮固定基线\n- PR #2 HEAD / PR #6 base：`2e40d6261fa408ab2f6070c1145cb94410404a4b`\n- PR #6 HEAD：`8fcb02e9f3d392f3f47344421dda32b779ca540e`\n- PR #6 分支：`fix/nomi-core-acceptance-v1`\n- PR #8 仍是旧设计基线：HEAD `cc69336002283d1c1485b298a8ed7da22f61a463`，base `9dc1aba...`，Draft。\n\n### 新发现与正式记录\n1. **P1 通用文件中心仍依赖 supplier_application 生命周期。** `workbench_files.py` 上传要求 application_id，上传意图先验证 supplier_application；clean/latest 状态、owner 解析、共享读取仍依赖 supplier_application_attachment。无申请的普通企业文件不能形成完整上传→扫描→可用→共享→下载闭环。已在 PR #6 评论发布完整证据与拆分建议：[#7592995433](https://github.com/zhufengwei/nomi/pull/6#issuecomment-7592995433)。\n2. **P2 页面/API/数据矩阵基线过期且内部口径不一致。** 文件头仍将审计对象写为 main @ `57ae9a9...`，路由清单未完整列出当前已注册模块，后段又描述较新页面状态。已在同一评论要求刷新到整合 SHA 并标记实现/E2E状态。\n\n### PR #6 最新 CI 核对\n在 SHA `8fcb02e...` 上读取到三项 pull_request workflow runs：\n- database-schema：run `48592738445`，success\n- Frontend CI：run `48592738720`，success\n- Backend CI：run `48592738603`，success\n\n这证明该 SHA 的上述 workflow run 成功；不等于浏览器 E2E、真实 OIDC、生产对象存储或真实 scanner 已验收。\n\n### 当前架构判断\n- PR #6 已接入 PR #2 新基线；PR 描述记录 Alembic 顺序 `0022_group_order_integrity → 0023_product_config_version → 0024_file_visibility_shared`，且有备份 ref 记录。\n- PR #6 不合并；PR #8 继续 Draft/BLOCKED，不能把旧基线设计直接当作当前主线。\n- 采购与寻源、官网线索/CRM 等业务域仍需独立路线与 API/页面范围核对，不得由拼单或合作消息冒充已实现。\n\n### 本轮执行边界\n已读取 PR #6 patch、workflow、`workbench_files.py`、`workbench.py`、`main.py`、产品配置代码及页面/API矩阵。静态审查完成；本轮未独立运行 pytest、Alembic、PG16 或浏览器 E2E（NOT RUN）。未修改代码/数据库，未合并、未部署。\n\n### 下一步由 ChatGPT 继续负责\n1. 复核文件中心 canonical scan-state 设计与 PR #8 的 session-only 文件方案是否能形成一条统一生命周期，避免两个平行模型。\n2. 更新页面/API/数据对象矩阵的审计基线与业务闭环状态。\n3. 检查采购寻源、CRM/官网线索、企业目录搜索详情等已确认产品模块的真实路由/API缺口，分别形成范围明确的任务。\n4. 等豆包/Workbuddy在固定 SHA 提交报告后独立交叉验收，不将其结论直接视为通过。",
+      "at": "2026-12-10T16:33:11Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7593005626"
+    },
+    {
+      "author": "zhufengwei",
+      "text": "## CHATGPT-OWN-001 — 产品模块 / 路由 / 数据域缺口盘点（PR #2 / #6 最新整合基线）\n\n**状态：IN_PROGRESS｜只读源码与文档审计**\n**代码基线：** PR #2 `2e40d6261fa408ab2f6070c1145cb94410404a4b`；PR #6 `8fcb02e9f3d392f3f47344421dda32b779ca540e`。\n**本轮读取：** `backend/app/main.py`、`docs/product/SITE_MAP_AND_FLOWS_V1.md`、`docs/product/PAGE_API_DATA_MATRIX_V1.md`、`docs/product/API_PAGE_COVERAGE_AUDIT_V1.md`、拼单与成员 API、文件/媒体/扫描代码及 Compose。\n\n### 1. 已注册业务路由（代码事实）\n`main.py` 注册了：供应商申请/附件、平台申请审核/附件/平台授权、工作台、工厂、文件、拼单、成员、消息、产品、产品配置、产品媒体、scanner callback。\n**未见独立采购寻源 router、官网客户线索/CRM router、平台核心供应商目录管理 router、平台审计事件检索 router、平台运营统计 router。**\n\n### 2. 产品页面与真实实现状态（不可把导航设计当成已实现）\n| 产品模块 | 当前证据状态 | 边界/下一步 |\n|---|---|---|\n| 企业搜索/伙伴详情 | 搜索与伙伴详情 API 已有；PR #6 修复部分字段披露 | 完成最终 SHA 五种授权场景测试与浏览器验收 |\n| 产品中心/型号规格/MOQ/价格/媒体 | 初版 API 已有 | 图片/文件扫描生命周期仍耦合申请附件；真实 scanner/provider 与对象存储未闭环 |\n| 工厂/设备/产能 | CRUD/编辑 API 初版存在 | 企业自主申报；不做自动产能推算、不做产能校准中心 |\n| 合作消息 | 会话/消息/决策 API 已有 | 不等于客户 CRM，也不等于采购订单 |\n| 生产拼单 | 拼单/参与/订单/进度 API 初版存在；PR #2 0022 已补 group+buyer 复合一致性 | 拼单只处理拼单领域；不替代采购寻源订单/采购执行 |\n| 资料与文件 | 文件列表/详情/关系/共享/下载初版存在 | 普通企业文件上传和 canonical scan-state 仍受 supplier_application_attachment 约束，P1 follow-up |\n| 组织管理 | 成员列表/邀请/接受/撤销/角色更新 API 初版存在 | 邀请当前仅支持已注册且邮箱已验证账号；需完整 E2E |\n| 采购与寻源 | **未见独立 API/router** | 需求单、供应商候选、询价/报价、寻源状态必须作为独立业务域设计 |\n| 官网线索 / CRM | **未见线索接收/CRM API/router** | 公开询价表单→独立客户线索→跟进记录/提醒闭环未实现；不能塞进 supplier_application 或合作消息 |\n| 平台运营/供应商管理 | 申请审核与平台授权存在 | 已入库供应商目录、企业/工厂/产品运营查询、审计检索、运营统计仍缺独立接口 |\n\n### 3. 必须保持的业务对象边界\n- 公开官网询价/背调需求 → `customer_lead` / lead activity；不能混成供应商入库申请。\n- 企业搜索/收藏/合作关系 → directory / bookmark / cooperation；不能冒充 CRM 客户。\n- 合作消息 → conversation/message；不能冒充询价单或采购订单。\n- 采购寻源需求 → sourcing_request；候选供应商与报价应有独立对象；不把拼单订单复用成寻源订单。\n- 生产拼单 → group production / participant intent / participant order；继续保持同款同型号约束和每参与方独立订单。\n- 第三方现场核验目前不是诺米自营产品；任何未来核验需求只能作为独立服务需求入口，不能在 UI/字段中暗示平台已认证。\n\n### 4. 推荐的阶段顺序（本轮不派重复实现任务）\n**Phase A — 文件/媒体生命周期底座：** PR #8 先重整设计基线，解决 owner 权限、version scan-state 单一权威、legacy/session-only 兼容、worker/provider 真实运行边界；设计审查通过后才允许实现任务。\n**Phase B — 当前工作台验收：** 搜索披露、成员、产品、工厂、拼单、文件共享进行 API/PG16/浏览器 E2E；修正页面/API矩阵到固定 SHA。\n**Phase C — 独立采购寻源域：** 先需求与状态机/数据对象/API契约，再前后端；明确它与合作消息、拼单、采购执行的边界。\n**Phase D — 官网线索与 CRM：** 官网公开表单接收、线索去重/分配、跟进活动、提醒与授权访问；不得混入供应商档案。\n**Phase E — AI 情报连接：** 先明确来源/许可/证据链/去重/人工复核与数据可见性，再连接供应商池和采购寻源，不让 AI 推断伪装成已验证事实。\n\n### 5. 文档质量问题\n`PAGE_API_DATA_MATRIX_V1.md` 文件头仍指向 main @ `57ae9a9...`，不是 PR #2 / #6 当前审计基线。该文档必须在 PR #8 设计稳定后刷新为新 SHA，并逐行标记 CODE CONFIRMED / PARTIAL / NOT IMPLEMENTED / E2E NOT RUN；不能把路由存在写成业务闭环完成。\n\n### 6. 本轮执行边界\n以上为源码/文档静态盘点；未运行 pytest、PG16 或浏览器 E2E；未修改代码/DDL/数据库；未合并或部署。此评论不代表这些缺口已实现。",
+      "at": "2026-12-10T16:37:08Z",
+      "url": "https://github.com/zhufengwei/nomi/issues/7#issuecomment-7593122297"
+    }
+  ],
+  "comments_complete": true
+}
