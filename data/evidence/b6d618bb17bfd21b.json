@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/Taku-OS/taku-os/issues/228",
+  "collected_at": "2026-12-11T18:05:50.823889+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/Taku-OS/taku-os/issues/228",
+    "repository_url": "https://api.github.com/repos/Taku-OS/taku-os",
+    "labels_url": "https://api.github.com/repos/Taku-OS/taku-os/issues/228/labels{/name}",
+    "comments_url": "https://api.github.com/repos/Taku-OS/taku-os/issues/228/comments",
+    "events_url": "https://api.github.com/repos/Taku-OS/taku-os/issues/228/events",
+    "html_url": "https://github.com/Taku-OS/taku-os/issues/228",
+    "id": 6946100283,
+    "node_id": "I_kwDOVyoX5c8AAAABngUUOw",
+    "number": 228,
+    "title": "[Feature bounty] Unified inbox: read, reply and relay across messaging apps",
+    "user": {
+      "login": "HotBlackTeaLatte",
+      "id": 352735381,
+      "node_id": "U_kgDOFQZQlQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/352735381?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/HotBlackTeaLatte",
+      "html_url": "https://github.com/HotBlackTeaLatte",
+      "followers_url": "https://api.github.com/users/HotBlackTeaLatte/followers",
+      "following_url": "https://api.github.com/users/HotBlackTeaLatte/following{/other_user}",
+      "gists_url": "https://api.github.com/users/HotBlackTeaLatte/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/HotBlackTeaLatte/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/HotBlackTeaLatte/subscriptions",
+      "organizations_url": "https://api.github.com/users/HotBlackTeaLatte/orgs",
+      "repos_url": "https://api.github.com/users/HotBlackTeaLatte/repos",
+      "events_url": "https://api.github.com/users/HotBlackTeaLatte/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/HotBlackTeaLatte/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13126369007,
+        "node_id": "LA_kwDOVyoX5c8AAAADDmR-7w",
+        "url": "https://api.github.com/repos/Taku-OS/taku-os/labels/help%20wanted",
+        "name": "help wanted",
+        "color": "008672",
+        "default": true,
+        "description": "Extra attention is needed",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-11T13:55:20Z",
+    "updated_at": "2026-12-11T13:55:20Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "COLLABORATOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Goal\nOne place on Taku OS where the user sees new messages from all their messaging apps, replies without opening each app, and can bridge a conversation from one app into another.\n\n## What already exists\nBuild on these instead of redoing them:\n- App connectors through Composio (#214): Gmail, Slack, Discord, Instagram, Reddit and others.\n- Notification read and reply: `examples/capabilities/notifications.reply.kt`, `docs/notification-agent-actions.md`.\n- A WeChat message monitor plugin: `examples/godmode/wechat-monitor`.\n- Single-app bounties: #188 Slack, #190 Discord, #191 Instagram. Reuse their results where they land.\n\n## Coverage\nWhatsApp, Telegram, Discord, Slack, Instagram DMs, LINE, WeChat. **Read** needs at least 3 of them; list which ones you cover.\n\n## Parts\n**Read.** A unified inbox as an app, a Feed card or a Home widget. New messages are grouped by conversation and show source app, sender, time and unread state. Tapping a message opens the original conversation in its app. The agent can answer \"what did I miss on WhatsApp and Slack today?\" from the same data.\n\n**Reply.** Reply from the inbox. The message appears in the original app under the user's account. The user confirms every outgoing message.\n\n**Relay.** The user links a conversation in app A to one in app B. New messages are forwarded with the sender's name and source app. The user can pause or remove the bridge at any time. When a bridge starts, a notice is posted in both conversations so participants know it exists.\n\nEach part is claimed, submitted and accepted separately. Comment below with the part you are taking before you start.\n\n## What counts as done\nAny technical approach is fine: connectors, MCP, notification access, Android system interfaces, or UI automation on a background display. We accept the result based on a **proof package**:\n\n1. **Coverage table.** Every app × part marked `pass`, `partial` or `not possible`, with the reason for `not possible`.\n2. **One uncut screen recording per item.** Start from a real new message or a natural-language request in Taku and end in the target app showing the result.\n3. **Run log.** Taku build, device (Pixel 9 build or the Taku emulator image), model, and time per operation. Run every item 3 times; an item passes when at least 2 of 3 runs succeed.\n4. **Reproducible.** Code, skill or plugin in a public repository, with install steps a maintainer can follow.\n5. **Agent parity.** Inbox data and bridge state are readable and writable through a `content`, `settings` or `cmd` entry point, not only through UI. See [Agent parity](https://github.com/Taku-OS/taku-os/blob/main/CONTRIBUTING.md#agent-parity).\n6. **Safety.**\n   - The recording shows user confirmation before anything is sent.\n   - No automation that an app's terms prohibit. If an app has no permitted path, mark it `not possible`.\n   - Relay never adds people to a group or sends to contacts the user did not pick.\n   - No account names, tokens or other people's messages in the materials. Use test accounts.\n\n## Maintenance\nIf an app update breaks the integration, the person who claimed it fixes it during the following Taku release.\n\n## Reward\nTo be announced.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/Taku-OS/taku-os/issues/228/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/Taku-OS/taku-os/issues/228/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

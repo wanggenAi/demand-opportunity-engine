@@ -1,0 +1,128 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47318",
+  "collected_at": "2026-12-11T18:05:50.823889+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47318",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47318/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47318/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47318/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47318",
+    "id": 6949900407,
+    "node_id": "I_kwDOC4Q8Qs8AAAABnj8Qdw",
+    "number": 47318,
+    "title": "Publish status remains yellow after restoring the latest published workflow version",
+    "user": {
+      "login": "belsages",
+      "id": 214540564,
+      "node_id": "U_kgDODMmhFA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/214540564?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/belsages",
+      "html_url": "https://github.com/belsages",
+      "followers_url": "https://api.github.com/users/belsages/followers",
+      "following_url": "https://api.github.com/users/belsages/following{/other_user}",
+      "gists_url": "https://api.github.com/users/belsages/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/belsages/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/belsages/subscriptions",
+      "organizations_url": "https://api.github.com/users/belsages/orgs",
+      "repos_url": "https://api.github.com/users/belsages/repos",
+      "events_url": "https://api.github.com/users/belsages/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/belsages/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 10081993897,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACWO8EqQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:lifecycle",
+        "name": "team:lifecycle",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Lifecycle & Governance team",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-11T17:08:13Z",
+    "updated_at": "2026-12-11T17:14:54Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Describe the problem/error/question\n\nWhen editing an active (published) workflow, the publish status indicator in the top-right corner changes from green to yellow, correctly indicating that the workflow contains unpublished changes.\n\nSince there is currently no dedicated option to discard draft changes, I use the workflow version history to restore the latest published version as a workaround.\n\nHowever, after restoring the latest published version, the publish status indicator remains yellow, incorrectly suggesting that the workflow still contains unpublished changes.\n\n### Steps to reproduce\n\n1. Open a published workflow.\n2. Make a change to the workflow.\n3. Observe that the publish status changes from green to yellow.\n4. Open the workflow version history.\n5. Restore the latest published version.\n6. Observe that the publish status remains yellow.\n\n### Actual behavior\n\nThe publish status indicator remains yellow even though the latest published version has been restored.\n\n### Expected behavior\n\nWhen restoring the latest published version, the publish status indicator should return to green, as the current workflow matches the published version and no unpublished changes should remain.\n\n### Additional suggestion\n\nA dedicated **Discard changes** option would be a welcome addition. This would allow users to revert unpublished changes directly without having to navigate through the workflow version history.\n\n## What is the error message (if any)?\n\nNo error message is displayed.\n\n## Please share your workflow/screenshots/recording\n\nNot applicable to a specific workflow, as this concerns the workflow editor's publish status.\n\n## Debug info\n\n### core\n\n- n8nVersion: 2.50.9\n- platform: docker (cloud)\n- nodeJsVersion: 26.13.0\n- nodeEnv: production\n- database: sqlite\n- executionMode: regular\n- concurrency: 50\n- license: enterprise (sandbox)\n\n### storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n### pruning\n\n- enabled: true\n- maxAge: 720 hours\n- maxCount: 25000 executions\n\n### client\n\n- userAgent: mozilla/5.0 (macintosh; intel mac os x 10_15_7) applewebkit/537.36 (khtml, like gecko) chrome/158.0.0.0 safari/537.36\n- isTouchDevice: false\n\nGenerated at: 2026-12-11T17:02:39.002Z",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47318/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47318/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @belsages,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9940\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9940](https://linear.app/n8n/issue/GHC-9940)",
+      "at": "2026-12-11T17:08:21Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47318#issuecomment-7628263573"
+    }
+  ],
+  "comments_complete": true
+}

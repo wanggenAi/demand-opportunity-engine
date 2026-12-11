@@ -1,0 +1,107 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50853286",
+  "collected_at": "2026-12-11T18:05:50.823889+00:00",
+  "source": {
+    "author": "manishsharan",
+    "children": [
+      {
+        "author": "edg5000",
+        "children": [],
+        "created_at": "2026-12-11T15:03:55.000Z",
+        "created_at_i": 1797001435,
+        "id": 50854009,
+        "options": [],
+        "parent_id": 50853286,
+        "points": null,
+        "story_id": 50852005,
+        "text": "Cool to hear some real facts from the field. That&#x27;s worth more than general enthusiasm.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "autuni",
+        "children": [],
+        "created_at": "2026-12-11T15:12:22.000Z",
+        "created_at_i": 1797001942,
+        "id": 50854135,
+        "options": [],
+        "parent_id": 50853286,
+        "points": null,
+        "story_id": 50852005,
+        "text": "I think this is true for the majority of workloads, especially text processing applications, which is what most non-technical firms need. Frontier models are complete overkill for that, even if no human needs to be in charge like in your case. Even the best open source LLMs may be overkill for those kind of applications and a much smaller, focused model could just do the job. I think what frontier LLMs have shown is that a lot of things can be automated and people will want to keep this automation, but frontier LLMs are not the tools that will end up doing all of that work.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "MayeulC",
+        "children": [],
+        "created_at": "2026-12-11T15:20:14.000Z",
+        "created_at_i": 1797002414,
+        "id": 50854279,
+        "options": [],
+        "parent_id": 50853286,
+        "points": null,
+        "story_id": 50852005,
+        "text": "&gt; I did zero optimization on the open weight models or vLLM<p>Ask your non-anthropic LLM to optimize this. Though ideally you&#x27;d want local HW to switch out drivers, etc.<p>&gt; I wonder how are the Anthropic Inference price so low compared to running my own GPU vm ?<p>Not an expert, but it is probably a combination of high usage meaning they have a high utilization percentage, as well as cheap compute cost (IIRC they said that they got a big discount on the compute from SpaceX).<p>For your use-cases, depending on the number of users and the speed you require, you may be able to use Strata + a consumer GPU.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "fc417fc802",
+        "children": [],
+        "created_at": "2026-12-11T15:52:17.000Z",
+        "created_at_i": 1797004337,
+        "id": 50854751,
+        "options": [],
+        "parent_id": 50853286,
+        "points": null,
+        "story_id": 50852005,
+        "text": "&gt; I wonder how are the Anthropic Inference price so low compared to running my own GPU vm ?<p>For starters, batching combined with not paying GCP rates for their infra.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-11T14:09:12.000Z",
+    "created_at_i": 1796998152,
+    "id": 50853286,
+    "options": [],
+    "parent_id": 50852005,
+    "points": null,
+    "story_id": 50852005,
+    "text": "I work in a bank and our branch office applications deal with a lot of PII and PCI compliant data; I recently ran benchmarks on Qwen 3x (not Qwen4 )  and Gemma models  running on NVIDIA RTX PRO 6000 card (with 96GB VRAM), on GCP&#x27;s G4 VM.<p>Most of our &quot;AI&quot; applictions are RAG or same variation of RAG and form filling automation;  the benchmarks we did with Open Weight models showed not much of difference in results for Anthopic Opus (API) vs Qwen 3x on GCP G4 VM ( RTX 6000 blackwell gpu)<p>Our assessment shows that our needs are met by Qwen and Gemma as we will always have a human in control and the AI is just a smart grep or form filling tool. Response time is slightly faster on frontier model but that may be because I did zero optimization on the open weight models or vLLM)<p>Frontier models are an overkill for our use case in the bank. However, they are cheaper that running a fleet of G4 VMs . We are going to stick to Anthropic for our RAG applications while the token prices remain so low.<p>I wonder how are the Anthropic Inference  price so low compared to running  my own GPU vm ?<p>Maybe Frontier models are needed for coding or defense but QWen is good enough for most work in enterprises.",
+    "title": null,
+    "type": "comment",
+    "url": null
+  },
+  "comments": [
+    {
+      "author": "edg5000",
+      "text": "Cool to hear some real facts from the field. That's worth more than general enthusiasm.",
+      "at": "2026-12-11T15:03:55.000Z",
+      "url": "https://news.ycombinator.com/item?id=50854009"
+    },
+    {
+      "author": "autuni",
+      "text": "I think this is true for the majority of workloads, especially text processing applications, which is what most non-technical firms need. Frontier models are complete overkill for that, even if no human needs to be in charge like in your case. Even the best open source LLMs may be overkill for those kind of applications and a much smaller, focused model could just do the job. I think what frontier LLMs have shown is that a lot of things can be automated and people will want to keep this automation, but frontier LLMs are not the tools that will end up doing all of that work.",
+      "at": "2026-12-11T15:12:22.000Z",
+      "url": "https://news.ycombinator.com/item?id=50854135"
+    },
+    {
+      "author": "MayeulC",
+      "text": "> I did zero optimization on the open weight models or vLLM Ask your non-anthropic LLM to optimize this. Though ideally you'd want local HW to switch out drivers, etc. > I wonder how are the Anthropic Inference price so low compared to running my own GPU vm ? Not an expert, but it is probably a combination of high usage meaning they have a high utilization percentage, as well as cheap compute cost (IIRC they said that they got a big discount on the compute from SpaceX). For your use-cases, depending on the number of users and the speed you require, you may be able to use Strata + a consumer GPU.",
+      "at": "2026-12-11T15:20:14.000Z",
+      "url": "https://news.ycombinator.com/item?id=50854279"
+    },
+    {
+      "author": "fc417fc802",
+      "text": "> I wonder how are the Anthropic Inference price so low compared to running my own GPU vm ? For starters, batching combined with not paying GCP rates for their infra.",
+      "at": "2026-12-11T15:52:17.000Z",
+      "url": "https://news.ycombinator.com/item?id=50854751"
+    }
+  ],
+  "comments_complete": true
+}

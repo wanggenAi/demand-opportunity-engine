@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47124",
-  "collected_at": "2026-12-10T16:47:40.394588+00:00",
+  "collected_at": "2026-12-11T18:05:50.823889+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/47124",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -50,9 +50,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 1,
+    "comments": 3,
     "created_at": "2026-12-10T16:04:16Z",
-    "updated_at": "2026-12-10T16:04:33Z",
+    "updated_at": "2026-12-11T10:16:30Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "NONE",
@@ -100,6 +100,18 @@
       "text": "Hey @ingdev-fr,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9934\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9934](https://linear.app/n8n/issue/GHC-9934)",
       "at": "2026-12-10T16:04:31Z",
       "url": "https://github.com/n8n-io/n8n/issues/47124#issuecomment-7592148246"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The report has one environment mismatch worth resolving before tracing the warning: it says Postgres in the setup, but the database field says SQLite. Could you confirm which database this instance actually uses, and include the exact scheduler package version or the relevant scheduler config values? That will help distinguish a backend-specific scheduling path from a generic dispatch-lag issue.",
+      "at": "2026-12-10T20:05:09Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47124#issuecomment-7598843399"
+    },
+    {
+      "author": "ingdev-fr",
+      "text": "Thanks for looking into this, and sorry for the confusion: the \"Database\" field kept the form's default value (SQLite). The instance runs on **Postgres**:\n\n- `DB_TYPE=postgresdb`, `DB_POSTGRESDB_HOST=postgres` (the `postgres` service of the same Docker Compose stack; port and database name left at their defaults)\n- Postgres: 17.12 (`postgres:17.12-alpine`)\n\nScheduler details:\n\n- `@n8n/scheduler` package version: **2.5.3**, as bundled in the official `n8nio/n8n:3.5.6` image (`/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+scheduler@file+.../node_modules/@n8n/scheduler/package.json`)\n- Scheduler-related environment variables: none set (`N8N_SCHEDULER_*`, `N8N_USE_WORKFLOW_PUBLICATION_SERVICE`, `EXECUTIONS_MODE` all unset), so all defaults apply\n- n8n 3.5.6, Node.js v26.13.1, regular mode, single main instance\n\nI have also corrected the Database field in the issue. Happy to run a query against the scheduler tables or enable debug logging for a short period if that helps narrow it down.Thanks for looking into this, and sorry for the confusion: the \"Database\" field kept the form's default value (SQLite). The instance runs on **Postgres**:\n\n- `DB_TYPE=postgresdb`, `DB_POSTGRESDB_HOST=postgres` (the `postgres` service of the same Docker Compose stack; port and database name left at their defaults)\n- Postgres: 17.12 (`postgres:17.12-alpine`)\n\nScheduler details:\n\n- `@n8n/scheduler` package version: **2.5.3**, as bundled in the official `n8nio/n8n:3.5.6` image (`/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@n8n+scheduler@file+.../node_modules/@n8n/scheduler/package.json`)\n- Scheduler-related environment variables: none set (`N8N_SCHEDULER_*`, `N8N_USE_WORKFLOW_PUBLICATION_SERVICE`, `EXECUTIONS_MODE` all unset), so all defaults apply\n- n8n 3.5.6, Node.js v26.13.1, regular mode, single main instance\n\nI have also corrected the Database field in the issue. Happy to run a query against the scheduler tables or enable debug logging for a short period if that helps narrow it down.",
+      "at": "2026-12-11T10:16:30Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47124#issuecomment-7617153575"
     }
   ],
   "comments_complete": true

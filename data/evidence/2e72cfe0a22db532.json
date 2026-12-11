@@ -1,0 +1,152 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47173",
+  "collected_at": "2026-12-11T18:05:50.823889+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47173",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47173/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47173/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47173/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47173",
+    "id": 6940262036,
+    "node_id": "I_kwDOC4Q8Qs8AAAABnav-lA",
+    "number": 47173,
+    "title": "ActiveCampaign: Get Many with Return All on and Simplify off never finishes",
+    "user": {
+      "login": "davidcelekli",
+      "id": 318849139,
+      "node_id": "U_kgDOEwFAcw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/318849139?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/davidcelekli",
+      "html_url": "https://github.com/davidcelekli",
+      "followers_url": "https://api.github.com/users/davidcelekli/followers",
+      "following_url": "https://api.github.com/users/davidcelekli/following{/other_user}",
+      "gists_url": "https://api.github.com/users/davidcelekli/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/davidcelekli/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/davidcelekli/subscriptions",
+      "organizations_url": "https://api.github.com/users/davidcelekli/orgs",
+      "repos_url": "https://api.github.com/users/davidcelekli/repos",
+      "events_url": "https://api.github.com/users/davidcelekli/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/davidcelekli/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 5,
+    "created_at": "2026-12-11T08:21:05Z",
+    "updated_at": "2026-12-11T12:50:38Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "\n### Bug Description\n\nIn the ActiveCampaign node, a Get Many operation with **Return All** on and **Simplify** off does not finish. The node requests the first page (`offset=0`) again and again until the execution is stopped or times out.\n\nCause: with Simplify off, `activeCampaignApiRequestAllItems` in `packages/nodes-base/nodes/ActiveCampaign/GenericFunctions.ts` gets no data key. It calls `returnData.push.apply(returnData, responseData)` with the raw response object, which is not an array. Nothing is pushed, `itemsReceived` stays 0, the offset stays 0, and the loop condition `meta.total > itemsReceived` stays true.\n\n### To Reproduce\n\n1. Use an ActiveCampaign account with at least one contact.\n2. Add an ActiveCampaign node: Contact > Get Many, Return All on, Simplify off.\n3. Execute the node.\n\n### Expected behavior\n\nThe node returns the raw response of each page and stops, like it does with Return All off (one raw response item).\n\n### Debug Info\n\nReproduced on current master at the function level with a mocked request that returns `meta.total` (as ActiveCampaign v3 list responses do, and as the node's own workflow test fixtures do): the helper keeps requesting offset 0. Not tested against a live account.\n\n### Operating System\n\nmacOS 14 (reproduced at the function level, not in a running instance)\n\n### n8n Version\n\nmaster (same code in the latest release, n8n@3.5.6)\n\n### Node.js Version\n\n24 (unit-level reproduction)\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\n<self hosted / n8n cloud>\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47173/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47173/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @davidcelekli,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9936\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9936](https://linear.app/n8n/issue/GHC-9936)",
+      "at": "2026-12-11T08:21:13Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47173#issuecomment-7614463155"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The pagination loop can repeat the first request when Simplify is off: `dataKey` is undefined, so the helper passes the raw response object to `push.apply` and bases progress on `returnData.length`. For the documented `{ meta, ... }` response shape, no records are appended and `itemsReceived` stays zero. The fix needs to treat raw-response mode as one result per request (or otherwise advance using the endpoint’s pagination metadata), while preserving the current array accumulation path when `dataKey` is set.",
+      "at": "2026-12-11T10:05:27Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47173#issuecomment-7616893136"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "I checked the current `GenericFunctions.ts`: the all-items helper calls the request function without forwarding `dataKey`, so it receives the full response object. With the current loop, `push.apply` therefore throws for that object rather than simply leaving `itemsReceived` at zero; the existing description of the exact failure mode should be adjusted. The pagination defect remains: raw-response mode needs a defined way to return/advance pages, while keyed mode can continue accumulating the response array.",
+      "at": "2026-12-11T11:05:17Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47173#issuecomment-7618406791"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The current report says the helper keeps requesting offset 0 because `itemsReceived` stays at zero, but the prior source review found that raw-response mode passes an object to `returnData.push.apply(...)`; that should throw rather than continue the loop. Could you confirm which exact revision you reproduced and whether the execution shows repeated requests or an exception? That distinction will help pinpoint whether the issue is the return-data shape, pagination progress, or both.",
+      "at": "2026-12-11T12:05:16Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47173#issuecomment-7619862669"
+    },
+    {
+      "author": "davidcelekli",
+      "text": "Thanks for looking at this. It loops; it doesn't throw.\n\n`Function.prototype.apply` only throws when its second argument isn't an object. A plain object without a `length` is read as an empty argument list, so `push.apply(returnData, responseData)` appends nothing and returns:\n\n```js\nconst returnData = [];\nreturnData.push.apply(returnData, { meta: { total: '3' }, contacts: [{ id: 1 }] });\nreturnData.length; // 0, no exception\n\nreturnData.push.apply(returnData, 'abc');\n// TypeError: CreateListFromArrayLike called on non-object (only primitives throw)\n```\n\nSo in raw-response mode (`dataKey === undefined`), `returnData.length` stays 0, `itemsReceived` stays 0, and `query.offset = itemsReceived` sets the offset back to 0, and `while (responseData.meta.total > itemsReceived)` stays true for any non-empty result. So the same first page is requested forever.\n\nRevision: I reproduced it at the function level on `master` (unit-level, not in a running instance), as noted in the report. I just re-read `activeCampaignApiRequestAllItems` at the current `master` (`564fa466f1`) and the loop is unchanged (lines 97-113 of `GenericFunctions.ts`). In an execution you'd see repeated requests at offset 0, not an exception.\n\nI agree on the fix direction: in raw-response mode, treat each response as one result and advance using the response's pagination metadata, and keep the current array accumulation when `dataKey` is set.\n",
+      "at": "2026-12-11T12:50:26Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47173#issuecomment-7620978682"
+    }
+  ],
+  "comments_complete": true
+}

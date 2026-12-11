@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47151",
+  "collected_at": "2026-12-11T18:05:50.823889+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47151",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47151/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47151/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47151/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47151",
+    "id": 6933293862,
+    "node_id": "I_kwDOC4Q8Qs8AAAABnUGrJg",
+    "number": 47151,
+    "title": "Resumed Wait execution stays \"running\" forever when the reply to its waiting→running update is lost",
+    "user": {
+      "login": "nasserwahbeh",
+      "id": 72873618,
+      "node_id": "MDQ6VXNlcjcyODczNjE4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/72873618?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/nasserwahbeh",
+      "html_url": "https://github.com/nasserwahbeh",
+      "followers_url": "https://api.github.com/users/nasserwahbeh/followers",
+      "following_url": "https://api.github.com/users/nasserwahbeh/following{/other_user}",
+      "gists_url": "https://api.github.com/users/nasserwahbeh/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/nasserwahbeh/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/nasserwahbeh/subscriptions",
+      "organizations_url": "https://api.github.com/users/nasserwahbeh/orgs",
+      "repos_url": "https://api.github.com/users/nasserwahbeh/repos",
+      "events_url": "https://api.github.com/users/nasserwahbeh/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/nasserwahbeh/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-10T23:59:46Z",
+    "updated_at": "2026-12-11T00:00:01Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\n## Bug Description\n\nWhen n8n resumes a waiting execution, `ActiveExecutions.add` first updates its row from `waiting` to `running` (`waitTill = null`, `resumeAttempts = 0`, only while `status = 'waiting'`), and then runs the rest of the workflow.\n\nIf that update commits but the connection drops before n8n gets the reply (a Postgres failover, a pooler restart, a network blip), `add` throws. `WaitTracker.resumeExecution` then calls `releaseResumeAttempt`, which only touches rows that are still `waiting`, so it does nothing, and n8n logs `Failed to start waiting execution`.\n\nThe execution is now `running` with nothing running it. The wait tracker only polls `waiting` rows, and in regular mode `running` rows are only cleaned up at startup. So the nodes after the Wait never run, no error workflow fires, and the execution shows as running until n8n restarts and marks it `crashed`.\n\nA Wait that ends through its resume URL (also forms and send-and-wait) hits the same update: the resume request fails, and every retry gets 409 `The execution \"…\" is running already.`\n\nThe start of a webhook execution has the same gap (`setRunning` in `ActiveExecutions.add`, and again in `WorkflowRunner.runMainProcess`): the webhook answers 500 and the row stays `running` until a restart. Nothing is lost there, since the caller retries, but a phantom running execution stays in the list.\n\nRelated: #45828 and its fix #46279 handle a lost reply on the final save, not this update.\n\nCode: `packages/cli/src/active-executions.ts` (`add`), `packages/cli/src/wait-tracker.ts` (`resumeExecution`), `packages/cli/src/workflow-runner.ts` (`runMainProcess`), `packages/@n8n/db/src/repositories/execution.repository.ts` (`releaseResumeAttempt`, `getWaitingExecutions`).\n\n### To Reproduce\n\n## To Reproduce\n\n1. Start the relay below between n8n and PostgreSQL. It passes everything through, except that it closes n8n's connection right after PostgreSQL answers the COMMIT of the first UPDATE whose SET names `waitTill` and `resumeAttempts`:\n   `python lose-commit-reply.py close 6543 5432 execution_entity waitTill resumeAttempts`\n2. Run n8n 3.5.5 in regular mode with `DB_TYPE=postgresdb` and `DB_POSTGRESDB_PORT=6543`, so it talks to PostgreSQL through the relay.\n3. Create and activate a workflow: Webhook (respond immediately) → Wait (after time interval, 66 seconds, so it is saved as `waiting`; shorter waits stay in memory) → HTTP Request.\n4. Call the webhook.\n5. About 66 s later n8n logs `Failed to start waiting execution`. The execution stays `status = running` with `waitTill = null`, and the HTTP Request never runs while n8n is up (I watched for over 4 minutes).\n6. Restart n8n: the execution is marked `crashed`, and the HTTP Request still never ran.\n\n<details>\n<summary>lose-commit-reply.py</summary>\n\n```python\n\"\"\"A PostgreSQL relay that loses the reply to one COMMIT, to reproduce a crash or a disconnect by hand.\n\nIt relays every connection from 127.0.0.1:LISTEN to 127.0.0.1:UPSTREAM. The first time a client sends an UPDATE whose\nSET clause names every one of the given columns, that transaction is marked. When the client then sends COMMIT, the\nCOMMIT goes through to PostgreSQL, and the reply is lost:\n\n- close: the client's connection is closed as soon as PostgreSQL has answered, so the client hears only that the\n  connection broke (what Halfdone's disconnect fault does);\n- hold: the reply is never relayed and the connection stays open, so that the caller can kill the client while it\n  waits (what Halfdone's crash fault does).\n\nEither way it prints \"COMMIT landed\" once PostgreSQL has committed. Everything else is relayed untouched.\n\nUsage: python lose-commit-reply.py close|hold LISTEN UPSTREAM TABLE COLUMN [COLUMN ...]\n\"\"\"\n\nimport asyncio\nimport os\nimport re\nimport struct\nimport sys\nimport time\n\nSSL_REQUEST = 80877103\nGSSENC_REQUEST = 80877104\n\n\ndef log(message: str) -> None:\n    print(f\"{time.strftime('%H:%M:%S')} {message}\", flush=True)\n\n\nasync def read_startup(reader: asyncio.StreamReader) -> bytes:\n    header = await reader.readexactly(4)\n    (length,) = struct.unpack(\"!I\", header)\n    return header + await reader.readexactly(length - 4)\n\n\nasync def read_message(reader: asyncio.StreamReader) -> tuple[bytes, bytes]:\n    kind = await reader.readexactly(1)\n    header = await reader.readexactly(4)\n    (length,) = struct.unpack(\"!I\", header)\n    return kind, header + await reader.readexactly(length - 4)\n\n\ndef statement_text(kind: bytes, message: bytes) -> str | None:\n    body = message[4:]\n    if kind == b\"Q\":\n        return body.rstrip(b\"\\0\").decode(errors=\"replace\")\n    if kind == b\"P\":\n        name_end = body.index(b\"\\0\")\n        query_end = body.index(b\"\\0\", name_end + 1)\n        return body[name_end + 1 : query_end].decode(errors=\"replace\")\n    return None\n\n\nclass Relay:\n    def __init__(self, mode: str, upstream: int, table: str, columns: list[str]) -> None:\n        self.mode = mode\n        self.upstream = upstream\n        self.table = table\n        self.columns = columns\n        self.armed = True\n\n    def is_target(self, text: str) -> bool:\n        match = re.match(r'\\s*UPDATE\\s+(\\S+)\\s+SET\\s+(.*?)\\s+WHERE\\s', text, re.IGNORECASE | re.DOTALL)\n        if not match or f'\"{self.table}\"' not in match.group(1):\n            return False\n        return all(f'\"{column}\"' in match.group(2) for column in self.columns)\n\n    async def handle(self, client_reader: asyncio.StreamReader, client_writer: asyncio.StreamWriter) -> None:\n        server_reader, server_writer = await asyncio.open_connection(\"127.0.0.1\", self.upstream)\n        try:\n            while True:\n                startup = await read_startup(client_reader)\n                if struct.unpack(\"!I\", startup[4:8])[0] in (SSL_REQUEST, GSSENC_REQUEST):\n                    client_writer.write(b\"N\")\n                    await client_writer.drain()\n                    continue\n                server_writer.write(startup)\n                await server_writer.drain()\n                break\n        except (asyncio.IncompleteReadError, ConnectionError):\n            server_writer.close()\n            client_writer.close()\n            return\n\n        marked = False\n        losing = False\n        finished = asyncio.Event()\n\n        async def from_client() -> None:\n            nonlocal marked, losing\n            try:\n                while True:\n                    kind, message = await read_message(client_reader)\n                    text = statement_text(kind, message)\n                    if text is not None:\n                        if self.armed and self.is_target(text):\n                            self.armed = False\n                            marked = True\n                            log(f\"marked: {' '.join(text.split())[:160]}\")\n                        elif marked and text.strip().rstrip(\";\").upper() == \"COMMIT\":\n                            marked = False\n                            losing = True\n                            log(\"COMMIT sent; its reply will be lost\")\n                        elif marked and text.strip().rstrip(\";\").upper() == \"ROLLBACK\":\n                            marked = False\n                            self.armed = True\n                            log(\"the marked transaction rolled back; armed again\")\n                    server_writer.write(kind + message)\n                    await server_writer.drain()\n            except (asyncio.IncompleteReadError, ConnectionError):\n                pass\n            finally:\n                finished.set()\n\n        async def from_server() -> None:\n            nonlocal losing\n            try:\n                while True:\n                    kind, message = await read_message(server_reader)\n                    if losing and kind == b\"C\" and message[4:].startswith(b\"COMMIT\"):\n                        log(f\"COMMIT landed; mode {self.mode}\")\n                        if self.mode == \"close\":\n                            break\n                        await asyncio.Event().wait()\n                    client_writer.write(kind + message)\n                    await client_writer.drain()\n            except (asyncio.IncompleteReadError, ConnectionError):\n                pass\n            finally:\n                finished.set()\n\n        tasks = [asyncio.create_task(from_client()), asyncio.create_task(from_server())]\n        await finished.wait()\n        for task in tasks:\n            task.cancel()\n        for writer in (client_writer, server_writer):\n            writer.close()\n\n\nasync def main() -> None:\n    mode, listen, upstream, table, *columns = sys.argv[1:]\n    if mode not in (\"close\", \"hold\") or not columns:\n        raise SystemExit(__doc__)\n    relay = Relay(mode, int(upstream), table, columns)\n    if os.environ.get(\"PIDFILE\"):\n        with open(os.environ[\"PIDFILE\"], \"w\") as pidfile:\n            pidfile.write(str(os.getpid()))\n    server = await asyncio.start_server(relay.handle, \"127.0.0.1\", int(listen))\n    log(f\"relaying 127.0.0.1:{listen} to 127.0.0.1:{upstream}; losing the COMMIT reply after an UPDATE of {table} \"\n        f\"setting {', '.join(columns)} ({mode})\")\n    async with server:\n        await server.serve_forever()\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```\n\n</details>\n\n### Expected behavior\n\n## Expected behavior\n\nA lost reply to this update should not strand the execution. For example, when the update throws, read the row back: if it is `running` and not in `ActiveExecutions`, either run it or put it back to `waiting` so the next poll resumes it (similar to what #46279's `isEndedWith` does for the final save).\n\n### Debug Info\n\n## Debug Info\n\nBest: start n8n, then Help > About n8n > Copy debug information, and paste that. If you skip that, paste:\n\n```\ncore\n- n8nVersion: 3.5.5\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.13.1\n- database: postgres\n- executionMode: regular\n```\n\n### Operating System\n\nDocker image n8nio/n8n:3.5.5 (Linux, amd64) on Windows 11 with Docker Desktop\n\n### n8n Version\n\n3.5.5\n\n### Node.js Version\n\n26.13.1\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47151/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47151/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @nasserwahbeh,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9935\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9935](https://linear.app/n8n/issue/GHC-9935)",
+      "at": "2026-12-10T23:59:59Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47151#issuecomment-7604699214"
+    }
+  ],
+  "comments_complete": true
+}

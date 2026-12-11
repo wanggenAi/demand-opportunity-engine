@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50846433",
+  "collected_at": "2026-12-11T18:05:50.823889+00:00",
+  "source": {
+    "author": "usernametaken29",
+    "children": [],
+    "created_at": "2026-12-10T23:45:27.000Z",
+    "created_at_i": 1796946327,
+    "id": 50846433,
+    "options": [],
+    "parent_id": null,
+    "points": 1,
+    "story_id": 50846433,
+    "text": "I saw the same problem being solved about 100x in different languages in different ways but was lacking good and reliable primitives. If you want to store prompts as simple (text&#x2F;json) artefacts, as well as your schemas, documents etc, and compose them to calls to your LLMs, llmutils are for you. Example:<p>lattach &quot;$pdf&quot; \\\n| lmsg &quot;Extract the vendor, invoice number, line items, and total from this PDF invoice.&quot; \\\n| lschema &quot;$dir&#x2F;schemas&#x2F;invoice.schema.json&quot; \\\n| lchat --request -m gemini-4-neon \\\n| ltext \\\n| jq .<p>Essentially llmutils allows you to have inference artefacts as code (IAAC as a terrible acronym if you like). It is extremely lightweight so you can add it into any existing language or library. Of course it could be made arbitrarily complex (wrap a DAG like DAGU on top for workflow orchestration), hook pi into it, or whatever pleases you.",
+    "title": "Show HN: Llmutils – Unix Coreutils for LLMs in Rust",
+    "type": "story",
+    "url": "https://github.com/Fohlen/llmutils"
+  },
+  "comments": [],
+  "comments_complete": true
+}

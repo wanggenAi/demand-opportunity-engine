@@ -1,0 +1,134 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47301",
+  "collected_at": "2026-12-11T18:05:50.823889+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47301",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47301/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47301/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47301/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47301",
+    "id": 6946786310,
+    "node_id": "I_kwDOC4Q8Qs8AAAABng-MBg",
+    "number": 47301,
+    "title": "Since 1.123.105, the built-in **FTP node can no longer be loaded**",
+    "user": {
+      "login": "arjendenizt",
+      "id": 219319691,
+      "node_id": "U_kgDODRKNiw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/219319691?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/arjendenizt",
+      "html_url": "https://github.com/arjendenizt",
+      "followers_url": "https://api.github.com/users/arjendenizt/followers",
+      "following_url": "https://api.github.com/users/arjendenizt/following{/other_user}",
+      "gists_url": "https://api.github.com/users/arjendenizt/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/arjendenizt/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/arjendenizt/subscriptions",
+      "organizations_url": "https://api.github.com/users/arjendenizt/orgs",
+      "repos_url": "https://api.github.com/users/arjendenizt/repos",
+      "events_url": "https://api.github.com/users/arjendenizt/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/arjendenizt/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-11T14:29:56Z",
+    "updated_at": "2026-12-11T15:05:08Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nSince 1.123.105, the built-in **FTP node can no longer be loaded**. Every workflow that contains an FTP node fails to activate with:\n\n```\nWorkflow could not be activated:\nClass could not be found. Please check if the class is named correctly.\n```\n\nOn instance start, published workflows with an FTP node are not activated, so their schedule triggers silently stop firing. The error workflow receives a trigger-level error with `extra.className: \"Ftp\"` and no message. In our case, all 5 of our published workflows that use the FTP node (protocol SFTP, node version 1) stopped running when our Cloud instance moved to 1.123.106. _Restarting the instance does not help._\n\n**Cause (verified in the official Docker images):** the 1.x backport #46497 (\"Remove xregexp from the FTP client\", backport of #40676) adds two things:\n\n1. the override `\"@icetee/ftp>xregexp\": \"npm:empty-npm-package@1.0.0\"`\n2. the pnpm patch `patches/@icetee__ftp@0.3.15.patch`, which replaces xregexp with native RegExp\n\nIn the published 1.123.106 image, only (1) is in effect. The package directory is `.pnpm/@icetee+ftp@0.3.15` (no patch hash), and `lib/parser.js` still contains the unpatched code:\n\n```js\nvar XRegExp = require('xregexp').XRegExp;   // xregexp now resolves to empty-npm-package\nvar REX_LISTUNIX = XRegExp.cache(...)        // -> TypeError at module load\n```\n\nRequiring the node therefore throws:\n\n```\nTypeError: Cannot read properties of undefined (reading 'cache')\n    at Object.<anonymous> (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/@icetee+ftp@0.3.15/node_modules/@icetee/ftp/lib/parser.js:8:28)\n```\n\nn8n then reports this as \"Class could not be found\".\n\nThe same change on `master` (#40676) applies the patch correctly: the FTP node loads fine on 2.50.9 and 3.5.6. Only the 1.x build is affected.\n\n### To Reproduce\n\n1. `docker run --rm --entrypoint node docker.n8n.io/n8nio/n8n:1.123.106 -e \"require('/usr/local/lib/node_modules/n8n/node_modules/n8n-nodes-base/dist/nodes/Ftp/Ftp.node.js')\"`\n2. See `TypeError: Cannot read properties of undefined (reading 'cache')` from `@icetee/ftp/lib/parser.js:8`.\n3. Run the same command with `n8nio/n8n:1.123.104`: the module loads without error.\n\nIn the editor, the same bug shows as follows:\n\n1. On 1.123.105 or 1.123.106, create a workflow with a Schedule Trigger followed by an FTP node (any protocol or operation).\n2. Activate it. You get \"Workflow could not be activated: Class could not be found.\"\n3. A workflow with a Schedule Trigger followed by an SSH node activates fine, so the failure is specific to the FTP node.\n\n| Image | FTP node loads |\n|---|---|\n| 1.123.104 | yes |\n| 1.123.106 | **no** (TypeError above) |\n| 2.50.9 | yes |\n| 3.5.6 | yes |\n\n\n\n\n### Expected behavior\n\nThe FTP node loads and workflows that contain it activate and run, as on 1.123.104. \n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 1.123.106\n- platform: docker (cloud)\n- nodeJsVersion: 24.22.3\n- nodeEnv: production\n- database: sqlite\n- executionMode: regular\n- concurrency: 5\n- license: enterprise (sandbox)\n- consumerId: 00000000-0000-0000-0000-000000000000\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n## pruning\n\n- enabled: true\n- maxAge: 168 hours\n- maxCount: 2500 executions\n\n## client\n\n- userAgent: mozilla/5.0 (macintosh; intel mac os x 10.15; rv:161.0) gecko/20100101 firefox/161.0\n- isTouchDevice: false\n\nGenerated at: 2026-12-11T14:26:25.925Z\n\n### Operating System\n\n-\n\n### n8n Version\n\n1.123.106\n\n### Node.js Version\n\n24.22.3\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nn8n cloud",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47301/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47301/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @arjendenizt,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9939\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9939](https://linear.app/n8n/issue/GHC-9939)",
+      "at": "2026-12-11T14:30:04Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47301#issuecomment-7623659727"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The reported failure points to a packaging mismatch: the `@icetee/ftp>xregexp` override removes `xregexp`, while the 1.x package appears to retain unpatched `parser.js` that still calls `XRegExp.cache()`. That would make the module throw during load and surface as “Class could not be found.” Could you confirm whether the 1.123.105/1.123.106 release artifact includes `patches/@icetee__ftp@0.3.15.patch` (and whether the pnpm patch hash appears in `.pnpm`)? Restoring the dependency or ensuring the patch is applied in the 1.x build would distinguish the likely packaging issue from a node registration problem.",
+      "at": "2026-12-11T15:05:08Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47301#issuecomment-7624662271"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47237",
+  "collected_at": "2026-12-11T18:05:50.823889+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47237",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47237/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47237/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47237/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47237",
+    "id": 6943547523,
+    "node_id": "I_kwDOC4Q8Qs8AAAABnd4ggw",
+    "number": 47237,
+    "title": "Tool search in Agents and Chat ignores accented tool names",
+    "user": {
+      "login": "YoadBarok",
+      "id": 74326426,
+      "node_id": "MDQ6VXNlcjc0MzI2NDI2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/74326426?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/YoadBarok",
+      "html_url": "https://github.com/YoadBarok",
+      "followers_url": "https://api.github.com/users/YoadBarok/followers",
+      "following_url": "https://api.github.com/users/YoadBarok/following{/other_user}",
+      "gists_url": "https://api.github.com/users/YoadBarok/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/YoadBarok/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/YoadBarok/subscriptions",
+      "organizations_url": "https://api.github.com/users/YoadBarok/orgs",
+      "repos_url": "https://api.github.com/users/YoadBarok/repos",
+      "events_url": "https://api.github.com/users/YoadBarok/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/YoadBarok/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-11T11:33:34Z",
+    "updated_at": "2026-12-11T11:33:50Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nThe tool search in the Agents tools dialog and in the Chat tools manager only lowercases the text and looks for an exact substring. Searching without an accent doesn't find a tool whose name has one: \"cafe\" doesn't find \"Café\".\n\n### To Reproduce\n\n1. Have a tool whose name or description has an accented letter (for example a workflow, MCP server or community node named \"Café Orders\").\n2. Open Chat, then open the tools manager (or open an agent in Agents and open its tools dialog).\n3. Search for \"cafe\".\n4. The tool isn't listed. Searching for \"café\" finds it.\n\n### Expected behavior\n\nThe search ignores accents and letter case, as the project member search in project settings already does.\n\n### Debug Info\n\nFound in the source on master (commit 9847bcd). The search code is frontend-only, so it doesn't depend on the install.\n\n## Environment\n\n- Operating System: any\n- n8n Version: master (9847bcd)\n- Node.js Version: n/a (frontend only)\n- Database: any\n- Execution mode: any\n- Hosting: any\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47237/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47237/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @YoadBarok,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9937\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9937](https://linear.app/n8n/issue/GHC-9937)",
+      "at": "2026-12-11T11:33:47Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47237#issuecomment-7619054247"
+    }
+  ],
+  "comments_complete": true
+}
