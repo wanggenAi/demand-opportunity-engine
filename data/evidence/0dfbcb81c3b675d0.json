@@ -1,0 +1,140 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47347",
+  "collected_at": "2026-12-12T16:51:16.577250+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47347",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47347/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47347/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47347/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47347",
+    "id": 6952847280,
+    "node_id": "I_kwDOC4Q8Qs8AAAABnmwHsA",
+    "number": 47347,
+    "title": "Rename Keys node loses a value when one rename uses a key that another rename writes",
+    "user": {
+      "login": "qwaziestatic",
+      "id": 139397610,
+      "node_id": "U_kgDOCE8J6g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/139397610?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/qwaziestatic",
+      "html_url": "https://github.com/qwaziestatic",
+      "followers_url": "https://api.github.com/users/qwaziestatic/followers",
+      "following_url": "https://api.github.com/users/qwaziestatic/following{/other_user}",
+      "gists_url": "https://api.github.com/users/qwaziestatic/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/qwaziestatic/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/qwaziestatic/subscriptions",
+      "organizations_url": "https://api.github.com/users/qwaziestatic/orgs",
+      "repos_url": "https://api.github.com/users/qwaziestatic/repos",
+      "events_url": "https://api.github.com/users/qwaziestatic/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/qwaziestatic/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-11T19:53:02Z",
+    "updated_at": "2026-12-11T20:13:17Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nThe Rename Keys node loses data when two renames in the same node share a key. For example, to swap two fields you add `a → b` and `b → a`. The output has only one of the two values.\n\nThe node applies the renames one at a time. Each rename writes the new key and then deletes the old key. When a later rename starts from a key that an earlier rename wrote, it deletes the value that the earlier rename just wrote.\n\nI have a fix with regression tests and would like to open a PR for it.\n\n### To Reproduce\n\n1. Import the workflow below.\n2. Execute the workflow.\n3. \"Swap a and b\" outputs `{\"a\": 2}`. The value `1` is gone.\n4. \"Shift a to b, b to c\" outputs `{\"c\": 2}`. The value `1` is gone.\n\n<details><summary>Workflow</summary>\n\n```json\n{\n  \"name\": \"Rename Keys swap repro\",\n  \"nodes\": [\n    {\n      \"parameters\": {},\n      \"id\": \"6d1f2a3b-0001-4c1e-9a10-000000000001\",\n      \"name\": \"When clicking 'Execute workflow'\",\n      \"type\": \"n8n-nodes-base.manualTrigger\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0\n      ]\n    },\n    {\n      \"parameters\": {\n        \"mode\": \"raw\",\n        \"jsonOutput\": \"{\\n  \\\"a\\\": 1,\\n  \\\"b\\\": 2\\n}\\n\",\n        \"options\": {}\n      },\n      \"id\": \"6d1f2a3b-0002-4c1e-9a10-000000000002\",\n      \"name\": \"Input\",\n      \"type\": \"n8n-nodes-base.set\",\n      \"typeVersion\": 3.4,\n      \"position\": [\n        220,\n        0\n      ]\n    },\n    {\n      \"parameters\": {\n        \"keys\": {\n          \"key\": [\n            {\n              \"currentKey\": \"a\",\n              \"newKey\": \"b\"\n            },\n            {\n              \"currentKey\": \"b\",\n              \"newKey\": \"a\"\n            }\n          ]\n        },\n        \"additionalOptions\": {}\n      },\n      \"id\": \"6d1f2a3b-0003-4c1e-9a10-000000000003\",\n      \"name\": \"Swap a and b\",\n      \"type\": \"n8n-nodes-base.renameKeys\",\n      \"typeVersion\": 1,\n      \"position\": [\n        440,\n        -100\n      ]\n    },\n    {\n      \"parameters\": {\n        \"keys\": {\n          \"key\": [\n            {\n              \"currentKey\": \"a\",\n              \"newKey\": \"b\"\n            },\n            {\n              \"currentKey\": \"b\",\n              \"newKey\": \"c\"\n            }\n          ]\n        },\n        \"additionalOptions\": {}\n      },\n      \"id\": \"6d1f2a3b-0004-4c1e-9a10-000000000004\",\n      \"name\": \"Shift a to b, b to c\",\n      \"type\": \"n8n-nodes-base.renameKeys\",\n      \"typeVersion\": 1,\n      \"position\": [\n        440,\n        100\n      ]\n    }\n  ],\n  \"connections\": {\n    \"When clicking 'Execute workflow'\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Input\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Input\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Swap a and b\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"Shift a to b, b to c\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    }\n  },\n  \"settings\": {}\n}\n```\n\n</details>\n\n### Expected behavior\n\n- \"Swap a and b\" outputs `{\"a\": 2, \"b\": 1}`.\n- \"Shift a to b, b to c\" outputs `{\"b\": 1, \"c\": 2}`.\n\n### Debug Info\n\nI did not run the full n8n app, so I have no debug information to copy. I reproduced the bug in two ways:\n\n- I ran the Rename Keys node from the `n8n-nodes-base` 2.50.9 package (npm) directly, with Node.js 26.15.0 on Linux. The output was `{\"a\":2}` for the swap and `{\"c\":2}` for the shift.\n- I ran the node test harness (vitest) on `master` at commit 0df31783 with the same inputs. The result was the same.\n\nThe rename logic in `RenameKeys.node.ts` is the same in both versions.\n\n### Operating System\n\nLinux\n\n### n8n Version\n\n2.50.9 (also master at 0df31783)\n\n### Node.js Version\n\n26.15.0\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47347/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47347/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @qwaziestatic,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9942\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9942](https://linear.app/n8n/issue/GHC-9942)",
+      "at": "2026-12-11T19:53:10Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47347#issuecomment-7632724513"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The overwrite/delete sequence is visible in the current implementation: each mapping reads from the original item, writes to `newItem`, then unsets its source path from `newItem`. That means a swap can delete the first mapping’s newly written value. A safe fix should stage all source values before mutating the output (and define behavior when multiple mappings target the same destination); the shift example is a useful regression case alongside the swap.",
+      "at": "2026-12-11T20:05:18Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47347#issuecomment-7633038306"
+    },
+    {
+      "author": "qwaziestatic",
+      "text": "Thanks for checking. #47349 does this: it reads all source values from the input item first, then removes all old keys, then writes all new keys. The shift case is one of its regression tests, next to the swap.\n\nWhen two mappings have the same new key, the last mapping wins: `a → x`, `b → x` on `{\"a\": 1, \"b\": 2}` gives `{\"x\": 2}`. This is the same as the current behavior. I added a test for it, and a test for two mappings with the same current key (`a → b`, `a → c` on `{\"a\": 1}` gives `{\"b\": 1, \"c\": 1}`).",
+      "at": "2026-12-11T20:13:17Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47347#issuecomment-7633276944"
+    }
+  ],
+  "comments_complete": true
+}

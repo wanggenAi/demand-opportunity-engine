@@ -1,0 +1,112 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47343",
+  "collected_at": "2026-12-12T16:51:16.577250+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47343",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47343/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47343/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47343/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47343",
+    "id": 6952068519,
+    "node_id": "I_kwDOC4Q8Qs8AAAABnmAlpw",
+    "number": 47343,
+    "title": "FTP Upload Node Causing Workflow Error",
+    "user": {
+      "login": "disguise-js",
+      "id": 109819682,
+      "node_id": "U_kgDOBou3Ig",
+      "avatar_url": "https://avatars.githubusercontent.com/u/109819682?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/disguise-js",
+      "html_url": "https://github.com/disguise-js",
+      "followers_url": "https://api.github.com/users/disguise-js/followers",
+      "following_url": "https://api.github.com/users/disguise-js/following{/other_user}",
+      "gists_url": "https://api.github.com/users/disguise-js/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/disguise-js/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/disguise-js/subscriptions",
+      "organizations_url": "https://api.github.com/users/disguise-js/orgs",
+      "repos_url": "https://api.github.com/users/disguise-js/repos",
+      "events_url": "https://api.github.com/users/disguise-js/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/disguise-js/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-11T19:07:10Z",
+    "updated_at": "2026-12-11T19:55:43Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "\n<!-- Please follow the template below. Skip the questions that are not relevant to you. -->\n\n## Describe the problem/error/question\nWhenever I add an FTP Upload node to a canvas it prevents the whole workflow from running. Even if the node isn't connected to anything and has been deativated\n\n## What is the error message (if any)?\nProblem running workflow\nClass could not be found. Please check if the class is named correctly.\n\n## Please share your workflow/screenshots/recording\n\n```\n{\n  \"nodes\": [\n    {\n      \"parameters\": {},\n      \"type\": \"n8n-nodes-base.manualTrigger\",\n      \"typeVersion\": 1,\n      \"position\": [\n        -848,\n        -112\n      ],\n      \"id\": \"0764f726-baa6-42be-ae02-b4101d306bbe\",\n      \"name\": \"When clicking ‘Execute workflow’\"\n    },\n    {\n      \"parameters\": {\n        \"operation\": \"executeQuery\",\n        \"query\": \"SELECT \\n  * \\nFROM reportingtwo.navan_project_code_file_upload\\nUNION ALL\\nSELECT\\n  'CustomField1' AS  \\\"Custom Field Name\\\"\\n  , 'OPP095882 - ' AS \\\"Name\\\"\\n  , 'OPP095882' AS \\\"ID\\\"\\n  , 'FALSE' AS \\\"Default\\\"\\n  , null AS \\\"Approver(s)\\\"\\n  , 'No' AS \\\"Follow Up Responses\\\"\\n  , null AS \\\"Override Department\\\"\\n  , null AS \\\"Override Cost Center\\\"\\n  , null AS \\\"Override Region\\\"\\n  , null AS \\\"Override GL\\\"\\nUNION ALL\\nSELECT\\n  'CustomField1'\\n  , 'OPP073333'\\n  , 'OPP073333'\\n  , 'FALSE'\\n  , ''\\n  , 'No'\\n  , ''\\n  , ''\\n  , ''\\n  , ''\\nORDER BY\\n    \\\"Name\\\" ASC\\n;\",\n        \"options\": {}\n      },\n      \"type\": \"n8n-nodes-base.postgres\",\n      \"typeVersion\": 2.6,\n      \"position\": [\n        -80,\n        -384\n      ],\n      \"id\": \"2253070c-323f-44c4-afd0-85b896ccfc85\",\n      \"name\": \"Get Project Code List\",\n      \"credentials\": {\n        \"postgres\": {\n          \"id\": \"2S284xbTSsUXdNiT\",\n          \"name\": \"n8n Postgres account\"\n        }\n      }\n    },\n    {\n      \"parameters\": {\n        \"operation\": \"executeQuery\",\n        \"query\": \"CALL reportingtwo.generate_navan_sftp_code_uploads();\",\n        \"options\": {}\n      },\n      \"type\": \"n8n-nodes-base.postgres\",\n      \"typeVersion\": 2.9,\n      \"position\": [\n        -640,\n        -112\n      ],\n      \"id\": \"4fd67205-4eb9-4c4e-b296-3a9b26b3e393\",\n      \"name\": \"Execute a SQL query\",\n      \"credentials\": {\n        \"postgres\": {\n          \"id\": \"2S284xbTSsUXdNiT\",\n          \"name\": \"n8n Postgres account\"\n        }\n      }\n    },\n    {\n      \"parameters\": {\n        \"operation\": \"executeQuery\",\n        \"query\": \"SELECT * FROM reportingtwo.navan_project_code_subset_upload;\",\n        \"options\": {}\n      },\n      \"type\": \"n8n-nodes-base.postgres\",\n      \"typeVersion\": 2.6,\n      \"position\": [\n        -80,\n        -96\n      ],\n      \"id\": \"77deaa4b-f741-4384-87bc-eb95e57b6d43\",\n      \"name\": \"Get Project Code Subset\",\n      \"credentials\": {\n        \"postgres\": {\n          \"id\": \"2S284xbTSsUXdNiT\",\n          \"name\": \"n8n Postgres account\"\n        }\n      }\n    },\n    {\n      \"parameters\": {\n        \"operation\": \"executeQuery\",\n        \"query\": \"SELECT * FROM reportingtwo.navan_support_case_file_upload;\",\n        \"options\": {}\n      },\n      \"type\": \"n8n-nodes-base.postgres\",\n      \"typeVersion\": 2.6,\n      \"position\": [\n        -96,\n        192\n      ],\n      \"id\": \"96419012-6f95-4fde-bf9b-19dd41da300d\",\n      \"name\": \"Get Cases Upload\",\n      \"credentials\": {\n        \"postgres\": {\n          \"id\": \"2S284xbTSsUXdNiT\",\n          \"name\": \"n8n Postgres account\"\n        }\n      }\n    },\n    {\n      \"parameters\": {\n        \"options\": {\n          \"fileName\": \"=disguise_Project Code_{{ $now.toFormat('yyyyMMdd') }}.csv\"\n        }\n      },\n      \"type\": \"n8n-nodes-base.convertToFile\",\n      \"typeVersion\": 1.1,\n      \"position\": [\n        384,\n        -272\n      ],\n      \"id\": \"6b4b7031-0f2b-4988-a119-221063def508\",\n      \"name\": \"Convert Project Code CSV\"\n    },\n    {\n      \"parameters\": {\n        \"options\": {\n          \"fileName\": \"=disguise_Project Code_Subset_{{ $now.toFormat('yyyyMMdd') }}.csv\"\n        }\n      },\n      \"type\": \"n8n-nodes-base.convertToFile\",\n      \"typeVersion\": 1.1,\n      \"position\": [\n        336,\n        0\n      ],\n      \"id\": \"745d67a2-5149-4e7f-b679-840204277bbf\",\n      \"name\": \"Convert Project Code Subset CSV\"\n    },\n    {\n      \"parameters\": {\n        \"options\": {\n          \"fileName\": \"=disguise_Case Number_{{ $now.toFormat('yyyyMMdd') }}.csv\"\n        }\n      },\n      \"type\": \"n8n-nodes-base.convertToFile\",\n      \"typeVersion\": 1.1,\n      \"position\": [\n        464,\n        256\n      ],\n      \"id\": \"d79d3ef7-1b5e-4007-8bb6-f060a2f3522e\",\n      \"name\": \"Convert Case CSV\"\n    },\n    {\n      \"parameters\": {\n        \"protocol\": \"sftp\",\n        \"operation\": \"upload\"\n      },\n      \"type\": \"n8n-nodes-base.ftp\",\n      \"typeVersion\": 1,\n      \"position\": [\n        752,\n        -288\n      ],\n      \"id\": \"3a0dd817-f060-43a8-a8bf-5290a17a28d7\",\n      \"name\": \"FTP\",\n      \"credentials\": {\n        \"sftp\": {\n          \"id\": \"ZD1czVkFO14Z7pD1\",\n          \"name\": \"Navan SFTP\"\n        }\n      }\n    }\n  ],\n  \"connections\": {\n    \"When clicking ‘Execute workflow’\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Execute a SQL query\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Get Project Code List\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Convert Project Code CSV\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Execute a SQL query\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Get Project Code List\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"Get Project Code Subset\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"Get Cases Upload\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Get Project Code Subset\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Convert Project Code Subset CSV\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Get Cases Upload\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Convert Case CSV\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Convert Project Code CSV\": {\n      \"main\": [\n        []\n      ]\n    },\n    \"Convert Project Code Subset CSV\": {\n      \"main\": [\n        []\n      ]\n    },\n    \"Convert Case CSV\": {\n      \"main\": [\n        []\n      ]\n    }\n  },\n  \"pinData\": {},\n  \"meta\": {\n    \"templateCredsSetupCompleted\": true,\n    \"instanceId\": \"a432e0e05b95597bd3f373daad55a097b9012df612e605f3f280389402268596\"\n  }\n}\n```\n\n\n## Share the output returned by the last node\n<!-- If you need help with data transformations, please also share your expected output. -->\nThe whole workflow wont execute \n\n## Debug info\n\n### core\n\n- n8nVersion: 1.123.102\n- platform: docker (cloud)\n- nodeJsVersion: 24.22.3\n- nodeEnv: production\n- database: sqlite\n- executionMode: regular\n- concurrency: 50\n- license: enterprise (sandbox)\n\n### storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n### pruning\n\n- enabled: true\n- maxAge: 720 hours\n- maxCount: 25000 executions\n\n### client\n\n- userAgent: mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/158.0.0.0 safari/537.36\n- isTouchDevice: false\n\nGenerated at: 2026-12-11T18:58:21.110Z}",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47343/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47343/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @disguise-js,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9941\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9941](https://linear.app/n8n/issue/GHC-9941)",
+      "at": "2026-12-11T19:07:27Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47343#issuecomment-7631636023"
+    },
+    {
+      "author": "aeroxtune",
+      "text": "I have the same problem",
+      "at": "2026-12-11T19:55:43Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47343#issuecomment-7632786776"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,0 +1,132 @@
+{
+  "source_api_url": "https://api.github.com/repos/416rehman/mythic.obsidian/issues/277",
+  "collected_at": "2026-12-12T16:51:16.577250+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/416rehman/mythic.obsidian/issues/277",
+    "repository_url": "https://api.github.com/repos/416rehman/mythic.obsidian",
+    "labels_url": "https://api.github.com/repos/416rehman/mythic.obsidian/issues/277/labels{/name}",
+    "comments_url": "https://api.github.com/repos/416rehman/mythic.obsidian/issues/277/comments",
+    "events_url": "https://api.github.com/repos/416rehman/mythic.obsidian/issues/277/events",
+    "html_url": "https://github.com/416rehman/mythic.obsidian/issues/277",
+    "id": 6962647966,
+    "node_id": "I_kwDOI6nSMM8AAAABnwGTng",
+    "number": 277,
+    "title": "One reputation model: standing and bounty per faction; renown, notoriety and the heat meter removed",
+    "user": {
+      "login": "416rehman",
+      "id": 15690606,
+      "node_id": "MDQ6VXNlcjE1NjkwNjA2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/15690606?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/416rehman",
+      "html_url": "https://github.com/416rehman",
+      "followers_url": "https://api.github.com/users/416rehman/followers",
+      "following_url": "https://api.github.com/users/416rehman/following{/other_user}",
+      "gists_url": "https://api.github.com/users/416rehman/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/416rehman/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/416rehman/subscriptions",
+      "organizations_url": "https://api.github.com/users/416rehman/orgs",
+      "repos_url": "https://api.github.com/users/416rehman/repos",
+      "events_url": "https://api.github.com/users/416rehman/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/416rehman/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 5124021178,
+        "node_id": "LA_kwDOI6nSMM8AAAABMWpbug",
+        "url": "https://api.github.com/repos/416rehman/mythic.obsidian/labels/enhancement",
+        "name": "enhancement",
+        "color": "a2eeef",
+        "default": true,
+        "description": "New feature or request",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 11903467680,
+        "node_id": "LA_kwDOI6nSMM8AAAACxYCAoA",
+        "url": "https://api.github.com/repos/416rehman/mythic.obsidian/labels/needs-system",
+        "name": "needs-system",
+        "color": "d93f0b",
+        "default": false,
+        "description": "Blocked on a system that does not exist yet",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 11904009312,
+        "node_id": "LA_kwDOI6nSMM8AAAACxYjEYA",
+        "url": "https://api.github.com/repos/416rehman/mythic.obsidian/labels/p1",
+        "name": "p1",
+        "color": "fa0cce",
+        "default": false,
+        "description": "",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13444667387,
+        "node_id": "LA_kwDOI6nSMM8AAAADIV1X-w",
+        "url": "https://api.github.com/repos/416rehman/mythic.obsidian/labels/owner:relations-law",
+        "name": "owner:relations-law",
+        "color": "1d76db",
+        "default": false,
+        "description": "Core owner (gamedoc.md 15.11-15.24)",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-12T09:07:25Z",
+    "updated_at": "2026-12-12T09:54:54Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 1,
+      "total_blocking": 1
+    },
+    "body": "The player-facing reputation model has seven overlapping ideas, in the docs and in code:\n- standing per faction (-100 to 100, `Player/MythicFactionStandingComponent`);\n- renown, one global ladder from Hated (-6,000) to Exalted (42,000) with vendor discounts (`GAS/Progression/MythicRenown*`, `EMythicRenownTier`, `UMythicRenownTierTable`, `RenownReward`);\n- notoriety per faction (`ComputeNotorietyDelta` in `World/LivingWorld/Bounty/MythicBountyRules.h` and `Crime/MythicCrimeConsequenceSubsystem.h`);\n- heat per faction (the deeds axis of danger) and `VendettaHeat`;\n- bounty, a wanted level, and each NPC's own memory.\n\nA player cannot hold that in their head, and each one is a second owner of the same fact.\n\n## The model\n\nPlayers see two values per faction. Everything else is a state or comes from Knowledge.\n\n1. **Standing** (per faction). How that faction regards the player, shown as worded tiers: Hated, Hostile, Wary, Neutral, Friendly, Trusted, Honoured. It is kept internally as one number per faction, with authored tier bounds.\n   - It drives prices and discounts, services and access (deeds, guild posts, gates, coaches), greetings, offers and quests, and who joins as a companion.\n   - It moves only through deeds the faction knows about, witnessed or heard as rumour (Knowledge). Faction friends and enemies spill by the diplomacy matrix.\n   - This absorbs renown's tiers and discounts, and notoriety's long memory of crimes.\n2. **Bounty** (per faction). The coin the faction's law wants for crimes it knows about.\n   - It clears when paid at an office, worked off, pardoned, or when the faction falls.\n   - Bounty hunters scale with its size (Section 5.11).\n   - Death clears none of it.\n   - This replaces notoriety tiers and the stored heat meter.\n3. **Wanted** is a live state, not a value. It starts on a witnessed crime, or when the faction's members recognise a player who owes a bounty in its land. It ends when the player stays out of sight for an authored time.\n4. **Fame** is not a number. Deeds spread as rumours through Knowledge, so whether a stranger recognises the player, and what they believe, comes from what they have heard. Titles come from deeds (Section 8.6).\n5. **Danger from deeds** (#217's deeds axis) reads bounty and standing: hostile factions send patrols and hunters, and bigger bounties send stronger ones. No separate heat value.\n\n`Regard` stays the internal resolver that combines the kind relation table, faction diplomacy, standing and individual memory (#276). It is not a player-facing value.\n\n## Removal (no backwards compatibility)\n\n- Delete `UMythicRenownComponent`, `FMythicRenownRules`, `EMythicRenownTier`, `UMythicRenownTierTable`, `URenownReward` and the global renown save fields. Discounts and rewards move to standing tiers.\n- Delete notoriety: `ComputeNotorietyDelta` and its tiers. Crimes move standing and bounty through the one verdict call (#261).\n- Delete the heat meter and `VendettaHeat`. Wanted is a live pursuit state in Decision and Relations and Law; revenge reads bounty and grudges. `ComputeCargoHeat` measures how tempting a caravan is to raiders, so rename it to say that.\n- The Journal's standing page shows standing tiers and bounties with their reasons.\n- UE-DEC-148 blocks new renown and notoriety identifiers; existing ones are grandfathered until this lands.\n\n## Acceptance\n\nAutomation tests on the real verdict call and the shipped data:\n- A witnessed theft lowers standing and adds bounty with the owner's faction only.\n- An unwitnessed theft changes neither until a rumour reaches the faction.\n- Paying the bounty clears it and ends Wanted.\n- A large bounty draws a stronger hunter.\n- A stranger who has heard of the player's deed greets them by it.\n- Vendor prices follow standing tiers.\n\nVerified on a dedicated server with two remote clients.\n\nDesign: gamedoc.md 5.10 and 15.20.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/416rehman/mythic.obsidian/issues/277/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/416rehman/mythic.obsidian/issues/277/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

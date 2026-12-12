@@ -1,0 +1,163 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47373",
+  "collected_at": "2026-12-12T16:51:16.577250+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47373",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47373/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47373/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47373/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47373",
+    "id": 6957076996,
+    "node_id": "I_kwDOC4Q8Qs8AAAABnqySBA",
+    "number": 47373,
+    "title": "AI Agent overwrites an empty result when a streaming turn calls the same tool twice",
+    "user": {
+      "login": "santastabber",
+      "id": 204424800,
+      "node_id": "U_kgDODC9GYA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/204424800?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/santastabber",
+      "html_url": "https://github.com/santastabber",
+      "followers_url": "https://api.github.com/users/santastabber/followers",
+      "following_url": "https://api.github.com/users/santastabber/following{/other_user}",
+      "gists_url": "https://api.github.com/users/santastabber/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/santastabber/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/santastabber/subscriptions",
+      "organizations_url": "https://api.github.com/users/santastabber/orgs",
+      "repos_url": "https://api.github.com/users/santastabber/repos",
+      "events_url": "https://api.github.com/users/santastabber/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/santastabber/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-12T00:29:45Z",
+    "updated_at": "2026-12-12T00:29:55Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nI called the same tool twice in one streaming turn. The first call returned `\"\"` and the second returned `\"found\"`. With **Return Intermediate Steps** on, the first step showed `\"found\"` and the second had no observation.\n\nThe [V2 event handler](https://github.com/n8n-io/n8n/blob/c6b00da6c867b4cc5ba9a1707b4b789814be18e0/packages/@n8n/nodes-langchain/nodes/agents/Agent/agents/ToolsAgent/V2/execute.ts#L219-L232) treats an empty result as an unfinished call. This affects the execution output. I haven't seen it change what the model receives.\n\n### To Reproduce\n\nSave this as `ToolsAgentV2.observations.test.ts` next to [ToolsAgentV2.test.ts](https://github.com/n8n-io/n8n/blob/c6b00da6c867b4cc5ba9a1707b4b789814be18e0/packages/@n8n/nodes-langchain/nodes/agents/Agent/test/ToolsAgent/ToolsAgentV2.test.ts). It uses the Agent 2.2 entry point, a fake streaming model and a local tool.\n\n```ts\nimport { AIMessageChunk } from '@langchain/core/messages';\nimport { tool } from '@langchain/core/tools';\nimport { FakeStreamingChatModel } from '@langchain/core/utils/testing';\nimport type { IExecuteFunctions, INode } from 'n8n-workflow';\nimport { mock } from 'vitest-mock-extended';\nimport { z } from 'zod';\n\nimport { AgentV2 } from '../../V2/AgentV2.node';\n\nit('keeps an empty observation when the next call uses the same tool', async () => {\n\tconst calls = ['first', 'second'].map((id) => ({\n\t\tid,\n\t\tname: 'lookup',\n\t\targs: { key: id },\n\t\ttype: 'tool_call' as const,\n\t}));\n\tconst model = new FakeStreamingChatModel({\n\t\tchunks: [new AIMessageChunk({ content: '', tool_calls: calls })],\n\t});\n\tconst lookup = tool(async ({ key }) => (key === 'first' ? '' : 'found'), {\n\t\tname: 'lookup',\n\t\tdescription: 'Look up a key',\n\t\tschema: z.object({ key: z.string() }),\n\t});\n\tconst ctx = mock<IExecuteFunctions>({ logger: mock<IExecuteFunctions['logger']>() });\n\tctx.getNode.mockReturnValue(mock<INode>({ name: 'Agent', typeVersion: 2.2, parameters: {} }));\n\tctx.getWorkflow.mockReturnValue({ name: 'Test', active: false });\n\tctx.getInputData.mockReturnValue([{ json: {} }]);\n\tctx.getParentNodes.mockReturnValue([]);\n\tctx.isStreaming.mockReturnValue(true);\n\tctx.getNodeParameter.mockImplementation((key, _index, fallback) => {\n\t\tif (key === 'text') return 'Look up both keys';\n\t\tif (key === 'options') return { returnIntermediateSteps: true, maxIterations: 1 };\n\t\treturn fallback;\n\t});\n\tctx.getInputConnectionData.mockImplementation(async (type) => {\n\t\tif (type === 'ai_languageModel') return model;\n\t\tif (type === 'ai_tool') return [lookup];\n\t\treturn undefined;\n\t});\n\n\tconst [[{ json }]] = await AgentV2.prototype.execute.call(ctx);\n\texpect(json.intermediateSteps).toMatchObject([\n\t\t{ action: { toolCallId: 'first' }, observation: '' },\n\t\t{ action: { toolCallId: 'second' }, observation: 'found' },\n\t]);\n});\n```\n\nRun `pnpm --filter @n8n/n8n-nodes-langchain test ToolsAgentV2.observations.test.ts --maxWorkers=1`.\n\n### Expected behavior\n\nThe first observation stays empty. The second call gets `\"found\"`.\n\n### Debug Info\n\nLocal source checkout at [c6b00da6c](https://github.com/n8n-io/n8n/commit/c6b00da6c867b4cc5ba9a1707b4b789814be18e0).\n\n### Operating System\n\nmacOS (arm64)\n\n### n8n Version\n\nc6b00da6c867b4cc5ba9a1707b4b789814be18e0\n\n### Node.js Version\n\n26.13.0\n\n### Database\n\nNo database needed for this test.\n\n### Execution mode\n\nStreaming AI Agent 2.2 node test\n\n### Hosting\n\nLocal source checkout",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47373/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47373/timeline",
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @santastabber,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9943\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9943](https://linear.app/n8n/issue/GHC-9943)",
+      "at": "2026-12-12T00:29:53Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47373#issuecomment-7640065480"
+    }
+  ],
+  "comments_complete": true
+}

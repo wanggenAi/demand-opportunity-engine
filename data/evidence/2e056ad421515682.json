@@ -1,9 +1,25 @@
 {
   "source_api_url": "https://hn.algolia.com/api/v1/items/50776066",
-  "collected_at": "2026-12-11T18:05:50.823889+00:00",
+  "collected_at": "2026-12-12T16:51:16.577250+00:00",
   "source": {
     "author": "stibuallen2",
-    "children": [],
+    "children": [
+      {
+        "author": "SamaLie7350",
+        "children": [],
+        "created_at": "2026-12-06T09:00:17.000Z",
+        "created_at_i": 1796547617,
+        "id": 50782232,
+        "options": [],
+        "parent_id": 50776066,
+        "points": null,
+        "story_id": 50776066,
+        "text": "I’d trust a context compression tool only if omissions are both auditable and recoverable, not just smaller. Specifically, it should have three key properties:<p>1) Explicit loss markers in the compressed output that clearly show what and where information was dropped, preventing the agent from assuming it has full context.<p>2) On-demand rehydration with references for each omitted chunk, so the agent or workflow can retrieve original details when needed (for example, missing stack frames or test diffs).<p>3) Detailed evaluation that goes beyond average accuracy, including failure-rate analysis on edge cases where removed content is critical—like specific error lines or exact schema fields.<p>Sharing an evaluation harness with difficult, adversarial cases would be the fastest way to build trust for daily use.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
     "created_at": "2026-12-05T18:02:40.000Z",
     "created_at_i": 1796493760,
     "id": 50776066,
@@ -16,6 +32,13 @@
     "type": "story",
     "url": "https://github.com/allenjoseph05/pithio"
   },
-  "comments": [],
+  "comments": [
+    {
+      "author": "SamaLie7350",
+      "text": "I’d trust a context compression tool only if omissions are both auditable and recoverable, not just smaller. Specifically, it should have three key properties: 1) Explicit loss markers in the compressed output that clearly show what and where information was dropped, preventing the agent from assuming it has full context. 2) On-demand rehydration with references for each omitted chunk, so the agent or workflow can retrieve original details when needed (for example, missing stack frames or test diffs). 3) Detailed evaluation that goes beyond average accuracy, including failure-rate analysis on edge cases where removed content is critical—like specific error lines or exact schema fields. Sharing an evaluation harness with difficult, adversarial cases would be the fastest way to build trust for daily use.",
+      "at": "2026-12-06T09:00:17.000Z",
+      "url": "https://news.ycombinator.com/item?id=50782232"
+    }
+  ],
   "comments_complete": true
 }

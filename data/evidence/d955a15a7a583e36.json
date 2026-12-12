@@ -1,0 +1,163 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47389",
+  "collected_at": "2026-12-12T16:51:16.577250+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47389",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47389/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47389/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47389/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47389",
+    "id": 6959241392,
+    "node_id": "I_kwDOC4Q8Qs8AAAABns2YsA",
+    "number": 47389,
+    "title": "Call n8n Workflow Tool can link two parallel calls to the same sub-execution",
+    "user": {
+      "login": "santastabber",
+      "id": 204424800,
+      "node_id": "U_kgDODC9GYA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/204424800?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/santastabber",
+      "html_url": "https://github.com/santastabber",
+      "followers_url": "https://api.github.com/users/santastabber/followers",
+      "following_url": "https://api.github.com/users/santastabber/following{/other_user}",
+      "gists_url": "https://api.github.com/users/santastabber/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/santastabber/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/santastabber/subscriptions",
+      "organizations_url": "https://api.github.com/users/santastabber/orgs",
+      "repos_url": "https://api.github.com/users/santastabber/repos",
+      "events_url": "https://api.github.com/users/santastabber/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/santastabber/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-12T03:36:55Z",
+    "updated_at": "2026-12-12T03:37:04Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nI invoked the same Call n8n Workflow Tool twice and let both child runs finish together. The two results were correct, but both tool runs pointed to the second execution. When I ran the calls one at a time, the links were correct.\n\n### To Reproduce\n\nBuild [51a1e3840](https://github.com/n8n-io/n8n/commit/51a1e384065dee75257fb14c660a43f416024f45). Run this from `packages/@n8n/nodes-langchain`.\n\n```sh\nN8N_USER_FOLDER=\"$(mktemp -d)\" node - <<'JS'\nconst { ToolWorkflowV2 } = require('./dist/nodes/tools/ToolWorkflow/v2/ToolWorkflowV2.node');\nasync function run(mode) {\n const records=[];\n const gate=Promise.withResolvers();\n const ctx={\n  getNode:()=>({name:'Lookup',id:'node',type:'@n8n/n8n-nodes-langchain.toolWorkflow',typeVersion:2.2,parameters:{}}),\n  getNextRunIndex:()=>0,\n  getWorkflowDataProxy:()=>({$execution:{id:'parent'},$workflow:{id:'main'}}),\n  getNodeParameter:(key,i,d)=>({source:'database',workflowId:{value:'child'},description:'Lookup'}[key]??d),\n  cloneWith:({runIndex})=>({...ctx,executeWorkflow:async()=>{\n    if(mode==='together'){ if(runIndex===1) gate.resolve(); await gate.promise; }\n    if(mode==='reverse'&&runIndex===0)await new Promise(r=>setImmediate(r));\n    return {executionId:'child'+runIndex,data:[[{json:{index:runIndex}}]]};\n  }}),\n  addOutputData:(_,i,output,meta)=>records.push([i,output[0][0].json.index,meta?.subExecution?.executionId]),\n  addInputData:()=>{},logAiEvent:()=>{}, getMode:()=>'manual', getInputData:()=>[{json:{}}]\n };\n const {response}=await ToolWorkflowV2.prototype.supplyData.call(ctx,0);\n const results=mode==='serial'?[await response.invoke('A'), await response.invoke('B')]:await Promise.all([response.invoke('A'),response.invoke('B')]);\n console.log(mode,results,JSON.stringify(records));\n}\n(async()=>{for (const m of ['serial','together','reverse'])await run(m)})().catch(e=>{console.log(e.stack?.slice(0,512));process.exitCode=1});\nJS\n```\n\nThis calls `supplyData` once and invokes the tool it returns. The test stubs the child executions and records the run index, output index and `subExecution.executionId` passed to `addOutputData`.\n\n### Expected behavior\n\nRun 0 should point to `child0` and run 1 to `child1`, regardless of the order they finish.\n\n### Debug Info\n\nI got these records for v2.2.\n\n```text\nserial    [[0,0,\"child0\"],[1,1,\"child1\"]]\ntogether  [[0,0,\"child1\"],[1,1,\"child1\"]]\nreverse   [[1,1,\"child1\"],[0,0,\"child0\"]]\n```\n\nThis concerns the execution links. The two `invoke()` calls still return different results.\n\n### Operating System\n\nmacOS (arm64)\n\n### n8n Version\n\n51a1e384065dee75257fb14c660a43f416024f45\n\n### Node.js Version\n\n26.13.0\n\n### Database\n\nNone required\n\n### Execution mode\n\nLocal component test\n\n### Hosting\n\nLocal source checkout",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47389/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47389/timeline",
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @santastabber,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9951\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9951](https://linear.app/n8n/issue/GHC-9951)",
+      "at": "2026-12-12T03:37:03Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47389#issuecomment-7643567073"
+    }
+  ],
+  "comments_complete": true
+}
