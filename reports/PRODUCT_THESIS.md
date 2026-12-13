@@ -7,7 +7,7 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 
 ## workflow_reliability — UNVALIDATED CLUSTER
 
-- independent_demand_count: 198
+- independent_demand_count: 200
 - payment_evidence_count: 3
 - platforms: ['GitHub', 'Hacker News', 'Shopify Community', 'n8n Community']
 - communities: ['Agenta-AI/agenta', "Ask HN: What's your current AI agentic setup?", 'Ask/Show HN', 'BuidlGuidl/ethevals', 'Codeberg.org Not Reachable', 'Commerce operator forum', 'Nasdaq erases all 2026 gains as AI sell-off dampens Anthropic’s second day', 'Should governments slow frontier AI? Jacob Coxon and Robin Hanson debate [video]', "Show HN: Glassbrain – Read your agent's brain, know what your agent knows", '[dead]', 'farmmer938-lgtm/autonomous-zero-baht', 'n8n Jobs', 'n8n-io/n8n', 'open-pencil/open-pencil', 'useagenthq/useagent']
@@ -20,12 +20,12 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://github.com/n8n-io/n8n/issues/47402
+  - https://news.ycombinator.com/item?id=50867372
   - https://github.com/n8n-io/n8n/issues/47389
   - https://github.com/n8n-io/n8n/issues/47347
   - https://github.com/n8n-io/n8n/issues/47318
   - https://github.com/n8n-io/n8n/issues/47301
-  - https://github.com/n8n-io/n8n/issues/47237
-  - https://github.com/n8n-io/n8n/issues/47173
 
 ## supplier_sourcing — UNVALIDATED CLUSTER
 
@@ -51,10 +51,10 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 
 ## browser_automation — UNVALIDATED CLUSTER
 
-- independent_demand_count: 19
+- independent_demand_count: 20
 - payment_evidence_count: 1
 - platforms: ['GitHub', 'Hacker News', 'Shopify Community']
-- communities: ['After a year of tinkering, my factory is finally running smoothly', 'Commerce operator forum', 'Understanding Email Encryption (2025)', 'datnguyenquy94/news-radar', 'n8n-io/n8n', 'useagenthq/useagent', 'yaojiejia/agents-radar']
+- communities: ['After a year of tinkering, my factory is finally running smoothly', 'Ask/Show HN', 'Commerce operator forum', 'Understanding Email Encryption (2025)', 'datnguyenquy94/news-radar', 'n8n-io/n8n', 'useagenthq/useagent', 'wxt040218-source/agents-radar']
 - repeated_pain: Repeated manual browser work is costly or brittle.
 - current_alternatives: Playwright, Selenium, vendor APIs and open-source browser agents.
 - productization_potential: Needs one repeated workflow and paying buyers before standardization.
@@ -64,19 +64,19 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://github.com/wxt040218-source/agents-radar/issues/58
+  - https://news.ycombinator.com/item?id=50869595
   - https://github.com/n8n-io/n8n/issues/46797
   - https://github.com/n8n-io/n8n/issues/46504
   - https://news.ycombinator.com/item?id=50740481
   - https://github.com/n8n-io/n8n/issues/46143
-  - https://community.shopify.com/t/product-page-shows-old-inventory-quantity-for-30-min-after-an-order-admin-is-correct/722750
-  - https://github.com/n8n-io/n8n/issues/44776
 
 ## voice_agent_qa — UNVALIDATED CLUSTER
 
 - independent_demand_count: 3
 - payment_evidence_count: 0
 - platforms: ['GitHub']
-- communities: ['HuggerHustle/ai-radar', 'datnguyenquy94/news-radar', 'diclogic/ai-daily-digest']
+- communities: ['datnguyenquy94/news-radar', 'diclogic/ai-daily-digest', 'kouweizhu/agents-radar']
 - repeated_pain: Test an existing voice agent's failure paths before client demonstration.
 - current_alternatives: Manual call tests, platform logs, voice-agent test services and freelancers.
 - productization_potential: One-agent test matrix and evidence report; repeat paid buyers not yet established.
@@ -86,8 +86,8 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://github.com/kouweizhu/agents-radar/issues/1370
   - https://github.com/diclogic/ai-daily-digest/issues/227
-  - https://github.com/HuggerHustle/ai-radar/issues/46
   - https://github.com/datnguyenquy94/news-radar/issues/777
 
 ## lead_research — UNVALIDATED CLUSTER

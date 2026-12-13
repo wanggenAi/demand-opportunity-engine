@@ -1,0 +1,136 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47402",
+  "collected_at": "2026-12-13T15:55:35.782924+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47402",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47402/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47402/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47402/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47402",
+    "id": 6970563052,
+    "node_id": "I_kwDOC4Q8Qs8AAAABn3pZ7A",
+    "number": 47402,
+    "title": "3.5.6 queue mode: idle CPU 5-9x higher than 2.48.4, high event-loop lag, growing heap, system:workflow-statistics-rollup marked missed every few seconds",
+    "user": {
+      "login": "hadesflow-ai",
+      "id": 217431374,
+      "node_id": "U_kgDODPW9Tg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/217431374?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hadesflow-ai",
+      "html_url": "https://github.com/hadesflow-ai",
+      "followers_url": "https://api.github.com/users/hadesflow-ai/followers",
+      "following_url": "https://api.github.com/users/hadesflow-ai/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hadesflow-ai/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hadesflow-ai/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hadesflow-ai/subscriptions",
+      "organizations_url": "https://api.github.com/users/hadesflow-ai/orgs",
+      "repos_url": "https://api.github.com/users/hadesflow-ai/repos",
+      "events_url": "https://api.github.com/users/hadesflow-ai/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hadesflow-ai/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 6,
+    "created_at": "2026-12-12T20:25:13Z",
+    "updated_at": "2026-12-13T14:54:01Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nAfter upgrading a self-hosted queue-mode setup from 2.48.4 to 3.5.6 (same workflows, same traffic), the main instance and the workers use much more CPU while nearly idle, and the editor UI became slow (workflows, credentials and executions lists). CPU and heap keep growing after a restart.\n\nThe database is not the bottleneck. Postgres is under 1% CPU, the n8n tables are small (about 5,400 executions, 216 workflows) and queries take 1-15 ms.\n\nMeasured with Prometheus from n8n /metrics (10-minute rate of process_cpu_seconds_total):\n\nMain CPU: 0.047 cores on 2.48.4, against 0.19, then 0.25, then 0.28 cores on 3.5.6 (hourly samples after a restart, still rising).\nEach of the 3 workers: about 0.022 cores on 2.48.4, against 0.11-0.14 cores on 3.5.6.\nMain heap used: 363 MB, then 504 MB two hours later.\nEvent-loop lag p99: main 0.37 s, workers 0.49-0.79 s.\nThe task runner (internal mode) uses about 2.5% CPU, so it is not the source.\n\nThe durable scheduler logs \"Scheduler fired a task later than its scheduled time\" about once every 5 seconds (352 times in 30 minutes), which looks like [n8n-io/n8n#47124](https://github.com/n8n-io/n8n/issues/47124). In our case the tasks are actually marked missed in scheduled_task. Almost all of them come from the 5-second system job:\n\nsystem:workflow-statistics-rollup (every 5 s): 279 missed\nsystem:self-healing-reconciliation (60 s): 1\nsystem:trusted-source-discovery (60 s): 1\nsystem:agent-interrupted-execution-sweep (120 s): 1\nsystem:instance-registry-reconciliation (180 s): 1\nsystem:instance-registry-stale-member-cleanup (180 s): 1\n\nNo user workflows are missed. The 5-second rollup job matches the rate of the warning.\n\n### To Reproduce\n\n1. Run a queue-mode stack on 2.48.4 (1 main, 3 workers, Postgres, Redis). Idle main CPU is about 0.05 cores.\n2. Upgrade the main and workers to n8nio/n8n:3.5.6. The migrations ran fine; WEBHOOK_URL was renamed to N8N_WEBHOOK_URL, and OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS and N8N_RUNNERS_ENABLED were removed.\n3. Leave it running with normal light traffic (mostly webhooks, a few schedules).\n4. Watch process_cpu_seconds_total, nodejs_eventloop_lag_p99_seconds and nodejs_heap_size_used_bytes, the scheduler warning in the logs, and the result of: select status, count(*) from scheduled_task group by 1;\n\n### Expected behavior\n\n- Idle CPU and event-loop lag similar to 2.48.4.\n- A stable heap.\n- No missed system scheduler tasks on a lightly loaded host.\n- No dispatch-lag warning every 5 seconds.\n\n### Debug Info\n\n- Deployment: Docker Compose, queue mode, 1 main and 3 workers (worker --concurrency=10), task runners in internal mode (default), reverse proxy in front.\n- Database and queue: Postgres 18.7, Redis 8.2.11 (Bull queue).\n- @n8n/scheduler 2.5.3, as bundled in n8nio/n8n:3.5.6. No N8N_SCHEDULER_* variables set, so all defaults apply.\n- Host: 6 vCPU, 12 GB RAM VPS, no swap, CPU steal 0, NTP-synced clock.\n- Restarting the main and workers lowers the CPU for a while; it climbs again within hours.\n- Other log lines seen: \"Could not embed settings in the editor page\" and an occasional \"Slow database query\".\n\n### Operating System\n\nUbuntu 24.04.3 LTS (kernel 6.8.0-147-generic), Docker 29.0.4, Docker Compose 2.40.3\n\n### n8n Version\n\n3.5.6 (upgraded from 2.48.4)\n\n### Node.js Version\n\nv26.13.1\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nqueue\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47402/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47402/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @hadesflow-ai,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9954\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9954](https://linear.app/n8n/issue/GHC-9954)",
+      "at": "2026-12-12T20:25:24Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47402#issuecomment-7659229069"
+    },
+    {
+      "author": "sinehypernova-0718",
+      "text": "@hadesflow-ai Thanks for the report; the /metrics numbers, the `scheduled_task` breakdown and the fact that Postgres is sitting at under 1% made this a lot easier to dig into than the usual \"it's slow\" report.\n\nI went through the scheduler and rollup code, and I think this report is actually two separate things.\n\nThe missed `system:workflow-statistics-rollup` runs are the clearer one. The rollup job has a concurrency limit of 1, it's scheduled every 5 s, and the executor also polls every 5 s and claims at most one occurrence of a limited job per poll. So the queue can't drain any faster than it fills. Once something builds a backlog — a restart, an event-loop stall, a slow claim — it stays there, and the pending rows eventually fall outside the 60 s grace window and get marked missed. That lines up with the 279 missed rows and the ~5 s warning cadence, and it looks like the same mechanism as #47124. Workers don't run the durable scheduler at all, so this is main-only.\n\nWhat it doesn't explain is the CPU, heap and event-loop lag going up on the workers too, roughly 5–6× in your numbers. The scheduler work on the main is a handful of small queries every 5 s, and the workers never touch it. So I don't think the rollup backlog is the cause of the load you're seeing, and I'd rather not treat a fix for the missed runs as closing this issue.\n\nTo make progress on the CPU/heap side, would you be able to grab:\n\n- a 60 s CPU profile of one idle worker on 3.5.6 (`node --cpu-prof` on the main process, or whatever equivalent fits how you launch it), and ideally the same from 2.48.4 for comparison\n- two heap snapshots of the main instance, an hour or two apart, so we can see what's actually being retained\n\nEven a single worker profile would help a lot; it's hard to tell a runtime regression apart from a dependency change just by reading the diff between the two releases. If running profiles on the worker isn't practical, a side-by-side repro of the two versions on the same host would be the next best thing.\n\nTwo smaller questions if you have them to hand: does the CPU keep climbing indefinitely, or does it level off after several hours? And over what time window were the 279 missed rollup rows counted?\n",
+      "at": "2026-12-13T09:28:39Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47402#issuecomment-7669760542"
+    },
+    {
+      "author": "hadesflow-ai",
+      "text": "Thanks for the detailed look, the split into two problems makes sense.\n\nAttached: a 60 s CPU profile of one idle worker on 3.5.6 (worker1-3.5.6.cpuprofile). We can't provide a 2.48.4 profile: our only 2.48.4 workers are in production with live client workloads, so we won't enable the inspector there. For context: during that 60 s the worker was about 98% idle (GC 0.8%, everything else under 0.3%), so this profile shows the settled state rather than the high-CPU period right after the upgrade.\n\n[worker1-3.5.6.cpuprofile](https://github.com/user-attachments/files/36283768/worker1-3.5.6.cpuprofile)\n\nHeap snapshots: sorry, we can't share them. A snapshot of the main instance contains decrypted credentials, API keys, the encryption key and workflow data. What we can say: the main heap was flat over the last 12 hours (432 MB → 434 MB → 450 MB), so there's no visible leak at the moment.\n\nYour two questions:\n\n1. CPU does not keep climbing, it levels off. After a restart at 17:36 UTC the main was at 0.29 cores and the workers at 0.12-0.14 cores a few hours later. Over the next ~10 hours they came down and settled at about 0.045-0.076 cores (main) and 0.03-0.04 cores (each worker). Compared with 2.48.4 on the same host and workload (0.047 main, 0.022 per worker), that is about 1.6-1.8x at idle, much less than the 5-9x in my first numbers. Those were taken in the busy hours after the upgrade and the restart, so please read them with that in mind.\n\n2. The 279 missed rollup rows were counted from 2026-12-11 23:25 UTC (right after the upgrade) to about 2026-12-12 20:15 UTC, roughly 21 hours. They were spread over the day (2-26 per hour), with a spike of 78 in the hour of the restart at 17:36 UTC, which fits your backlog explanation.",
+      "at": "2026-12-13T12:33:51Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47402#issuecomment-7672266517"
+    },
+    {
+      "author": "sinehypernova-0718",
+      "text": "Thanks for the full profile; with the aggregation included, it lines up with your own figures and it narrows things more than I expected.\n\nTotals: ~98.2% idle, ~0.84% GC, ~0.27% native, and the rest is a thin spread of JS. No hot spot anywhere, nothing in the profile accounts for more than ~0.1% of samples. So there's no idle spin to point at. The active 2% is roughly 70% GC, which is the single biggest thing going on when the worker is otherwise idle.\n\nTwo observations from what *does* show up, for when you have time:\n\nFirst, GC being ~0.85% of one core at idle is a real cost, and GC rate tracks allocation rate. If 3.x is allocating a bit more per minute at idle, new periodic work like the instance-registry heartbeat, more connection churn, the Prometheus scrape path reading `/proc` files per scrape; that would be enough to explain the remaining 1.6–1.8× without a hot function. Worth a quick config check rather than a profile: scrape interval, `N8N_INSTANCE_REGISTRY_*`, DB pool/connection settings. If any of those tightened between the two versions, we have a mechanism.\n\nSecond, the workflow execution that ran during the window is dominated by expression evaluation through the isolated-vm bridge, and there's visible isolate-pool construction (`Isolate` created, `replenish` called) rather than pure reuse. That's a per-execution cost, so it doesn't explain the idle number, but it's the thing to look at if CPU during busy periods is still high. A busy-period profile, even a short one, if you ever get a non-production worker, would tell us whether isolate creation scales with traffic.\n\nOn the heap: flat at 432–450 MB over 12 h is enough. No need to share snapshots.\n\nWhere this leaves things: the missed rollup runs are addressed in #47409. The CPU side is now \"about 1.6–1.8× at idle on workers, mostly GC, no leak, no hot function\", a much smaller problem than it first looked. Two questions:\n\n1. Does the ~1.6–1.8× actually cause operational pain for you, or is it \"different but tolerable\"? That changes whether we keep digging.\n2. Is there any non-production host where you could run 3.5.6 and 2.48.4 side by side under the same workload, even for a few minutes? Given you can't instrument the production 2.48.4 workers, that's the cleanest comparison left.",
+      "at": "2026-12-13T14:26:16Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47402#issuecomment-7674056446"
+    },
+    {
+      "author": "hadesflow-ai",
+      "text": "Thanks, that's a very clear breakdown, and good to hear #47409 covers the missed rollup runs.\n\nConfig check: nothing changed on our side between the two versions; the upgrade only changed the image tag.\n- Prometheus scrapes every 15s (same as on 2.48.4)\n- `N8N_INSTANCE_REGISTRY_*` is not set (defaults)\n- `DB_POSTGRESDB_POOL_SIZE` is not set (default)\n- Metrics settings unchanged: `N8N_METRICS=true`, queue metrics every 30s, workflow ID label on\n- Workers run with `--concurrency=10`\n\nSo if anything allocates more at idle, it comes from 3.x defaults, not from our settings.\n\nTo your questions:\n\n1. \"Different but tolerable.\" In fairness, I should correct the picture from my first post: most of the slowness that day was on our side. cAdvisor was using more than a core on a 6-core host, and an unrelated retired stack was leaving zombie processes. After we fixed both, the host load went back to normal and the n8n UI is fast again. What's left from n8n is the ~1.6–1.8× idle CPU on workers, which doesn't cause operational problems for us.\n\n2. Unfortunately, no. Our only non-production host is this shared test server, and we can't put a second instance on it for a clean comparison. Given the answer to 1, I don't think it's worth more of your time.\n\nWe'll upgrade production once #47409 is in a release. Feel free to close this issue when that ships, or close it now if you prefer to track it via the PR. Thanks again for taking the time.",
+      "at": "2026-12-13T14:33:08Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47402#issuecomment-7674160900"
+    },
+    {
+      "author": "sinehypernova-0718",
+      "text": "Thanks for the update, and for the correction on the cAdvisor and zombie-process side. That's worth having on the record: it changes how the original 5–9× numbers should be read, and the \"different but tolerable\" call is the right one at your scale. 0.03–0.04 cores per worker sits well inside the headroom worker sizing assumes, so there's nothing here worth spending more time on absent a repro host.\n\nGood to know the config is unchanged, too. That puts any allocation difference on 3.x defaults rather than your setup, which is the more useful place for it to sit if someone hits this again later.\n\nOn closing: that's a maintainer call, not mine, so I'll leave it to them.\n\nThanks for the detailed reporting throughout",
+      "at": "2026-12-13T14:54:01Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47402#issuecomment-7674479509"
+    }
+  ],
+  "comments_complete": true
+}

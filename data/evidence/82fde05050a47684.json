@@ -1,0 +1,44 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50869595",
+  "collected_at": "2026-12-13T15:55:35.782924+00:00",
+  "source": {
+    "author": "brightbed",
+    "children": [
+      {
+        "author": "zamadatix",
+        "children": [],
+        "created_at": "2026-12-12T22:31:44.000Z",
+        "created_at_i": 1797114704,
+        "id": 50870485,
+        "options": [],
+        "parent_id": 50869595,
+        "points": null,
+        "story_id": 50869595,
+        "text": "I&#x27;m not hitting a lot of these roadblocks:<p>- ChatGPT can check live pages, including even ones internal to my LAN. Here maybe make sure you have Settings -&gt; Configurate -&gt; Web Search set to &quot;Live&quot; instead of &quot;Cached&quot; or &quot;Indexed&quot;. This setting exists both in Codex and Work<p>- Personal MCP works fine for me on my Pro plan across Dot, ChatGPT, and Codex chats. I don&#x27;t have a Plus plan to test with, but I&#x27;m not sure why you were led to think Business, Enterprise, and Edu?<p>- The built in sites skill should have been able to do and test all of this even if you didn&#x27;t have a web server. Codex mode would be able to sync the work to your webserver instead if you wanted. Codex mode is also better at inspecting the application settings for you and telling you why things aren&#x27;t working&#x2F;given rights when you ask (I recommend setting it to a higher reasoning to not just get generic answers about those kinds of things though).<p>- Plugins are for distribution since most people don&#x27;t want to deal with setting up MCP servers. If your goal is to use an MCP server though, you might as well just have the AI set it up. If your goal is to just mess with your site, you don&#x27;t need to do any of this.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-12T21:06:02.000Z",
+    "created_at_i": 1797109562,
+    "id": 50869595,
+    "options": [],
+    "parent_id": null,
+    "points": 5,
+    "story_id": 50869595,
+    "text": "I wrote a little recipe app for fun. I thought it&#x27;d be nice to have ChatGPT help me upload and organize my recipes. After an hour or two of frustration, I&#x27;ve given up on that.<p>I didn&#x27;t really want to install or run an MCP server - I was hoping it could work without having to install anything. I don&#x27;t really understand why installing an MCP is often a command line step or something buried deep in the desktop app settings.<p>That quickly became a dead end. Apparently ChatGPT doesn&#x27;t have access to my website (? it has to be crawled first?). So I whipped up an MCP.<p>I had to find the MCP setting in the Desktop app which is deeply buried. I had to turn on Plugins first, etc.<p>After getting all that set up, it turns out ChatGPT doesn&#x27;t have access to my MCPs. Huh? Isn&#x27;t this supposed to be, like, one of the main features of AI?<p>Apparently MCP is only enabled for ChatGPT on Business, Enterprise, and Edu plans now?<p>And in debugging all this, I had to make sense of MCP, Plugins, and now Apps:<p>&gt; An app connects ChatGPT to an external service, such as Google Drive or Slack, so it can access information or perform supported actions. A plugin packages capabilities into a workflow and can include one or more apps, skills, or both. Some plugins include only skills and do not connect to an external service. Installing a plugin does not bypass an app’s authorization requirements or workspace permissions.<p>So, MCP with a different name?<p>Ok, so Codex can access my MCP which would be fine for me for this one case, but what if I wanted to share this with a non-coder friend?<p>Anyway, I don&#x27;t get it. Is OpenAI trying to lock people into a new marketplace? I could see that. Browser Wars v2? Are they just making a mess accidentally?<p>My naive thought: why can&#x27;t this just be simple? Why is oauth + an api descriptor like openapi not enough? Granting an app (chatgpt) temporary, limited access to your data in a service on your behalf is something we solved already right?",
+    "title": "Ask HN: What's Going on with ChatGPT MCP, Plugins, Apps, etc.?",
+    "type": "story",
+    "url": null
+  },
+  "comments": [
+    {
+      "author": "zamadatix",
+      "text": "I'm not hitting a lot of these roadblocks: - ChatGPT can check live pages, including even ones internal to my LAN. Here maybe make sure you have Settings -> Configurate -> Web Search set to \"Live\" instead of \"Cached\" or \"Indexed\". This setting exists both in Codex and Work - Personal MCP works fine for me on my Pro plan across Dot, ChatGPT, and Codex chats. I don't have a Plus plan to test with, but I'm not sure why you were led to think Business, Enterprise, and Edu? - The built in sites skill should have been able to do and test all of this even if you didn't have a web server. Codex mode would be able to sync the work to your webserver instead if you wanted. Codex mode is also better at inspecting the application settings for you and telling you why things aren't working/given rights when you ask (I recommend setting it to a higher reasoning to not just get generic answers about those kinds of things though). - Plugins are for distribution since most people don't want to deal with setting up MCP servers. If your goal is to use an MCP server though, you might as well just have the AI set it up. If your goal is to just mess with your site, you don't need to do any of this.",
+      "at": "2026-12-12T22:31:44.000Z",
+      "url": "https://news.ycombinator.com/item?id=50870485"
+    }
+  ],
+  "comments_complete": true
+}

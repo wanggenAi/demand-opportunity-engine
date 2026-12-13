@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47388",
-  "collected_at": "2026-12-12T16:51:16.577250+00:00",
+  "collected_at": "2026-12-13T15:55:35.782924+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/47388",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -50,9 +50,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 1,
+    "comments": 2,
     "created_at": "2026-12-12T03:27:38Z",
-    "updated_at": "2026-12-12T03:27:48Z",
+    "updated_at": "2026-12-12T23:36:03Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "CONTRIBUTOR",
@@ -157,6 +157,12 @@
       "text": "Hey @santastabber,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9950\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9950](https://linear.app/n8n/issue/GHC-9950)",
       "at": "2026-12-12T03:27:46Z",
       "url": "https://github.com/n8n-io/n8n/issues/47388#issuecomment-7643407894"
+    },
+    {
+      "author": "gioherazo",
+      "text": "Propagating the abort signal into `client.callTool` fixes the transport-level half of this, since the SDK will actually emit `notifications/cancelled` with the matching request ID before tearing down the Streamable HTTP connection.\n\nOne edge case worth keeping in mind once that wiring lands is the race window right after `tools/call` hits the server. Under the MCP spec, cancellation is advisory and can arrive after a non-idempotent tool has already started its downstream side effect, or get dropped if the transport closes before the notification flushes. If the caller retries after an abort, distinguishing \"never started\" from \"cancelled mid-flight with unknown outcome\" requires the tool invocation to carry a stable client-generated request or attempt key that the server can check before re-executing.\n\nIn your test setup, does the SDK flush `notifications/cancelled` before `close()` runs when the signal fires, or can connection teardown still race ahead of the notification write?",
+      "at": "2026-12-12T23:36:03Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47388#issuecomment-7662100884"
     }
   ],
   "comments_complete": true

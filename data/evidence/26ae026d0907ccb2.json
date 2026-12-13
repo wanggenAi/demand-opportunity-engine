@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50873585",
+  "collected_at": "2026-12-13T15:55:35.782924+00:00",
+  "source": {
+    "author": "irasigman",
+    "children": [],
+    "created_at": "2026-12-13T07:21:10.000Z",
+    "created_at_i": 1797146470,
+    "id": 50873585,
+    "options": [],
+    "parent_id": null,
+    "points": 2,
+    "story_id": 50873585,
+    "text": "Hello HN, I got tired of signing in to AWS, Cloudflare, OpenCode, and other services each time I wanted one of my four (CC, Codex, Grok CLI, Gemini CLI) preferred coding agents to perform a task. This problem grew as I started self-hosting agents on my own devices and leveraged cloud agents provided by all my preferred providers. When I introduced Rex into my workflow, and sessions became persistent across devices, sessions were outliving authentication, so I saw the opportunity to decouple these sessions which may run anywhere for any duration, and the ability of my agents to reach my online services.<p>Using this service I&#x27;m able to conduct all the same kind of tasks on any of my devices or apps which can call the MCP or CLI.<p>The service is very minimal in what it prescribes for readers beyond the basic DPoP security principles. Processes can use secrets how they see fit. CLI processes are enabled by exporting vars directly to the agent shell, so secrets are never handled by agents directly, things just magically work.<p>There is a generous free tier which is free forever. It runs on AWS and PlanetScale to achieve multi-zone redundancy and RAFT-style consensus which is overall very efficient. The achieved request latencies in the single digit millisecond are competitive with local solutions from a latency perspective, but in this case there is enterprise grade technology (OpenBao) supporting battle-tested apps like Hashicorp Vault.<p>The expense of running Postgres for this purpose was reduced by PlanetScale. They are able to run these really lightweight pg instances which synchronize on cloud computing efficiently. When running multiple sync&#x27;d dbs on cloud compute a lot of the cost and latency would come from the messaging between these nodes, but planetscale have something good here.<p>Please try the application if any of these problems or workflows sound familiar and message me if you have any feedback.<p>Good vibing",
+    "title": "Show HN: OpenBAO vault with DPoP for coding agents",
+    "type": "story",
+    "url": "https://vibealloy.app"
+  },
+  "comments": [],
+  "comments_complete": true
+}
