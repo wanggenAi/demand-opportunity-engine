@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47388",
-  "collected_at": "2026-12-13T15:55:35.782924+00:00",
+  "collected_at": "2026-12-14T17:20:06.748771+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/47388",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -50,9 +50,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 2,
+    "comments": 4,
     "created_at": "2026-12-12T03:27:38Z",
-    "updated_at": "2026-12-12T23:36:03Z",
+    "updated_at": "2026-12-13T18:05:11Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "CONTRIBUTOR",
@@ -163,6 +163,18 @@
       "text": "Propagating the abort signal into `client.callTool` fixes the transport-level half of this, since the SDK will actually emit `notifications/cancelled` with the matching request ID before tearing down the Streamable HTTP connection.\n\nOne edge case worth keeping in mind once that wiring lands is the race window right after `tools/call` hits the server. Under the MCP spec, cancellation is advisory and can arrive after a non-idempotent tool has already started its downstream side effect, or get dropped if the transport closes before the notification flushes. If the caller retries after an abort, distinguishing \"never started\" from \"cancelled mid-flight with unknown outcome\" requires the tool invocation to carry a stable client-generated request or attempt key that the server can check before re-executing.\n\nIn your test setup, does the SDK flush `notifications/cancelled` before `close()` runs when the signal fires, or can connection teardown still race ahead of the notification write?",
       "at": "2026-12-12T23:36:03Z",
       "url": "https://github.com/n8n-io/n8n/issues/47388#issuecomment-7662100884"
+    },
+    {
+      "author": "Ben-Home",
+      "text": "The location is one argument short: in McpClient.node.ts the cancel signal goes into connectMcpClientForCredential, but the callTool invocation passes only timeout as its third argument, and that third argument is the RequestOptions the SDK reads cancellation from. The connection tears down while the in-flight request has nothing to cancel with, which matches your mock assertion.\n\nPass the same signal in that object alongside timeout, and leave it undefined when the node has no cancel signal rather than substituting one.\n\nWatch the wire assertion: the cancel does not always arrive as a notifications/cancelled POST. In current SDK releases, when the negotiated era is modern and the transport opens a per-request stream, closing that stream is the cancellation signal and no POST is sent; stdio and the legacy era still POST it with the matching request id. Assert first that the SDK call received a signal, then branch the wire expectation on the transport.\n\nExpect the aborted call to reject with a request-timeout-shaped SDK error; map that to the node's cancellation, not a tool failure, or error branches run on a cancelled execution.\n",
+      "at": "2026-12-13T17:07:54Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47388#issuecomment-7676558399"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The `callTool` assertion is a useful regression check, but the wire-level expectation should depend on the negotiated transport behavior. In current MCP transports, cancellation may be conveyed by closing the per-request stream; stdio and legacy transports use `notifications/cancelled`. It would be helpful to assert the signal reaches `callTool` first, then verify the appropriate cancellation behavior for the transport under test.",
+      "at": "2026-12-13T18:05:11Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47388#issuecomment-7677446170"
     }
   ],
   "comments_complete": true

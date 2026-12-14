@@ -1,0 +1,65 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50879615",
+  "collected_at": "2026-12-14T17:20:06.748771+00:00",
+  "source": {
+    "author": "whatarethembits",
+    "children": [
+      {
+        "author": "Rotundo",
+        "children": [],
+        "created_at": "2026-12-13T18:58:46.000Z",
+        "created_at_i": 1797188326,
+        "id": 50879794,
+        "options": [],
+        "parent_id": 50879615,
+        "points": null,
+        "story_id": 50879615,
+        "text": "I read the HN posts and comments from earlier years.<p>Choose &#x27;past&#x27; from the top menu, then &#x27;go back a year&#x27;.\nSelect a few topics that seem enjoyable.\nRepeat going back a year until you are satisfied.<p>I enjoy those older posts better than the newer topics.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "alasr",
+        "children": [],
+        "created_at": "2026-12-13T22:56:16.000Z",
+        "created_at_i": 1797202576,
+        "id": 50882563,
+        "options": [],
+        "parent_id": 50879615,
+        "points": null,
+        "story_id": 50879615,
+        "text": "I&#x27;ve the following (automated) setup; one should be able to easily setup something similar with &#x27;python&#x27;, &#x27;node.js&#x27; or &#x27;bash scripts&#x27; (or any other programming language) on their end.<p>Doing it this way has helped me only focus on HN topics&#x2F;areas I&#x27;m interested in and quickly skim the others. It also surfaces HN posts I&#x27;d have missed otherwise; I can&#x27;t and I don&#x27;t want to be visiting HN all the times.<p>1. Pull the list of top 30 (it&#x27;s parameterized; default is 30) most recent HN posts[1,2] based on specific category (e.g. top, best, and others) having the following JSON format:<p><pre><code>    ```json\n    [\n      {\n        &quot;by&quot;: &quot;&lt;hn-user-id&gt;&quot;,\n        &quot;id&quot;: &lt;hn-post-id&gt;,\n        &quot;score&quot;: &lt;hn-score&gt;,\n        &quot;time&quot;: &lt;hn-post-timestamp&gt;,\n        &quot;title&quot;: &quot;&lt;hn-post-title&gt;&quot;,\n        &quot;text&quot;: &quot;&lt;hn-post-text&gt;&quot;,\n        &quot;type&quot;:  &quot;&lt;story|comment|...&gt;&quot;,\n        &quot;wepageUrl&quot;: &quot;&lt;hb-post-external-url&gt;&quot;,\n        &quot;hnPostUrl&quot;: &quot;https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=&lt;hn-post-id&gt;&quot;\n      },\n      ...\n    ]\n    ```\n</code></pre>\n2. Give this JSON list to my local AI model and ask it to analyze and group them by the topics being discussed (inferred from HN post&#x27;s title).<p>3. Last, it gets rendered something like this:<p><pre><code>    ```markdown\n    Here are the current top stories from HackerNews, grouped by topic with technical subjects prioritized:\n\n    # Programming Languages &amp; Tooling\n    - ...\n    - ...\n    - ...\n\n    # Security &amp; Cryptography\n    - ...\n    - ...\n    - ...\n\n    # Systems, Storage &amp; Infrastructure\n    - ...\n    - ...\n    - ...\n\n    # AI &amp; ML\n    - ...\n    - ...\n    - ...\n\n    # Science &amp; Engineering\n    - ...\n    - ...\n    - ...\n\n    # ...\n    # ...\n    # ...\n    ```\n</code></pre>\n---<p>1. https:&#x2F;&#x2F;hacker-news.firebaseio.com&#x2F;v0&#x2F;&lt;top|best|...&gt;stories.json<p>2. https:&#x2F;&#x2F;hacker-news.firebaseio.com&#x2F;v0&#x2F;item&#x2F;&lt;hn-post-id&gt;.json",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-13T18:41:53.000Z",
+    "created_at_i": 1797187313,
+    "id": 50879615,
+    "options": [],
+    "parent_id": null,
+    "points": 1,
+    "story_id": 50879615,
+    "text": "Sadly I&#x27;ve reached a tipping point where my brain has made the association &quot;spend time on HN --&gt; feel bad&quot;. However, I believe that in a given week, there are a handful of posts and comments still worth reading. Something that could give me a new insight, a thoughtful write up backed with evidence on new workflows as tech evolves etc. I want to be able to find these without wading through the noise. I suppose the default is to ask AI, but I was wondering if people have found better methods?",
+    "title": "What is your solution for finding the \"useful\" posts and comments?",
+    "type": "story",
+    "url": null
+  },
+  "comments": [
+    {
+      "author": "Rotundo",
+      "text": "I read the HN posts and comments from earlier years. Choose 'past' from the top menu, then 'go back a year'.\nSelect a few topics that seem enjoyable.\nRepeat going back a year until you are satisfied. I enjoy those older posts better than the newer topics.",
+      "at": "2026-12-13T18:58:46.000Z",
+      "url": "https://news.ycombinator.com/item?id=50879794"
+    },
+    {
+      "author": "alasr",
+      "text": "I've the following (automated) setup; one should be able to easily setup something similar with 'python', 'node.js' or 'bash scripts' (or any other programming language) on their end. Doing it this way has helped me only focus on HN topics/areas I'm interested in and quickly skim the others. It also surfaces HN posts I'd have missed otherwise; I can't and I don't want to be visiting HN all the times. 1. Pull the list of top 30 (it's parameterized; default is 30) most recent HN posts[1,2] based on specific category (e.g. top, best, and others) having the following JSON format:       ```json\n    [\n      {\n        \"by\": \"<hn-user-id>\",\n        \"id\": <hn-post-id>,\n        \"score\": <hn-score>,\n        \"time\": <hn-post-timestamp>,\n        \"title\": \"<hn-post-title>\",\n        \"text\": \"<hn-post-text>\",\n        \"type\":  \"<story|comment|...>\",\n        \"wepageUrl\": \"<hb-post-external-url>\",\n        \"hnPostUrl\": \"https://news.ycombinator.com/item?id=<hn-post-id>\"\n      },\n      ...\n    ]\n    ```\n  \n2. Give this JSON list to my local AI model and ask it to analyze and group them by the topics being discussed (inferred from HN post's title). 3. Last, it gets rendered something like this:       ```markdown\n    Here are the current top stories from HackerNews, grouped by topic with technical subjects prioritized:\n\n    # Programming Languages & Tooling\n    - ...\n    - ...\n    - ...\n\n    # Security & Cryptography\n    - ...\n    - ...\n    - ...\n\n    # Systems, Storage & Infrastructure\n    - ...\n    - ...\n    - ...\n\n    # AI & ML\n    - ...\n    - ...\n    - ...\n\n    # Science & Engineering\n    - ...\n    - ...\n    - ...\n\n    # ...\n    # ...\n    # ...\n    ```\n  \n--- 1. https://hacker-news.firebaseio.com/v0/<top|best|...>stories.json 2. https://hacker-news.firebaseio.com/v0/item/<hn-post-id>.json",
+      "at": "2026-12-13T22:56:16.000Z",
+      "url": "https://news.ycombinator.com/item?id=50882563"
+    }
+  ],
+  "comments_complete": true
+}

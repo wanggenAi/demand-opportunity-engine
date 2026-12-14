@@ -1,0 +1,256 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50879366",
+  "collected_at": "2026-12-14T17:20:06.748771+00:00",
+  "source": {
+    "author": "hackerthemonkey",
+    "children": [
+      {
+        "author": "creaktive",
+        "children": [],
+        "created_at": "2026-12-13T18:37:22.000Z",
+        "created_at_i": 1797187042,
+        "id": 50879570,
+        "options": [],
+        "parent_id": 50879366,
+        "points": null,
+        "story_id": 50879366,
+        "text": "I start with short precise instructions. And then I, uh, continue giving short precise instructions! It just works. Most likely, because I’m one of these people who pause mid sentence to pick the exact word. I also notice that most people struggle a lot with verbal precision. Probably they emit part of the meaning non-verbally, but I happen to struggle with that, so, wouldn’t know for sure.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "whatarethembits",
+        "children": [
+          {
+            "author": "whatarethembits",
+            "children": [],
+            "created_at": "2026-12-13T19:22:16.000Z",
+            "created_at_i": 1797189736,
+            "id": 50880028,
+            "options": [],
+            "parent_id": 50879853,
+            "points": null,
+            "story_id": 50879366,
+            "text": "Reviews: Since I&#x27;m intimately familiar with the codebase, AI reviews are a lot more helpful. I know enough to determine what&#x27;s worth changing and what&#x27;s noise. AI reviews produce a lot of noise.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          },
+          {
+            "author": "hackerthemonkey",
+            "children": [
+              {
+                "author": "disgruntledphd2",
+                "children": [],
+                "created_at": "2026-12-14T09:24:43.000Z",
+                "created_at_i": 1797240283,
+                "id": 50887525,
+                "options": [],
+                "parent_id": 50880106,
+                "points": null,
+                "story_id": 50879366,
+                "text": "Yeah I have enjoyed this approach when I can do it, but I&#x27;m not sure it really saves any time as you end up fighting with the agent about the tests for ages.",
+                "title": null,
+                "type": "comment",
+                "url": null
+              }
+            ],
+            "created_at": "2026-12-13T19:29:58.000Z",
+            "created_at_i": 1797190198,
+            "id": 50880106,
+            "options": [],
+            "parent_id": 50879853,
+            "points": null,
+            "story_id": 50879366,
+            "text": "Not a lot different from what I am experimenting with these days. One thing for the tests, I am trying to do things incrementally with a TDD cycle. As in, prompt for the test or the system behaviour I want to happen and have a failing test in the classic sense of TDD. Then have the LLM have it pass. I can then do the refactoring bit either manually or via prompting the LLM to do so. This seems to keep things a bit more concrete in my mind and allow me to have further ideas as to how to evolve the whole system and seems to massively reduce the silly behaviour bugs seen in vibe coded software.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-13T19:04:55.000Z",
+        "created_at_i": 1797188695,
+        "id": 50879853,
+        "options": [],
+        "parent_id": 50879366,
+        "points": null,
+        "story_id": 50879366,
+        "text": "I&#x27;m trying to figure out the same problem. As soon as AI starts spitting out huge PRs, I&#x27;m lost. No, asking AI to explain doesn&#x27;t help much. It helps as much as reading about swimming helps one swim.<p>What I&#x27;ve found works for me is to use AI to brain storm the spec of what I&#x27;m trying to build (Matt Pocock&#x27;s grill-me skill). Then use that to brainstorm the architecture in terms of modules, classes, function signatures. Then create those files and class&#x2F;function stubs manually. Typing out those characters by hand is vital for it to stick in my brain. I then use AI to implement each function, or a module if its simple&#x2F;routine enough, one by one, reading each line of code to ensure it fits my taste. Often AI will introduce me to standard library functions that are new to me. Models are notoriously bad at naming things in the way I like, or the way the code flows&#x2F;reads. No matter how much planning or brain storming I do, I always discover a good amount of ambiguity still to be figured out as I go through the implementation. When AI makes decisions about these, I don&#x27;t like the results most of the time; likely because I don&#x27;t understand them, as a result of handing off control to AI.<p>For tests, I work out test stubs with AI, and then type them out with hand. Then same process as above.<p>Most sessions I&#x27;ll attempt to implement a few functions and modules by hand. If I don&#x27;t do this, I eventually notice a dip in my ability to imagine a solution, which reduces my ability to judge and shape AI&#x27;s output.<p>Obviously this is slower than vibe coding (actually not really in the long term), but until we reach a point where AI can &quot;take the wheel&quot; 100% of the time and produce results that I&#x27;ll like 100% of the time, I need to maintain my abilities and a full mental model of any codebase that I care about. I accept &quot;being left behind&quot;. I accept the risk of my skills not being commercially viable in the future. There are many things I still need to learn about architecting code and giving the wheel to AI is NOT going to get me there.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "verdverm",
+        "children": [],
+        "created_at": "2026-12-13T19:09:58.000Z",
+        "created_at_i": 1797188998,
+        "id": 50879905,
+        "options": [],
+        "parent_id": 50879366,
+        "points": null,
+        "story_id": 50879366,
+        "text": "have a look at some of my recent PRs on <a href=\"https:&#x2F;&#x2F;github.com&#x2F;verdverm&#x2F;veg\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;verdverm&#x2F;veg</a><p>things to note<p>- I have multiple implementation attempts, sometimes fused on top of one<p>- I have multiple reviews that I skim and have fused with guidance<p>- I make manual reviews, changes, and comments<p>I spend the time to read, write, and understand, it is a choice",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "alasr",
+        "children": [],
+        "created_at": "2026-12-13T20:39:45.000Z",
+        "created_at_i": 1797194385,
+        "id": 50880899,
+        "options": [],
+        "parent_id": 50879366,
+        "points": null,
+        "story_id": 50879366,
+        "text": "I&#x27;m building my own specialist tools to assist with the work I&#x27;m doing. For instance, I like Jev AI but I&#x27;d like to use a local LLM model instead for privacy and business reasons. Therefore, I built Playmaker[1,2] as part of larger ensemble of tools I find useful for specific tasks.<p>Not sure if it helps answering your main question though.<p>--<p>1- <a href=\"https:&#x2F;&#x2F;github.com&#x2F;weblixir&#x2F;playmaker-ai\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;weblixir&#x2F;playmaker-ai</a><p>2- <a href=\"https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50880592\">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50880592</a>",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "robeotx",
+        "children": [],
+        "created_at": "2026-12-13T20:52:49.000Z",
+        "created_at_i": 1797195169,
+        "id": 50881080,
+        "options": [],
+        "parent_id": 50879366,
+        "points": null,
+        "story_id": 50879366,
+        "text": "hah, I posted a similar question just a couple hours ago (link below if you&#x27;re interested). it seems this is a common issue most of us are experiencing.<p>I quit my job just over a year ago to do my own thing and when I did, I committed to not writing my own code. soon, that translated to not reviewing code. I instead focused on designing the specs (in an overly massive waterfall like way - weeks long context dumps having AI help me shape it into something cohesive, delivering specs and designs) and then spent just as much time (often more) designing the tests and evals to determine quality + intent mapping.<p>a big thing that helped was ensuring there were intermittent checkpoints where there&#x27;d have to be a packagable&#x2F;deployable version that allowed me to get hands-on confirmation things were working the way I expected. if it was backend or infra, I would have the agents spin up either a terminal-based review I could run myself and verify, or an HTML-based one with built-in steps that would spit out live terminal outputs and such.  if UI, those are more straight forward.<p>these days, you can have a model pretty rapidly spit out a checkpoint video to show you exactly what it is doing and how things are working (and what isn&#x27;t &#x2F; is known to be undone).  I find myself treating myself almsot like a kid by having frontier agents boil things down so much, but it&#x27;s the best way I&#x27;ve found to consume the most cognitively demanding content w&#x2F;o feeling being overwhelmed or being the bottleneck (usually both, though).<p><a href=\"https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50879332\">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50879332</a>",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "kypro",
+        "children": [],
+        "created_at": "2026-12-13T22:30:30.000Z",
+        "created_at_i": 1797201030,
+        "id": 50882265,
+        "options": [],
+        "parent_id": 50879366,
+        "points": null,
+        "story_id": 50879366,
+        "text": "Increasingly I&#x27;m doubting if this is important at all. I&#x27;d be interested to know why you think it is?<p>I used to love digging deep and enjoyed understanding the nuances of how systems worked... Modelling and understanding complex systems was the thing I loved about software engineering.<p>These days I just try to understand things at a very high level and try to ignore details as much as possible (which has been quite hard for me).<p>Ultimately no one seems to care anymore, and as much as I dislike it, I think that&#x27;s probably right. Humans are just too slow. There&#x27;s a huge productivity cost in us understanding things these days. In the past a development team&#x27;s productivity came from understanding. Today it comes from not worrying too much and trusting the models to get it right.<p>There was a point earlier this year where I was worried that people could produce a lot of crappy code that they didn&#x27;t really understand but sorta worked. And that at some point this could result in a lot of software projects devolving into AI produced spaghetti code. This is still a bit of a problem today, but I really don&#x27;t worry about this so much anymore.<p>Models today are very good at thinking deeply about what you&#x27;re trying to build and will generally make very good abstractions rather than simply hacking a feature in without much thought. Where they do this in my experience it&#x27;s almost always because the prompter is asking for something dumb and overly specific, and today&#x27;s models still lack the bravery to tell we humans, no. Models in the near future are realistically not going to have this problem and I increasingly humans will want models to correct them. I tend to believe we&#x27;re in a bit of a transition period at the moment where legacy software developers (like myself want models) feel and urge to still solutionise and dictate to models, and the models are designed to be accommodating to this. Slowly though I think more and more coders are accepting that models are simply better at this than them and that models should be leading.<p>I would be interested to hear thoughts of those who disagree though – why do you think it&#x27;s important to know how systems work given how good models are at this? Are there any examples where this would this be a productive use of time?",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "jacobparker343",
+        "children": [],
+        "created_at": "2026-12-13T22:37:22.000Z",
+        "created_at_i": 1797201442,
+        "id": 50882343,
+        "options": [],
+        "parent_id": 50879366,
+        "points": null,
+        "story_id": 50879366,
+        "text": "Allocating more time to creating a commit&#x2F;sign-off gated agreement about system architecture improved my outcomes. Adding specific gates for .md commits and even requiring a password at times stops both me and the agent from drifting.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "robertbenoit",
+        "children": [],
+        "created_at": "2026-12-14T00:20:43.000Z",
+        "created_at_i": 1797207643,
+        "id": 50883279,
+        "options": [],
+        "parent_id": 50879366,
+        "points": null,
+        "story_id": 50879366,
+        "text": "At any time during my workflow I get confused by the agent or my mental model even becomes remotely overwhelmed? I often like to use the &quot;&#x2F;wait-what?&quot;, which is a skill by Matt pocock (<a href=\"https:&#x2F;&#x2F;github.com&#x2F;mattpocock&#x2F;skills\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;mattpocock&#x2F;skills</a>).<p>It makes the AI explain again with more context and in simple English and I&#x27;ve yet I&#x27;ve been unable to continue all my work after that - always set my mental model straight.<p>Sometimes it could be as simple as having confidence and a concept or a mental model by saying, &quot; Please explain wherever you are and where we&#x27;re going in an easy to understand example with a real world explanation&quot;<p>It seems like opus loves to reference a kitchen anaology, but I seem to get it every time haha.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-13T18:15:20.000Z",
+    "created_at_i": 1797185720,
+    "id": 50879366,
+    "options": [],
+    "parent_id": null,
+    "points": 6,
+    "story_id": 50879366,
+    "text": "Which LLM-assisted workflows have you found to work best in terms of both precisely implementing human intent and leaving the author with a clear mental model of the system’s behaviour (as close as possible to the mental model they would have had if they had written the code manually) including both the what and the how",
+    "title": "Ask HN: How do you use LLMs to write code without losing your mental model?",
+    "type": "story",
+    "url": null
+  },
+  "comments": [
+    {
+      "author": "creaktive",
+      "text": "I start with short precise instructions. And then I, uh, continue giving short precise instructions! It just works. Most likely, because I’m one of these people who pause mid sentence to pick the exact word. I also notice that most people struggle a lot with verbal precision. Probably they emit part of the meaning non-verbally, but I happen to struggle with that, so, wouldn’t know for sure.",
+      "at": "2026-12-13T18:37:22.000Z",
+      "url": "https://news.ycombinator.com/item?id=50879570"
+    },
+    {
+      "author": "whatarethembits",
+      "text": "I'm trying to figure out the same problem. As soon as AI starts spitting out huge PRs, I'm lost. No, asking AI to explain doesn't help much. It helps as much as reading about swimming helps one swim. What I've found works for me is to use AI to brain storm the spec of what I'm trying to build (Matt Pocock's grill-me skill). Then use that to brainstorm the architecture in terms of modules, classes, function signatures. Then create those files and class/function stubs manually. Typing out those characters by hand is vital for it to stick in my brain. I then use AI to implement each function, or a module if its simple/routine enough, one by one, reading each line of code to ensure it fits my taste. Often AI will introduce me to standard library functions that are new to me. Models are notoriously bad at naming things in the way I like, or the way the code flows/reads. No matter how much planning or brain storming I do, I always discover a good amount of ambiguity still to be figured out as I go through the implementation. When AI makes decisions about these, I don't like the results most of the time; likely because I don't understand them, as a result of handing off control to AI. For tests, I work out test stubs with AI, and then type them out with hand. Then same process as above. Most sessions I'll attempt to implement a few functions and modules by hand. If I don't do this, I eventually notice a dip in my ability to imagine a solution, which reduces my ability to judge and shape AI's output. Obviously this is slower than vibe coding (actually not really in the long term), but until we reach a point where AI can \"take the wheel\" 100% of the time and produce results that I'll like 100% of the time, I need to maintain my abilities and a full mental model of any codebase that I care about. I accept \"being left behind\". I accept the risk of my skills not being commercially viable in the future. There are many things I still need to learn about architecting code and giving the wheel to AI is NOT going to get me there.",
+      "at": "2026-12-13T19:04:55.000Z",
+      "url": "https://news.ycombinator.com/item?id=50879853"
+    },
+    {
+      "author": "whatarethembits",
+      "text": "Reviews: Since I'm intimately familiar with the codebase, AI reviews are a lot more helpful. I know enough to determine what's worth changing and what's noise. AI reviews produce a lot of noise.",
+      "at": "2026-12-13T19:22:16.000Z",
+      "url": "https://news.ycombinator.com/item?id=50880028"
+    },
+    {
+      "author": "hackerthemonkey",
+      "text": "Not a lot different from what I am experimenting with these days. One thing for the tests, I am trying to do things incrementally with a TDD cycle. As in, prompt for the test or the system behaviour I want to happen and have a failing test in the classic sense of TDD. Then have the LLM have it pass. I can then do the refactoring bit either manually or via prompting the LLM to do so. This seems to keep things a bit more concrete in my mind and allow me to have further ideas as to how to evolve the whole system and seems to massively reduce the silly behaviour bugs seen in vibe coded software.",
+      "at": "2026-12-13T19:29:58.000Z",
+      "url": "https://news.ycombinator.com/item?id=50880106"
+    },
+    {
+      "author": "disgruntledphd2",
+      "text": "Yeah I have enjoyed this approach when I can do it, but I'm not sure it really saves any time as you end up fighting with the agent about the tests for ages.",
+      "at": "2026-12-14T09:24:43.000Z",
+      "url": "https://news.ycombinator.com/item?id=50887525"
+    },
+    {
+      "author": "verdverm",
+      "text": "have a look at some of my recent PRs on  https://github.com/verdverm/veg  things to note - I have multiple implementation attempts, sometimes fused on top of one - I have multiple reviews that I skim and have fused with guidance - I make manual reviews, changes, and comments I spend the time to read, write, and understand, it is a choice",
+      "at": "2026-12-13T19:09:58.000Z",
+      "url": "https://news.ycombinator.com/item?id=50879905"
+    },
+    {
+      "author": "alasr",
+      "text": "I'm building my own specialist tools to assist with the work I'm doing. For instance, I like Jev AI but I'd like to use a local LLM model instead for privacy and business reasons. Therefore, I built Playmaker[1,2] as part of larger ensemble of tools I find useful for specific tasks. Not sure if it helps answering your main question though. -- 1-  https://github.com/weblixir/playmaker-ai  2-  https://news.ycombinator.com/item?id=50880592",
+      "at": "2026-12-13T20:39:45.000Z",
+      "url": "https://news.ycombinator.com/item?id=50880899"
+    },
+    {
+      "author": "robeotx",
+      "text": "hah, I posted a similar question just a couple hours ago (link below if you're interested). it seems this is a common issue most of us are experiencing. I quit my job just over a year ago to do my own thing and when I did, I committed to not writing my own code. soon, that translated to not reviewing code. I instead focused on designing the specs (in an overly massive waterfall like way - weeks long context dumps having AI help me shape it into something cohesive, delivering specs and designs) and then spent just as much time (often more) designing the tests and evals to determine quality + intent mapping. a big thing that helped was ensuring there were intermittent checkpoints where there'd have to be a packagable/deployable version that allowed me to get hands-on confirmation things were working the way I expected. if it was backend or infra, I would have the agents spin up either a terminal-based review I could run myself and verify, or an HTML-based one with built-in steps that would spit out live terminal outputs and such.  if UI, those are more straight forward. these days, you can have a model pretty rapidly spit out a checkpoint video to show you exactly what it is doing and how things are working (and what isn't / is known to be undone).  I find myself treating myself almsot like a kid by having frontier agents boil things down so much, but it's the best way I've found to consume the most cognitively demanding content w/o feeling being overwhelmed or being the bottleneck (usually both, though).  https://news.ycombinator.com/item?id=50879332",
+      "at": "2026-12-13T20:52:49.000Z",
+      "url": "https://news.ycombinator.com/item?id=50881080"
+    },
+    {
+      "author": "kypro",
+      "text": "Increasingly I'm doubting if this is important at all. I'd be interested to know why you think it is? I used to love digging deep and enjoyed understanding the nuances of how systems worked... Modelling and understanding complex systems was the thing I loved about software engineering. These days I just try to understand things at a very high level and try to ignore details as much as possible (which has been quite hard for me). Ultimately no one seems to care anymore, and as much as I dislike it, I think that's probably right. Humans are just too slow. There's a huge productivity cost in us understanding things these days. In the past a development team's productivity came from understanding. Today it comes from not worrying too much and trusting the models to get it right. There was a point earlier this year where I was worried that people could produce a lot of crappy code that they didn't really understand but sorta worked. And that at some point this could result in a lot of software projects devolving into AI produced spaghetti code. This is still a bit of a problem today, but I really don't worry about this so much anymore. Models today are very good at thinking deeply about what you're trying to build and will generally make very good abstractions rather than simply hacking a feature in without much thought. Where they do this in my experience it's almost always because the prompter is asking for something dumb and overly specific, and today's models still lack the bravery to tell we humans, no. Models in the near future are realistically not going to have this problem and I increasingly humans will want models to correct them. I tend to believe we're in a bit of a transition period at the moment where legacy software developers (like myself want models) feel and urge to still solutionise and dictate to models, and the models are designed to be accommodating to this. Slowly though I think more and more coders are accepting that models are simply better at this than them and that models should be leading. I would be interested to hear thoughts of those who disagree though – why do you think it's important to know how systems work given how good models are at this? Are there any examples where this would this be a productive use of time?",
+      "at": "2026-12-13T22:30:30.000Z",
+      "url": "https://news.ycombinator.com/item?id=50882265"
+    },
+    {
+      "author": "jacobparker343",
+      "text": "Allocating more time to creating a commit/sign-off gated agreement about system architecture improved my outcomes. Adding specific gates for .md commits and even requiring a password at times stops both me and the agent from drifting.",
+      "at": "2026-12-13T22:37:22.000Z",
+      "url": "https://news.ycombinator.com/item?id=50882343"
+    },
+    {
+      "author": "robertbenoit",
+      "text": "At any time during my workflow I get confused by the agent or my mental model even becomes remotely overwhelmed? I often like to use the \"/wait-what?\", which is a skill by Matt pocock ( https://github.com/mattpocock/skills ). It makes the AI explain again with more context and in simple English and I've yet I've been unable to continue all my work after that - always set my mental model straight. Sometimes it could be as simple as having confidence and a concept or a mental model by saying, \" Please explain wherever you are and where we're going in an easy to understand example with a real world explanation\" It seems like opus loves to reference a kitchen anaology, but I seem to get it every time haha.",
+      "at": "2026-12-14T00:20:43.000Z",
+      "url": "https://news.ycombinator.com/item?id=50883279"
+    }
+  ],
+  "comments_complete": true
+}

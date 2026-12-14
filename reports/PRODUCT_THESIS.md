@@ -7,7 +7,7 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 
 ## workflow_reliability — UNVALIDATED CLUSTER
 
-- independent_demand_count: 200
+- independent_demand_count: 202
 - payment_evidence_count: 3
 - platforms: ['GitHub', 'Hacker News', 'Shopify Community', 'n8n Community']
 - communities: ['Agenta-AI/agenta', "Ask HN: What's your current AI agentic setup?", 'Ask/Show HN', 'BuidlGuidl/ethevals', 'Codeberg.org Not Reachable', 'Commerce operator forum', 'Nasdaq erases all 2026 gains as AI sell-off dampens Anthropic’s second day', 'Should governments slow frontier AI? Jacob Coxon and Robin Hanson debate [video]', "Show HN: Glassbrain – Read your agent's brain, know what your agent knows", '[dead]', 'farmmer938-lgtm/autonomous-zero-baht', 'n8n Jobs', 'n8n-io/n8n', 'open-pencil/open-pencil', 'useagenthq/useagent']
@@ -20,12 +20,12 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://news.ycombinator.com/item?id=50886253
+  - https://news.ycombinator.com/item?id=50879366
   - https://github.com/n8n-io/n8n/issues/47402
   - https://news.ycombinator.com/item?id=50867372
   - https://github.com/n8n-io/n8n/issues/47389
   - https://github.com/n8n-io/n8n/issues/47347
-  - https://github.com/n8n-io/n8n/issues/47318
-  - https://github.com/n8n-io/n8n/issues/47301
 
 ## supplier_sourcing — UNVALIDATED CLUSTER
 
@@ -73,10 +73,10 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 
 ## voice_agent_qa — UNVALIDATED CLUSTER
 
-- independent_demand_count: 3
-- payment_evidence_count: 0
+- independent_demand_count: 4
+- payment_evidence_count: 1
 - platforms: ['GitHub']
-- communities: ['datnguyenquy94/news-radar', 'diclogic/ai-daily-digest', 'kouweizhu/agents-radar']
+- communities: ['Planeshiffhter/agentic-human', 'datnguyenquy94/news-radar', 'diclogic/ai-daily-digest', 'kouweizhu/agents-radar']
 - repeated_pain: Test an existing voice agent's failure paths before client demonstration.
 - current_alternatives: Manual call tests, platform logs, voice-agent test services and freelancers.
 - productization_potential: One-agent test matrix and evidence report; repeat paid buyers not yet established.
@@ -86,6 +86,7 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://github.com/Planeshiffhter/agentic-human/issues/2
   - https://github.com/kouweizhu/agents-radar/issues/1370
   - https://github.com/diclogic/ai-daily-digest/issues/227
   - https://github.com/datnguyenquy94/news-radar/issues/777
