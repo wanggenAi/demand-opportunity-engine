@@ -1,0 +1,87 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50897093",
+  "collected_at": "2026-12-15T21:36:38.737120+00:00",
+  "source": {
+    "author": "uncooks",
+    "children": [
+      {
+        "author": "maxrev17",
+        "children": [
+          {
+            "author": "uncooks",
+            "children": [],
+            "created_at": "2026-12-14T21:18:34.000Z",
+            "created_at_i": 1797283114,
+            "id": 50897275,
+            "options": [],
+            "parent_id": 50897254,
+            "points": null,
+            "story_id": 50897093,
+            "text": "Haha, thanks!",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-14T21:16:44.000Z",
+        "created_at_i": 1797283004,
+        "id": 50897254,
+        "options": [],
+        "parent_id": 50897093,
+        "points": null,
+        "story_id": 50897093,
+        "text": "This is nice!",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "hungryhobbit",
+        "children": [],
+        "created_at": "2026-12-14T21:33:47.000Z",
+        "created_at_i": 1797284027,
+        "id": 50897479,
+        "options": [],
+        "parent_id": 50897093,
+        "points": null,
+        "story_id": 50897093,
+        "text": "I&#x27;ve found it works &quot;surprisingly well&quot; ... up until it doesn&#x27;t.<p>I&#x27;ve got my own Claude-written personal planner.  It started as a folder and a CLAUDE.md, and grew to be an entire app ... so I had Claude build a web app version of it.<p>I used that app for a time, and it was great ...but I found the one thing it couldn&#x27;t manage was <i>other Claudes</i>.  So I went back to having a Claude manage the whole system.<p>It knows what I&#x27;m working on, what Claudes are open, etc.  It can send me to the tab for ticket #5 or sort a bunch of review tabs to the end for me to work on, or even send messages to open Claudes (e.g. &quot;I just noticed your pipeline failed, rebase your work onto the latest main and re-push&quot;).<p>TL:DR The web app certainly had visual and usage advantages ... but ultimately it lacked the intelligence of an AI, so I abandoned my planning web app and went back to a planning Claude.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-14T21:04:15.000Z",
+    "created_at_i": 1797282255,
+    "id": 50897093,
+    "options": [],
+    "parent_id": null,
+    "points": 3,
+    "story_id": 50897093,
+    "text": "unc is a self-hosted PWA that runs coding and other tasks on Claude Code, Codex and OpenCode in docker containers or Kata VMs. A task runs as one agent or, if needed, as a team of 20 agents, with shared project memory, cross-harness comms, automatic plan and code review, and PR&#x2F;CI handling. There&#x27;s a simplified demo on GitHub and 2 more on unc.sh.<p>Memory. Watching 3x150k explore subagents was a pain. What we found working best is a project memory of ~1k-token mds stored in db, cross-linked and maintained by agents via a CLI tool, shared across all harnesses (including your local apps via MCP and unc skill). As a result, a few 1k reads basically replace subagents with arguably better context quality.<p>Reviews: auto validation of plans and code with project-specific prompts you define once and keep improving over time.<p>Large tasks: one smart planning agent delegating work to cheaper workers, agent forking to reuse token cache where possible. There&#x27;s also a &quot;factory&quot; mode called Goals - a task of tasks, if you&#x27;re into that.<p>Babysitting and constant context switching: 130 automated messages to keep agents working consistently, permissionless terminal for agents, automatic cleanup of wortrees, files, containers, etc. And unc asks you for input only when you&#x27;re needed: answering questions, plan review and result review, with a push notification if needed.<p>Automation. Scheduled jobs like nightly logs checks on GLM Flash. Periodic bug hunts where one agent does the heavylifting of creating 20 tasks, while you&#x27;re still in control. Events from a webook, Github, Gitlab or Slack start new or nudge existing task: PR comments, your teammate asking how it works from Slack, etc.<p>Solving general annoyances with agentic UX and processes: bad to no search; awkward collaboration with teammates; syncing setups and memory across harnesses; the session is here, the PR is there, and the review is somewhere else; a laptop that&#x27;s unusable when multiple sessions run tests; endless command approval requests -&gt; solved by simply switching to a web app.<p>Numbers (medians over the last 300 solo tasks on unc&#x27;s 700k-line codebase + 1.1M lines of tests, the simplest 1 agent + 1 validator workflow for clarity, no per-model alignment instructions we actually use):<p>- context at plan submission: 102k for Opus (trivial plans at ~30k), 54k for Sol, 72k for GLM;<p>- total subagent runs: 19, 11 of which were done by GLM on one task;<p>- time to a good plan, including ~2.3 validation rounds: 6.5 min for Opus, ~4 min for the rest;<p>- code review rounds: 3 for Opus, 2 for the rest;<p>- memory operations: 7 reads and 4 writes per task;<p>- coding agent time per task: 42 min for Opus (+13 min of validation), 21 min for Sol (+7 min), 43 min for GLM;<p>- context at the first token, compared to the harness defaults: 6k less on Claude Code, 1k less on Codex, 15k more on OpenCode, which lacks deferred MCP tools.<p>We&#x27;ve spent a lot of time on the security model. One thing we&#x27;re considering is offering Confidential Container VMs for running your agents, billed by the minute. You&#x27;d still host the web app and database to keep data with you, and we wouldn&#x27;t be able to see what&#x27;s happening inside the VMs.<p>We&#x27;re curious whether anyone else would want this.<p>unc is in alpha, under active development (expect weekly releases), but it already works surprisingly well for us. We&#x27;d love you to check it out, it&#x27;s one docker compose run. Happy to answer anything, including &quot;why not just use Claude Code&quot;.",
+    "title": "Show HN: Unc – Moving coding agents to a web app works surprisingly well",
+    "type": "story",
+    "url": "https://github.com/uncooks/unc"
+  },
+  "comments": [
+    {
+      "author": "maxrev17",
+      "text": "This is nice!",
+      "at": "2026-12-14T21:16:44.000Z",
+      "url": "https://news.ycombinator.com/item?id=50897254"
+    },
+    {
+      "author": "uncooks",
+      "text": "Haha, thanks!",
+      "at": "2026-12-14T21:18:34.000Z",
+      "url": "https://news.ycombinator.com/item?id=50897275"
+    },
+    {
+      "author": "hungryhobbit",
+      "text": "I've found it works \"surprisingly well\" ... up until it doesn't. I've got my own Claude-written personal planner.  It started as a folder and a CLAUDE.md, and grew to be an entire app ... so I had Claude build a web app version of it. I used that app for a time, and it was great ...but I found the one thing it couldn't manage was  other Claudes .  So I went back to having a Claude manage the whole system. It knows what I'm working on, what Claudes are open, etc.  It can send me to the tab for ticket #5 or sort a bunch of review tabs to the end for me to work on, or even send messages to open Claudes (e.g. \"I just noticed your pipeline failed, rebase your work onto the latest main and re-push\"). TL:DR The web app certainly had visual and usage advantages ... but ultimately it lacked the intelligence of an AI, so I abandoned my planning web app and went back to a planning Claude.",
+      "at": "2026-12-14T21:33:47.000Z",
+      "url": "https://news.ycombinator.com/item?id=50897479"
+    }
+  ],
+  "comments_complete": true
+}

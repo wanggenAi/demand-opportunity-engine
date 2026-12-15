@@ -1,0 +1,112 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47598",
+  "collected_at": "2026-12-15T21:36:38.737120+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47598",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47598/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47598/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47598/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47598",
+    "id": 7016874582,
+    "node_id": "I_kwDOC4Q8Qs8AAAABoj0CVg",
+    "number": 47598,
+    "title": "Class could not be found. Please check if the class is named correctly.",
+    "user": {
+      "login": "vgzdcorp",
+      "id": 170084532,
+      "node_id": "U_kgDOCiNItA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/170084532?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/vgzdcorp",
+      "html_url": "https://github.com/vgzdcorp",
+      "followers_url": "https://api.github.com/users/vgzdcorp/followers",
+      "following_url": "https://api.github.com/users/vgzdcorp/following{/other_user}",
+      "gists_url": "https://api.github.com/users/vgzdcorp/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/vgzdcorp/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/vgzdcorp/subscriptions",
+      "organizations_url": "https://api.github.com/users/vgzdcorp/orgs",
+      "repos_url": "https://api.github.com/users/vgzdcorp/repos",
+      "events_url": "https://api.github.com/users/vgzdcorp/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/vgzdcorp/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-15T03:00:11Z",
+    "updated_at": "2026-12-15T03:43:50Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "\n<!-- Please follow the template below. Skip the questions that are not relevant to you. -->\n\n## Describe the problem/error/question\nTwo active workflows that use the **FTP node** (`n8n-nodes-base.ftp` v1, protocol FTP, credential type `ftp`) stopped running on schedule without any error. No executions were created, not even failed ones.\n\n- Workflow A: last successful run 2026-12-11 03:10 UTC\n- Workflow B: last successful run 2026-12-10 10:00 UTC\n- Neither workflow was edited before it stopped.\n- All other scheduled workflows on the same instance keep running normally.\n\nWhen I deactivate one of them and try to activate it again, activation fails with:\n\n> Workflow could not be activated:\n> Class could not be found. Please check if the class is named correctly.\n\n### Test\nI created a **new workflow with only an FTP node** and got the **same error**. So the problem is the FTP node itself (or its `ftp` credential), not my workflows.\n\n## What is the error message (if any)?\nClass could not be found. Please check if the class is named correctly.\n\n## Please share your workflow/screenshots/recording\n\n<img width=\"1619\" height=\"704\" alt=\"image\" src=\"https://github.com/user-attachments/assets/bffbd2aa-ee0c-45f4-9b71-925996a2403d\" />\n\n```\n(Select the nodes on your canvas and use the keyboard shortcuts CMD+C/CTRL+C and CMD+V/CTRL+V to copy and paste the workflow.)\n⚠️ WARNING ⚠️ If you have sensitive data in your workflow (like API keys), please remove it before sharing.\n```\n\n\n## Share the output returned by the last node\n<!-- If you need help with data transformations, please also share your expected output. -->\n\n\n## Debug info\n\n### core\n\n- n8nVersion: 1.123.106\n- platform: docker (cloud)\n- nodeJsVersion: 24.22.3\n- nodeEnv: production\n- database: sqlite\n- executionMode: regular\n- concurrency: 50\n- license: enterprise (sandbox)\n\n### storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n### pruning\n\n- enabled: true\n- maxAge: 720 hours\n- maxCount: 25000 executions\n\n### client\n\n- userAgent: mozilla/5.0 (x11; linux x86_64) applewebkit/537.36 (khtml, like gecko) chrome/158.0.0.0 safari/537.36\n- isTouchDevice: false\n\nGenerated at: 2026-12-15T02:38:42.496Z}",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47598/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47598/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @vgzdcorp,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9958\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9958](https://linear.app/n8n/issue/GHC-9958)",
+      "at": "2026-12-15T03:00:22Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47598#issuecomment-7721784122"
+    },
+    {
+      "author": "vgzdcorp",
+      "text": "Could you please help resolve it ? Thanks\n\n<img width=\"593\" height=\"413\" alt=\"image\" src=\"https://github.com/user-attachments/assets/956f6e96-e0af-48a5-a1ee-fa7b08f77dc0\" />",
+      "at": "2026-12-15T03:42:56Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47598#issuecomment-7722594345"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://community.shopify.com/t/714773.json",
-  "collected_at": "2026-12-14T17:20:06.748771+00:00",
+  "collected_at": "2026-12-15T21:36:38.737120+00:00",
   "source": {
     "post_stream": {
       "posts": [
@@ -12,15 +12,15 @@
           "cooked": "<p>Hi! I run two independent pet shops in the UK. We use Shopify POS and Sumtracker, and buy from around 100 suppliers. Two things eat a lot of time:</p>\n<p><strong>1. invoices and repricing</strong></p>\n<p>When stock arrives, we manually check each invoice line against the cost in Shopify. If a price has gone up, we work out the new retail price to hold our margin, update Shopify, tell both shops, and print new shelf labels, It’s v slow/mnaual and price rises slip through.</p>\n<p><strong>2. Comparing suppliers</strong></p>\n<p>Most suppliers want orders through their portals, promotions arrive by email, website or rep, and we have to hit minimum order quantities. In practice, we often just stick with the usual supplier because comparing/optimising takes too long</p>\n<p>How do you handle these? Any tools or workflows that actually work with lots of suppliers and multiple locations, or is it spreadsheets for everyone?</p>",
           "post_number": 1,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-12T14:44:05.787Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
-          "incoming_link_count": 71,
-          "reads": 130,
-          "readers_count": 129,
-          "score": 546.0,
+          "incoming_link_count": 75,
+          "reads": 132,
+          "readers_count": 131,
+          "score": 566.4,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -87,15 +87,15 @@
           "cooked": "<p><a href=\"https://apps.shopify.com/fyretrail\">FyreTrail </a>can solve those issues for you from what I’m reading.  Here’s how:</p>\n<ol>\n<li><strong>Invoices and Repricing</strong> - When stock arrives you mark what you received.  However, you can also see what it was that you ordered and how much the agreement was for.  Should you need to change that, you can easily.  Because FyreTrail works off of your pre-set margin, retail prices are suggested (* not set - you must confirm it first) for you so you don’t have to do any calcs.  Once it arrives, if the Cost of the product rose to a point that your margins are no longer valid, FyreTrail warns you and prevents syncing to Shopify until you’ve reviewed the retail price.  The only time you spend is inspecting and confirming.  Then, once you mark the PO as received it will automatically sync to Shopify with the data you have updated and confirmed and fully protects your margins with minimal interaction.</li>\n<li><strong>Comparing Suppliers</strong> - There’s two parts to this that FyreTrail solves:\n<ol>\n<li>If you have to order through another portal, FyreTrail offers a few ways to handle this:\n<ol>\n<li>Simply read the portal directly using our Chrome browser extension.  If your portal is configured it will simply read the page and transpose the purchase order from their portal and create an equivalent purchase order in FyreTrail.  If it’s not configured talk to us and we can likely work something out.</li>\n<li>Export a PDF from the portal and import that PDF into FyreTrail.  We use AI to understand the PDF and import as a purchase order into FyreTrail.  It does a remarkable job doing this and handles the external portal really well.</li>\n</ol>\n</li>\n<li>Once you create a Purchase Order and add line items to a PO manually, FyreTrail will tell you if there’s a better deal from another supplier based on purchase history or associated product purchase price.  So long as you update those specific products you get in email, website or rep, etc. FyreTrail will recognize these prices as more advantageous to you and suggest you change to the cheaper supplier to take advantage of that price.  I do see an opportunity to improve this with what you’re saying so maybe we could coordinate on this to improve the price beating functionality?  Minimum order quantities are also trackable in FyreTrail by supplier/product and variant associations.  If you ever order from that supplier, those minimums will be enforced if you have them entered.</li>\n</ol>\n</li>\n</ol>\n<p>Sorry for the wordy explanations, but these are not simple topics.  The good news is that you have a solution waiting for you.  <img src=\"https://emoji.discourse-cdn.com/twitter/slight_smile.png?v=16\" title=\":slight_smile:\" class=\"emoji\" alt=\":slight_smile:\" loading=\"lazy\" width=\"20\" height=\"20\"></p>",
           "post_number": 4,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-12T19:54:22.475Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 2,
-          "reads": 80,
-          "readers_count": 79,
-          "score": 101.0,
+          "reads": 81,
+          "readers_count": 80,
+          "score": 101.2,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -175,7 +175,7 @@
           "cooked": "<p>Managing costs across 100 suppliers sounds like a lot of work, especially when prices keep changing. I’m curious, are you currently using Shopify mainly for POS and inventory, or do you also manage your full ecommerce store through it?</p>",
           "post_number": 5,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-12T20:26:34.521Z",
           "reply_count": 0,
           "reply_to_post_number": null,
@@ -248,7 +248,7 @@
           "cooked": "<p>Two shops and 100 suppliers is exactly where checking every invoice line stops being realistic.</p>\n<p><strong>Check only what moved.</strong> Keep the last cost you paid per SKU, per supplier, and when an invoice arrives compare it against that instead of reading every line. Most lines on a delivery haven’t changed. So you end up looking at five or six rows, not sixty. Add a small threshold, 2% is fine, or a penny of rounding will send you hunting.</p>\n<p><strong>Reprice from a floor, not from every rise.</strong> Set a minimum margin per category, since food usually runs thinner than toys and accessories, and only reprice when a new cost pushes an item below its floor: new retail = new cost ÷ (1 − target margin), rounded to your usual price ending.</p>\n<p>Then batch it once a week. One list, one bulk edit in Shopify, labels printed only for what’s on that list. If both shops use the same Shopify price, the change reaches both tills at once and the list doubles as the note to the other shop.</p>\n<p>The supplier comparison is the harder half.</p>\n<p>Don’t try to compare everything. Ask your main suppliers for a price list spreadsheet each month and compare your top 50 sellers only, because that’s where the money is. MOQs get easier too when each supplier has a fixed order day.</p>\n<p>Disclosure: we’re the developers of <a href=\"https://apps.shopify.com/binly\">Binly</a>. It flags when the same item from the same supplier comes in at a different price than last time, or when an invoice doesn’t add up to its order. It also compares a supplier’s new price list with the previous one and prints shelf labels for exactly what arrived. It won’t change your retail prices for you. That call stays yours.</p>",
           "post_number": 7,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-13T01:15:34.691Z",
           "reply_count": 0,
           "reply_to_post_number": null,
@@ -330,15 +330,15 @@
           "cooked": "<p>Hi <a class=\"mention\" href=\"/u/wb-ls\">@WB-LS</a>, one thing nobody has mentioned yet: Shopify admin now has its own purchase orders (Products &gt; Purchase orders), and you can receive the stock in POS at each shop.</p>\n<p>Since June, a purchase order fills each line with the last price you paid or the product’s cost per item, and you can import the invoice lines by CSV. So the old cost is already sitting next to the new one when a delivery comes in, and the rises are easy to spot.</p>\n<aside class=\"onebox allowlistedgeneric\" data-onebox-src=\"https://changelog.shopify.com/posts/purchase-orders-now-create-transfers-to-move-inventory\">\n  <header class=\"source\">\n      <img src=\"https://canada1.discourse-cdn.com/shopifyforum/original/4X/f/a/e/fae12cf8728f33affd4a3af6e4ee9daadc46f90a.png\" class=\"site-icon\" alt=\"\" data-dominant-color=\"99BD64\" width=\"32\" height=\"32\">\n\n      <a href=\"https://changelog.shopify.com/posts/purchase-orders-now-create-transfers-to-move-inventory\" target=\"_blank\" rel=\"noopener\">changelog.shopify.com</a>\n  </header>\n\n  <article class=\"onebox-body\">\n    \n\n<h3><a href=\"https://changelog.shopify.com/posts/purchase-orders-now-create-transfers-to-move-inventory\" target=\"_blank\" rel=\"noopener\">Purchase orders now create transfers to move inventory - Shopify Changelog</a></h3>\n\n  <p>Purchase orders record what you ordered from a supplier and what it cost. Transfers record inventory movement. The two are now connected. When you’...</p>\n\n\n  </article>\n\n  <div class=\"onebox-metadata\">\n    \n    \n  </div>\n\n  <div style=\"clear: both\"></div>\n</aside>\n\n<p>As far as I can see, receiving doesn’t change the cost per item on the product by itself, so do that step on purpose with your repricing.</p>",
           "post_number": 9,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-13T05:45:03.692Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 1,
-          "reads": 54,
-          "readers_count": 53,
-          "score": 75.8,
+          "reads": 55,
+          "readers_count": 54,
+          "score": 76.0,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -413,15 +413,15 @@
           "cooked": "<p>Managing two locations and coordinating with around 100 suppliers sounds like a lot of manual work, especially when invoice price changes need to be reflected across both stores. I think keeping supplier cost updates and retail pricing synchronized is particularly important to avoid missed price increases. I’m curious, does Sumtracker currently handle any of the invoice and cost-price updates automatically, or is that still mostly a manual process for your team?</p>",
           "post_number": 11,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-13T08:49:22.235Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 2,
-          "reads": 54,
-          "readers_count": 53,
-          "score": 65.8,
+          "reads": 55,
+          "readers_count": 54,
+          "score": 66.0,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -486,15 +486,15 @@
           "cooked": "<p>Because both shops share one Shopify catalog, update prices once with a targeted CSV import of just Handle, SKU, Variant Price, and Cost per item. Exporting only the supplier you’re checking keeps other variants untouched and pushes the new price to both POS tills together.</p>\n<p>Shopify native purchase orders only record order cost, so keep a margin formula in that sheet before importing. If you want specific app options for invoice matching and shelf labels, post in Ask and Offer so developers can reply directly.</p>",
           "post_number": 15,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-13T16:06:07.639Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 4,
-          "reads": 50,
-          "readers_count": 49,
-          "score": 60.0,
+          "reads": 52,
+          "readers_count": 51,
+          "score": 60.4,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -559,15 +559,15 @@
           "cooked": "<p>Matching every invoice line to the cost you already hold is the slow part, and I would take that out of manual work first. I would get each supplier’s invoice or price list as a spreadsheet and compare it to your current costs in one pass, so only the lines that actually moved need a decision.</p>",
           "post_number": 16,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-13T17:10:47.267Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 3,
-          "reads": 46,
-          "readers_count": 45,
-          "score": 54.2,
+          "reads": 47,
+          "readers_count": 46,
+          "score": 54.4,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -632,15 +632,15 @@
           "cooked": "<p>Hi everyone , here are my two cents haha .  The repricing gets a lot faster if you only touch the lines that changed. When an invoice arrives, put each line next to the current cost per item (a SKU match in a spreadsheet, or an export from Sumtracker) and filter to the rows where the cost moved.</p>\n<p>For those rows, work the new price from margin, not markup:</p>\n<p>new price before VAT = new cost ÷ (1 − target margin)</p>\n<p>If you’re VAT-registered and the item is standard-rated, multiply by 1.2 for the shelf price. A 40% margin means dividing by 0.6. A 40% markup (cost × 1.4) is only about a 29% margin, and mixing the two up is where margin quietly drifts.</p>\n<p>Two habits help: pick a threshold for when a rise is worth a new label, and update cost per item the same day so the margin Shopify shows stays true. Card fees come off the top too, so leave room for them.</p>",
           "post_number": 18,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-14T06:45:14.931Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 2,
-          "reads": 45,
-          "readers_count": 44,
-          "score": 64.0,
+          "reads": 46,
+          "readers_count": 45,
+          "score": 64.2,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -705,15 +705,15 @@
           "cooked": "<p>Hi <a class=\"mention\" href=\"/u/wb-ls\">@WB-LS</a>, do your suppliers provide downloadable CSV or Excel invoices, or are most of them PDFs?</p>\n<p>The SKU-matching approach suggested above sounds worth exploring. The part I’d clarify first is whether the same product has a consistent identifier across Shopify, Sumtracker and each supplier’s invoice. That would help establish how much of the checking can be automated.</p>\n<p>Do both shops use the same retail prices, and what do you currently use to print shelf labels? I’d start with one supplier and trace a delivery through invoice checking, price approval and label printing before expanding the process.</p>",
           "post_number": 20,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-14T14:26:27.937Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 2,
-          "reads": 46,
-          "readers_count": 45,
-          "score": 49.2,
+          "reads": 47,
+          "readers_count": 46,
+          "score": 49.4,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -772,70 +772,6 @@
           "topic_accepted_answer": null
         },
         {
-          "id": 1940211,
-          "username": "Shubham_Boxsti",
-          "avatar_template": "/user_avatar/community.shopify.com/shubham_boxsti/{size}/420002_2.png",
-          "created_at": "2026-11-14T17:37:41.467Z",
-          "cooked": "<p>This post was flagged by the community and is temporarily hidden.</p>",
-          "cooked_hidden": true,
-          "post_number": 21,
-          "post_type": 1,
-          "posts_count": 50,
-          "updated_at": "2026-11-14T17:37:43.290Z",
-          "reply_count": 0,
-          "reply_to_post_number": null,
-          "quote_count": 0,
-          "incoming_link_count": 2,
-          "reads": 43,
-          "readers_count": 42,
-          "score": 18.6,
-          "yours": false,
-          "topic_id": 714773,
-          "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
-          "primary_group_name": null,
-          "flair_name": null,
-          "flair_url": null,
-          "flair_bg_color": null,
-          "flair_color": null,
-          "flair_group_id": null,
-          "badges_granted": [],
-          "version": 1,
-          "can_edit": false,
-          "can_delete": false,
-          "can_recover": false,
-          "can_see_hidden_post": false,
-          "can_wiki": false,
-          "read": true,
-          "user_title": null,
-          "bookmarked": false,
-          "actions_summary": [],
-          "moderator": false,
-          "admin": false,
-          "staff": false,
-          "user_id": 1651449,
-          "hidden": true,
-          "hidden_reason_id": 1,
-          "trust_level": 1,
-          "deleted_at": null,
-          "user_deleted": false,
-          "edit_reason": null,
-          "can_view_edit_history": false,
-          "wiki": false,
-          "post_url": "/t/two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing/714773/21",
-          "category_expert_approved_group": null,
-          "needs_category_expert_approval": null,
-          "can_manage_category_expert_posts": false,
-          "event": null,
-          "reactions": [],
-          "current_user_reaction": null,
-          "reaction_users_count": 0,
-          "current_user_used_main_reaction": false,
-          "can_accept_answer": false,
-          "can_unaccept_answer": false,
-          "accepted_answer": false,
-          "topic_accepted_answer": null
-        },
-        {
           "id": 1942291,
           "username": "clearstock",
           "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/c/848f3c/{size}.png",
@@ -843,15 +779,15 @@
           "cooked": "<p>The paperwork side and the pricing side are two different decisions, and it helps to keep them apart. A supplier cost increase tells you the floor for selling that SKU at a profit; it doesn’t tell you whether to keep selling it at all. Before repricing everything to hold margin, check days of cover and recent sell-through: raising the price on a SKU that’s already slowing usually just extends how long it sits. Hold margin on the movers, and treat the slow ones as a clearance decision rather than a repricing one. On the invoice matching, matching by supplier SKU plus pack size rather than description catches most line mismatches before they reach retail prices.</p>",
           "post_number": 22,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-17T06:33:28.631Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 3,
-          "reads": 38,
-          "readers_count": 37,
-          "score": 67.6,
+          "reads": 39,
+          "readers_count": 38,
+          "score": 67.8,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -916,15 +852,15 @@
           "cooked": "<p>One point from above worth underlining: receiving a Shopify PO doesn’t update the product cost, so cost rises slip through unless someone checks every line by hand.</p>\n<p>Disclosure: I’m building an app for that step. You upload the supplier invoice (PDF or photo), it matches each line to your products, converts pack sizes, and shows old and new cost side by side. After you confirm, it adds the stock at the shop you choose and updates the costs. With 100 suppliers, it remembers each supplier’s codes after the first invoice. It takes the invoice’s prices as printed, so it expects net prices. It doesn’t set retail prices or compare suppliers, and it isn’t released yet. Demo: <a href=\"https://youtu.be/wx5NQSiHluI\" rel=\"noopener nofollow ugc\">https://youtu.be/wx5NQSiHluI</a></p>\n<p>Are most of your supplier invoices PDFs, and do they show prices before VAT?</p>",
           "post_number": 23,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-17T09:11:34.619Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 2,
-          "reads": 34,
-          "readers_count": 33,
-          "score": 76.8,
+          "reads": 35,
+          "readers_count": 34,
+          "score": 77.0,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -998,15 +934,15 @@
           "cooked_hidden": true,
           "post_number": 24,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-17T13:24:08.161Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 4,
-          "reads": 33,
-          "readers_count": 32,
-          "score": 26.6,
+          "reads": 34,
+          "readers_count": 33,
+          "score": 26.8,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -1061,15 +997,15 @@
           "cooked": "<p>Managing 100 suppliers is very messy. If you have a list in a CSV file from a supplier or a Google Sheet. We would recommend using <a href=\"https://apps.shopify.com/stock-sync\">syncX: Stock Sync </a>app, which can automatically read the file and update the price with markup (pricing rules) and inventory quantity. Our support team will help you set it up and ensure it fits your needs.</p>",
           "post_number": 25,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-18T05:56:45.527Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 1,
-          "reads": 33,
-          "readers_count": 32,
-          "score": 26.6,
+          "reads": 35,
+          "readers_count": 34,
+          "score": 27.0,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -1144,15 +1080,15 @@
           "cooked": "<p>Full disclosure: I’m the developer of SnapPO, so take this with that in mind.</p>\n<p>With ~100 suppliers, the part that saves the most time is not reading every line. Compare each invoice line against the last cost you paid that supplier for that SKU and only look at what moved.</p>\n<p>That’s what SnapPO does: you snap or upload the supplier invoice, it reads every line, remembers each supplier’s codes, and flags price changes before you receive anything. You confirm, it adds the stock to the right location and can update Cost per item.</p>\n<p>One honest caveat: since you use Sumtracker, I’d check how it syncs inventory first, so stock isn’t adjusted in two places. Happy to run one of your invoices through it if you want to see what it catches.</p>",
           "post_number": 26,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-18T18:09:31.023Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 1,
-          "reads": 36,
-          "readers_count": 35,
-          "score": 27.2,
+          "reads": 38,
+          "readers_count": 37,
+          "score": 27.6,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -1218,15 +1154,15 @@
           "cooked_hidden": true,
           "post_number": 27,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-19T00:34:17.218Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 1,
-          "reads": 37,
-          "readers_count": 36,
-          "score": 12.4,
+          "reads": 38,
+          "readers_count": 37,
+          "score": 12.6,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -1281,15 +1217,15 @@
           "cooked": "<p>I saw your post about catching supplier price increases before they eat into your margins. Are you still going through invoices line by line to figure out which Shopify prices and shelf labels need to change?</p>",
           "post_number": 28,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-19T10:12:21.706Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 2,
-          "reads": 35,
-          "readers_count": 34,
-          "score": 32.0,
+          "reads": 36,
+          "readers_count": 35,
+          "score": 32.2,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -1354,15 +1290,15 @@
           "cooked": "<p>Had the same headache with price rises sneaking through. A couple of things that helped:</p>\n<p>Card fees come off the selling price, not the cost, so a margin that looks fine on paper is thinner once fees are out. Worth checking your actual rate under Settings &gt; Payments and building it in when you reprice.</p>\n<p>Be careful when you change Cost per item too. Shopify saves the cost on each order at the moment of sale, so if you update it the day the invoice lands, old stock gets the new cost and your profit reports drift. I only change it once the new batch is what’s actually selling.</p>\n<p>With that many suppliers, I’d track which ones put prices up most often and check their invoices first. It’s usually a handful doing most of the damage. Then batch your relabelling once a week instead of chasing every change.</p>",
           "post_number": 29,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-20T06:23:10.099Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 3,
-          "reads": 29,
-          "readers_count": 28,
-          "score": 35.8,
+          "reads": 30,
+          "readers_count": 29,
+          "score": 36.0,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -1427,15 +1363,15 @@
           "cooked": "<p>Running 100 suppliers across two Shopify POS locations with Sumtracker is way past the point where manual line-by-line invoice checks work especially when quiet supplier price rises silently eat your retail margin before anyone notices.</p>\n<p>You don’t need to rip out Sumtracker or buy a bloated enterprise ERP to fix this. You can keep Sumtracker as your inventory source of truth and layer a custom <strong>n8n automation workflow</strong> on top of Shopify + Sumtracker to handle both bottlenecks:</p>\n<p><strong>1. Automated Invoice Audit, Margin Protection &amp; Shelf-Label Queue</strong></p>\n<ul>\n<li><strong>Invoice Parsing:</strong> Forward supplier PDF/CSV invoices to a dedicated email address. An n8n workflow extracts each SKU, unit cost, and quantity using OCR/AI parsing.</li>\n<li><strong>Cost-Creep &amp; Margin Check:</strong> n8n looks up the current cost in Shopify/Sumtracker via API. If a supplier cost increased, it automatically calculates the new retail price needed to protect your target margin (with rounding rules like <code>.99</code> or <code>.49</code>).</li>\n<li><strong>Approval &amp; 2-Shop Alert:</strong> Instead of silently changing prices, it drops only the flagged price-change lines into a simple review sheet (or Slack/email alert) for your approval. Once approved, n8n updates the Shopify variant price and pushes a <strong>“Print New Shelf Labels”</strong> batch list directly to both UK shop teams.</li>\n</ul>\n<p><strong>2. Centralized Supplier Price &amp; Promo Tracker</strong></p>\n<ul>\n<li>Instead of hunting through rep emails and supplier portals every week, n8n can watch a dedicated “Supplier Promos” inbox/folder, parse incoming promo sheets into one unified Google Sheet/Airtable price-comparison table by SKU/barcode, and flag when an alternate supplier beats your usual supplier’s unit cost (factoring in MOQs).</li>\n</ul>\n<p>If you want, reply here with what format most of your supplier invoices arrive in (PDF attachments, CSVs, or portal downloads) and I can map out the exact Shopify + Sumtracker API flow for you or feel free to message me via my profile if you’d like help wiring it up!</p>",
           "post_number": 31,
           "post_type": 1,
-          "posts_count": 50,
+          "posts_count": 51,
           "updated_at": "2026-11-20T11:56:55.877Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 2,
-          "reads": 30,
-          "readers_count": 29,
-          "score": 31.0,
+          "reads": 31,
+          "readers_count": 30,
+          "score": 31.2,
           "yours": false,
           "topic_id": 714773,
           "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
@@ -1491,6 +1427,79 @@
           "can_unaccept_answer": false,
           "accepted_answer": false,
           "topic_accepted_answer": null
+        },
+        {
+          "id": 1946585,
+          "username": "haundro",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/h/85f322/{size}.png",
+          "created_at": "2026-11-21T03:52:02.058Z",
+          "cooked": "<p><a class=\"mention\" href=\"/u/wb-ls\">@WB-LS</a> your line about price rises slipping through stuck with me. I’m not selling anything. I’m trying to decide whether a tool for the reprice-and-relabel part is worth building. Roughly how many supplier price rises hit you in a normal month, and when one slips through, how do you usually spot it?</p>",
+          "post_number": 32,
+          "post_type": 1,
+          "posts_count": 51,
+          "updated_at": "2026-11-21T03:52:02.058Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 1,
+          "reads": 24,
+          "readers_count": 23,
+          "score": 24.8,
+          "yours": false,
+          "topic_id": 714773,
+          "topic_slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "bookmarked": false,
+          "actions_summary": [
+            {
+              "id": 2,
+              "count": 1
+            }
+          ],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1652526,
+          "hidden": false,
+          "trust_level": 0,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing/714773/32",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [
+            {
+              "id": "heart",
+              "type": "emoji",
+              "count": 1
+            }
+          ],
+          "current_user_reaction": null,
+          "reaction_users_count": 1,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
         }
       ],
       "stream": [
@@ -1504,7 +1513,6 @@
         1939756,
         1939971,
         1940159,
-        1940211,
         1942291,
         1942439,
         1942817,
@@ -1543,36 +1551,46 @@
         1969762,
         1969869,
         1970089,
-        1970289
+        1970289,
+        1971885,
+        1972071
       ]
     },
     "timeline_lookup": [
       [
         1,
+        33
+      ],
+      [
+        7,
         32
       ],
       [
-        5,
+        10,
         31
       ],
       [
-        9,
-        30
+        11,
+        29
       ],
       [
-        12,
-        27
+        13,
+        28
       ],
       [
         15,
+        27
+      ],
+      [
+        17,
         26
       ],
       [
-        18,
+        19,
         25
       ],
       [
-        19,
+        21,
         24
       ],
       [
@@ -1581,10 +1599,14 @@
       ],
       [
         23,
+        22
+      ],
+      [
+        28,
         21
       ],
       [
-        29,
+        30,
         20
       ],
       [
@@ -1593,42 +1615,50 @@
       ],
       [
         32,
-        18
+        17
       ],
       [
         33,
-        16
+        15
       ],
       [
-        34,
+        35,
+        14
+      ],
+      [
+        36,
         13
       ],
       [
         37,
-        12
+        11
       ],
       [
         38,
         10
       ],
       [
-        39,
+        42,
         9
       ],
       [
-        42,
+        43,
         8
       ],
       [
         44,
-        6
+        7
       ],
       [
-        46,
+        45,
+        2
+      ],
+      [
+        48,
         1
       ],
       [
-        47,
+        50,
         0
       ]
     ],
@@ -1700,6 +1730,7 @@
         "1649436": {
           "id": 1649436,
           "badge_ids": [
+            108,
             116
           ]
         },
@@ -1911,6 +1942,16 @@
           "badge_grouping_id": 8,
           "badge_type_id": 2
         },
+        "116": {
+          "id": 116,
+          "name": "10 Likes",
+          "slug": "10-likes",
+          "description": "You've received 10 likes",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 3
+        },
         "127": {
           "id": 127,
           "name": "75 Accepted Solutions",
@@ -1941,14 +1982,14 @@
           "badge_grouping_id": 8,
           "badge_type_id": 3
         },
-        "116": {
-          "id": 116,
-          "name": "10 Likes",
-          "slug": "10-likes",
-          "description": "You've received 10 likes",
-          "icon": "thumbs-up",
+        "108": {
+          "id": 108,
+          "name": "10 Posts",
+          "slug": "10-posts",
+          "description": "Thanks for being an active member and posting 10 times",
+          "icon": "file-signature",
           "image_url": null,
-          "badge_grouping_id": 8,
+          "badge_grouping_id": 7,
           "badge_type_id": 3
         },
         "124": {
@@ -1961,14 +2002,14 @@
           "badge_grouping_id": 9,
           "badge_type_id": 3
         },
-        "108": {
-          "id": 108,
-          "name": "10 Posts",
-          "slug": "10-posts",
-          "description": "Thanks for being an active member and posting 10 times",
-          "icon": "file-signature",
+        "117": {
+          "id": 117,
+          "name": "25 Likes",
+          "slug": "25-likes",
+          "description": "With 25 likes, your posts are popular",
+          "icon": "thumbs-up",
           "image_url": null,
-          "badge_grouping_id": 7,
+          "badge_grouping_id": 8,
           "badge_type_id": 3
         },
         "128": {
@@ -1980,16 +2021,6 @@
           "image_url": null,
           "badge_grouping_id": 9,
           "badge_type_id": 2
-        },
-        "117": {
-          "id": 117,
-          "name": "25 Likes",
-          "slug": "25-likes",
-          "description": "With 25 likes, your posts are popular",
-          "icon": "thumbs-up",
-          "image_url": null,
-          "badge_grouping_id": 8,
-          "badge_type_id": 3
         }
       }
     },
@@ -2014,12 +2045,12 @@
     "fancy_title": "Two pet shops on Shopify POS: how do you handle supplier invoices and repricing",
     "id": 714773,
     "title": "Two pet shops on Shopify POS: how do you handle supplier invoices and repricing",
-    "posts_count": 50,
+    "posts_count": 51,
     "created_at": "2026-11-12T14:44:05.611Z",
-    "views": 1484,
+    "views": 1545,
     "reply_count": 6,
     "like_count": 53,
-    "last_posted_at": "2026-12-14T14:52:45.769Z",
+    "last_posted_at": "2026-12-15T21:29:15.816Z",
     "visible": true,
     "closed": false,
     "archived": false,
@@ -2027,7 +2058,7 @@
     "archetype": "regular",
     "slug": "two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing",
     "category_id": 186,
-    "word_count": 7589,
+    "word_count": 7780,
     "deleted_at": null,
     "user_id": 1651114,
     "featured_link": null,
@@ -2042,7 +2073,7 @@
     "unpinned": null,
     "pinned": false,
     "current_post_number": 1,
-    "highest_post_number": 64,
+    "highest_post_number": 66,
     "deleted_by": null,
     "actions_summary": [
       {
@@ -2086,21 +2117,29 @@
     "bookmarked": false,
     "topic_timer": {
       "id": 2489,
-      "execute_at": "2027-06-12T14:52:45.769Z",
+      "execute_at": "2027-06-13T21:29:15.816Z",
       "duration_minutes": 259200,
       "based_on_last_post": true,
       "status_type": "close",
       "category_id": null
     },
-    "message_bus_last_id": 546,
-    "participant_count": 48,
+    "message_bus_last_id": 557,
+    "participant_count": 49,
     "show_read_indicator": false,
     "thumbnails": null,
     "slow_mode_enabled_until": null,
     "board_memberships": [],
     "related_topics": null,
-    "summarizable": false,
+    "summarizable": true,
     "has_cached_summary": true,
+    "ai_summary": {
+      "id": 1951209,
+      "summarized_text": "The retailer’s main challenge is processing invoices and cost increases across two Shopify POS locations and roughly 100 suppliers, while also comparing supplier prices and meeting minimum order quantities. No single approach was agreed on; replies offered a mix of workflows and app options, several from their developers.\n\nFor invoice checks, contributors recommend comparing each delivery with the previous cost by SKU and supplier, then reviewing only changed lines. Shopify purchase orders can show prior costs and accept invoice lines by CSV, but receiving stock does not automatically update a product’s cost. Targeted CSV edits can update shared prices across both shops. For repricing, suggestions include setting category-specific margin floors, using new cost ÷ (1 − target margin), and batching confirmed price changes and shelf labels. One reply cautions that slow-selling stock may call for clearance rather than a price rise; pack size and supplier SKU can help prevent invoice mismatches.\n\nSupplier comparison was described as harder: focus on best-selling items, request regular price lists, and set fixed order days. Suggested tools offer invoice matching, price alerts, supplier comparisons, or label printing, but capabilities vary. The discussion remains open, with no confirmed workflow or tool adoption.",
+      "algorithm": "gpt-6-luna",
+      "outdated": false,
+      "created_at": "2026-12-14T18:05:35.035Z",
+      "updated_at": "2026-12-15T21:31:30.387Z"
+    },
     "is_category_expert_question": null,
     "has_livestream": null,
     "livestream_chat_active": false,
@@ -2123,6 +2162,19 @@
       "notification_level": 1,
       "participants": [
         {
+          "id": 1638278,
+          "username": "altoe",
+          "avatar_template": "/user_avatar/community.shopify.com/altoe/{size}/422206_2.png",
+          "post_count": 2,
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 1
+        },
+        {
           "id": 1652956,
           "username": "competetracker",
           "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/c/dc4da7/{size}.png",
@@ -2136,17 +2188,17 @@
           "trust_level": 1
         },
         {
-          "id": 1638278,
-          "username": "altoe",
-          "avatar_template": "/user_avatar/community.shopify.com/altoe/{size}/422206_2.png",
-          "post_count": 2,
+          "id": 1656690,
+          "username": "Apache",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/a/2acd7d/{size}.png",
+          "post_count": 1,
           "primary_group_name": null,
           "flair_name": null,
           "flair_url": null,
           "flair_color": null,
           "flair_bg_color": null,
           "flair_group_id": null,
-          "trust_level": 1
+          "trust_level": 0
         },
         {
           "id": 1656386,
@@ -2162,6 +2214,19 @@
           "trust_level": 1
         },
         {
+          "id": 1654140,
+          "username": "clerk",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/c/74df32/{size}.png",
+          "post_count": 1,
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 0
+        },
+        {
           "id": 1651986,
           "username": "TidyData",
           "avatar_template": "/user_avatar/community.shopify.com/tidydata/{size}/420258_2.png",
@@ -2175,9 +2240,9 @@
           "trust_level": 0
         },
         {
-          "id": 1654418,
-          "username": "moshu_labs",
-          "avatar_template": "/user_avatar/community.shopify.com/moshu_labs/{size}/421614_2.png",
+          "id": 1651345,
+          "username": "wiredkits",
+          "avatar_template": "/user_avatar/community.shopify.com/wiredkits/{size}/420472_2.png",
           "post_count": 1,
           "primary_group_name": null,
           "flair_name": null,
@@ -2188,9 +2253,9 @@
           "trust_level": 1
         },
         {
-          "id": 1651345,
-          "username": "wiredkits",
-          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/w/e0b2c6/{size}.png",
+          "id": 1630040,
+          "username": "Robert_Dainowski",
+          "avatar_template": "/user_avatar/community.shopify.com/robert_dainowski/{size}/413854_2.png",
           "post_count": 1,
           "primary_group_name": null,
           "flair_name": null,
@@ -2198,7 +2263,7 @@
           "flair_color": null,
           "flair_bg_color": null,
           "flair_group_id": null,
-          "trust_level": 0
+          "trust_level": 2
         },
         {
           "id": 1653823,
@@ -2227,9 +2292,9 @@
           "trust_level": 0
         },
         {
-          "id": 1654140,
-          "username": "clerk",
-          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/c/74df32/{size}.png",
+          "id": 1627612,
+          "username": "Denyslg",
+          "avatar_template": "/user_avatar/community.shopify.com/denyslg/{size}/405593_2.png",
           "post_count": 1,
           "primary_group_name": null,
           "flair_name": null,
@@ -2237,7 +2302,7 @@
           "flair_color": null,
           "flair_bg_color": null,
           "flair_group_id": null,
-          "trust_level": 0
+          "trust_level": 2
         },
         {
           "id": 1171546,
@@ -2292,9 +2357,9 @@
           "trust_level": 1
         },
         {
-          "id": 1630040,
-          "username": "Robert_Dainowski",
-          "avatar_template": "/user_avatar/community.shopify.com/robert_dainowski/{size}/413854_2.png",
+          "id": 1654418,
+          "username": "moshu_labs",
+          "avatar_template": "/user_avatar/community.shopify.com/moshu_labs/{size}/421614_2.png",
           "post_count": 1,
           "primary_group_name": null,
           "flair_name": null,
@@ -2302,7 +2367,7 @@
           "flair_color": null,
           "flair_bg_color": null,
           "flair_group_id": null,
-          "trust_level": 2
+          "trust_level": 1
         },
         {
           "id": 1652311,
@@ -2329,6 +2394,19 @@
           "flair_bg_color": null,
           "flair_group_id": null,
           "trust_level": 1
+        },
+        {
+          "id": 1655441,
+          "username": "Tillcost",
+          "avatar_template": "/user_avatar/community.shopify.com/tillcost/{size}/421986_2.png",
+          "post_count": 1,
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 0
         },
         {
           "id": 1651395,
@@ -2370,22 +2448,9 @@
           "trust_level": 2
         },
         {
-          "id": 1627612,
-          "username": "Denyslg",
-          "avatar_template": "/user_avatar/community.shopify.com/denyslg/{size}/405593_2.png",
-          "post_count": 1,
-          "primary_group_name": null,
-          "flair_name": null,
-          "flair_url": null,
-          "flair_color": null,
-          "flair_bg_color": null,
-          "flair_group_id": null,
-          "trust_level": 2
-        },
-        {
-          "id": 1651114,
-          "username": "WB-LS",
-          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/w/90ced4/{size}.png",
+          "id": 1655061,
+          "username": "surajmandalindia",
+          "avatar_template": "/user_avatar/community.shopify.com/surajmandalindia/{size}/421836_2.png",
           "post_count": 1,
           "primary_group_name": null,
           "flair_name": null,
@@ -2396,9 +2461,9 @@
           "trust_level": 1
         },
         {
-          "id": 1652856,
-          "username": "70169217",
-          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/7/dfb087/{size}.png",
+          "id": 1656421,
+          "username": "serdar-olcay",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/s/bc8723/{size}.png",
           "post_count": 1,
           "primary_group_name": null,
           "flair_name": null,
@@ -2407,32 +2472,6 @@
           "flair_bg_color": null,
           "flair_group_id": null,
           "trust_level": 0
-        },
-        {
-          "id": 1656466,
-          "username": "tsuikelvin",
-          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/74df32/{size}.png",
-          "post_count": 1,
-          "primary_group_name": null,
-          "flair_name": null,
-          "flair_url": null,
-          "flair_color": null,
-          "flair_bg_color": null,
-          "flair_group_id": null,
-          "trust_level": 0
-        },
-        {
-          "id": 1646051,
-          "username": "Easify-Chang",
-          "avatar_template": "/user_avatar/community.shopify.com/easify-chang/{size}/421414_2.png",
-          "post_count": 1,
-          "primary_group_name": null,
-          "flair_name": null,
-          "flair_url": null,
-          "flair_color": null,
-          "flair_bg_color": null,
-          "flair_group_id": null,
-          "trust_level": 1
         }
       ],
       "created_by": {
@@ -2441,9 +2480,9 @@
         "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/w/90ced4/{size}.png"
       },
       "last_poster": {
-        "id": 1656386,
-        "username": "colone_yu",
-        "avatar_template": "/user_avatar/community.shopify.com/colone_yu/{size}/422559_2.png"
+        "id": 1656730,
+        "username": "Jado2",
+        "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/j/5e9695/{size}.png"
       },
       "links": [
         {
@@ -2474,7 +2513,7 @@
           "internal": false,
           "attachment": false,
           "reflection": false,
-          "clicks": 1,
+          "clicks": 2,
           "user_id": 1638278,
           "domain": "apps.shopify.com",
           "root_domain": "shopify.com"
@@ -2561,12 +2600,6 @@
       "url": "https://community.shopify.com/t/two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing/714773/20"
     },
     {
-      "author": "Shubham_Boxsti",
-      "text": "This post was flagged by the community and is temporarily hidden.",
-      "at": "2026-11-14T17:37:41.467Z",
-      "url": "https://community.shopify.com/t/two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing/714773/21"
-    },
-    {
       "author": "clearstock",
       "text": "The paperwork side and the pricing side are two different decisions, and it helps to keep them apart. A supplier cost increase tells you the floor for selling that SKU at a profit; it doesn’t tell you whether to keep selling it at all. Before repricing everything to hold margin, check days of cover and recent sell-through: raising the price on a SKU that’s already slowing usually just extends how long it sits. Hold margin on the movers, and treat the slow ones as a clearance decision rather than a repricing one. On the invoice matching, matching by supplier SKU plus pack size rather than description catches most line mismatches before they reach retail prices.",
       "at": "2026-11-17T06:33:28.631Z",
@@ -2619,6 +2652,12 @@
       "text": "Running 100 suppliers across two Shopify POS locations with Sumtracker is way past the point where manual line-by-line invoice checks work especially when quiet supplier price rises silently eat your retail margin before anyone notices. \n You don’t need to rip out Sumtracker or buy a bloated enterprise ERP to fix this. You can keep Sumtracker as your inventory source of truth and layer a custom  n8n automation workflow  on top of Shopify + Sumtracker to handle both bottlenecks: \n  1. Automated Invoice Audit, Margin Protection & Shelf-Label Queue  \n \n  Invoice Parsing:  Forward supplier PDF/CSV invoices to a dedicated email address. An n8n workflow extracts each SKU, unit cost, and quantity using OCR/AI parsing. \n  Cost-Creep & Margin Check:  n8n looks up the current cost in Shopify/Sumtracker via API. If a supplier cost increased, it automatically calculates the new retail price needed to protect your target margin (with rounding rules like  .99  or  .49 ). \n  Approval & 2-Shop Alert:  Instead of silently changing prices, it drops only the flagged price-change lines into a simple review sheet (or Slack/email alert) for your approval. Once approved, n8n updates the Shopify variant price and pushes a  “Print New Shelf Labels”  batch list directly to both UK shop teams. \n \n  2. Centralized Supplier Price & Promo Tracker  \n \n Instead of hunting through rep emails and supplier portals every week, n8n can watch a dedicated “Supplier Promos” inbox/folder, parse incoming promo sheets into one unified Google Sheet/Airtable price-comparison table by SKU/barcode, and flag when an alternate supplier beats your usual supplier’s unit cost (factoring in MOQs). \n \n If you want, reply here with what format most of your supplier invoices arrive in (PDF attachments, CSVs, or portal downloads) and I can map out the exact Shopify + Sumtracker API flow for you or feel free to message me via my profile if you’d like help wiring it up!",
       "at": "2026-11-20T11:56:55.877Z",
       "url": "https://community.shopify.com/t/two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing/714773/31"
+    },
+    {
+      "author": "haundro",
+      "text": "@WB-LS  your line about price rises slipping through stuck with me. I’m not selling anything. I’m trying to decide whether a tool for the reprice-and-relabel part is worth building. Roughly how many supplier price rises hit you in a normal month, and when one slips through, how do you usually spot it?",
+      "at": "2026-11-21T03:52:02.058Z",
+      "url": "https://community.shopify.com/t/two-pet-shops-on-shopify-pos-how-do-you-handle-supplier-invoices-and-repricing/714773/32"
     }
   ],
   "comments_complete": false

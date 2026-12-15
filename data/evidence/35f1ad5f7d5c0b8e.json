@@ -1,0 +1,94 @@
+{
+  "source_api_url": "https://api.github.com/repos/hose1021/grimoria/issues/824",
+  "collected_at": "2026-12-15T21:36:38.737120+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/hose1021/grimoria/issues/824",
+    "repository_url": "https://api.github.com/repos/hose1021/grimoria",
+    "labels_url": "https://api.github.com/repos/hose1021/grimoria/issues/824/labels{/name}",
+    "comments_url": "https://api.github.com/repos/hose1021/grimoria/issues/824/comments",
+    "events_url": "https://api.github.com/repos/hose1021/grimoria/issues/824/events",
+    "html_url": "https://github.com/hose1021/grimoria/issues/824",
+    "id": 7020858459,
+    "node_id": "I_kwDOVhK6Kc8AAAABonnMWw",
+    "number": 824,
+    "title": "[Verification and Evidence] Correct stale release documentation, counts and citations (F-22, F-29)",
+    "user": {
+      "login": "hose1021",
+      "id": 30587167,
+      "node_id": "MDQ6VXNlcjMwNTg3MTY3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/30587167?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/hose1021",
+      "html_url": "https://github.com/hose1021",
+      "followers_url": "https://api.github.com/users/hose1021/followers",
+      "following_url": "https://api.github.com/users/hose1021/following{/other_user}",
+      "gists_url": "https://api.github.com/users/hose1021/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/hose1021/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/hose1021/subscriptions",
+      "organizations_url": "https://api.github.com/users/hose1021/orgs",
+      "repos_url": "https://api.github.com/users/hose1021/repos",
+      "events_url": "https://api.github.com/users/hose1021/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/hose1021/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-15T07:32:42Z",
+    "updated_at": "2026-12-15T14:53:11Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Finding IDs\nF-22 (stale release documentation), F-29 (minor citation/provenance/metadata drift). Related historical issues: #475, #570, #574, #730, #736, #221, #627, #803, #805.\n\n## Objective and current behavior\nObjective: make repository documentation and evidence metadata truthful at v1.0.0 exact-head, with counts, support statuses, historical disposition and citations matching code/tests/issues.\n\nCurrent behavior (confirmed):\n- `README.md` at HEAD says three scripts, 72-role manual picker, mixed pools manual-only, jinxed pools Storyteller-resolved, committed service worker/Ready offline; omits AL VS AL/82 roles and current mixed automation. (Current concurrent worktree edits are out of scope and must be reviewed separately.)\n- `docs/rules-sources.md:3-27,207-209,230-234` says carousel outside supported set, jinxes Storyteller-resolved only, seven pairs (actual 18 both-implemented pairs: 9 verified, 4 requires-storyteller-choice, 5 unsupported).\n- `docs/audits/verification-gates/known-findings.md:84-124` still claims #574 mixed pools have no automatic queue, Al vs Al unsupported, Courtier duplicate bug deferred/red; current code implements certified mixed automation, 82 roles, duplicates rejected, findings gate passes.\n- `docs/adr/0009-bounty-hunter-carousel.md:3` says AL VS AL automatic host-choice, while `:73-76` says script keeps `manualOnly: true`; code `scripts.ts:109-118`/`setup.test.ts:362-372` is automatic.\n- `docs/rules-matrix.md:451-454` says Storyteller resolves printed choices of 13 roles; actual AL VS AL has 8 requires-choice roles / 14 host-choice rows (16 verified / 8 requires-choice).\n- `docs/audits/al-vs-al-readiness.md:10-18,75-77,92-94` claims four host roles / other fifteen pairs / all three-language reference/tips; actual 8 host-choice roles, 18 registered pairs, AZ datasets absent.\n- `RELEASE_STATE.md:28,145,159-162` has unchecked owner-only acceptance and stale epic status (#220 open, #223 stays open, old counts) vs closed issues/current 193 rules/90 contracts.\n- `docs/reference/README.md` and `docs/reference/roles/` list 72 core markdown roles only; `docs/official/README.md` says 72 supported; `ui-contracts.json` contains stale mixed/manual-only and 72-role `/help` descriptions.\n- F-29: `rules/shared.json` SYS-EFFECTS-03 cites F-010 UI test as lifetime proof; `docs/role-ownership.md` carousel edition shows unknown; `docs/audits/rule-exceptions/{bmr,snv,shared}.json` summary counts disagree with arrays; stale Banshee comments `night.ts:520-525`/`banshee/role.ts:2-5`; `ui-contracts.json` generated at `491ecac5` vs trace commit `working-tree`.\n\n## Expected behavior\n- README, rules-sources, rules-matrix, known-findings, ADR 0009, readiness audit, RELEASE_STATE, reference docs, UI contracts descriptions and generated metadata state current code/counts/statuses and historical disposition without contradiction.\n- All 82 implemented roles and four bundled scenarios reflected; historical closed issues marked historical, not current open/unsupported claims; host-choice counts and jinx pair counts exact.\n- Citations point to the asserting test/source that proves the claim; generated artifacts describe current commits and agree; stale comments corrected.\n- Documentation changes are reviewed against the exact v1.0.0 candidate and do not claim accepted scope before owner sign-off.\n\n## Source references and reproduction\n- `README.md` (HEAD lines 36,44-50,62,115-116); `docs/rules-sources.md:3-27,207-209,230-234`; `docs/audits/verification-gates/known-findings.md:84-124`; `docs/adr/0009-bounty-hunter-carousel.md:3,73-76`; `docs/rules-matrix.md:451-454`; `docs/audits/al-vs-al-readiness.md:10-18,75-77,92-94`; `RELEASE_STATE.md:28,145,159-162`\n- `docs/reference/README.md`, `docs/reference/roles/` (72 files), `docs/official/README.md`, `docs/audits/verification-gates/ui-contracts.json`\n- `rules/shared.json` SYS-EFFECTS-03 entry; `docs/role-ownership.md:35-88`; `docs/audits/rule-exceptions/*.json`; `src/core/engine/night.ts:520-525`; `src/core/roles/banshee/role.ts:2-5`; `docs/audits/verification-gates/traceability.json` commit field\n- Reproduction: read HEAD docs against `src/core/model/role-ids.ts`, `scripts.ts`, `support.ts`, `interactions.ts`, `traceability.json`, and GitHub issue states.\n\n## Scope and exclusions\nScope: documentation text, counts, support/test citations, historical disposition statements, generated narrative/reference docs, stale comments and metadata summaries; coordinate with #821 for generated gate code/provenance mechanics. Excluded: rewriting historical ADR decisions retroactively (only mark superseded/add addendum per DECISIONS.md append rule); changing code behavior; inventing evidence; deleting historical records; altering user worktree edits without owner review.\n\n## Dependencies and conflicting file ownership\n- Parent epic: #806; depends on #807 (release enforcement first), #808 (baseline preservation review), #809-#811 (engine outcomes), #812-#815 (persistence outcomes), #816-#820 (UI outcomes), #821/#822/#823 (verification outcomes), and #825 (owner decisions and acceptance record).\n- Conflicting files: docs/rules-* and README/CHANGELOG/RELEASE_STATE; concurrent worktree navigation edits must be reconciled by their owner before release docs edits. `docs/audits/verification-gates/*` shared with #821/#823; generated files owned by those issues, narrative docs owned here. `docs/adr/0009...` add addendum/supersede rather than rewrite historical decision; `DECISIONS.md` append only.\n\n## Priority and release-blocker status\nP2 (F-22), P3 (F-29). Release-blocker: yes for F-22 truthful release documentation; F-29 included in same review.\n\n## Acceptance criteria\n- [ ] README/rules-sources/known-findings/ADR 0009/rules-matrix/readiness/RELEASE_STATE/reference docs accurately reflect 82 roles, 4 scenarios, mixed automation, 18 registered jinx pairs with exact statuses, 8 requires-choice AL VS AL roles/14 host rows, current gate counts and closed issue states.\n- [ ] No stale claim contradicts code/tests/GitHub issue state at release HEAD; historical sections clearly labelled historical.\n- [ ] F-29 citations/metadata/comments corrected or explicitly reviewed; generated trace/manifest exception summaries agree with arrays; role-ownership carousel edition current; F-010 citation not used as effect-lifetime proof.\n- [ ] Documentation reviewed by independent reviewer against exact release SHA and owner decisions (see #825); `npm run verify` doc checks pass.\n\n## Verification commands\n```sh\nnode scripts/check-version.ts\nnode scripts/check-released-changelog.ts\nnode scripts/release-state.ts\nnode scripts/check-official.ts\nnode scripts/build-official-roles.ts --check\nnode scripts/verification/build-trace.ts --check\nnode scripts/verification/test-index.ts --check\nnpm run verify\n```\nAdd/update doc consistency tests where existing checks miss the corrected claims.\n\n## Required RED/GREEN evidence\n- RED: list each stale claim with file:line, contradicting source/test/issue evidence and reproduction; doc tests that fail on stale metadata if added.\n- GREEN: corrected docs pass checks/review; record exact grep/review evidence and `npm run verify`.\n\n## Risk tier\nR0 for README/DECISIONS prose; R3 for rules-matrix/rules-sources/verification/contract docs and generated metadata (follow repo risk-tier classification).\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/hose1021/grimoria/issues/824/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/hose1021/grimoria/issues/824/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "hose1021",
+      "text": "## Actualization — 2026-12-15\n\nP2 release blocker (F-22) / P3 F-29; no PR yet. Current dev still carries stale release documentation and metadata identified in the issue; final truthful-doc edit is blocked by remaining #816–#820 outcomes, #822/#823 evidence, #825 owner decisions, #808 navigation-work ownership, and exact release-candidate SHA. Do not edit stale main worktree copies; wait for implementation/verification closure, then update README/rules-sources/known-findings/ADR 0009/readiness/RELEASE_STATE/reference docs against the candidate and re-run doc gates. Coordinate generated trace/manifest edits with #823/#825.",
+      "at": "2026-12-15T14:53:11Z",
+      "url": "https://github.com/hose1021/grimoria/issues/824#issuecomment-7739043089"
+    }
+  ],
+  "comments_complete": true
+}

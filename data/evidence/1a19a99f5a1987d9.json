@@ -1,0 +1,134 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47754",
+  "collected_at": "2026-12-15T21:36:38.737120+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47754",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47754/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47754/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47754/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47754",
+    "id": 7034513912,
+    "node_id": "I_kwDOC4Q8Qs8AAAABo0op-A",
+    "number": 47754,
+    "title": "Schedule Trigger \"every N days/weeks\" waits one extra day/week after leap years",
+    "user": {
+      "login": "arnavsharma93",
+      "id": 1503614,
+      "node_id": "MDQ6VXNlcjE1MDM2MTQ=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1503614?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/arnavsharma93",
+      "html_url": "https://github.com/arnavsharma93",
+      "followers_url": "https://api.github.com/users/arnavsharma93/followers",
+      "following_url": "https://api.github.com/users/arnavsharma93/following{/other_user}",
+      "gists_url": "https://api.github.com/users/arnavsharma93/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/arnavsharma93/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/arnavsharma93/subscriptions",
+      "organizations_url": "https://api.github.com/users/arnavsharma93/orgs",
+      "repos_url": "https://api.github.com/users/arnavsharma93/repos",
+      "events_url": "https://api.github.com/users/arnavsharma93/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/arnavsharma93/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-15T18:49:44Z",
+    "updated_at": "2026-12-15T19:01:21Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Bug Description\n\nA Schedule Trigger with \"Days\" interval 2 or more, or \"Weeks\" interval 2 or more, waits too long once at the end of some years:\n\n- Days: after a 366-day year. \"Every 2 days\" runs on 2028-12-31 and then on 2029-01-03 (3 days). \"Every 7 days\" runs on 2028-12-31 and then on 2029-01-08 (8 days).\n- Weeks: after a year that has week 53. \"Every 2 weeks\" on Mondays runs on 2028-12-18 and then on 2029-01-08 (3 weeks).\n\nIn other years the gaps are correct (for example 2026-12-31 to 2027-01-02).\n\nCause: `recurrenceCheck` in `packages/nodes-base/nodes/Schedule/GenericFunctions.ts` compares day-of-year with `(dayOfYear - lastExecution + 365) % 365` (line 120) and week number with `(week - lastExecution + 52) % 52` (line 128). These assume 365 days and 52 weeks per year. Minutes and months already use an absolute count (lines 107 and 137), which does not have this problem.\n\nContext: #24272 was about the hours case. Community PRs #24811 and #24826 also changed the days and weeks cases, but they were closed when #24272 was resolved, and the days and weeks code still uses `% 365` and `% 52`.\n\n## To Reproduce\n\nThis needs a clock at the end of 2028, so I called the built function with a fixed clock:\n\n1. Build n8n (`pnpm build`).\n2. Save this as `sched-check.js` and run `node sched-check.js <path to packages/nodes-base>`:\n\n```js\nconst { recurrenceCheck } = require(process.argv[2] + '/dist/nodes/Schedule/GenericFunctions.js');\nconst realNow = Date.now;\nfunction sim(startIso, days, interval) { // the cron fires daily at 09:00; recurrenceCheck filters\n  const rules = []; const fired = []; let t = Date.parse(startIso);\n  for (let d = 0; d < days; d++) {\n    Date.now = () => t;\n    if (recurrenceCheck({ activated: true, index: 0, intervalSize: interval, typeInterval: 'days' }, rules, 'UTC'))\n      fired.push(new Date(t).toISOString().slice(0, 10));\n    t += 86400000;\n  }\n  Date.now = realNow; return fired.join(' ');\n}\nconsole.log('every 2 days:', sim('2028-12-25T09:00:00Z', 12, 2));\nconsole.log('every 7 days:', sim('2028-12-17T09:00:00Z', 30, 7));\n```\n\n3. Output: `every 2 days: 2028-12-25 2028-12-27 2028-12-29 2028-12-31 2029-01-03 2029-01-05` and `every 7 days: 2028-12-17 2028-12-24 2028-12-31 2029-01-08 2029-01-15`.\n4. The same loop with `typeInterval: 'weeks'`, interval 2 and one tick each Monday from 2028-11-06 gives `... 2028-12-18 2029-01-08 ...`.\n\n## Expected behavior\n\n\"Every 2 days\" runs on 2029-01-02 after 2028-12-31. \"Every 7 days\" runs on 2029-01-07. \"Every 2 weeks\" runs on 2029-01-01 after 2028-12-18.\n\n## Debug Info\n\n```\ncore:\n- n8nVersion: 3.6.0 (master, commit 1dd2835)\n- platform: built from source (pnpm build, packages/cli/bin/n8n start)\n- nodeJsVersion: 26.15.0\n- database: sqlite\n- executionMode: regular\n- concurrency: -1\n- license: community\n\nstorage:\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\npruning:\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\nother:\n- server process timezone: UTC\n- GENERIC_TIMEZONE: not set (default America/New_York)\n```\n\n## Operating System\n\nUbuntu 26.04 (Linux 6.18, arm64)\n\n## n8n Version\n\n3.6.0 (master, commit 1dd2835)\n\n## Node.js Version\n\n26.15.0\n\n## Database\n\nSQLite (default)\n\n## Execution mode\n\nmain (default)\n\n## Hosting\n\nself hosted\n\n## Screenshots\n\nRun dates from `recurrenceCheck` with a fixed clock; 2026 to 2027 is correct, 2028 to 2029 has a 3-day, 8-day and 3-week gap.\n\n<img width=\"560\" alt=\"Run dates from `recurrenceCheck` with a fixed clock; 2026 to 2027 is correct, 2028 to 2029\" src=\"https://gist.githubusercontent.com/arnavsharma93/cc8155c17519d16e41699c8e5190ed15/raw/05-schedule-leap-year-gap--schedule-run-dates.png\" />\n\nFound and reproduced while testing n8n with an automated test run on 1dd2835. I checked the screenshots and results myself.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47754/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47754/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @arnavsharma93,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9966\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9966](https://linear.app/n8n/issue/GHC-9966)",
+      "at": "2026-12-15T18:49:54Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47754#issuecomment-7746086122"
+    },
+    {
+      "author": "wangentong50-cmyk",
+      "text": "Hi, I'd like to pick this up if the team is okay with it (per the contributing guide, asking first before starting on an existing issue).\n\nProposed approach: in `recurrenceCheck` (`packages/nodes-base/nodes/Schedule/GenericFunctions.ts`), replace the day-of-year / week-of-year modulo arithmetic for the `days` and `weeks` intervals with an absolute count, the same way the `minutes` and `months` cases already work:\n\n- Days: count whole days since the epoch in the workflow timezone (e.g. via the existing Luxon date handling) and check `(absoluteDay - lastExecution) % intervalSize === 0`-style congruence, instead of `(dayOfYear - lastExecution + 365) % 365`. This removes the 365-day assumption that adds an extra day after a leap year.\n- Weeks: similarly use an absolute week count (e.g. weeks since epoch aligned to the configured weekday) instead of `(week - lastExecution + 52) % 52`, so a 53-week year no longer inserts an extra week.\n\nOne compatibility question I'd want the team's view on: the stored `lastExecution` value for existing triggers is currently a day-of-year / week number. Switching to an absolute count changes its meaning, so existing stored values would need to be interpreted/migrated (or the anchor re-derived on first run after upgrade). If there's a preferred way to handle that (e.g. keep the stored field but change what we write going forward, accepting a one-off phase shift), I'm happy to follow it.\n\nRegression tests: add cases to the existing Schedule node tests covering the 2028→2029 boundary for `days` intervals 2 and 7 and a `weeks` interval of 2, asserting the run dates from the issue (2029-01-02 / 2029-01-07 / 2029-01-01), which fail on current master.\n\nDisclosure: AI tools helped me analyse the issue and draft this plan; I will write and verify the change and tests myself before opening a PR. Happy to proceed once a team member confirms the direction, especially on the stored-value compatibility point.",
+      "at": "2026-12-15T19:01:21Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47754#issuecomment-7746402864"
+    }
+  ],
+  "comments_complete": true
+}

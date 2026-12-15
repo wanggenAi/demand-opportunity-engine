@@ -1,0 +1,134 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47634",
+  "collected_at": "2026-12-15T21:36:38.737120+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47634",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47634/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47634/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47634/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47634",
+    "id": 7023433511,
+    "node_id": "I_kwDOC4Q8Qs8AAAABoqEXJw",
+    "number": 47634,
+    "title": "Date & Time node reads dates without an offset in the server timezone",
+    "user": {
+      "login": "arnavsharma93",
+      "id": 1503614,
+      "node_id": "MDQ6VXNlcjE1MDM2MTQ=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1503614?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/arnavsharma93",
+      "html_url": "https://github.com/arnavsharma93",
+      "followers_url": "https://api.github.com/users/arnavsharma93/followers",
+      "following_url": "https://api.github.com/users/arnavsharma93/following{/other_user}",
+      "gists_url": "https://api.github.com/users/arnavsharma93/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/arnavsharma93/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/arnavsharma93/subscriptions",
+      "organizations_url": "https://api.github.com/users/arnavsharma93/orgs",
+      "repos_url": "https://api.github.com/users/arnavsharma93/repos",
+      "events_url": "https://api.github.com/users/arnavsharma93/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/arnavsharma93/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-15T09:57:08Z",
+    "updated_at": "2026-12-15T12:05:22Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Bug Description\n\nThe Date & Time node (v2) reads a date string that has no offset, such as `2026-04-11 14:30:00`, in the timezone of the n8n server process. Then it converts the result to the workflow timezone. On the default Docker setup (server in UTC, workflow timezone America/New_York), \"Extract Part of a Date\" with Part \"Hour\" gives `10` for `2026-04-11 14:30:00`.\n\nThe result changes with the workflow timezone, but the input has not changed: UTC gives `14`, Europe/Berlin gives `16`, America/New_York gives `10`. \"Add to a Date\", \"Round a Date\" and \"Get Time Between Dates\" use the same parsing.\n\nThe same input in an expression, `{{ \"2026-04-11 14:30:00\".toDateTime().hour }}`, gives `14`, so the node and expressions do not agree.\n\nThis was reported in #25496, which the stale bot closed. It still happens on master.\n\nCause (likely): `parseDate` in `packages/nodes-base/nodes/DateTime/V2/GenericFunctions.ts:47` uses `DateTime.fromISO(moment(date).toISOString())`. `moment(date)` reads a string with no offset in the server's local timezone. The result is then moved to the workflow timezone with `setZone` (line 51), which changes the wall-clock hour.\n\n## To Reproduce\n\n1. Run n8n with the server in UTC (for example the default Docker image) and keep the default workflow timezone (America/New_York).\n2. Add a Manual Trigger and a Code node that returns `{ \"d\": \"2026-04-11 14:30:00\" }`.\n3. Add a Date & Time node: Operation \"Extract Part of a Date\", Date `{{ $json.d }}`, Part \"Hour\".\n4. Execute the workflow. The output is `datePart: 10`.\n5. Set the workflow timezone to Europe/Berlin in Workflow settings and execute again. The output is `16`.\n\n## Expected behavior\n\nA date with no offset is read in the workflow timezone, so the hour of `2026-04-11 14:30:00` is `14` in every workflow timezone.\n\n## Debug Info\n\n```\ncore:\n- n8nVersion: 3.6.0 (master, commit 1dd2835)\n- platform: built from source (pnpm build, packages/cli/bin/n8n start)\n- nodeJsVersion: 26.15.0\n- database: sqlite\n- executionMode: regular\n- concurrency: -1\n- license: community\n\nstorage:\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\npruning:\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\nother:\n- server process timezone: UTC\n- GENERIC_TIMEZONE: not set (default America/New_York)\n```\n\n## Operating System\n\nUbuntu 26.04 (Linux 6.18, arm64)\n\n## n8n Version\n\n3.6.0 (master, commit 1dd2835)\n\n## Node.js Version\n\n26.15.0\n\n## Database\n\nSQLite (default)\n\n## Execution mode\n\nmain (default)\n\n## Hosting\n\nself hosted\n\n## Screenshots\n\nExtract Part of a Date, Part \"Hour\", input `2026-04-11 14:30:00`, output `10`.\n\n<img width=\"560\" alt=\"Extract Part of a Date, Part 'Hour', input `2026-04-11 14:30:00`, output `10`.\" src=\"https://gist.githubusercontent.com/arnavsharma93/cc8155c17519d16e41699c8e5190ed15/raw/04-datetime-naive-server-tz--extract-hour-output.png\" />\n\nFound and reproduced while testing n8n with an automated test run on 1dd2835. I checked the screenshots and results myself.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47634/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47634/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @arnavsharma93,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9962\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9962](https://linear.app/n8n/issue/GHC-9962)",
+      "at": "2026-12-15T09:57:19Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47634#issuecomment-7730833056"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "I checked the current `parseDate` implementation. The reported path is present: for offset-free strings it calls `moment(date).toISOString()` before applying the workflow timezone with `setZone()`, so the server-local interpretation has already been converted to an instant. Parsing the wall-clock string directly in the requested timezone (while keeping explicit-offset handling separate) appears to address the mismatch. The regression case in the report should also be run with the process timezone set to UTC and at least one non-UTC workflow timezone.",
+      "at": "2026-12-15T12:05:21Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47634#issuecomment-7734299002"
+    }
+  ],
+  "comments_complete": true
+}

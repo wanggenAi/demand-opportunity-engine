@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47759",
+  "collected_at": "2026-12-15T21:36:38.737120+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47759",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47759/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47759/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47759/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47759",
+    "id": 7036985946,
+    "node_id": "I_kwDOC4Q8Qs8AAAABo2_iWg",
+    "number": 47759,
+    "title": "Data table import stores dates in the timezone of the last workflow run",
+    "user": {
+      "login": "arnavsharma93",
+      "id": 1503614,
+      "node_id": "MDQ6VXNlcjE1MDM2MTQ=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1503614?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/arnavsharma93",
+      "html_url": "https://github.com/arnavsharma93",
+      "followers_url": "https://api.github.com/users/arnavsharma93/followers",
+      "following_url": "https://api.github.com/users/arnavsharma93/following{/other_user}",
+      "gists_url": "https://api.github.com/users/arnavsharma93/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/arnavsharma93/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/arnavsharma93/subscriptions",
+      "organizations_url": "https://api.github.com/users/arnavsharma93/orgs",
+      "repos_url": "https://api.github.com/users/arnavsharma93/repos",
+      "events_url": "https://api.github.com/users/arnavsharma93/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/arnavsharma93/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-15T20:57:33Z",
+    "updated_at": "2026-12-15T20:57:50Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Bug Description\n\nWhen I import a CSV into a data table, a date with no offset (for example `2026-02-01 09:00`) is stored in the timezone of the last workflow that ran on the instance. It does not use the instance timezone or UTC.\n\nI imported the same one-row CSV twice into the same table:\n\n- after I ran a workflow with timezone UTC, the row is stored as `2026-02-01T09:00:00.000Z`;\n- after I ran a workflow with timezone Asia/Kolkata, the same row is stored as `2026-02-01T03:30:00.000Z`.\n\nNothing else changed. A workflow with the default timezone (America/New_York) gives `14:00Z`. The insert rows REST endpoint (`POST /projects/:projectId/data-tables/:id/insert`) shows the same behavior. On a shared instance, one user's workflow settings change how another user's data is stored.\n\nCause (likely): `WorkflowDataProxy` sets the process-wide Luxon default zone, `Settings.defaultZone = this.timezone` (`packages/workflow/src/workflow-data-proxy.ts:160`), and does not restore it. `packages/@n8n/expression-runtime/src/runtime/context.ts:204` does the same. The data table service parses date strings with Luxon without a zone (`tryToParseDateTime` through `validateFieldType`), so it uses whatever zone the last expression evaluation left behind.\n\n## To Reproduce\n\n1. Create workflow A with a Manual Trigger and an Edit Fields node that sets `now` to `{{ $now.toISO() }}`. In Workflow settings set Timezone to UTC.\n2. Create workflow B, the same, with Timezone Asia/Kolkata.\n3. Create a data table \"Shifts\" with a string column `shift` and a date column `startsAt`.\n4. Make `shifts.csv`:\n   ```\n   shift,startsAt\n   Morning shift,2026-02-01 09:00\n   ```\n5. Execute workflow A. Then in the data table use \"Import CSV\" with `shifts.csv`.\n6. Execute workflow B. Then import `shifts.csv` again.\n7. The table has two \"Morning shift\" rows: `2026-02-01T09:00:00.000+00:00` and `2026-02-01T03:30:00.000+00:00`.\n\n## Expected behavior\n\nThe same CSV value is stored as the same instant every time, no matter which workflow ran before. A date with no offset is read in one fixed timezone (the instance timezone or UTC).\n\n## Debug Info\n\n```\ncore:\n- n8nVersion: 3.6.0 (master, commit 1dd2835)\n- platform: built from source (pnpm build, packages/cli/bin/n8n start)\n- nodeJsVersion: 26.15.0\n- database: sqlite\n- executionMode: regular\n- concurrency: -1\n- license: community\n\nstorage:\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\npruning:\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\nother:\n- server process timezone: UTC\n- GENERIC_TIMEZONE: not set (default America/New_York)\n```\n\n## Operating System\n\nUbuntu 26.04 (Linux 6.18, arm64)\n\n## n8n Version\n\n3.6.0 (master, commit 1dd2835)\n\n## Node.js Version\n\n26.15.0\n\n## Database\n\nSQLite (default)\n\n## Execution mode\n\nmain (default)\n\n## Hosting\n\nself hosted\n\n## Screenshots\n\nThe same CSV row imported twice, once after a UTC workflow ran (09:00) and once after an Asia/Kolkata workflow ran (03:30).\n\n<img width=\"560\" alt=\"The same CSV row imported twice, once after a UTC workflow ran (09:00) and once after an A\" src=\"https://gist.githubusercontent.com/arnavsharma93/cc8155c17519d16e41699c8e5190ed15/raw/07-timezone-leaks-between-workflows--same-csv-imported-twice.png\" />\n\nFound and reproduced while testing n8n with an automated test run on 1dd2835. I checked the screenshots and results myself.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47759/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47759/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @arnavsharma93,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9968\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9968](https://linear.app/n8n/issue/GHC-9968)",
+      "at": "2026-12-15T20:57:48Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47759#issuecomment-7749586877"
+    }
+  ],
+  "comments_complete": true
+}

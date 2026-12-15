@@ -1,0 +1,134 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47608",
+  "collected_at": "2026-12-15T21:36:38.737120+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47608",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47608/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47608/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47608/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47608",
+    "id": 7021495993,
+    "node_id": "I_kwDOC4Q8Qs8AAAABooOGuQ",
+    "number": 47608,
+    "title": "Remove Duplicates keeps duplicates when the field has null or object values",
+    "user": {
+      "login": "arnavsharma93",
+      "id": 1503614,
+      "node_id": "MDQ6VXNlcjE1MDM2MTQ=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1503614?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/arnavsharma93",
+      "html_url": "https://github.com/arnavsharma93",
+      "followers_url": "https://api.github.com/users/arnavsharma93/followers",
+      "following_url": "https://api.github.com/users/arnavsharma93/following{/other_user}",
+      "gists_url": "https://api.github.com/users/arnavsharma93/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/arnavsharma93/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/arnavsharma93/subscriptions",
+      "organizations_url": "https://api.github.com/users/arnavsharma93/orgs",
+      "repos_url": "https://api.github.com/users/arnavsharma93/repos",
+      "events_url": "https://api.github.com/users/arnavsharma93/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/arnavsharma93/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-15T08:12:03Z",
+    "updated_at": "2026-12-15T15:05:35Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Bug Description\n\nRemove Duplicates (v2, \"Remove Items Repeated Within Current Input\", Compare \"Selected Fields\") does not remove all duplicates when some items have `null` in the compared field. With 13 input items and 5 distinct emails plus `null`, the output has 12 items. `a@example.com` is still there 3 times.\n\nIt also fails when the compared field holds objects (for example `{ \"city\": \"Pune\" }`): no duplicates are removed at all.\n\nWhen no item has `null`, the same node removes the duplicates correctly.\n\n#23221 reported duplicates kept by this node and was closed as not reproduced. I do not know if its data had `null` values; this report gives steps that fail every time.\n\nCause: the node sorts the items and then compares neighbours (`packages/nodes-base/nodes/Transform/RemoveDuplicates/utils.ts:121-142`). The sort comparator uses `lodash/lt` (line 136 and 138). `lt` returns `false` in both directions for `null` against a string and for two objects, so the sort does not put equal values next to each other, and the neighbour check misses them.\n\n## To Reproduce\n\n1. Add a Manual Trigger and a Code node that returns 13 items with an `email` field: `a@example.com`, `null`, `c@example.com`, `b@example.com`, `null`, `a@example.com`, `d@example.com`, `null`, `c@example.com`, `b@example.com`, `e@example.com`, `null`, `a@example.com`.\n2. Add a Remove Duplicates node: Operation \"Remove Items Repeated Within Current Input\", Compare \"Selected Fields\", Fields To Compare `email`.\n3. Execute the workflow.\n4. The output has 12 items. Only one `b@example.com` was removed.\n\nSecond case: give 7 items with `addr` values `{city:\"Pune\"}`, `{city:\"Oslo\"}`, `{city:\"Lima\"}`, then the same three again, then `{city:\"Pune\"}`. Compare on `addr`. All 7 items come out.\n\n## Expected behavior\n\nEach distinct value is kept once: `a@example.com`, `null`, `c@example.com`, `b@example.com`, `d@example.com`, `e@example.com` (6 items). For the object case, 3 items.\n\n## Debug Info\n\n```\ncore:\n- n8nVersion: 3.6.0 (master, commit 1dd2835)\n- platform: built from source (pnpm build, packages/cli/bin/n8n start)\n- nodeJsVersion: 26.15.0\n- database: sqlite\n- executionMode: regular\n- concurrency: -1\n- license: community\n\nstorage:\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\npruning:\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\nother:\n- server process timezone: UTC\n- GENERIC_TIMEZONE: not set (default America/New_York)\n```\n\n## Operating System\n\nUbuntu 26.04 (Linux 6.18, arm64)\n\n## n8n Version\n\n3.6.0 (master, commit 1dd2835)\n\n## Node.js Version\n\n26.15.0\n\n## Database\n\nSQLite (default)\n\n## Execution mode\n\nmain (default)\n\n## Hosting\n\nself hosted\n\n## Screenshots\n\n13 input items, 12 output items; `a@example.com` and `null` are still repeated.\n\n<img width=\"560\" alt=\"13 input items, 12 output items; `a@example.com` and `null` are still repeated.\" src=\"https://gist.githubusercontent.com/arnavsharma93/cc8155c17519d16e41699c8e5190ed15/raw/02-remove-duplicates-null--remove-duplicates-output.png\" />\n\nFound and reproduced while testing n8n with an automated test run on 1dd2835. I checked the screenshots and results myself.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47608/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47608/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @arnavsharma93,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9960\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9960](https://linear.app/n8n/issue/GHC-9960)",
+      "at": "2026-12-15T08:12:11Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47608#issuecomment-7728198463"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The comparator already uses `isEqual` to group matching values, but then falls back to `lodash/lt` to order unequal values. For objects and null/string comparisons, that ordering is not a reliable total order, so equal values can be separated and the later adjacent-item pass misses them. A safer fix is to avoid sorting by arbitrary field values: track seen comparison keys (with deep equality/serialization that distinguishes types) and retain the first matching item. That preserves the reported null and object behavior without depending on sort stability.",
+      "at": "2026-12-15T15:05:34Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47608#issuecomment-7739420008"
+    }
+  ],
+  "comments_complete": true
+}

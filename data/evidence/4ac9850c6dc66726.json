@@ -1,9 +1,57 @@
 {
   "source_api_url": "https://hn.algolia.com/api/v1/items/50891205",
-  "collected_at": "2026-12-14T17:20:06.748771+00:00",
+  "collected_at": "2026-12-15T21:36:38.737120+00:00",
   "source": {
     "author": "the__alchemist",
-    "children": [],
+    "children": [
+      {
+        "author": "joe-esquibel",
+        "children": [
+          {
+            "author": "the__alchemist",
+            "children": [
+              {
+                "author": "OThor",
+                "children": [],
+                "created_at": "2026-12-15T13:04:56.000Z",
+                "created_at_i": 1797339896,
+                "id": 50904332,
+                "options": [],
+                "parent_id": 50896032,
+                "points": null,
+                "story_id": 50891205,
+                "text": "We are currently looking for bioinformaticians to try out a new tool for accessing vacant GPU or CPU&#x2F;RAM servers distributed across locations in Europe. It&#x27;s one control plane for compute that can be accesed using our CLI, API, SDK or platform. One use case could be running batch jobs of protein folding.\nWe provide free credits for anyone who signs up at <a href=\"https:&#x2F;&#x2F;mimiry.com&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;mimiry.com&#x2F;</a><p>Only catch is that I might reach out to you for 10 minutes of your time to gather feedback (in writing works) :)",
+                "title": null,
+                "type": "comment",
+                "url": null
+              }
+            ],
+            "created_at": "2026-12-14T19:55:09.000Z",
+            "created_at_i": 1797278109,
+            "id": 50896032,
+            "options": [],
+            "parent_id": 50894428,
+            "points": null,
+            "story_id": 50891205,
+            "text": "Great question, and the answer is... a mix. I&#x27;ve been exploring these tools for protein design and enzyme catalysis workflows. I have a few related personal projects regarding some out there ideas about small molecule, oligo and peptide enzymatic synthesis, and am using these tools. (Especially OpenFold3, RFd3, ProteinMPNN, ORCA, GROMACS and g-xTB). Most of how I&#x27;m using them is actually through Molchanica, and using its &quot;Remote compute&quot; functionality if I&#x27;m at a coffee shop on my tablet. This calls the Bio Tools website.<p>What I put together is broader than my own projects, so I exposed them in a way that&#x27;s public and broad.<p>A (maybe key?) part of this is that these tools are not necessarily easy to use or install: Many of them are written in Pythons, and therefore not distributable in an easy way. So, for example, while xTB is a &quot;Just works&quot; portable executable you download, some of these are jumbles of Python, CUDA, model weights etc that are not user friendly. Sensitive to the OS you&#x27;re on, and its system dependencies, Python version, CUDA version, torch version, if you&#x27;re using Conda or w&#x2F;e. So, I buried the install and run process into a rust lib called `bio-tools`.<p>Another component is that most of these are natively CLI tools. A lot of bioinformatics and related people like that! Personally, I&#x27;m a GUI guy: I like to see options, interact in 2d or 3d. So, I prefer PC GUI applications and web. And in this case, wrapping the CLI applications in web and native GUIs.<p>So... there are a few things going on, and I&#x27;m not sure where I&#x27;m going with this, and so would especially value feedback from people in academida&#x2F;industry who use these tools.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-14T18:26:18.000Z",
+        "created_at_i": 1797272778,
+        "id": 50894428,
+        "options": [],
+        "parent_id": 50891205,
+        "points": null,
+        "story_id": 50891205,
+        "text": "Help me understand, these are standard tools that you&#x27;ve linked together to help with what exactly? For a specific workflow? Or are some of these custom algorithms? Tell us a bit more. :)",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
     "created_at": "2026-12-14T15:20:25.000Z",
     "created_at_i": 1797261625,
     "id": 50891205,
@@ -16,6 +64,25 @@
     "type": "story",
     "url": "https://athanortools.com/"
   },
-  "comments": [],
+  "comments": [
+    {
+      "author": "joe-esquibel",
+      "text": "Help me understand, these are standard tools that you've linked together to help with what exactly? For a specific workflow? Or are some of these custom algorithms? Tell us a bit more. :)",
+      "at": "2026-12-14T18:26:18.000Z",
+      "url": "https://news.ycombinator.com/item?id=50894428"
+    },
+    {
+      "author": "the__alchemist",
+      "text": "Great question, and the answer is... a mix. I've been exploring these tools for protein design and enzyme catalysis workflows. I have a few related personal projects regarding some out there ideas about small molecule, oligo and peptide enzymatic synthesis, and am using these tools. (Especially OpenFold3, RFd3, ProteinMPNN, ORCA, GROMACS and g-xTB). Most of how I'm using them is actually through Molchanica, and using its \"Remote compute\" functionality if I'm at a coffee shop on my tablet. This calls the Bio Tools website. What I put together is broader than my own projects, so I exposed them in a way that's public and broad. A (maybe key?) part of this is that these tools are not necessarily easy to use or install: Many of them are written in Pythons, and therefore not distributable in an easy way. So, for example, while xTB is a \"Just works\" portable executable you download, some of these are jumbles of Python, CUDA, model weights etc that are not user friendly. Sensitive to the OS you're on, and its system dependencies, Python version, CUDA version, torch version, if you're using Conda or w/e. So, I buried the install and run process into a rust lib called `bio-tools`. Another component is that most of these are natively CLI tools. A lot of bioinformatics and related people like that! Personally, I'm a GUI guy: I like to see options, interact in 2d or 3d. So, I prefer PC GUI applications and web. And in this case, wrapping the CLI applications in web and native GUIs. So... there are a few things going on, and I'm not sure where I'm going with this, and so would especially value feedback from people in academida/industry who use these tools.",
+      "at": "2026-12-14T19:55:09.000Z",
+      "url": "https://news.ycombinator.com/item?id=50896032"
+    },
+    {
+      "author": "OThor",
+      "text": "We are currently looking for bioinformaticians to try out a new tool for accessing vacant GPU or CPU/RAM servers distributed across locations in Europe. It's one control plane for compute that can be accesed using our CLI, API, SDK or platform. One use case could be running batch jobs of protein folding.\nWe provide free credits for anyone who signs up at  https://mimiry.com/  Only catch is that I might reach out to you for 10 minutes of your time to gather feedback (in writing works) :)",
+      "at": "2026-12-15T13:04:56.000Z",
+      "url": "https://news.ycombinator.com/item?id=50904332"
+    }
+  ],
   "comments_complete": true
 }

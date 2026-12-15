@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/riverside-pirates/shipyard/issues/11",
+  "collected_at": "2026-12-15T21:36:38.737120+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/riverside-pirates/shipyard/issues/11",
+    "repository_url": "https://api.github.com/repos/riverside-pirates/shipyard",
+    "labels_url": "https://api.github.com/repos/riverside-pirates/shipyard/issues/11/labels{/name}",
+    "comments_url": "https://api.github.com/repos/riverside-pirates/shipyard/issues/11/comments",
+    "events_url": "https://api.github.com/repos/riverside-pirates/shipyard/issues/11/events",
+    "html_url": "https://github.com/riverside-pirates/shipyard/issues/11",
+    "id": 7007750312,
+    "node_id": "I_kwDOSRIa588AAAABobHIqA",
+    "number": 11,
+    "title": "Launch checklist: Idea Incubator and campus map",
+    "user": {
+      "login": "drews",
+      "id": 96561,
+      "node_id": "MDQ6VXNlcjk2NTYx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/96561?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/drews",
+      "html_url": "https://github.com/drews",
+      "followers_url": "https://api.github.com/users/drews/followers",
+      "following_url": "https://api.github.com/users/drews/following{/other_user}",
+      "gists_url": "https://api.github.com/users/drews/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/drews/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/drews/subscriptions",
+      "organizations_url": "https://api.github.com/users/drews/orgs",
+      "repos_url": "https://api.github.com/users/drews/repos",
+      "events_url": "https://api.github.com/users/drews/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/drews/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 10840524142,
+        "node_id": "LA_kwDOSRIa588AAAAChiVFbg",
+        "url": "https://api.github.com/repos/riverside-pirates/shipyard/labels/meta",
+        "name": "meta",
+        "color": "BFD4F2",
+        "default": false,
+        "description": "Ship maintenance and crew coordination",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-14T18:01:40Z",
+    "updated_at": "2026-12-15T13:58:11Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### What to change about Shipyard\n\nLaunch the Idea Incubator (PR #9) and the campus map (PR #10). This issue is the one list of what is left, so nothing gets lost between the two PRs.\n\n**Before #9 can merge**\n- [x] Review step: an idea shows on the site only after a teacher adds a difficulty label (today anything filed through the form shows right away)\n- [x] Put back the check that fails the build if an author or assignee field ever reaches the feed\n- [x] Parser: an italic line inside a form answer cuts off the rest of that answer\n- [x] Link the site and its docs from the README\n- [x] Update the Actions to current versions\n- [x] Refresh the PR description\n- [x] List page checked in a browser at laptop and phone width (search, both filters, no-match message)\n- [ ] Decide: an author can edit an idea after it is approved and the site picks up the new text. Either accept that (the issue's \"edited\" menu shows changes) or hold back ideas edited after approval\n\n**To publish (teacher or admin)**\n- [ ] Settings > Pages > Source: GitHub Actions (do this first, so the merge's own run deploys and the README link works)\n- [ ] Merge #9\n- [ ] Run Actions > Idea Incubator > Run workflow, then check the live page: search, both filters, Submit button, issue links\n\n**Campus map (#10)**\n- [x] Add the trailers and the main office\n- [x] A stop tapped while the pirate is walking is no longer ignored\n- [ ] Every small footprint is drawn as a trailer, including one by the baseball field that probably is not one\n- [ ] Decide which label each stop holds (current ones are placeholders)\n- [x] Confirm the lower halls sit E under A, F under B, G under C, H under D (believed right)\n- [ ] The main building now has 14 stops and is crowded; trails there go around the roofs. Make them follow the corridors, or thin the stops\n- [ ] Try it on a real phone and with a screen reader\n- [ ] Merge #10 after #9. If #9 is squash-merged, first merge `main` into `campus-map` and point #10 at `main`\n\n**Data and docs to tidy**\n- [ ] `openspec/` still says Shipyard runs no automation (#8 removes that folder; otherwise edit it)\n- [ ] Issues #3 to #5 use a short form of the teacher's name; they should say Mr. Byers\n- [ ] Issue #4 has a \"Caution\" line the site does not show\n- [ ] Issue #1 came from the idea form but has no `idea` label: label it or close it\n- [ ] `idea` and `bounty` exist as GitHub labels but are missing from `labels.json`\n- [ ] No idea has a status label yet, so every one reads \"not a bounty yet\"\n- [ ] GitHub pauses scheduled workflows after 60 days with no repo activity; issue events still trigger a rebuild\n\n### Why\n\nThe site is public and school-branded. The review step and the privacy check need to be in place before it goes live, and the rest should not depend on anyone's memory.\n\n### Proposed approach\n\nWork the first group in PR #9, the map group in PR #10, and tick items here as they land.\n\n**Housekeeping**\n- [x] Local browser-test leftovers (screenshots, console logs, page snapshots; none tracked by git) deleted from the working copy\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/riverside-pirates/shipyard/issues/11/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/riverside-pirates/shipyard/issues/11/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

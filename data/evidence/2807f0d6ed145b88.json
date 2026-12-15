@@ -1,0 +1,140 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47624",
+  "collected_at": "2026-12-15T21:36:38.737120+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47624",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47624/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47624/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47624/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47624",
+    "id": 7022409131,
+    "node_id": "I_kwDOC4Q8Qs8AAAABopF1qw",
+    "number": 47624,
+    "title": "Date & Time node shows wrong time for offsets like +05:30 and +09:30",
+    "user": {
+      "login": "arnavsharma93",
+      "id": 1503614,
+      "node_id": "MDQ6VXNlcjE1MDM2MTQ=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1503614?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/arnavsharma93",
+      "html_url": "https://github.com/arnavsharma93",
+      "followers_url": "https://api.github.com/users/arnavsharma93/followers",
+      "following_url": "https://api.github.com/users/arnavsharma93/following{/other_user}",
+      "gists_url": "https://api.github.com/users/arnavsharma93/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/arnavsharma93/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/arnavsharma93/subscriptions",
+      "organizations_url": "https://api.github.com/users/arnavsharma93/orgs",
+      "repos_url": "https://api.github.com/users/arnavsharma93/repos",
+      "events_url": "https://api.github.com/users/arnavsharma93/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/arnavsharma93/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-15T09:04:15Z",
+    "updated_at": "2026-12-15T11:57:17Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Bug Description\n\nFormat a Date in the Date & Time node (v2) gives the wrong time when the input date has an offset with minutes, for example India `+05:30`, Nepal `+05:45` or Adelaide `+09:30`. The node keeps only the hour part of the offset. `2026-03-10T10:00:00+05:30` comes out as `2026-03-10 09:30 +05:00`.\n\nWith a format that has no offset (for example `yyyy-MM-dd HH:mm`), the user gets a time that is 30 or 45 minutes early. For a time just after midnight, the date is the day before: `2026-03-10T00:15:00+05:30` gives `2026-03-09`.\n\nCause: `parseDate` in `packages/nodes-base/nodes/DateTime/V2/GenericFunctions.ts:39-41` takes the two characters after `+` and sets the zone to `Etc/GMT-<hours>`. The minutes of the offset are dropped. Negative offsets (for example `-05:00`) do not go through this branch, so they are shown in UTC instead.\n\n## To Reproduce\n\n1. Add a Manual Trigger and a Code node that returns items with a `d` field: `2026-03-10T10:00:00+05:30`, `2026-03-10T10:00:00+05:45`, `2026-03-10T10:00:00+01:00`, `2026-03-10T10:00:00-05:00`, `2026-03-10T10:00:00+09:30`.\n2. Add a Date & Time node: Operation \"Format a Date\", Date `{{ $json.d }}`, Format \"Custom Format\", Custom Format `yyyy-MM-dd HH:mm ZZ`. Leave the options empty.\n3. Execute the workflow.\n4. Output: `09:30 +05:00`, `09:15 +05:00`, `10:00 +01:00`, `15:00 +00:00`, `09:30 +09:00`.\n\n## Expected behavior\n\nThe time and offset of the input are kept: `10:00 +05:30`, `10:00 +05:45`, `10:00 +01:00`, `10:00 -05:00`, `10:00 +09:30`. At the least, the same instant must show the correct wall-clock time for the offset it is shown in.\n\n## Debug Info\n\n```\ncore:\n- n8nVersion: 3.6.0 (master, commit 1dd2835)\n- platform: built from source (pnpm build, packages/cli/bin/n8n start)\n- nodeJsVersion: 26.15.0\n- database: sqlite\n- executionMode: regular\n- concurrency: -1\n- license: community\n\nstorage:\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\npruning:\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\nother:\n- server process timezone: UTC\n- GENERIC_TIMEZONE: not set (default America/New_York)\n```\n\n## Operating System\n\nUbuntu 26.04 (Linux 6.18, arm64)\n\n## n8n Version\n\n3.6.0 (master, commit 1dd2835)\n\n## Node.js Version\n\n26.15.0\n\n## Database\n\nSQLite (default)\n\n## Execution mode\n\nmain (default)\n\n## Hosting\n\nself hosted\n\n## Screenshots\n\nFive inputs at 10:00 local time; the +05:30, +05:45 and +09:30 rows show 09:30 or 09:15 with a whole-hour offset.\n\n<img width=\"560\" alt=\"Five inputs at 10:00 local time; the +05:30, +05:45 and +09:30 rows show 09:30 or 09:15 wi\" src=\"https://gist.githubusercontent.com/arnavsharma93/cc8155c17519d16e41699c8e5190ed15/raw/03-datetime-half-hour-offset--format-date-output.png\" />\n\nFound and reproduced while testing n8n with an automated test run on 1dd2835. I checked the screenshots and results myself.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47624/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47624/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @arnavsharma93,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9961\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9961](https://linear.app/n8n/issue/GHC-9961)",
+      "at": "2026-12-15T09:04:37Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47624#issuecomment-7729454942"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The current GenericFunctions.ts source matches the reported parsing path: for a string containing +, it takes only the next two characters and constructs an Etc/GMT zone; moment(date).toISOString() then parses inputs without an explicit zone using the process-local zone. One detail to account for in a fix: DateTime.fromISO(...) is called after toISOString(), so it sees a UTC timestamp, and the subsequent setZone() changes its displayed wall time. Preserving the parsed input offset rather than rebuilding a whole-hour zone should cover half-hour offsets and date rollover. Negative-offset handling also appears to use the separate moment/UTC path, not that + branch.",
+      "at": "2026-12-15T10:05:47Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47624#issuecomment-7731070864"
+    },
+    {
+      "author": "huadeng408",
+      "text": "The Date & Time v2 parser rebuilds the input zone from the hour alone. Would you be open to a small fix that preserves an explicit offset without changing how offset-free inputs are parsed? I'd cover +05:30 across midnight, +05:45, and a negative offset in the regression test.",
+      "at": "2026-12-15T11:57:17Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47624#issuecomment-7734058523"
+    }
+  ],
+  "comments_complete": true
+}
