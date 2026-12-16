@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47803",
+  "collected_at": "2026-12-16T13:26:15.907862+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47803",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47803/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47803/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47803/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47803",
+    "id": 7049634346,
+    "node_id": "I_kwDOC4Q8Qs8AAAABpDDiKg",
+    "number": 47803,
+    "title": "AI Agent v1.6 to v1.9 with a removed mode (SQL Agent, ReAct) runs as Tools Agent on v3 instead of stopping with an error",
+    "user": {
+      "login": "Satyanderkaushik2004",
+      "id": 277402419,
+      "node_id": "U_kgDOEIjTMw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/277402419?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Satyanderkaushik2004",
+      "html_url": "https://github.com/Satyanderkaushik2004",
+      "followers_url": "https://api.github.com/users/Satyanderkaushik2004/followers",
+      "following_url": "https://api.github.com/users/Satyanderkaushik2004/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Satyanderkaushik2004/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Satyanderkaushik2004/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Satyanderkaushik2004/subscriptions",
+      "organizations_url": "https://api.github.com/users/Satyanderkaushik2004/orgs",
+      "repos_url": "https://api.github.com/users/Satyanderkaushik2004/repos",
+      "events_url": "https://api.github.com/users/Satyanderkaushik2004/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Satyanderkaushik2004/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-16T10:26:08Z",
+    "updated_at": "2026-12-16T10:26:27Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nn8n 3 removes the old AI Agent modes, and `assertToolsAgentMode()` is there to stop such a node with *The \"SQL Agent\" mode is no longer available*. That check works for node versions 1 to 1.5. For versions 1.6 to 1.9 it never fires: the node runs as a Tools Agent.\n\nThe SQL Agent is the worst case. The execution is marked **Succeeded**, but the agent has no connection to the database, and the model answers on its own. With my test question it said it had no access to the data. Nothing in the execution tells the user that the database was not used.\n\nFor ReAct, the custom `prefix` text is dropped the same way, without an error.\n\n**Result per version on 3.7.1**\n\n| Node version | Saved mode | Result on 3.7.1 |\n|---|---|---|\n| 1, 1.1, 1.2, 1.4, 1.5 | none saved (Conversational) | Error: \"Conversational Agent\" mode is no longer available |\n| 1.3 | reActAgent | Error, but it names \"Conversational Agent\" |\n| 1.5 | openAiFunctionsAgent | Error, but it names \"Conversational Agent\" |\n| 1.6 | openAiFunctionsAgent | Succeeded, ran as Tools Agent |\n| 1.6 | reActAgent with `prefix` | Succeeded, `prefix` was not sent to the model |\n| 1.7 | conversationalAgent | Succeeded, ran as Tools Agent |\n| 1.7 | planAndExecuteAgent | Succeeded, ran as Tools Agent |\n| 1.7 | sqlAgent (Postgres) | **Succeeded, no database query was made** |\n\n**Likely cause**\n\nFrom reading the code, not from a debugger:\n\n- `resolveAgentMode()` in `nodes/agents/Agent/utils` reads `node.parameters.agent` and falls back to the version: Conversational up to 1.5, Tools Agent after.\n- The `Workflow` constructor rebuilds `node.parameters` with `getNodeParameters(nodeType.description.properties, ...)`, which keeps only parameters the node type describes.\n- In v3, versions 1 to 1.9 map to `AgentV2`, whose description has no `agent` parameter. So the saved mode is gone before `execute()` runs, and 1.6 and later always fall back to Tools Agent.\n\nThat would also explain why 1.3 and 1.5 name the wrong mode in the error.\n\n`resolveAgentMode()` has the same code in 3.6.5 (stable) and on `master` today (16 December 2026). I ran the tests on 3.7.1 only.\n\n**Possible fix**\n\nDeclare `agent` as a hidden parameter on the v1.x entries so that it survives, or check the mode where the raw saved node is still available. I am happy to open a PR if you tell me which one you prefer.\n\n### To Reproduce\n\n1. Start n8n 3.7.1 with Docker.\n2. Import the workflow below (AI Agent `typeVersion: 1.7`, `agent: \"sqlAgent\"`, `dataSource: \"postgres\"`). Connect any chat model.\n3. Send a POST request to the webhook with `{\"message\": \"How many orders does the customer Riya Sharma have?\"}`.\n4. The execution is marked Succeeded, and no database query was made.\n\n<details>\n<summary>Workflow JSON</summary>\n\n```json\n{\n  \"name\": \"Repro: removed SQL Agent mode runs as Tools Agent\",\n  \"nodes\": [\n    {\n      \"id\": \"w5\",\n      \"name\": \"Webhook\",\n      \"type\": \"n8n-nodes-base.webhook\",\n      \"typeVersion\": 2,\n      \"position\": [\n        0,\n        0\n      ],\n      \"webhookId\": \"repro-sql\",\n      \"parameters\": {\n        \"httpMethod\": \"POST\",\n        \"path\": \"repro-sql\",\n        \"responseMode\": \"lastNode\",\n        \"options\": {}\n      }\n    },\n    {\n      \"id\": \"a5\",\n      \"name\": \"AI Agent\",\n      \"type\": \"@n8n/n8n-nodes-langchain.agent\",\n      \"typeVersion\": 1.7,\n      \"position\": [\n        260,\n        0\n      ],\n      \"parameters\": {\n        \"agent\": \"sqlAgent\",\n        \"promptType\": \"define\",\n        \"text\": \"={{ $json.body.message }}\",\n        \"dataSource\": \"postgres\",\n        \"options\": {\n          \"topK\": 10\n        }\n      }\n    },\n    {\n      \"id\": \"m5\",\n      \"name\": \"Gemma (Ollama)\",\n      \"type\": \"@n8n/n8n-nodes-langchain.lmChatOllama\",\n      \"typeVersion\": 1,\n      \"position\": [\n        160,\n        240\n      ],\n      \"parameters\": {\n        \"model\": \"gemma4:12b-it-qat\",\n        \"options\": {\n          \"numCtx\": 8192,\n          \"temperature\": 0\n        }\n      }\n    }\n  ],\n  \"connections\": {\n    \"Webhook\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"AI Agent\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Gemma (Ollama)\": {\n      \"ai_languageModel\": [\n        [\n          {\n            \"node\": \"AI Agent\",\n            \"type\": \"ai_languageModel\",\n            \"index\": 0\n          }\n        ]\n      ]\n    }\n  },\n  \"settings\": {\n    \"executionOrder\": \"v1\"\n  }\n}\n```\n\n</details>\n\n### Expected behavior\n\nThe node stops with *The \"SQL Agent\" mode is no longer available*, as versions 1 to 1.5 do for the Conversational Agent, and as the v3 breaking changes page says for all removed modes.\n\n### Debug Info\n\nI removed the test container after the runs and did not save the debug information. I can set it up again and add it if you need it.\n\n### Operating System\n\nWindows 11 with Docker Desktop\n\n### n8n Version\n\n3.7.1 (Docker image `n8nio/n8n:3.7.1`)\n\n### Node.js Version\n\nThe one bundled in the official image\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47803/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47803/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @Satyanderkaushik2004,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9972\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9972](https://linear.app/n8n/issue/GHC-9972)",
+      "at": "2026-12-16T10:26:25Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47803#issuecomment-7767343672"
+    }
+  ],
+  "comments_complete": true
+}

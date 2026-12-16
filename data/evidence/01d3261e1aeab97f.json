@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://hn.algolia.com/api/v1/items/50905886",
-  "collected_at": "2026-12-15T21:36:38.737120+00:00",
+  "collected_at": "2026-12-16T13:26:15.907862+00:00",
   "source": {
     "author": "windsor",
     "children": [
@@ -36,8 +36,55 @@
         "url": null
       },
       {
+        "author": "leonkennedycall",
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-15T21:51:53.000Z",
+            "created_at_i": 1797371513,
+            "id": 50911294,
+            "options": [],
+            "parent_id": 50907381,
+            "points": null,
+            "story_id": 50905886,
+            "text": "We try to do everything locally, either in-memory or on scratch disk, as much as we can.<p>The local journal is ack&#x27;d and replicated for durability before a checkpointing algorithm (similar to Postgres) is applied to the local WAL checkpoints to send them off to S3.<p>All egress must be coalesced to reduce write amplification.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-15T16:59:01.000Z",
+        "created_at_i": 1797353941,
+        "id": 50907381,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "Scale-to-zero with a real kernel + &#x2F;dev&#x2F;kvm is super interesting — especially for bursty browser&#x2F;GUI agent sandboxes where cold-booting a full VM per task usually kills latency. Out of curiosity, how does dedalusfs handle heavy random writes (like SQLite or browser profile directories) before the WAL checkpoints back to S3 on rapid sleep&#x2F;wake cycles?",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
         "author": "nicksuperb",
-        "children": [],
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-15T23:10:32.000Z",
+            "created_at_i": 1797376232,
+            "id": 50912190,
+            "options": [],
+            "parent_id": 50910255,
+            "points": null,
+            "story_id": 50905886,
+            "text": "If you ran Lambda microVMs 24&#x2F;7 for an entire month, you would pay more for it than running EC2 24&#x2F;7. Except you can&#x27;t even do that because they can only run for 8 hours maximum (why, just why?).<p>Lambda microVMs are 3x more expensive than EC2 on-demand for the same spec shape. They are not cheap. In fact, I would honestly call them outright expensive. Lambda microVMs also don&#x27;t offer nested virtualization and they have a 3s cold start time (very slow). Their rate limits are also really low for some reason (capping out at a whopping 5 rps). So the product is like, kinda there? But not really. If you use it, you&#x27;ll definitely run into some problems.<p>Fly.io has an intelligent team, but I think they tend to overpromise and under deliver. From the outside looking in, it seems they often get nerd-sniped by interesting distributed systems ideas that are too hard to build in practice.<p>I mean this in the best possible way; it&#x27;s just that I know so many people that have been screwed over due to their repeated downtime. They are not particularly the best at anything either, whether it be speed or cost or UX or what have you.<p>Again, Fly&#x27;s research taste is great, but sometimes uptime is more important than having the most clever architecture.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
         "created_at": "2026-12-15T20:25:26.000Z",
         "created_at_i": 1797366326,
         "id": 50910255,
@@ -55,7 +102,23 @@
         "children": [
           {
             "author": "backprop1989",
-            "children": [],
+            "children": [
+              {
+                "author": "tensegrist",
+                "children": [],
+                "created_at": "2026-12-15T22:27:25.000Z",
+                "created_at_i": 1797373645,
+                "id": 50911728,
+                "options": [],
+                "parent_id": 50910802,
+                "points": null,
+                "story_id": 50905886,
+                "text": "pet (tcp) made out of cattle (ip)<p>everything old is new again<p>(i kid)",
+                "title": null,
+                "type": "comment",
+                "url": null
+              }
+            ],
             "created_at": "2026-12-15T21:13:38.000Z",
             "created_at_i": 1797369218,
             "id": 50910802,
@@ -64,6 +127,51 @@
             "points": null,
             "story_id": 50905886,
             "text": "It&#x27;s a pet made out of cattle!",
+            "title": null,
+            "type": "comment",
+            "url": null
+          },
+          {
+            "author": "chubot",
+            "children": [],
+            "created_at": "2026-12-15T21:47:02.000Z",
+            "created_at_i": 1797371222,
+            "id": 50911239,
+            "options": [],
+            "parent_id": 50910396,
+            "points": null,
+            "story_id": 50905886,
+            "text": "Yup, I started self-hosting agent containers (first with Incus, now Podman&#x2F;systemd)<p>And I call them &quot;pets&quot;, as in cattle vs pets.  They are OCI containers which have a mutable system image (commit the last writable layer), and mutable volumes (in my case LVM volumes).<p>Did anyone write about that?  It seems obvious to me that &quot;agent machines in the cloud == pets&quot;, but I&#x27;m not sure if I read that somewhere, or it&#x27;s just obvious.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          },
+          {
+            "author": "ForHackernews",
+            "children": [],
+            "created_at": "2026-12-15T22:59:02.000Z",
+            "created_at_i": 1797375542,
+            "id": 50912057,
+            "options": [],
+            "parent_id": 50910396,
+            "points": null,
+            "story_id": 50905886,
+            "text": "Everyone is running long-lived stateful agents now.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          },
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-15T23:16:03.000Z",
+            "created_at_i": 1797376563,
+            "id": 50912266,
+            "options": [],
+            "parent_id": 50910396,
+            "points": null,
+            "story_id": 50905886,
+            "text": "Thanks!<p>Yeah, I think if you walked into a middle school and asked the first kid you saw what their ideal virtual server experience looked like, they would probably throw you the whole kitchen sink like I did. Which is fair! I want to have my cake and eat it too.<p>It&#x27;s just a wee bit difficult to build :&#x27;)",
             "title": null,
             "type": "comment",
             "url": null
@@ -83,7 +191,23 @@
       },
       {
         "author": "solyin",
-        "children": [],
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-15T22:47:38.000Z",
+            "created_at_i": 1797374858,
+            "id": 50911911,
+            "options": [],
+            "parent_id": 50910592,
+            "points": null,
+            "story_id": 50905886,
+            "text": "We have a multi-cloud backend due to the flexibility of our disagg arch. We also have some data center space around the states.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
         "created_at": "2026-12-15T20:55:03.000Z",
         "created_at_i": 1797368103,
         "id": 50910592,
@@ -98,7 +222,23 @@
       },
       {
         "author": "rishabhparikh",
-        "children": [],
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-15T22:00:36.000Z",
+            "created_at_i": 1797372036,
+            "id": 50911399,
+            "options": [],
+            "parent_id": 50910684,
+            "points": null,
+            "story_id": 50905886,
+            "text": "Sail bros are super solid and have invested a lot in their live migration infrastructure, which I think is a good move. Sail boxes are solid.<p>I think Sail has been nerd-sniped by the inference problem, so they are straddling this fence of whether they should be an inference company or a sandbox provider.<p>We spend all of our waking hours thinking about sandboxes.<p>There are other minor differences as well. We chose to have a globally-backed object store for our filesystem backend. This gives us architectural flexibility to do very interesting things, e.g. live migrating across clouds.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
         "created_at": "2026-12-15T21:02:46.000Z",
         "created_at_i": 1797368566,
         "id": 50910684,
@@ -113,7 +253,23 @@
       },
       {
         "author": "kwon-young",
-        "children": [],
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-15T22:48:02.000Z",
+            "created_at_i": 1797374882,
+            "id": 50911913,
+            "options": [],
+            "parent_id": 50910996,
+            "points": null,
+            "story_id": 50905886,
+            "text": "It&#x27;s on the roadmap!",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
         "created_at": "2026-12-15T21:27:45.000Z",
         "created_at_i": 1797370065,
         "id": 50910996,
@@ -128,7 +284,23 @@
       },
       {
         "author": "warthog",
-        "children": [],
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-15T22:59:01.000Z",
+            "created_at_i": 1797375541,
+            "id": 50912056,
+            "options": [],
+            "parent_id": 50911022,
+            "points": null,
+            "story_id": 50905886,
+            "text": "A lot of sandboxes out there don&#x27;t let you run for more than a few days. I don&#x27;t consider that persistent.<p>A lot of sandboxes out there randomly go down sometimes. I don&#x27;t consider that persistent.<p>Exe is meant for the human experience with their SSH-first based approach. They specifically did not design for a global network mesh of a gazillion sandboxes with robust API-, FGA-, RBAC-based types of controls that a traditional cloud would pursue. They&#x27;ve specifically rebuked the hyperscaler hypothesis, declaring cloud compute as a UX tax (<a href=\"https:&#x2F;&#x2F;crawshaw.io&#x2F;blog&#x2F;building-a-cloud\" rel=\"nofollow\">https:&#x2F;&#x2F;crawshaw.io&#x2F;blog&#x2F;building-a-cloud</a>), whereas we are leaning into monolithic cloud compute but by offering it via better architecture designed for agents.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
         "created_at": "2026-12-15T21:29:45.000Z",
         "created_at_i": 1797370185,
         "id": 50911022,
@@ -140,6 +312,596 @@
         "title": null,
         "type": "comment",
         "url": null
+      },
+      {
+        "author": "loadbearingseam",
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-15T23:12:08.000Z",
+            "created_at_i": 1797376328,
+            "id": 50912215,
+            "options": [],
+            "parent_id": 50911416,
+            "points": null,
+            "story_id": 50905886,
+            "text": "We are shipping spending caps soon!",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-15T22:02:24.000Z",
+        "created_at_i": 1797372144,
+        "id": 50911416,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "This looks very cool, thanks!<p>Is it possible to have a fully prepaid setup, meaning I load a certain amount of money on my account and I can be 100% sure than I won&#x27;t be charged more than that, at most service will be disrupted in case there&#x27;s no more money?",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "c0_0p_",
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-15T23:31:44.000Z",
+            "created_at_i": 1797377504,
+            "id": 50912412,
+            "options": [],
+            "parent_id": 50911540,
+            "points": null,
+            "story_id": 50905886,
+            "text": "Object storage: not a bottleneck, because sending data to object storage is the commit step, not the ack step. S3 is like your really smart friend that you know could solve your homework for you but you don&#x27;t wanna give in. We try not to talk to S3. There is a lot of caching and coalescing involved.<p>Sleep: it&#x27;s a complicated algorithm. There are some things in the background that are not indicative of user behavior: sshd, an idle database, etc. We don&#x27;t care about these. On the other hand, compile jobs clearly must not be interrupted. If you are typing in an SSH session, then we better not sleep the server either. Worst case, if we falsely put you to sleep, we always take a (memory, filesystem) snapshot before doing it, so you can wake with your processes all there again. The heuristics are not too hard to remember, tbh. For example, you should renew your autosleep timer if there was a recent fsync!<p>Autoscaling: we use kernel PSI (among other measures) to track CPU usage. If you hit a certain threshold, we resize you either up or down. You should have a good VMM for this. At the end of the day, you just need to nicely ask the host kernel for some resources at well-defined times :)<p>Custom OS: we have a fork of Linux, primarily for the filesystem driver. All things considered, I&#x27;d say it&#x27;s not needed to have a custom OS, but it&#x27;s helpful. But sometimes we venture :)",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-15T22:11:25.000Z",
+        "created_at_i": 1797372685,
+        "id": 50911540,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "This is very cool conceptually! Though I do have some questions, and in some ways it does seem a bit too good to be true.<p>- Doesn&#x27;t the object storage backed filesystem become quite the bottleneck for some workloads?\n- How does the system know to sleep or not when there are all these long running Linux background processes, or my own low CPU services? Is it triggered by low CPU usage alone?\n- When it scales up does it ever actually get moved to a more powerful box? This seems like it would be the holy grail of elastic compute, because otherwise there will always be a large margin of unused compute or memory on the host system.\n- Is it a custom Linux OS that makes this possible? Do I need to learn something new for my own projects?\n- I would be worried about potential problems with auto sleeping mid update or mid disk write.<p>Anyway, it seems very cool. I too have tried all the AWS services you mentioned and have been mostly unsatisfied with them all. Wishing you luck!",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "mcapodici",
+        "children": [
+          {
+            "author": "messh",
+            "children": [],
+            "created_at": "2026-12-15T23:11:16.000Z",
+            "created_at_i": 1797376276,
+            "id": 50912199,
+            "options": [],
+            "parent_id": 50911889,
+            "points": null,
+            "story_id": 50905886,
+            "text": "yeah it is <i>EXPENSIVE</i>. There are places selling at $14&#x2F;month for 2 VCPus, 4Gb memory, 50Gb disk per slot (and you can get x8 that size if needed)",
+            "title": null,
+            "type": "comment",
+            "url": null
+          },
+          {
+            "author": "windsor",
+            "children": [
+              {
+                "author": "mcapodici",
+                "children": [],
+                "created_at": "2026-12-16T02:07:16.000Z",
+                "created_at_i": 1797386836,
+                "id": 50913852,
+                "options": [],
+                "parent_id": 50912526,
+                "points": null,
+                "story_id": 50905886,
+                "text": "One option you can consider to offer is be the control plane, and let users install daemons where they need.",
+                "title": null,
+                "type": "comment",
+                "url": null
+              }
+            ],
+            "created_at": "2026-12-15T23:43:04.000Z",
+            "created_at_i": 1797378184,
+            "id": 50912526,
+            "options": [],
+            "parent_id": 50911889,
+            "points": null,
+            "story_id": 50905886,
+            "text": "We&#x27;re continuously optimizing on price!<p>The cool thing about our architecture is that live migrations are easy for us. One of our goals is to have production running on only spot instances and live migrating users, as needed, when preempted.<p>We want to pass on this cost saving to the customer.<p>Typically, customers want to pay a higher premium to ensure extremely high uptimes. Such is the insurance premium of the cloud. Others might simply not need this type of &quot;insurance.&quot; YMMV.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          },
+          {
+            "author": "embedding-shape",
+            "children": [
+              {
+                "author": "windsor",
+                "children": [],
+                "created_at": "2026-12-16T00:45:54.000Z",
+                "created_at_i": 1797381954,
+                "id": 50913134,
+                "options": [],
+                "parent_id": 50912711,
+                "points": null,
+                "story_id": 50905886,
+                "text": "Yeah, Dedalus Machines spiritually want to be like a serverless Lambda function but can put on its grown-up pants and act like EC2 when it has to.",
+                "title": null,
+                "type": "comment",
+                "url": null
+              },
+              {
+                "author": "mcapodici",
+                "children": [
+                  {
+                    "author": "embedding-shape",
+                    "children": [
+                      {
+                        "author": "mcapodici",
+                        "children": [
+                          {
+                            "author": "embedding-shape",
+                            "children": [],
+                            "created_at": "2026-12-16T11:02:39.000Z",
+                            "created_at_i": 1797418959,
+                            "id": 50917762,
+                            "options": [],
+                            "parent_id": 50917725,
+                            "points": null,
+                            "story_id": 50905886,
+                            "text": "Yeah I mean both AI and CI could be online and actively working 24&#x2F;7 if you set it up as such :P<p>What are you arguing about, what&#x27;s the point you&#x27;re actually trying to make here?",
+                            "title": null,
+                            "type": "comment",
+                            "url": null
+                          }
+                        ],
+                        "created_at": "2026-12-16T10:58:13.000Z",
+                        "created_at_i": 1797418693,
+                        "id": 50917725,
+                        "options": [],
+                        "parent_id": 50917637,
+                        "points": null,
+                        "story_id": 50905886,
+                        "text": "AI coding workloads can work 24&#x2F;7 and in parallel. In my calcs 400 vs 20 I assumed 50% utilization though.<p>CI is used extensively to gate work and self correct.",
+                        "title": null,
+                        "type": "comment",
+                        "url": null
+                      }
+                    ],
+                    "created_at": "2026-12-16T10:46:31.000Z",
+                    "created_at_i": 1797417991,
+                    "id": 50917637,
+                    "options": [],
+                    "parent_id": 50913831,
+                    "points": null,
+                    "story_id": 50905886,
+                    "text": "Well, your example would be the opposite actually, CI type workloads is something that typically only happens when people work (and nightlies, if teams still does those), on the weekend you could probably shut down all the CI without much effect. Meanwhile, &quot;streaming tokens&quot; is one of those activities where both CPU&#x2F;RAM would be active, yet it&#x27;s very low resource usage, but wouldn&#x27;t fit well for Dedalus Machines, because as soon as CPU&#x2F;RAM is active, you start paying.<p>So yeah, but opposite&#x2F;reverse from what you said :P",
+                    "title": null,
+                    "type": "comment",
+                    "url": null
+                  }
+                ],
+                "created_at": "2026-12-16T02:04:54.000Z",
+                "created_at_i": 1797386694,
+                "id": 50913831,
+                "options": [],
+                "parent_id": 50912711,
+                "points": null,
+                "story_id": 50905886,
+                "text": "For AI building use case the load is high: lots of CI type workload such as build and test, browser automation. May be low when just streaming tokens though but maybe multiple agents running.",
+                "title": null,
+                "type": "comment",
+                "url": null
+              }
+            ],
+            "created_at": "2026-12-16T00:01:21.000Z",
+            "created_at_i": 1797379281,
+            "id": 50912711,
+            "options": [],
+            "parent_id": 50911889,
+            "points": null,
+            "story_id": 50905886,
+            "text": "If I understand the pricing correctly, this is not meant for workloads where the CPU is always busy, or the machine always needs to be awake. The dedicated servers I host, pretty much are always busy and for sure aim to be 24&#x2F;7 online, so seems this service as a whole isn&#x27;t for that (fairly common in my case) use case.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-15T22:45:19.000Z",
+        "created_at_i": 1797374719,
+        "id": 50911889,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "It is not price competitive though. For my workload it is 400&#x2F;m. I use scaleway dedi for 20&#x2F;m. I appreciate if the dedi dies I am on my own etc. and there are no cool scaling features so I expect some cloud tax but that is a lot of tax.<p>I think it would be OK pre AI where hours were tied to human hours.<p>That said many companies won&#x27;t care and will pay what you are asking if their devs love it.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "nr378",
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-15T23:37:09.000Z",
+            "created_at_i": 1797377829,
+            "id": 50912470,
+            "options": [],
+            "parent_id": 50912116,
+            "points": null,
+            "story_id": 50905886,
+            "text": "There are ways around this!<p>A good first idea might be to have replicas so that data loss on one host is negligible since the copies still have it.<p>If you look hard enough, there are also clever semisynchronous ideas: <a href=\"https:&#x2F;&#x2F;dev.mysql.com&#x2F;doc&#x2F;refman&#x2F;9.7&#x2F;en&#x2F;replication-semisync.html\" rel=\"nofollow\">https:&#x2F;&#x2F;dev.mysql.com&#x2F;doc&#x2F;refman&#x2F;9.7&#x2F;en&#x2F;replication-semisync...</a>. In practice, the unsafe window is like 1ms. This is a good tradeoff if your replication infrastructure is strong.<p>Don&#x27;t be afraid of fsync!",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-15T23:04:13.000Z",
+        "created_at_i": 1797375853,
+        "id": 50912116,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "&gt; A forced reboot can lose file changes made after the last completed checkpoint. This includes writes a program asked Linux to save with fsync if those writes have not reached the checkpoint.<p>I understand the attraction of fs-on-object-storage but it&#x27;s a shame it comes with this downside.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "tomp",
+        "children": [
+          {
+            "author": "windsor",
+            "children": [
+              {
+                "author": "tomp",
+                "children": [
+                  {
+                    "author": "windsor",
+                    "children": [],
+                    "created_at": "2026-12-16T00:00:34.000Z",
+                    "created_at_i": 1797379234,
+                    "id": 50912699,
+                    "options": [],
+                    "parent_id": 50912624,
+                    "points": null,
+                    "story_id": 50905886,
+                    "text": "Makes sense! And yeah, BYOC has been a very popular request and something we&#x27;ll ship by end of Q1 2027.",
+                    "title": null,
+                    "type": "comment",
+                    "url": null
+                  }
+                ],
+                "created_at": "2026-12-15T23:52:21.000Z",
+                "created_at_i": 1797378741,
+                "id": 50912624,
+                "options": [],
+                "parent_id": 50912598,
+                "points": null,
+                "story_id": 50905886,
+                "text": "Yeah your solution sounds very good, except that we need to run on our own infra.<p>Fortunately I can get away with slightly less (mostly for running agents, so I have well-defined &quot;turns&quot; when VM can sleep, so don&#x27;t need live disk sync... also no nested virtualization).",
+                "title": null,
+                "type": "comment",
+                "url": null
+              }
+            ],
+            "created_at": "2026-12-15T23:49:02.000Z",
+            "created_at_i": 1797378542,
+            "id": 50912598,
+            "options": [],
+            "parent_id": 50912485,
+            "points": null,
+            "story_id": 50905886,
+            "text": "Idle roughly means you are not using the CPU. The algorithm we use is slightly more complicated than that, but it&#x27;s a pretty good yardstick for approaching the problem.<p>Memory state is snapshotted and treated as files. And our handling of files is well-defined. To us, memory is just files.<p>We forked Cloud Hypervisor, but at this point we have a lot of improvements that mainline does not have. I&#x27;m not sure it&#x27;s accurate to say it&#x27;s still a CH fork. In any case, my advice is that you should fork stock solutions that have strong live migration and snapshotting APIs.<p>Docker-in-Docker is not too bad. Getting nested virtualization to L3&#x2F;L4 with respectable performance requires some work.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-15T23:38:02.000Z",
+        "created_at_i": 1797377882,
+        "id": 50912485,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "What does &quot;idle&quot; mean, turned off or just not using CPU? If the latter, does RAM persist between sleeps (e.g. I can keep a Jupyter notebook open)?<p>What are you using as the compute platform? I&#x27;ve been working on a similar thing at my job, probably the best options are FirecrackerVM or Cloud Hypervisor (both enable live migration of the VM between machines, with some extra engineering), but probably won&#x27;t support Docker-in-Docker or &#x2F;dev&#x2F;kvm",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "embedding-shape",
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-16T00:03:55.000Z",
+            "created_at_i": 1797379435,
+            "id": 50912735,
+            "options": [],
+            "parent_id": 50912691,
+            "points": null,
+            "story_id": 50905886,
+            "text": "Yes, and credential vaults too.",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-15T23:59:57.000Z",
+        "created_at_i": 1797379197,
+        "id": 50912691,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "If this is meant for agents, are you considering support signup&#x2F;balance&#x2F;top-up via X402 as well, for automated payments?",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "cgarvis",
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-16T00:39:47.000Z",
+            "created_at_i": 1797381587,
+            "id": 50913075,
+            "options": [],
+            "parent_id": 50912742,
+            "points": null,
+            "story_id": 50905886,
+            "text": "Have heard similar quibbles from the EFS and S3 folks.<p>This lack of conviction has led to S3 Files and Lambda microVMs instead of Dedalus Machines :&#x27;(",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-16T00:04:21.000Z",
+        "created_at_i": 1797379461,
+        "id": 50912742,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "When I was at AWS this is exactly what I tried to get the lambda team to do.  Was told it was impossible.  So glad you made it work.  This could enable some really interesting use cases.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "rstupek",
+        "children": [
+          {
+            "author": "windsor",
+            "children": [
+              {
+                "author": "benswerd",
+                "children": [
+                  {
+                    "author": "Bnjoroge",
+                    "children": [],
+                    "created_at": "2026-12-16T03:34:29.000Z",
+                    "created_at_i": 1797392069,
+                    "id": 50914495,
+                    "options": [],
+                    "parent_id": 50914357,
+                    "points": null,
+                    "story_id": 50905886,
+                    "text": "ha right! they target different folks afaict",
+                    "title": null,
+                    "type": "comment",
+                    "url": null
+                  }
+                ],
+                "created_at": "2026-12-16T03:16:13.000Z",
+                "created_at_i": 1797390973,
+                "id": 50914357,
+                "options": [],
+                "parent_id": 50913095,
+                "points": null,
+                "story_id": 50905886,
+                "text": "are you calling yourself Supabase or Planetscale?",
+                "title": null,
+                "type": "comment",
+                "url": null
+              }
+            ],
+            "created_at": "2026-12-16T00:42:30.000Z",
+            "created_at_i": 1797381750,
+            "id": 50913095,
+            "options": [],
+            "parent_id": 50912870,
+            "points": null,
+            "story_id": 50905886,
+            "text": "Sprites 2.0 is pretty solid, hats off to their team. The remaining minor differences are probably not important enough to enumerate.<p>It&#x27;s like asking Supabase vs PlanetScale. Take your pick!",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-16T00:18:01.000Z",
+        "created_at_i": 1797380281,
+        "id": 50912870,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "How does this differ from Fly.io Sprites (which apparently just release a 2.0 today)?",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "astonex",
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-16T00:43:14.000Z",
+            "created_at_i": 1797381794,
+            "id": 50913103,
+            "options": [],
+            "parent_id": 50912916,
+            "points": null,
+            "story_id": 50905886,
+            "text": "They&#x27;re not bad at all!",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-16T00:22:39.000Z",
+        "created_at_i": 1797380559,
+        "id": 50912916,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "GCP Cloud Run is infinitely superior to AWS&#x27;s offerings.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "Bnjoroge",
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-16T01:14:44.000Z",
+            "created_at_i": 1797383684,
+            "id": 50913406,
+            "options": [],
+            "parent_id": 50913343,
+            "points": null,
+            "story_id": 50905886,
+            "text": "Duly noted!",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-16T01:08:09.000Z",
+        "created_at_i": 1797383289,
+        "id": 50913343,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "Congrats! personal take: I think the sandbox&#x2F;vm space is too crowded with very little differentiation, but the distributed fs space(better than s3fuse) isnt. Archill seems like the only company top of my head working on this. Maybe something to double down on with dedalusfs",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "broken-kebab",
+        "children": [],
+        "created_at": "2026-12-16T01:22:04.000Z",
+        "created_at_i": 1797384124,
+        "id": 50913478,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "Interestingly, this website (at least homepage) looks a bit too animated to me, and burns my electricity a bit too much. Generally, I don&#x27;t like it when there are too much movement. But ngl it also looks interesting, gives me a sort of sci-fi vibe. Quite unusual, I don&#x27;t know if it annoys, or impresses me more :)",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "pdntspa",
+        "children": [],
+        "created_at": "2026-12-16T01:32:21.000Z",
+        "created_at_i": 1797384741,
+        "id": 50913570,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "Lambda was always overrated! Pay no attention to the man behind the curtain.<p>And this whole story just smacks of bad engineering. You don&#x27;t need a phd in distributed systems to put together an ASG. Cloudwatch is a weird ass intermediary layer for the devops meta feeding into the ASG but at least that made sense as its where the metrics go. Nothing a bit of googling couldn&#x27;t solve in a few hours tops.<p>And like, if you don&#x27;t know how to talk to S3 from whatever the fuck your building for persistent storage then you are perhaps beyond help. Back to basic for ya....",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "tuananh",
+        "children": [],
+        "created_at": "2026-12-16T01:43:17.000Z",
+        "created_at_i": 1797385397,
+        "id": 50913670,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "this space is very fun &amp; crowded. i built my own pet project which is built on top of cloud-hypervisor for my own experiments. i will try to see how I can use object storage as storage backend now.<p>- because the VM can wake up very fast, i added a feature where I can make VM take a HTTP request even when they deep sleep (basically wake them up and put the frame into the guest virtio-net)<p><a href=\"https:&#x2F;&#x2F;github.com&#x2F;tuananh&#x2F;fastvm\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;tuananh&#x2F;fastvm</a>",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "paulsutter",
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-16T03:34:59.000Z",
+            "created_at_i": 1797392099,
+            "id": 50914499,
+            "options": [],
+            "parent_id": 50914161,
+            "points": null,
+            "story_id": 50905886,
+            "text": "We will open source dedalusfs!",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-16T02:47:30.000Z",
+        "created_at_i": 1797389250,
+        "id": 50914161,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "Where’s the repo? Wait, this isn’t open source?",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "znpy",
+        "children": [],
+        "created_at": "2026-12-16T09:45:18.000Z",
+        "created_at_i": 1797414318,
+        "id": 50917110,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "&gt;  and scaling up requires a PhD in distributed systems.<p>this line of arguing reminds me of that comment to the windows terminal where one of the developers from microsoft rejected a feature request saying that a specific rendering technique would require a phd in &lt;something&gt; ... and then the user requesting the feature went ahead and implemented that in a weekend. without the phd in &lt;something&gt; and before AI.<p>edit: found it: <a href=\"https:&#x2F;&#x2F;github.com&#x2F;microsoft&#x2F;terminal&#x2F;issues&#x2F;10362\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;microsoft&#x2F;terminal&#x2F;issues&#x2F;10362</a><p><a href=\"https:&#x2F;&#x2F;github.com&#x2F;microsoft&#x2F;terminal&#x2F;issues&#x2F;10362#issuecomment-862844333\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;microsoft&#x2F;terminal&#x2F;issues&#x2F;10362#issuecomm...</a> said:<p>&quot;I believe what you’re doing is describing something that might be considered an entire doctoral research project in performant terminal emulation as “extremely simple” somewhat combatively.&quot;",
+        "title": null,
+        "type": "comment",
+        "url": null
       }
     ],
     "created_at": "2026-12-15T15:10:39.000Z",
@@ -147,7 +909,7 @@
     "id": 50905886,
     "options": [],
     "parent_id": null,
-    "points": 30,
+    "points": 125,
     "story_id": 50905886,
     "text": "When I was young and naïve, I was in love with AWS Lambda. Only billed when it&#x27;s used. Super cheap when billed. Then I got older, lost the rosy glasses, and started asking it for things.<p>No root access? Fine, I&#x27;ll live. No Docker? Really?? Nothing can run longer than 15 minutes? Seriously!? I can&#x27;t even write a file outside &#x2F;tmp? Come on! And keeping that file around until tomorrow takes a VPC, a security group and a mount target? There&#x27;s gotta be an easier way...<p>So I went back to EC2. A real computer, finally. But it&#x27;s a fixed size, and scaling up requires a PhD in distributed systems. I was told to use an Auto Scaling Group (which, it turns out, scales by adding more machines, not by growing the one I have). So I learned ECS, where I got less control for more money. Boooo... Then Fargate. WTF is a Fargate?? Then EKS. Do I really need fucking Kubernetes for a weekend project?? Then Elastic Beanstalk. Am I in Jack and the Beanstalk now? Fee-fi-fo-fum.<p>Scaling down is a research project. The disk is either instance storage, which is fixed and dies with the box, or an EBS volume, which comes with ALLLL the pain of yet another AWS service and its weird rules. It grows, but only once every six hours, and then I still have to resize the filesystem by hand. I learned that one the hard way when my production database needed to auto-resize twice in under six hours and couldn&#x27;t. The managing team told me to kick rocks, and production was bricked for hours over something that should have been a cloud primitive from the get-go.<p>And the disk never shrinks. To shrink your disk, you have to make a NEW smaller volume, copy every byte over and swap the disks. I pay for every GB I provisioned, not every GB I use. Well, until two weeks ago, when AWS launched Adaptive Volumes that bill for what&#x27;s actually stored. But only if my OS sends TRIM. And only on big volumes, because under 250 GB they cost more. And the free baseline IOPS are gone, so now I pay for those separately. And the full savings need a detach and reattach, which for a boot disk means stopping the instance. And they can&#x27;t be Multi-AZ, which launched the same day. WTF!?<p>So I gave up and kept my one little EC2 box. I could turn it off at night, but now I need to wait for it to boot every morning. I just checked before writing this to remind myself: it&#x27;s not usable until TWO FUCKING MINUTES after I make the API call.<p>Dozens of seconds for each new box is not gonna cut it for my quadrillion agents. So I left my EC2 box on, but every month that dastardly AWS bill makes me wanna cry.<p>What I actually wanted was a computer that acts like Lambda when nothing is running on it and like EC2 when something is.<p>When I&#x27;m not using it, it should cost nothing. When I&#x27;m using it, especially for serious workloads, it should be a real Linux box with root access. And properly virtualized, with its own kernel. And a disk that&#x27;s still there tomorrow. Or in ten years. And a disk that automatically grows when it fills up, without me having to babysit it. And if the disk can resize, might as well resize the CPU and RAM too! This should all happen live, and ideally instantly, without needing to reboot, and without me incidentally getting an AWS certification.<p>We&#x27;re in the cloud for cryin&#x27; out loud. Whatever happened to the virtualization I used to know and love!? The E in EC2 literally stands for Elastic.<p>Surprisingly, this primitive I wanted didn&#x27;t exist. So I built it.<p>I&#x27;m calling it a Dedalus Machine, or a DM for short. It sleeps when idle and wakes in milliseconds with all of your files still there. CPU, RAM and storage resize live, no reboot. And it&#x27;s a real VM with its own kernel, root, Docker and &#x2F;dev&#x2F;kvm, so yes, DMs inside your DM.<p>Here&#x27;s how it works...<p>I took inspiration from the database folks and disaggregated the compute layer from the storage layer. This was actually non-trivial to realize, so I will save you the months of deep thinking.\nSun Micro used to say &quot;The network is the computer&quot; (Cloudflare owns that trademark now, lol). Actually, it turns out that the disk is the computer. Writes land in a local journal at local-disk speed before they get checkpointed off the host (WAL blocks over S3 pattern).<p>To make this all work, my team and I (invented and) use dedalusfs, a 100% POSIX-compliant filesystem backed by object storage with no disk underneath it at all. DMs run either dedalusfs or a plain block device (ext4, xfs, btrfs, APFS, your pick). The compute can come and go while your files stay put, safe and sound in S3’s 11 nines of durability. Btw, we learned the hard way not to use FUSE (if you use FUSE, I pray for you). Engineering all of this is a story for another day and deserves a separate post in its own right.<p>When a DM is idle, it goes to sleep and stops using CPU and RAM. When something pokes it, the DM will wake up in milliseconds with all of your files still there. Independent of disk size! This is because the disk isn&#x27;t welded to the box. In fact, this box can live in a different AZ, region, or even cloud, and can migrate to and from each. But that&#x27;s yet again another story for another day.<p>Because everything is separated, CPU, RAM and storage can all resize while the DM is running, without a reboot, with storage holding up to however much S3 will let me put in it (read: infinite). And if the host dies, the DM automatically comes back on a new host at its last committed filesystem state, which was safely stored in object storage.<p>Under the hood, the compute engine is powered by a real VM with its own kernel, root, Docker, Docker-in-Docker and &#x2F;dev&#x2F;kvm, so yes, you can run VMs inside your VM. Or, might I say, DMs inside your DM.<p>I got 99 problems, but the E ain&#x27;t one. Now my only problem is agents sliding into my DMs.<p>Take one for a spin at <a href=\"https:&#x2F;&#x2F;dedaluslabs.ai\">https:&#x2F;&#x2F;dedaluslabs.ai</a>. Docs at <a href=\"https:&#x2F;&#x2F;docs.dedaluslabs.ai\">https:&#x2F;&#x2F;docs.dedaluslabs.ai</a>.<p>Let me know what you think!",
     "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
@@ -168,10 +930,28 @@
       "url": "https://news.ycombinator.com/item?id=50906566"
     },
     {
+      "author": "leonkennedycall",
+      "text": "Scale-to-zero with a real kernel + /dev/kvm is super interesting — especially for bursty browser/GUI agent sandboxes where cold-booting a full VM per task usually kills latency. Out of curiosity, how does dedalusfs handle heavy random writes (like SQLite or browser profile directories) before the WAL checkpoints back to S3 on rapid sleep/wake cycles?",
+      "at": "2026-12-15T16:59:01.000Z",
+      "url": "https://news.ycombinator.com/item?id=50907381"
+    },
+    {
+      "author": "windsor",
+      "text": "We try to do everything locally, either in-memory or on scratch disk, as much as we can. The local journal is ack'd and replicated for durability before a checkpointing algorithm (similar to Postgres) is applied to the local WAL checkpoints to send them off to S3. All egress must be coalesced to reduce write amplification.",
+      "at": "2026-12-15T21:51:53.000Z",
+      "url": "https://news.ycombinator.com/item?id=50911294"
+    },
+    {
       "author": "nicksuperb",
       "text": "What's the pitch if I'm already on lambda microvms or fly.io sprites?",
       "at": "2026-12-15T20:25:26.000Z",
       "url": "https://news.ycombinator.com/item?id=50910255"
+    },
+    {
+      "author": "windsor",
+      "text": "If you ran Lambda microVMs 24/7 for an entire month, you would pay more for it than running EC2 24/7. Except you can't even do that because they can only run for 8 hours maximum (why, just why?). Lambda microVMs are 3x more expensive than EC2 on-demand for the same spec shape. They are not cheap. In fact, I would honestly call them outright expensive. Lambda microVMs also don't offer nested virtualization and they have a 3s cold start time (very slow). Their rate limits are also really low for some reason (capping out at a whopping 5 rps). So the product is like, kinda there? But not really. If you use it, you'll definitely run into some problems. Fly.io has an intelligent team, but I think they tend to overpromise and under deliver. From the outside looking in, it seems they often get nerd-sniped by interesting distributed systems ideas that are too hard to build in practice. I mean this in the best possible way; it's just that I know so many people that have been screwed over due to their repeated downtime. They are not particularly the best at anything either, whether it be speed or cost or UX or what have you. Again, Fly's research taste is great, but sometimes uptime is more important than having the most clever architecture.",
+      "at": "2026-12-15T23:10:32.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912190"
     },
     {
       "author": "fjni",
@@ -186,10 +966,40 @@
       "url": "https://news.ycombinator.com/item?id=50910802"
     },
     {
+      "author": "tensegrist",
+      "text": "pet (tcp) made out of cattle (ip) everything old is new again (i kid)",
+      "at": "2026-12-15T22:27:25.000Z",
+      "url": "https://news.ycombinator.com/item?id=50911728"
+    },
+    {
+      "author": "chubot",
+      "text": "Yup, I started self-hosting agent containers (first with Incus, now Podman/systemd) And I call them \"pets\", as in cattle vs pets.  They are OCI containers which have a mutable system image (commit the last writable layer), and mutable volumes (in my case LVM volumes). Did anyone write about that?  It seems obvious to me that \"agent machines in the cloud == pets\", but I'm not sure if I read that somewhere, or it's just obvious.",
+      "at": "2026-12-15T21:47:02.000Z",
+      "url": "https://news.ycombinator.com/item?id=50911239"
+    },
+    {
+      "author": "ForHackernews",
+      "text": "Everyone is running long-lived stateful agents now.",
+      "at": "2026-12-15T22:59:02.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912057"
+    },
+    {
+      "author": "windsor",
+      "text": "Thanks! Yeah, I think if you walked into a middle school and asked the first kid you saw what their ideal virtual server experience looked like, they would probably throw you the whole kitchen sink like I did. Which is fair! I want to have my cake and eat it too. It's just a wee bit difficult to build :')",
+      "at": "2026-12-15T23:16:03.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912266"
+    },
+    {
       "author": "solyin",
       "text": "Are you running this on top of AWS(/GCP/Azure) or did you rack some machines for this?",
       "at": "2026-12-15T20:55:03.000Z",
       "url": "https://news.ycombinator.com/item?id=50910592"
+    },
+    {
+      "author": "windsor",
+      "text": "We have a multi-cloud backend due to the flexibility of our disagg arch. We also have some data center space around the states.",
+      "at": "2026-12-15T22:47:38.000Z",
+      "url": "https://news.ycombinator.com/item?id=50911911"
     },
     {
       "author": "rishabhparikh",
@@ -198,16 +1008,262 @@
       "url": "https://news.ycombinator.com/item?id=50910684"
     },
     {
+      "author": "windsor",
+      "text": "Sail bros are super solid and have invested a lot in their live migration infrastructure, which I think is a good move. Sail boxes are solid. I think Sail has been nerd-sniped by the inference problem, so they are straddling this fence of whether they should be an inference company or a sandbox provider. We spend all of our waking hours thinking about sandboxes. There are other minor differences as well. We chose to have a globally-backed object store for our filesystem backend. This gives us architectural flexibility to do very interesting things, e.g. live migrating across clouds.",
+      "at": "2026-12-15T22:00:36.000Z",
+      "url": "https://news.ycombinator.com/item?id=50911399"
+    },
+    {
       "author": "kwon-young",
       "text": "Do you support GPUs ?",
       "at": "2026-12-15T21:27:45.000Z",
       "url": "https://news.ycombinator.com/item?id=50910996"
     },
     {
+      "author": "windsor",
+      "text": "It's on the roadmap!",
+      "at": "2026-12-15T22:48:02.000Z",
+      "url": "https://news.ycombinator.com/item?id=50911913"
+    },
+    {
       "author": "warthog",
       "text": "How is this different than any persistent sandbox out there functionally or exe.dev itself?",
       "at": "2026-12-15T21:29:45.000Z",
       "url": "https://news.ycombinator.com/item?id=50911022"
+    },
+    {
+      "author": "windsor",
+      "text": "A lot of sandboxes out there don't let you run for more than a few days. I don't consider that persistent. A lot of sandboxes out there randomly go down sometimes. I don't consider that persistent. Exe is meant for the human experience with their SSH-first based approach. They specifically did not design for a global network mesh of a gazillion sandboxes with robust API-, FGA-, RBAC-based types of controls that a traditional cloud would pursue. They've specifically rebuked the hyperscaler hypothesis, declaring cloud compute as a UX tax ( https://crawshaw.io/blog/building-a-cloud ), whereas we are leaning into monolithic cloud compute but by offering it via better architecture designed for agents.",
+      "at": "2026-12-15T22:59:01.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912056"
+    },
+    {
+      "author": "loadbearingseam",
+      "text": "This looks very cool, thanks! Is it possible to have a fully prepaid setup, meaning I load a certain amount of money on my account and I can be 100% sure than I won't be charged more than that, at most service will be disrupted in case there's no more money?",
+      "at": "2026-12-15T22:02:24.000Z",
+      "url": "https://news.ycombinator.com/item?id=50911416"
+    },
+    {
+      "author": "windsor",
+      "text": "We are shipping spending caps soon!",
+      "at": "2026-12-15T23:12:08.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912215"
+    },
+    {
+      "author": "c0_0p_",
+      "text": "This is very cool conceptually! Though I do have some questions, and in some ways it does seem a bit too good to be true. - Doesn't the object storage backed filesystem become quite the bottleneck for some workloads?\n- How does the system know to sleep or not when there are all these long running Linux background processes, or my own low CPU services? Is it triggered by low CPU usage alone?\n- When it scales up does it ever actually get moved to a more powerful box? This seems like it would be the holy grail of elastic compute, because otherwise there will always be a large margin of unused compute or memory on the host system.\n- Is it a custom Linux OS that makes this possible? Do I need to learn something new for my own projects?\n- I would be worried about potential problems with auto sleeping mid update or mid disk write. Anyway, it seems very cool. I too have tried all the AWS services you mentioned and have been mostly unsatisfied with them all. Wishing you luck!",
+      "at": "2026-12-15T22:11:25.000Z",
+      "url": "https://news.ycombinator.com/item?id=50911540"
+    },
+    {
+      "author": "windsor",
+      "text": "Object storage: not a bottleneck, because sending data to object storage is the commit step, not the ack step. S3 is like your really smart friend that you know could solve your homework for you but you don't wanna give in. We try not to talk to S3. There is a lot of caching and coalescing involved. Sleep: it's a complicated algorithm. There are some things in the background that are not indicative of user behavior: sshd, an idle database, etc. We don't care about these. On the other hand, compile jobs clearly must not be interrupted. If you are typing in an SSH session, then we better not sleep the server either. Worst case, if we falsely put you to sleep, we always take a (memory, filesystem) snapshot before doing it, so you can wake with your processes all there again. The heuristics are not too hard to remember, tbh. For example, you should renew your autosleep timer if there was a recent fsync! Autoscaling: we use kernel PSI (among other measures) to track CPU usage. If you hit a certain threshold, we resize you either up or down. You should have a good VMM for this. At the end of the day, you just need to nicely ask the host kernel for some resources at well-defined times :) Custom OS: we have a fork of Linux, primarily for the filesystem driver. All things considered, I'd say it's not needed to have a custom OS, but it's helpful. But sometimes we venture :)",
+      "at": "2026-12-15T23:31:44.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912412"
+    },
+    {
+      "author": "mcapodici",
+      "text": "It is not price competitive though. For my workload it is 400/m. I use scaleway dedi for 20/m. I appreciate if the dedi dies I am on my own etc. and there are no cool scaling features so I expect some cloud tax but that is a lot of tax. I think it would be OK pre AI where hours were tied to human hours. That said many companies won't care and will pay what you are asking if their devs love it.",
+      "at": "2026-12-15T22:45:19.000Z",
+      "url": "https://news.ycombinator.com/item?id=50911889"
+    },
+    {
+      "author": "messh",
+      "text": "yeah it is  EXPENSIVE . There are places selling at $14/month for 2 VCPus, 4Gb memory, 50Gb disk per slot (and you can get x8 that size if needed)",
+      "at": "2026-12-15T23:11:16.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912199"
+    },
+    {
+      "author": "windsor",
+      "text": "We're continuously optimizing on price! The cool thing about our architecture is that live migrations are easy for us. One of our goals is to have production running on only spot instances and live migrating users, as needed, when preempted. We want to pass on this cost saving to the customer. Typically, customers want to pay a higher premium to ensure extremely high uptimes. Such is the insurance premium of the cloud. Others might simply not need this type of \"insurance.\" YMMV.",
+      "at": "2026-12-15T23:43:04.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912526"
+    },
+    {
+      "author": "mcapodici",
+      "text": "One option you can consider to offer is be the control plane, and let users install daemons where they need.",
+      "at": "2026-12-16T02:07:16.000Z",
+      "url": "https://news.ycombinator.com/item?id=50913852"
+    },
+    {
+      "author": "embedding-shape",
+      "text": "If I understand the pricing correctly, this is not meant for workloads where the CPU is always busy, or the machine always needs to be awake. The dedicated servers I host, pretty much are always busy and for sure aim to be 24/7 online, so seems this service as a whole isn't for that (fairly common in my case) use case.",
+      "at": "2026-12-16T00:01:21.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912711"
+    },
+    {
+      "author": "windsor",
+      "text": "Yeah, Dedalus Machines spiritually want to be like a serverless Lambda function but can put on its grown-up pants and act like EC2 when it has to.",
+      "at": "2026-12-16T00:45:54.000Z",
+      "url": "https://news.ycombinator.com/item?id=50913134"
+    },
+    {
+      "author": "mcapodici",
+      "text": "For AI building use case the load is high: lots of CI type workload such as build and test, browser automation. May be low when just streaming tokens though but maybe multiple agents running.",
+      "at": "2026-12-16T02:04:54.000Z",
+      "url": "https://news.ycombinator.com/item?id=50913831"
+    },
+    {
+      "author": "embedding-shape",
+      "text": "Well, your example would be the opposite actually, CI type workloads is something that typically only happens when people work (and nightlies, if teams still does those), on the weekend you could probably shut down all the CI without much effect. Meanwhile, \"streaming tokens\" is one of those activities where both CPU/RAM would be active, yet it's very low resource usage, but wouldn't fit well for Dedalus Machines, because as soon as CPU/RAM is active, you start paying. So yeah, but opposite/reverse from what you said :P",
+      "at": "2026-12-16T10:46:31.000Z",
+      "url": "https://news.ycombinator.com/item?id=50917637"
+    },
+    {
+      "author": "mcapodici",
+      "text": "AI coding workloads can work 24/7 and in parallel. In my calcs 400 vs 20 I assumed 50% utilization though. CI is used extensively to gate work and self correct.",
+      "at": "2026-12-16T10:58:13.000Z",
+      "url": "https://news.ycombinator.com/item?id=50917725"
+    },
+    {
+      "author": "embedding-shape",
+      "text": "Yeah I mean both AI and CI could be online and actively working 24/7 if you set it up as such :P What are you arguing about, what's the point you're actually trying to make here?",
+      "at": "2026-12-16T11:02:39.000Z",
+      "url": "https://news.ycombinator.com/item?id=50917762"
+    },
+    {
+      "author": "nr378",
+      "text": "> A forced reboot can lose file changes made after the last completed checkpoint. This includes writes a program asked Linux to save with fsync if those writes have not reached the checkpoint. I understand the attraction of fs-on-object-storage but it's a shame it comes with this downside.",
+      "at": "2026-12-15T23:04:13.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912116"
+    },
+    {
+      "author": "windsor",
+      "text": "There are ways around this! A good first idea might be to have replicas so that data loss on one host is negligible since the copies still have it. If you look hard enough, there are also clever semisynchronous ideas:  https://dev.mysql.com/doc/refman/9.7/en/replication-semisync... . In practice, the unsafe window is like 1ms. This is a good tradeoff if your replication infrastructure is strong. Don't be afraid of fsync!",
+      "at": "2026-12-15T23:37:09.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912470"
+    },
+    {
+      "author": "tomp",
+      "text": "What does \"idle\" mean, turned off or just not using CPU? If the latter, does RAM persist between sleeps (e.g. I can keep a Jupyter notebook open)? What are you using as the compute platform? I've been working on a similar thing at my job, probably the best options are FirecrackerVM or Cloud Hypervisor (both enable live migration of the VM between machines, with some extra engineering), but probably won't support Docker-in-Docker or /dev/kvm",
+      "at": "2026-12-15T23:38:02.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912485"
+    },
+    {
+      "author": "windsor",
+      "text": "Idle roughly means you are not using the CPU. The algorithm we use is slightly more complicated than that, but it's a pretty good yardstick for approaching the problem. Memory state is snapshotted and treated as files. And our handling of files is well-defined. To us, memory is just files. We forked Cloud Hypervisor, but at this point we have a lot of improvements that mainline does not have. I'm not sure it's accurate to say it's still a CH fork. In any case, my advice is that you should fork stock solutions that have strong live migration and snapshotting APIs. Docker-in-Docker is not too bad. Getting nested virtualization to L3/L4 with respectable performance requires some work.",
+      "at": "2026-12-15T23:49:02.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912598"
+    },
+    {
+      "author": "tomp",
+      "text": "Yeah your solution sounds very good, except that we need to run on our own infra. Fortunately I can get away with slightly less (mostly for running agents, so I have well-defined \"turns\" when VM can sleep, so don't need live disk sync... also no nested virtualization).",
+      "at": "2026-12-15T23:52:21.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912624"
+    },
+    {
+      "author": "windsor",
+      "text": "Makes sense! And yeah, BYOC has been a very popular request and something we'll ship by end of Q1 2027.",
+      "at": "2026-12-16T00:00:34.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912699"
+    },
+    {
+      "author": "embedding-shape",
+      "text": "If this is meant for agents, are you considering support signup/balance/top-up via X402 as well, for automated payments?",
+      "at": "2026-12-15T23:59:57.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912691"
+    },
+    {
+      "author": "windsor",
+      "text": "Yes, and credential vaults too.",
+      "at": "2026-12-16T00:03:55.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912735"
+    },
+    {
+      "author": "cgarvis",
+      "text": "When I was at AWS this is exactly what I tried to get the lambda team to do.  Was told it was impossible.  So glad you made it work.  This could enable some really interesting use cases.",
+      "at": "2026-12-16T00:04:21.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912742"
+    },
+    {
+      "author": "windsor",
+      "text": "Have heard similar quibbles from the EFS and S3 folks. This lack of conviction has led to S3 Files and Lambda microVMs instead of Dedalus Machines :'(",
+      "at": "2026-12-16T00:39:47.000Z",
+      "url": "https://news.ycombinator.com/item?id=50913075"
+    },
+    {
+      "author": "rstupek",
+      "text": "How does this differ from Fly.io Sprites (which apparently just release a 2.0 today)?",
+      "at": "2026-12-16T00:18:01.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912870"
+    },
+    {
+      "author": "windsor",
+      "text": "Sprites 2.0 is pretty solid, hats off to their team. The remaining minor differences are probably not important enough to enumerate. It's like asking Supabase vs PlanetScale. Take your pick!",
+      "at": "2026-12-16T00:42:30.000Z",
+      "url": "https://news.ycombinator.com/item?id=50913095"
+    },
+    {
+      "author": "benswerd",
+      "text": "are you calling yourself Supabase or Planetscale?",
+      "at": "2026-12-16T03:16:13.000Z",
+      "url": "https://news.ycombinator.com/item?id=50914357"
+    },
+    {
+      "author": "Bnjoroge",
+      "text": "ha right! they target different folks afaict",
+      "at": "2026-12-16T03:34:29.000Z",
+      "url": "https://news.ycombinator.com/item?id=50914495"
+    },
+    {
+      "author": "astonex",
+      "text": "GCP Cloud Run is infinitely superior to AWS's offerings.",
+      "at": "2026-12-16T00:22:39.000Z",
+      "url": "https://news.ycombinator.com/item?id=50912916"
+    },
+    {
+      "author": "windsor",
+      "text": "They're not bad at all!",
+      "at": "2026-12-16T00:43:14.000Z",
+      "url": "https://news.ycombinator.com/item?id=50913103"
+    },
+    {
+      "author": "Bnjoroge",
+      "text": "Congrats! personal take: I think the sandbox/vm space is too crowded with very little differentiation, but the distributed fs space(better than s3fuse) isnt. Archill seems like the only company top of my head working on this. Maybe something to double down on with dedalusfs",
+      "at": "2026-12-16T01:08:09.000Z",
+      "url": "https://news.ycombinator.com/item?id=50913343"
+    },
+    {
+      "author": "windsor",
+      "text": "Duly noted!",
+      "at": "2026-12-16T01:14:44.000Z",
+      "url": "https://news.ycombinator.com/item?id=50913406"
+    },
+    {
+      "author": "broken-kebab",
+      "text": "Interestingly, this website (at least homepage) looks a bit too animated to me, and burns my electricity a bit too much. Generally, I don't like it when there are too much movement. But ngl it also looks interesting, gives me a sort of sci-fi vibe. Quite unusual, I don't know if it annoys, or impresses me more :)",
+      "at": "2026-12-16T01:22:04.000Z",
+      "url": "https://news.ycombinator.com/item?id=50913478"
+    },
+    {
+      "author": "pdntspa",
+      "text": "Lambda was always overrated! Pay no attention to the man behind the curtain. And this whole story just smacks of bad engineering. You don't need a phd in distributed systems to put together an ASG. Cloudwatch is a weird ass intermediary layer for the devops meta feeding into the ASG but at least that made sense as its where the metrics go. Nothing a bit of googling couldn't solve in a few hours tops. And like, if you don't know how to talk to S3 from whatever the fuck your building for persistent storage then you are perhaps beyond help. Back to basic for ya....",
+      "at": "2026-12-16T01:32:21.000Z",
+      "url": "https://news.ycombinator.com/item?id=50913570"
+    },
+    {
+      "author": "tuananh",
+      "text": "this space is very fun & crowded. i built my own pet project which is built on top of cloud-hypervisor for my own experiments. i will try to see how I can use object storage as storage backend now. - because the VM can wake up very fast, i added a feature where I can make VM take a HTTP request even when they deep sleep (basically wake them up and put the frame into the guest virtio-net)  https://github.com/tuananh/fastvm",
+      "at": "2026-12-16T01:43:17.000Z",
+      "url": "https://news.ycombinator.com/item?id=50913670"
+    },
+    {
+      "author": "paulsutter",
+      "text": "Where’s the repo? Wait, this isn’t open source?",
+      "at": "2026-12-16T02:47:30.000Z",
+      "url": "https://news.ycombinator.com/item?id=50914161"
+    },
+    {
+      "author": "windsor",
+      "text": "We will open source dedalusfs!",
+      "at": "2026-12-16T03:34:59.000Z",
+      "url": "https://news.ycombinator.com/item?id=50914499"
+    },
+    {
+      "author": "znpy",
+      "text": ">  and scaling up requires a PhD in distributed systems. this line of arguing reminds me of that comment to the windows terminal where one of the developers from microsoft rejected a feature request saying that a specific rendering technique would require a phd in <something> ... and then the user requesting the feature went ahead and implemented that in a weekend. without the phd in <something> and before AI. edit: found it:  https://github.com/microsoft/terminal/issues/10362   https://github.com/microsoft/terminal/issues/10362#issuecomm...  said: \"I believe what you’re doing is describing something that might be considered an entire doctoral research project in performant terminal emulation as “extremely simple” somewhat combatively.\"",
+      "at": "2026-12-16T09:45:18.000Z",
+      "url": "https://news.ycombinator.com/item?id=50917110"
     }
   ],
   "comments_complete": true

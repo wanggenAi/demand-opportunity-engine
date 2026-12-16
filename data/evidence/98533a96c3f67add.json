@@ -1,0 +1,128 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47768",
+  "collected_at": "2026-12-16T13:26:15.907862+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47768",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47768/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47768/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47768/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47768",
+    "id": 7040146527,
+    "node_id": "I_kwDOC4Q8Qs8AAAABo6AcXw",
+    "number": 47768,
+    "title": "Google Drive node: Copy always sends copyRequiresWriterPermission, now fails for shared drive Content Managers (403)",
+    "user": {
+      "login": "vg4tt0",
+      "id": 108968337,
+      "node_id": "U_kgDOBn65kQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/108968337?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/vg4tt0",
+      "html_url": "https://github.com/vg4tt0",
+      "followers_url": "https://api.github.com/users/vg4tt0/followers",
+      "following_url": "https://api.github.com/users/vg4tt0/following{/other_user}",
+      "gists_url": "https://api.github.com/users/vg4tt0/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/vg4tt0/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/vg4tt0/subscriptions",
+      "organizations_url": "https://api.github.com/users/vg4tt0/orgs",
+      "repos_url": "https://api.github.com/users/vg4tt0/repos",
+      "events_url": "https://api.github.com/users/vg4tt0/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/vg4tt0/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-16T00:05:57Z",
+    "updated_at": "2026-12-16T00:15:12Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Bug description\n\nThe Google Drive node's **File → Copy** operation always includes `copyRequiresWriterPermission` in the request body, even when the option is not set. If the option is unset, it sends `false`.\n\nSince about 16 December 2026 (around 17:00 UTC on 15 December), Google Drive rejects that field from users who are not a **Manager** (organizer) of the shared drive, even when the value is `false`. Copies by **Content Managers** now fail. Before then, the same workflow worked for weeks.\n\nSource: `packages/nodes-base/nodes/Google/Drive/v2/actions/file/copy.operation.ts`\n\n```ts\nconst copyRequiresWriterPermission = options.copyRequiresWriterPermission || false;   // line 109\nconst body: IDataObject = { copyRequiresWriterPermission, parents };                   // line 133\n```\n\n## Error\n\n```\n403 Forbidden - perhaps check your credentials?\nreason: cannotModifyViewersCanCopyContent\nmessage: Only the owner or an organizer can modify the viewersCanCopyContent restriction.\n```\n\n## To reproduce\n\n1. Put a Google Doc in a shared drive.\n2. Give the n8n Google Drive credential's account the **Content Manager** role on that shared drive.\n3. Add a Google Drive node: Resource **File**, Operation **Copy**, with no options set.\n4. Run it. It fails with the 403 above.\n\nThe same copy through the Drive API directly, as the same Content Manager:\n\n| Request body | Result |\n|---|---|\n| `{ \"name\": \"x\" }` | 200 OK |\n| `{ \"name\": \"x\", \"copyRequiresWriterPermission\": false }` | 403 `cannotModifyViewersCanCopyContent` |\n\nGoogle still creates the copy before returning the 403. With **Retry on fail** turned on, each failed run leaves several orphaned copies behind.\n\n## Expected behavior\n\nOnly send `copyRequiresWriterPermission` when the user has set the option. Leave it out of the body when it is unset:\n\n```ts\nconst body: IDataObject = { parents };\nif (options.copyRequiresWriterPermission !== undefined) {\n\tbody.copyRequiresWriterPermission = options.copyRequiresWriterPermission;\n}\n```\n\n## Workaround\n\nUse an HTTP Request node with the Google Drive OAuth2 predefined credential:\n`POST https://www.googleapis.com/drive/v3/files/{fileId}/copy?supportsAllDrives=true` with body `{ \"name\": \"...\" }`.\n\nAnother option is to give the account the Manager role on the shared drive.\n\n## Environment\n\n- n8n Cloud, stable release channel\n- Google Drive node v3, File → Copy\n- Google Workspace shared drive, credential account with the Content Manager role\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47768/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47768/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @vg4tt0,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9969\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9969](https://linear.app/n8n/issue/GHC-9969)",
+      "at": "2026-12-16T00:06:08Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47768#issuecomment-7754112795"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,0 +1,1380 @@
+{
+  "source_api_url": "https://community.shopify.com/t/653320.json",
+  "collected_at": "2026-12-16T13:26:15.907862+00:00",
+  "source": {
+    "post_stream": {
+      "posts": [
+        {
+          "id": 1842512,
+          "username": "shopify_696",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/s/ad7895/{size}.png",
+          "created_at": "2026-07-20T21:10:41.069Z",
+          "cooked": "<p>With the EU Directive 2023/2673 taking effect on June 19, 2026, Shopify introduced self-serve order cancellations allowing customers to submit cancellation requests directly from their account page. This is a great addition — however, there is currently no way to automatically notify store staff when a customer submits a cancellation request.</p>\n<p><strong>The gap:</strong></p>\n<ul>\n<li><img src=\"https://emoji.discourse-cdn.com/twitter/white_check_mark.png?v=15\" title=\":white_check_mark:\" class=\"emoji\" alt=\":white_check_mark:\" loading=\"lazy\" width=\"20\" height=\"20\"> “New return request” exists as a Staff Notification event</li>\n<li><img src=\"https://emoji.discourse-cdn.com/twitter/white_check_mark.png?v=15\" title=\":white_check_mark:\" class=\"emoji\" alt=\":white_check_mark:\" loading=\"lazy\" width=\"20\" height=\"20\"> “Return requested” exists as a Flow trigger</li>\n<li><img src=\"https://emoji.discourse-cdn.com/twitter/cross_mark.png?v=15\" title=\":cross_mark:\" class=\"emoji\" alt=\":cross_mark:\" loading=\"lazy\" width=\"20\" height=\"20\"> “Order cancellation requested” does NOT exist in Staff Notifications</li>\n<li><img src=\"https://emoji.discourse-cdn.com/twitter/cross_mark.png?v=15\" title=\":cross_mark:\" class=\"emoji\" alt=\":cross_mark:\" loading=\"lazy\" width=\"20\" height=\"20\"> “Order cancellation requested” does NOT exist as a Flow trigger</li>\n<li><img src=\"https://emoji.discourse-cdn.com/twitter/cross_mark.png?v=15\" title=\":cross_mark:\" class=\"emoji\" alt=\":cross_mark:\" loading=\"lazy\" width=\"20\" height=\"20\"> No GraphQL field on the Order object reflects a pending cancellation request</li>\n</ul>\n<p><strong>Expected behavior:</strong> A Flow trigger (and ideally a Staff Notification event) analogous to “Return requested” / “New return request” — fired when a customer submits a cancellation request through self-serve customer accounts.</p>\n<p><strong>Why it matters:</strong> Without this, store staff have no automated way to be notified of pending cancellation requests. The only option is manually monitoring the Orders page using the “Customer request” filter. For stores processing high order volumes, this creates a real operational risk — especially given the EU directive requires merchants to process cancellation requests promptly (refund within 14 days).</p>\n<p>This is a clear parity gap between return and cancellation workflows that should be straightforward to address.</p>",
+          "post_number": 1,
+          "post_type": 1,
+          "posts_count": 5,
+          "updated_at": "2026-07-20T21:10:41.069Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 71,
+          "reads": 23,
+          "readers_count": 22,
+          "score": 389.6,
+          "yours": false,
+          "topic_id": 653320,
+          "topic_slug": "add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request",
+          "primary_group_name": "shopifystaff",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "bookmarked": false,
+          "actions_summary": [
+            {
+              "id": 2,
+              "count": 2
+            }
+          ],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1475190,
+          "hidden": false,
+          "trust_level": 1,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request/653320/1",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "calendar_details": [],
+          "reactions": [
+            {
+              "id": "heart",
+              "type": "emoji",
+              "count": 2
+            }
+          ],
+          "current_user_reaction": null,
+          "reaction_users_count": 2,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null,
+          "can_vote": false
+        },
+        {
+          "id": 1842581,
+          "username": "PinFlow",
+          "avatar_template": "/user_avatar/community.shopify.com/pinflow/{size}/398219_2.png",
+          "created_at": "2026-07-21T02:39:19.073Z",
+          "cooked": "<p>Shopify doesn’t have that kind of trigger:</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://canada1.discourse-cdn.com/shopifyforum/original/4X/6/9/2/69241a1f683e43e2a302e8658bf81d0cf34c0a5c.jpeg\" data-download-href=\"/uploads/short-url/f07tVmxTIjU3HO0p6yKgutLg7Rq.jpeg?dl=1\" title=\"Shopify Flow trigger reference: orders have only 'Order canceled', returns have the full lifecycle including 'Return requested'\"><img src=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/6/9/2/69241a1f683e43e2a302e8658bf81d0cf34c0a5c_2_690x431.jpeg\" alt=\"Shopify Flow trigger reference: orders have only 'Order canceled', returns have the full lifecycle including 'Return requested'\" data-base62-sha1=\"f07tVmxTIjU3HO0p6yKgutLg7Rq\" width=\"690\" height=\"431\" srcset=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/6/9/2/69241a1f683e43e2a302e8658bf81d0cf34c0a5c_2_690x431.jpeg, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/6/9/2/69241a1f683e43e2a302e8658bf81d0cf34c0a5c_2_1035x646.jpeg 1.5x, https://canada1.discourse-cdn.com/shopifyforum/original/4X/6/9/2/69241a1f683e43e2a302e8658bf81d0cf34c0a5c.jpeg 2x\" data-dominant-color=\"F3F3F3\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">Shopify Flow trigger reference: orders have only 'Order canceled', returns have the full lifecycle including 'Return requested'</span><span class=\"informations\">1200×751 112 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>So, You have to create some cron/scheduled job which runs the graphql query given below every few minutes, keyed off <code>created_at</code>. And then pings your team on Slack or email</p>\n<pre data-code-wrap=\"graphql\"><code class=\"lang-graphql\">{\n  events(first: 50, query: \"action:requested_edit_requested subject_type:ORDER\") {\n    edges {\n      node {\n        __typename\n        ... on BasicEvent {\n          id\n          createdAt\n          message\n          subject { ... on Order { id name } }\n        }\n      }\n    }\n  }\n}\n</code></pre>\n<p>To poll incrementally, add <code>created_at:&gt;2026-07-21T00:00:00Z</code> (your last run) to the query string.</p>\n<p>more info at this community post: <a href=\"https://community.shopify.com/t/detect-self-serve-cancellation-request-submission-via-webhook-or-api/644525\">Detect self-serve cancellation request submission via webhook or API</a>.</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://canada1.discourse-cdn.com/shopifyforum/original/4X/1/7/2/1722792b97712902c9ace79ae278a1470e111e39.png\" data-download-href=\"/uploads/short-url/3iEQ79yDJClWoAHb3EmxnPSdLUl.png?dl=1\" title=\"The fulfillment order cancellation request triggers are the merchant-to-3PL flow, not customer self-serve\"><img src=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/1/7/2/1722792b97712902c9ace79ae278a1470e111e39_2_690x150.png\" alt=\"The fulfillment order cancellation request triggers are the merchant-to-3PL flow, not customer self-serve\" data-base62-sha1=\"3iEQ79yDJClWoAHb3EmxnPSdLUl\" width=\"690\" height=\"150\" srcset=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/1/7/2/1722792b97712902c9ace79ae278a1470e111e39_2_690x150.png, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/1/7/2/1722792b97712902c9ace79ae278a1470e111e39_2_1035x225.png 1.5x, https://canada1.discourse-cdn.com/shopifyforum/original/4X/1/7/2/1722792b97712902c9ace79ae278a1470e111e39.png 2x\" data-dominant-color=\"EEEAE9\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">The fulfillment order cancellation request triggers are the merchant-to-3PL flow, not customer self-serve</span><span class=\"informations\">1200×261 104 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>Or you can get <strong>a simple workaround: Create a custom view in the Order page</strong></p>\n<p>Open the Orders search and filter bar and pick <strong>Customer request</strong>:</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://canada1.discourse-cdn.com/shopifyforum/original/4X/d/c/7/dc7955390af260c915a1be970d2aa0566ca29e82.png\" data-download-href=\"/uploads/short-url/vsoZSthiRH43F3dBl4YkaUeNiP8.png?dl=1\" title=\"Orders search and filter bar: pick the Customer request filter\"><img src=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/d/c/7/dc7955390af260c915a1be970d2aa0566ca29e82_2_690x86.png\" alt=\"Orders search and filter bar: pick the Customer request filter\" data-base62-sha1=\"vsoZSthiRH43F3dBl4YkaUeNiP8\" width=\"690\" height=\"86\" srcset=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/d/c/7/dc7955390af260c915a1be970d2aa0566ca29e82_2_690x86.png, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/d/c/7/dc7955390af260c915a1be970d2aa0566ca29e82_2_1035x129.png 1.5x, https://canada1.discourse-cdn.com/shopifyforum/original/4X/d/c/7/dc7955390af260c915a1be970d2aa0566ca29e82.png 2x\" data-dominant-color=\"E3E8ED\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">Orders search and filter bar: pick the Customer request filter</span><span class=\"informations\">1150×144 36.4 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>Set it to <strong>Cancellation requested</strong> (leave the operator on Is):</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://canada1.discourse-cdn.com/shopifyforum/original/4X/8/4/1/8411bc9e99a51965e6b74e28642ddfb03522ef8a.png\" data-download-href=\"/uploads/short-url/iQl1FOCtz4w64ltqWmvJCn6A30u.png?dl=1\" title=\"Set the Customer request filter to Cancellation requested\"><img src=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/8/4/1/8411bc9e99a51965e6b74e28642ddfb03522ef8a_2_690x124.png\" alt=\"Set the Customer request filter to Cancellation requested\" data-base62-sha1=\"iQl1FOCtz4w64ltqWmvJCn6A30u\" width=\"690\" height=\"124\" srcset=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/8/4/1/8411bc9e99a51965e6b74e28642ddfb03522ef8a_2_690x124.png, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/8/4/1/8411bc9e99a51965e6b74e28642ddfb03522ef8a_2_1035x186.png 1.5x, https://canada1.discourse-cdn.com/shopifyforum/original/4X/8/4/1/8411bc9e99a51965e6b74e28642ddfb03522ef8a.png 2x\" data-dominant-color=\"E8EBEE\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">Set the Customer request filter to Cancellation requested</span><span class=\"informations\">1150×207 73.1 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>Then <strong>Save</strong> the view and name it, so your team gets a one-click tab:</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://canada1.discourse-cdn.com/shopifyforum/original/4X/6/f/1/6f190728233091211e828c32f16fab5ce07bf943.png\" data-download-href=\"/uploads/short-url/fQOCwxyFyWJ3y1T6XU0qOJSeIUP.png?dl=1\" title=\"Click Save to keep it as a one-click saved view\"><img src=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/6/f/1/6f190728233091211e828c32f16fab5ce07bf943_2_690x109.png\" alt=\"Click Save to keep it as a one-click saved view\" data-base62-sha1=\"fQOCwxyFyWJ3y1T6XU0qOJSeIUP\" width=\"690\" height=\"109\" srcset=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/6/f/1/6f190728233091211e828c32f16fab5ce07bf943_2_690x109.png, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/6/f/1/6f190728233091211e828c32f16fab5ce07bf943_2_1035x163.png 1.5x, https://canada1.discourse-cdn.com/shopifyforum/original/4X/6/f/1/6f190728233091211e828c32f16fab5ce07bf943.png 2x\" data-dominant-color=\"EDF0F2\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">Click Save to keep it as a one-click saved view</span><span class=\"informations\">1300×206 30.4 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>",
+          "post_number": 2,
+          "post_type": 1,
+          "posts_count": 5,
+          "updated_at": "2026-08-28T13:19:49.642Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 3,
+          "reads": 19,
+          "readers_count": 18,
+          "score": 18.8,
+          "yours": false,
+          "topic_id": 653320,
+          "topic_slug": "add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request",
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 2,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "link_counts": [
+            {
+              "url": "https://community.shopify.com/t/detect-self-serve-cancellation-request-submission-via-webhook-or-api/644525",
+              "internal": true,
+              "reflection": false,
+              "title": "Detect self-serve cancellation request submission via webhook or API",
+              "clicks": 4
+            }
+          ],
+          "read": true,
+          "user_title": "Shopify Partner",
+          "title_is_group": true,
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1470351,
+          "hidden": false,
+          "trust_level": 2,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": "Replaced screenshots with unwatermarked versions",
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request/653320/2",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1842586,
+          "username": "Maximus3",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/m/7ab992/{size}.png",
+          "created_at": "2026-07-21T03:25:02.441Z",
+          "cooked": "<p>Not sure what you have set up but your owner account (or whoever is set to receive these emails) should get an email instantly. The moment the cancellation request is sent, this should also be sent:</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://canada1.discourse-cdn.com/shopifyforum/original/4X/2/3/c/23c5d9f1424a8d9f077d24f44ef112a7988409df.png\" data-download-href=\"/uploads/short-url/56sBzt7sUhGUx0Wcvus8bP7wrQb.png?dl=1\" title=\"Screenshot 2026-07-20 201539\"><img src=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/2/3/c/23c5d9f1424a8d9f077d24f44ef112a7988409df_2_345x238.png\" alt=\"Screenshot 2026-07-20 201539\" data-base62-sha1=\"56sBzt7sUhGUx0Wcvus8bP7wrQb\" width=\"345\" height=\"238\" srcset=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/2/3/c/23c5d9f1424a8d9f077d24f44ef112a7988409df_2_345x238.png, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/2/3/c/23c5d9f1424a8d9f077d24f44ef112a7988409df_2_517x357.png 1.5x, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/2/3/c/23c5d9f1424a8d9f077d24f44ef112a7988409df_2_690x476.png 2x\" data-dominant-color=\"BEC0C0\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">Screenshot 2026-07-20 201539</span><span class=\"informations\">748×517 12.2 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>I’m pretty sure this is the notification email:</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://canada1.discourse-cdn.com/shopifyforum/original/4X/8/2/1/82131b03174f3e6e4b66a72d49b27322319aa20e.png\" data-download-href=\"/uploads/short-url/iyH0hroN32hHmldn1hMXeBjZRzo.png?dl=1\" title=\"Screenshot 2026-07-20 202422\"><img src=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/8/2/1/82131b03174f3e6e4b66a72d49b27322319aa20e_2_345x198.png\" alt=\"Screenshot 2026-07-20 202422\" data-base62-sha1=\"iyH0hroN32hHmldn1hMXeBjZRzo\" width=\"345\" height=\"198\" srcset=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/8/2/1/82131b03174f3e6e4b66a72d49b27322319aa20e_2_345x198.png, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/8/2/1/82131b03174f3e6e4b66a72d49b27322319aa20e_2_517x297.png 1.5x, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/8/2/1/82131b03174f3e6e4b66a72d49b27322319aa20e_2_690x396.png 2x\" data-dominant-color=\"EFF7ED\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">Screenshot 2026-07-20 202422</span><span class=\"informations\">790×455 11.4 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>",
+          "post_number": 3,
+          "post_type": 1,
+          "posts_count": 5,
+          "updated_at": "2026-07-21T03:27:13.433Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 4,
+          "reads": 15,
+          "readers_count": 14,
+          "score": 23.0,
+          "yours": false,
+          "topic_id": 653320,
+          "topic_slug": "add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request",
+          "primary_group_name": "shopifystaff",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1579312,
+          "hidden": false,
+          "trust_level": 3,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request/653320/3",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1842682,
+          "username": "Mivicle",
+          "avatar_template": "/user_avatar/community.shopify.com/mivicle/{size}/406384_2.png",
+          "created_at": "2026-07-21T07:31:47.932Z",
+          "cooked": "<p>If you’re open to using a third-party app, <a href=\"https://apps.shopify.com/flow-companion\">Flow Companion</a> has an “Order event added” trigger that fires when an event is added to an order’s timeline.</p>\n<p>Before creating the workflow, you need to enable the trigger in the app settings.</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://canada1.discourse-cdn.com/shopifyforum/original/4X/8/2/5/825adf094a95f07cc54171be0560fca30d4e547f.png\" data-download-href=\"/uploads/short-url/iBaLeFX3X0ljSPx7A4hROMIqZeT.png?dl=1\" title=\"CleanShot 2026-07-21 at 10.24.36\" rel=\"noopener nofollow ugc\"><img src=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/8/2/5/825adf094a95f07cc54171be0560fca30d4e547f_2_670x500.png\" alt=\"CleanShot 2026-07-21 at 10.24.36\" data-base62-sha1=\"iBaLeFX3X0ljSPx7A4hROMIqZeT\" width=\"670\" height=\"500\" srcset=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/8/2/5/825adf094a95f07cc54171be0560fca30d4e547f_2_670x500.png, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/8/2/5/825adf094a95f07cc54171be0560fca30d4e547f_2_1005x750.png 1.5x, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/8/2/5/825adf094a95f07cc54171be0560fca30d4e547f_2_1340x1000.png 2x\" data-dominant-color=\"F3F2F2\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">CleanShot 2026-07-21 at 10.24.36</span><span class=\"informations\">2018×1504 280 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>Once the setting is active, create a new workflow in Shopify Flow with the “Order event added” trigger. Add a condition to filter specifically for cancellation requests:</p>\n<ul>\n<li>Order event action is equal to <code>requested_edit_requested</code></li>\n<li>AND Order event message includes <code>requested cancellation</code></li>\n</ul>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://canada1.discourse-cdn.com/shopifyforum/original/4X/6/3/5/635b7793263cfa3a8047ab772e2d97c5af85333e.png\" data-download-href=\"/uploads/short-url/eaXeGG2YGUMzBHSjNi4NGMOn9Qq.png?dl=1\" title=\"CleanShot 2026-07-21 at 10.23.43\" rel=\"noopener nofollow ugc\"><img src=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/6/3/5/635b7793263cfa3a8047ab772e2d97c5af85333e_2_365x500.png\" alt=\"CleanShot 2026-07-21 at 10.23.43\" data-base62-sha1=\"eaXeGG2YGUMzBHSjNi4NGMOn9Qq\" width=\"365\" height=\"500\" srcset=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/6/3/5/635b7793263cfa3a8047ab772e2d97c5af85333e_2_365x500.png, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/6/3/5/635b7793263cfa3a8047ab772e2d97c5af85333e_2_547x750.png 1.5x, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/6/3/5/635b7793263cfa3a8047ab772e2d97c5af85333e_2_730x1000.png 2x\" data-dominant-color=\"F3F2F2\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">CleanShot 2026-07-21 at 10.23.43</span><span class=\"informations\">744×1018 55.6 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>",
+          "post_number": 4,
+          "post_type": 1,
+          "posts_count": 5,
+          "updated_at": "2026-07-21T07:32:58.198Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 12,
+          "reads": 11,
+          "readers_count": 10,
+          "score": 62.2,
+          "yours": false,
+          "topic_id": 653320,
+          "topic_slug": "add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request",
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "link_counts": [
+            {
+              "url": "https://apps.shopify.com/flow-companion",
+              "internal": false,
+              "reflection": false,
+              "title": "Workflow Companion - Custom triggers and actions that extend Flow | Shopify App Store",
+              "clicks": 8
+            },
+            {
+              "url": "https://community.shopify.com/t/detect-self-serve-cancellation-request-submission-via-webhook-or-api/644525/7",
+              "internal": true,
+              "reflection": true,
+              "title": "Detect self-serve cancellation request submission via webhook or API",
+              "clicks": 8
+            }
+          ],
+          "read": true,
+          "user_title": "Shopify Partner",
+          "title_is_group": true,
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1433790,
+          "hidden": false,
+          "trust_level": 2,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request/653320/4",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1972945,
+          "username": "Peter216",
+          "avatar_template": "/user_avatar/community.shopify.com/peter216/{size}/422677_2.png",
+          "created_at": "2026-12-16T12:46:55.925Z",
+          "cooked": "<p>That gap is exactly why manual cancellation request queues are risky for fast-shipping stores — if staff miss the filter before the picking batch runs, the order still ships.</p>\n<p>If you want customers to complete cancellations directly before fulfillment (instead of sitting in a pending request state), you can use a self-serve Order Status / Customer Account block with a strict time-lock window (e.g., 15–60 minutes after checkout) that only allows cancellation while the order is still unfulfilled.</p>\n<p>Full transparency: I built an app on the Shopify App Store called “SmartCancel – Order Edit” to handle this directly — when eligible, it cancels the unfulfilled order immediately with optional auto-restock, auto-refund, cancellation reason tracking, and an optional retention discount offer before confirming. Happy to share more details if that fits your workflow!</p>",
+          "post_number": 5,
+          "post_type": 1,
+          "posts_count": 5,
+          "updated_at": "2026-12-16T12:46:55.925Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 1,
+          "readers_count": 0,
+          "score": 0.2,
+          "yours": false,
+          "topic_id": 653320,
+          "topic_slug": "add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request",
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1656575,
+          "hidden": false,
+          "trust_level": 0,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request/653320/5",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        }
+      ],
+      "stream": [
+        1842512,
+        1842581,
+        1842586,
+        1842682,
+        1972945
+      ]
+    },
+    "timeline_lookup": [
+      [
+        1,
+        149
+      ],
+      [
+        2,
+        148
+      ],
+      [
+        5,
+        0
+      ]
+    ],
+    "user_badges": {
+      "users": {
+        "1433790": {
+          "id": 1433790,
+          "badge_ids": [
+            110,
+            116
+          ]
+        },
+        "1470351": {
+          "id": 1470351,
+          "badge_ids": [
+            32,
+            113,
+            120,
+            128
+          ]
+        },
+        "1579312": {
+          "id": 1579312,
+          "badge_ids": [
+            3,
+            32,
+            46,
+            114,
+            122,
+            127
+          ]
+        }
+      },
+      "badges": {
+        "131": {
+          "id": 131,
+          "name": "1000 Accepted Solutions",
+          "slug": "1000-accepted-solutions",
+          "description": "You're a member of the 1000 accepted solutions club!",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 1
+        },
+        "19": {
+          "id": 19,
+          "name": "Good Topic",
+          "slug": "good-topic",
+          "description": "Received 25 likes on a topic",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 3,
+          "badge_type_id": 2
+        },
+        "7": {
+          "id": 7,
+          "name": "Good Post",
+          "slug": "good-reply",
+          "description": "Received 25 likes on a reply",
+          "icon": "reply",
+          "image_url": null,
+          "badge_grouping_id": 3,
+          "badge_type_id": 2
+        },
+        "110": {
+          "id": 110,
+          "name": "50 Posts",
+          "slug": "50-posts",
+          "description": "Way to go! You've posted 50 times in the Shopify Community",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 3
+        },
+        "114": {
+          "id": 114,
+          "name": "1000 Posts",
+          "slug": "1000-posts",
+          "description": "You're a member of the 1000 posts club!",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 1
+        },
+        "46": {
+          "id": 46,
+          "name": "Aficionado",
+          "slug": "aficionado",
+          "description": "Visited 100 consecutive days",
+          "icon": "far-eye",
+          "image_url": null,
+          "badge_grouping_id": 2,
+          "badge_type_id": 2
+        },
+        "32": {
+          "id": 32,
+          "name": "Gives Back",
+          "slug": "gives-back",
+          "description": "Has 100 liked posts and gave 100 likes",
+          "icon": "heart",
+          "image_url": null,
+          "badge_grouping_id": 2,
+          "badge_type_id": 2
+        },
+        "112": {
+          "id": 112,
+          "name": "250 Posts",
+          "slug": "250-posts",
+          "description": "250 posts! Thanks for being an engaged member of the Shopify Community",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 2
+        },
+        "113": {
+          "id": 113,
+          "name": "500 Posts",
+          "slug": "500-posts",
+          "description": "Congratulations on reaching the 500 post milestone!",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 1
+        },
+        "109": {
+          "id": 109,
+          "name": "25 Posts",
+          "slug": "25-posts",
+          "description": "With 25 posts submitted, you help keep the conversations going",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 3
+        },
+        "111": {
+          "id": 111,
+          "name": "100 Posts",
+          "slug": "100-posts",
+          "description": "100 posts! Thanks for being an engaged member of the Shopify Community",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 2
+        },
+        "122": {
+          "id": 122,
+          "name": "1000 Likes",
+          "slug": "1000-likes",
+          "description": "You're a member of the 1000 likes club!",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 1
+        },
+        "129": {
+          "id": 129,
+          "name": "250 Accepted Solutions",
+          "slug": "250-accepted-solutions",
+          "description": "250 accepted solutions! Thank you for being so helpful",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 2
+        },
+        "135": {
+          "id": 135,
+          "name": "Power User 2024",
+          "slug": "power-user-2024",
+          "description": "Most participating users within 2024",
+          "icon": "ranking-star",
+          "image_url": null,
+          "badge_grouping_id": 6,
+          "badge_type_id": 3
+        },
+        "126": {
+          "id": 126,
+          "name": "50 Accepted Solutions",
+          "slug": "50-accepted-solutions",
+          "description": "Your knowledge has resulted in 50 accepted solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 3
+        },
+        "119": {
+          "id": 119,
+          "name": "100 Likes",
+          "slug": "100-likes",
+          "description": "Your contributions have earned you 100 likes",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 2
+        },
+        "3": {
+          "id": 3,
+          "name": "Regular",
+          "slug": "regular",
+          "description": "Awarded at Trust Level 3. Recognized for regular contributions as a trusted user.",
+          "icon": "user",
+          "image_url": null,
+          "badge_grouping_id": 4,
+          "badge_type_id": 2
+        },
+        "125": {
+          "id": 125,
+          "name": "25 Accepted Solutions",
+          "slug": "25-accepted-solutions",
+          "description": "Your guidance has resulted in 25 accepted solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 3
+        },
+        "121": {
+          "id": 121,
+          "name": "500 Likes",
+          "slug": "500-likes",
+          "description": "Congratulations on obtaining 500 likes!",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 1
+        },
+        "120": {
+          "id": 120,
+          "name": "250 Likes",
+          "slug": "250-likes",
+          "description": "Your expertise has earned you 250 likes!",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 2
+        },
+        "116": {
+          "id": 116,
+          "name": "10 Likes",
+          "slug": "10-likes",
+          "description": "You've received 10 likes",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 3
+        },
+        "127": {
+          "id": 127,
+          "name": "75 Accepted Solutions",
+          "slug": "75-accepted-solutions",
+          "description": "Your expertise has resulted in 75 accepted solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 2
+        },
+        "130": {
+          "id": 130,
+          "name": "500 Accepted Solutions",
+          "slug": "500-accepted-solutions",
+          "description": "Your valuable contributions have resulted in 500 accepted solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 1
+        },
+        "118": {
+          "id": 118,
+          "name": "50 Likes",
+          "slug": "50-likes",
+          "description": "Your contributions have earned you 50 likes",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 3
+        },
+        "108": {
+          "id": 108,
+          "name": "10 Posts",
+          "slug": "10-posts",
+          "description": "Thanks for being an active member and posting 10 times",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 3
+        },
+        "124": {
+          "id": 124,
+          "name": "10 Accepted Solutions",
+          "slug": "10-accepted-solutions",
+          "description": "10 of your replies have been accepted as solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 3
+        },
+        "117": {
+          "id": 117,
+          "name": "25 Likes",
+          "slug": "25-likes",
+          "description": "With 25 likes, your posts are popular",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 3
+        },
+        "128": {
+          "id": 128,
+          "name": "100 Accepted Solutions",
+          "slug": "100-accepted-solutions",
+          "description": "Congratulations! You've provided 100 accepted solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 2
+        }
+      }
+    },
+    "suggested_topics": [],
+    "tags": [
+      {
+        "id": 1893,
+        "name": "design",
+        "slug": "design"
+      }
+    ],
+    "tags_descriptions": {},
+    "fancy_title": "Add &ldquo;Order cancellation requested&rdquo; trigger to Shopify Flow (parity with &ldquo;New return request&rdquo;)",
+    "id": 653320,
+    "title": "Add \"Order cancellation requested\" trigger to Shopify Flow (parity with \"New return request\")",
+    "posts_count": 5,
+    "created_at": "2026-07-20T21:10:40.842Z",
+    "views": 383,
+    "reply_count": 0,
+    "like_count": 2,
+    "last_posted_at": "2026-12-16T12:46:55.925Z",
+    "visible": true,
+    "closed": false,
+    "archived": false,
+    "has_summary": false,
+    "archetype": "regular",
+    "slug": "add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request",
+    "category_id": 304,
+    "word_count": 767,
+    "deleted_at": null,
+    "user_id": 1475190,
+    "featured_link": null,
+    "pinned_globally": false,
+    "pinned_at": null,
+    "pinned_until": null,
+    "image_url": null,
+    "slow_mode_seconds": 0,
+    "draft": null,
+    "draft_key": "topic_653320",
+    "draft_sequence": null,
+    "unpinned": null,
+    "pinned": false,
+    "current_post_number": 1,
+    "highest_post_number": 5,
+    "deleted_by": null,
+    "actions_summary": [
+      {
+        "id": 8,
+        "count": 0,
+        "hidden": false,
+        "can_act": false
+      },
+      {
+        "id": 1002,
+        "count": 0,
+        "hidden": false,
+        "can_act": false
+      },
+      {
+        "id": 4,
+        "count": 0,
+        "hidden": false,
+        "can_act": false
+      },
+      {
+        "id": 7,
+        "count": 0,
+        "hidden": false,
+        "can_act": false
+      },
+      {
+        "id": 1001,
+        "count": 0,
+        "hidden": false,
+        "can_act": false
+      },
+      {
+        "id": 10,
+        "count": 0,
+        "hidden": false,
+        "can_act": false
+      }
+    ],
+    "chunk_size": 20,
+    "bookmarked": false,
+    "topic_timer": null,
+    "message_bus_last_id": 5,
+    "participant_count": 5,
+    "show_read_indicator": false,
+    "thumbnails": null,
+    "slow_mode_enabled_until": null,
+    "board_memberships": [],
+    "related_topics": [
+      {
+        "fancy_title": "Cancellation and return requests",
+        "id": 639109,
+        "title": "Cancellation and return requests",
+        "slug": "cancellation-and-return-requests",
+        "posts_count": 8,
+        "reply_count": 0,
+        "highest_post_number": 8,
+        "image_url": null,
+        "created_at": "2026-06-22T20:17:00.734Z",
+        "last_posted_at": "2026-06-29T19:13:25.008Z",
+        "bumped": true,
+        "bumped_at": "2026-06-29T19:13:25.008Z",
+        "archetype": "regular",
+        "unseen": false,
+        "pinned": false,
+        "unpinned": null,
+        "excerpt": "Customer cancellation and return requests need a prominent, real-time notification in Shopify admin and/or POS — currently these are only visible as a small indicator on the orders list, which is easily missed and is tim&hellip;",
+        "visible": true,
+        "closed": false,
+        "archived": false,
+        "bookmarked": null,
+        "liked": null,
+        "tags": [
+          {
+            "id": 4021,
+            "name": "troubleshooting",
+            "slug": "troubleshooting"
+          }
+        ],
+        "tags_descriptions": {},
+        "like_count": 14,
+        "views": 339,
+        "category_id": 95,
+        "featured_link": null,
+        "op_like_count": 5,
+        "has_accepted_answer": false,
+        "can_have_answer": false,
+        "posters": [
+          {
+            "extras": null,
+            "description": "Original Poster",
+            "user": {
+              "id": 580293,
+              "username": "DDMusicGeek",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/d/9f8e36/{size}.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 1627633,
+              "username": "Belle_Ame93",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/b/5e9695/{size}.png",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 1627505,
+              "username": "Syed_Noor",
+              "avatar_template": "/user_avatar/community.shopify.com/syed_noor/{size}/413433_2.png",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": null,
+            "description": "Recent Poster",
+            "user": {
+              "id": 1300333,
+              "username": "SealSubs-Roan",
+              "avatar_template": "/user_avatar/community.shopify.com/sealsubs-roan/{size}/278057_2.png",
+              "primary_group_name": "merchant",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": "latest",
+            "description": "Most Recent Poster",
+            "user": {
+              "id": 1370982,
+              "username": "westportbigtall",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/w/50afbb/{size}.png",
+              "primary_group_name": "shopifyplus",
+              "trust_level": 1
+            }
+          }
+        ]
+      },
+      {
+        "fancy_title": "Detect self-serve cancellation request submission via webhook or API",
+        "id": 644525,
+        "title": "Detect self-serve cancellation request submission via webhook or API",
+        "slug": "detect-self-serve-cancellation-request-submission-via-webhook-or-api",
+        "posts_count": 9,
+        "reply_count": 2,
+        "highest_post_number": 9,
+        "image_url": null,
+        "created_at": "2026-07-01T07:52:58.478Z",
+        "last_posted_at": "2026-09-23T20:30:54.360Z",
+        "bumped": true,
+        "bumped_at": "2026-09-23T20:30:54.360Z",
+        "archetype": "regular",
+        "unseen": false,
+        "pinned": false,
+        "unpinned": null,
+        "excerpt": "I’m trying to detect when a customer submits a self-serve cancellation request in Shopify. \nAs far as I can tell, there is no dedicated webhook/event for that moment. I did find fulfillment_orders/cancellation_request_su&hellip;",
+        "visible": true,
+        "closed": false,
+        "archived": false,
+        "bookmarked": null,
+        "liked": null,
+        "tags": [
+          {
+            "id": 552,
+            "name": "order-management",
+            "slug": "order-management"
+          },
+          {
+            "id": 4550,
+            "name": "webhooks",
+            "slug": "webhooks"
+          }
+        ],
+        "tags_descriptions": {},
+        "like_count": 5,
+        "views": 475,
+        "category_id": 95,
+        "featured_link": null,
+        "op_like_count": 3,
+        "has_accepted_answer": false,
+        "can_have_answer": false,
+        "posters": [
+          {
+            "extras": null,
+            "description": "Original Poster",
+            "user": {
+              "id": 1629606,
+              "username": "Jules_Picqer",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/j/e95f7d/{size}.png",
+              "trust_level": 0
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 1370982,
+              "username": "westportbigtall",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/w/50afbb/{size}.png",
+              "primary_group_name": "shopifyplus",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 1433790,
+              "username": "Mivicle",
+              "avatar_template": "/user_avatar/community.shopify.com/mivicle/{size}/406384_2.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": null,
+            "description": "Recent Poster",
+            "user": {
+              "id": 602318,
+              "username": "Timo_Krause",
+              "avatar_template": "/user_avatar/community.shopify.com/timo_krause/{size}/144320_2.png",
+              "primary_group_name": "shopifyplus",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": "latest",
+            "description": "Most Recent Poster",
+            "user": {
+              "id": 1627419,
+              "username": "Tom_Raney",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/bbe5ce/{size}.png",
+              "trust_level": 1
+            }
+          }
+        ]
+      },
+      {
+        "fancy_title": "How can customers cancel orders on an eCommerce platform?",
+        "id": 1482,
+        "title": "How can customers cancel orders on an eCommerce platform?",
+        "slug": "how-can-customers-cancel-orders-on-an-ecommerce-platform",
+        "posts_count": 14,
+        "reply_count": 9,
+        "highest_post_number": 15,
+        "image_url": null,
+        "created_at": "2019-01-09T09:54:34.000Z",
+        "last_posted_at": "2026-03-12T13:17:51.290Z",
+        "bumped": true,
+        "bumped_at": "2026-03-12T13:17:51.290Z",
+        "archetype": "regular",
+        "unseen": false,
+        "pinned": false,
+        "unpinned": null,
+        "excerpt": "Hello :slightly_smiling_face: \nWe are using Shopify to build an eCommerce for selling our hardware products. \nAnd I am looking for a way to cancel orders before the shipment starts. \nI know there is a way to cancel the p&hellip;",
+        "visible": true,
+        "closed": false,
+        "archived": false,
+        "bookmarked": null,
+        "liked": null,
+        "tags": [],
+        "tags_descriptions": {},
+        "like_count": 3,
+        "views": 3454,
+        "category_id": 133,
+        "featured_link": null,
+        "op_like_count": 2,
+        "has_accepted_answer": false,
+        "can_have_answer": false,
+        "posters": [
+          {
+            "extras": null,
+            "description": "Original Poster",
+            "user": {
+              "id": 71213,
+              "username": "Hailey",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/h/b9e5f3/{size}.png",
+              "primary_group_name": "merchant",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 192061,
+              "username": "A-Arora",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/a/c77e96/{size}.png",
+              "primary_group_name": "shopifystaff",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 175380,
+              "username": "shantanu",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/s/b19c9b/{size}.png",
+              "primary_group_name": "merchant",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Recent Poster",
+            "user": {
+              "id": 973144,
+              "username": "hashwear",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/h/e9bcb4/{size}.png",
+              "primary_group_name": "merchant",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": "latest",
+            "description": "Most Recent Poster",
+            "user": {
+              "id": 1302782,
+              "username": "wayforward",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/w/bb73d2/{size}.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 2
+            }
+          }
+        ]
+      },
+      {
+        "fancy_title": "How can a customer cancel or return their order?",
+        "id": 103460,
+        "title": "How can a customer cancel or return their order?",
+        "slug": "how-can-a-customer-cancel-or-return-their-order",
+        "posts_count": 6,
+        "reply_count": 2,
+        "highest_post_number": 0,
+        "image_url": null,
+        "created_at": "2022-03-02T09:22:32.000Z",
+        "last_posted_at": "2022-11-28T23:13:11.000Z",
+        "bumped": true,
+        "bumped_at": "2022-11-28T23:13:11.000Z",
+        "archetype": "regular",
+        "unseen": false,
+        "pinned": false,
+        "unpinned": null,
+        "excerpt": "Hi! \nWhen a customer wishes to cancel or return an order, they must submit a request from their account. However, I did not see such an option. I want to put ‘refund’ and ‘cancel’ options on client account. \nThank you fo&hellip;",
+        "visible": true,
+        "closed": false,
+        "archived": false,
+        "bookmarked": null,
+        "liked": null,
+        "tags": [],
+        "tags_descriptions": {},
+        "like_count": 1,
+        "views": 200,
+        "category_id": 133,
+        "featured_link": null,
+        "op_like_count": 0,
+        "has_accepted_answer": false,
+        "can_have_answer": false,
+        "posters": [
+          {
+            "extras": null,
+            "description": "Original Poster",
+            "user": {
+              "id": 630125,
+              "username": "Okyns",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/o/74df32/{size}.png",
+              "primary_group_name": "merchant",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 526661,
+              "username": "DelightCart",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/d/eb9ed0/{size}.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Recent Poster",
+            "user": {
+              "id": 543949,
+              "username": "Anindita",
+              "avatar_template": "/user_avatar/community.shopify.com/anindita/{size}/160498_2.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": "latest",
+            "description": "Most Recent Poster",
+            "user": {
+              "id": 163817,
+              "username": "johanson",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/j/e480ec/{size}.png",
+              "primary_group_name": "shopifyplus",
+              "trust_level": 1
+            }
+          }
+        ]
+      },
+      {
+        "fancy_title": "Get An Email When A Specific Customer Places an Order",
+        "id": 400703,
+        "title": "Get An Email When A Specific Customer Places an Order",
+        "slug": "get-an-email-when-a-specific-customer-places-an-order",
+        "posts_count": 2,
+        "reply_count": 0,
+        "highest_post_number": 2,
+        "image_url": null,
+        "created_at": "2025-03-15T01:58:12.000Z",
+        "last_posted_at": "2025-03-15T16:30:47.000Z",
+        "bumped": true,
+        "bumped_at": "2025-03-15T16:30:47.000Z",
+        "archetype": "regular",
+        "unseen": false,
+        "pinned": false,
+        "unpinned": null,
+        "excerpt": "Hello. How can I set up a flow in Shopify Flow app when a specific customer places an order? I want to target the customers by their email address or shipping address. \nIs there a way to cancel their order if they use a &hellip;",
+        "visible": true,
+        "closed": false,
+        "archived": false,
+        "bookmarked": null,
+        "liked": null,
+        "tags": [
+          {
+            "id": 1073,
+            "name": "flow",
+            "slug": "flow"
+          }
+        ],
+        "tags_descriptions": {},
+        "like_count": 1,
+        "views": 121,
+        "category_id": 88,
+        "featured_link": null,
+        "op_like_count": 0,
+        "has_accepted_answer": true,
+        "can_have_answer": false,
+        "posters": [
+          {
+            "extras": null,
+            "description": "Original Poster",
+            "user": {
+              "id": 19388,
+              "username": "B_Lew",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/b/f6c823/{size}.png",
+              "primary_group_name": "shopifystaff",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": "latest",
+            "description": "Most Recent Poster, Accepted Answer",
+            "user": {
+              "id": 1515858,
+              "username": "Promer-Aila",
+              "avatar_template": "/user_avatar/community.shopify.com/promer-aila/{size}/18798_2.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 1
+            }
+          }
+        ]
+      }
+    ],
+    "summarizable": true,
+    "has_cached_summary": true,
+    "ai_summary": {
+      "id": 1696503,
+      "summarized_text": "Shopify’s self-serve order cancellation feature has no native Shopify Flow trigger or Staff Notification event for a customer’s cancellation request, unlike return requests. The original post says this leaves high-volume stores relying on manual checks and risks requests being missed, particularly when orders may ship before staff act; it also cites upcoming EU requirements for prompt handling.\n\nSuggested workarounds include polling order timeline events through the GraphQL API for the `requested_edit_requested` action, saving an Orders view filtered to “Customer request: Cancellation requested,” or using the third-party Flow Companion app’s “Order event added” trigger with conditions matching cancellation-request events. Another participant reports that an email notification may already be sent to the store owner or configured recipient, though this does not provide the requested Flow automation. A separate app was also suggested to let eligible customers cancel unfulfilled orders immediately within a time window.\n\nNo native Shopify trigger or product change is confirmed, so the request remains unresolved; the proposed options are workarounds rather than parity with the return workflow.",
+      "algorithm": "gpt-6-luna",
+      "outdated": false,
+      "created_at": "2026-07-20T21:15:28.142Z",
+      "updated_at": "2026-12-16T12:50:30.457Z"
+    },
+    "is_category_expert_question": null,
+    "has_livestream": null,
+    "livestream_chat_active": false,
+    "valid_reactions": [
+      "heart",
+      "+1",
+      "laughing",
+      "open_mouth",
+      "clap",
+      "confetti_ball",
+      "hugs"
+    ],
+    "has_accepted_answer": false,
+    "can_create_shared_issue": false,
+    "shared_issue_visible": false,
+    "can_vote": false,
+    "details": {
+      "can_edit": false,
+      "notification_level": 1,
+      "participants": [
+        {
+          "id": 1579312,
+          "username": "Maximus3",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/m/7ab992/{size}.png",
+          "post_count": 1,
+          "primary_group_name": "shopifystaff",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 3
+        },
+        {
+          "id": 1656575,
+          "username": "Peter216",
+          "avatar_template": "/user_avatar/community.shopify.com/peter216/{size}/422677_2.png",
+          "post_count": 1,
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 0
+        },
+        {
+          "id": 1475190,
+          "username": "shopify_696",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/s/ad7895/{size}.png",
+          "post_count": 1,
+          "primary_group_name": "shopifystaff",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 1
+        },
+        {
+          "id": 1433790,
+          "username": "Mivicle",
+          "avatar_template": "/user_avatar/community.shopify.com/mivicle/{size}/406384_2.png",
+          "post_count": 1,
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 2
+        },
+        {
+          "id": 1470351,
+          "username": "PinFlow",
+          "avatar_template": "/user_avatar/community.shopify.com/pinflow/{size}/398219_2.png",
+          "post_count": 1,
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 2
+        }
+      ],
+      "created_by": {
+        "id": 1475190,
+        "username": "shopify_696",
+        "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/s/ad7895/{size}.png"
+      },
+      "last_poster": {
+        "id": 1656575,
+        "username": "Peter216",
+        "avatar_template": "/user_avatar/community.shopify.com/peter216/{size}/422677_2.png"
+      },
+      "links": [
+        {
+          "url": "https://apps.shopify.com/flow-companion",
+          "title": "Workflow Companion - Custom triggers and actions that extend Flow | Shopify App Store",
+          "internal": false,
+          "attachment": false,
+          "reflection": false,
+          "clicks": 8,
+          "user_id": 1433790,
+          "domain": "apps.shopify.com",
+          "root_domain": "shopify.com"
+        },
+        {
+          "url": "https://community.shopify.com/t/detect-self-serve-cancellation-request-submission-via-webhook-or-api/644525/7",
+          "title": "Detect self-serve cancellation request submission via webhook or API",
+          "internal": true,
+          "attachment": false,
+          "reflection": true,
+          "clicks": 8,
+          "user_id": 1433790,
+          "domain": "community.shopify.com",
+          "root_domain": "shopify.com"
+        },
+        {
+          "url": "https://community.shopify.com/t/detect-self-serve-cancellation-request-submission-via-webhook-or-api/644525",
+          "title": "Detect self-serve cancellation request submission via webhook or API",
+          "internal": true,
+          "attachment": false,
+          "reflection": false,
+          "clicks": 4,
+          "user_id": 1470351,
+          "domain": "community.shopify.com",
+          "root_domain": "shopify.com"
+        }
+      ]
+    },
+    "bookmarks": []
+  },
+  "comments": [
+    {
+      "author": "PinFlow",
+      "text": "Shopify doesn’t have that kind of trigger: \n          Shopify Flow trigger reference: orders have only 'Order canceled', returns have the full lifecycle including 'Return requested'  1200×751 112 KB         \n So, You have to create some cron/scheduled job which runs the graphql query given below every few minutes, keyed off  created_at . And then pings your team on Slack or email \n  {\n  events(first: 50, query: \"action:requested_edit_requested subject_type:ORDER\") {\n    edges {\n      node {\n        __typename\n        ... on BasicEvent {\n          id\n          createdAt\n          message\n          subject { ... on Order { id name } }\n        }\n      }\n    }\n  }\n}\n  \n To poll incrementally, add  created_at:>2026-07-21T00:00:00Z  (your last run) to the query string. \n more info at this community post:  Detect self-serve cancellation request submission via webhook or API . \n          The fulfillment order cancellation request triggers are the merchant-to-3PL flow, not customer self-serve  1200×261 104 KB         \n Or you can get  a simple workaround: Create a custom view in the Order page  \n Open the Orders search and filter bar and pick  Customer request : \n          Orders search and filter bar: pick the Customer request filter  1150×144 36.4 KB         \n Set it to  Cancellation requested  (leave the operator on Is): \n          Set the Customer request filter to Cancellation requested  1150×207 73.1 KB         \n Then  Save  the view and name it, so your team gets a one-click tab: \n          Click Save to keep it as a one-click saved view  1300×206 30.4 KB",
+      "at": "2026-07-21T02:39:19.073Z",
+      "url": "https://community.shopify.com/t/add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request/653320/2"
+    },
+    {
+      "author": "Maximus3",
+      "text": "Not sure what you have set up but your owner account (or whoever is set to receive these emails) should get an email instantly. The moment the cancellation request is sent, this should also be sent: \n          Screenshot 2026-07-20 201539  748×517 12.2 KB         \n I’m pretty sure this is the notification email: \n          Screenshot 2026-07-20 202422  790×455 11.4 KB",
+      "at": "2026-07-21T03:25:02.441Z",
+      "url": "https://community.shopify.com/t/add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request/653320/3"
+    },
+    {
+      "author": "Mivicle",
+      "text": "If you’re open to using a third-party app,  Flow Companion  has an “Order event added” trigger that fires when an event is added to an order’s timeline. \n Before creating the workflow, you need to enable the trigger in the app settings. \n          CleanShot 2026-07-21 at 10.24.36  2018×1504 280 KB         \n Once the setting is active, create a new workflow in Shopify Flow with the “Order event added” trigger. Add a condition to filter specifically for cancellation requests: \n \n Order event action is equal to  requested_edit_requested  \n AND Order event message includes  requested cancellation  \n \n          CleanShot 2026-07-21 at 10.23.43  744×1018 55.6 KB",
+      "at": "2026-07-21T07:31:47.932Z",
+      "url": "https://community.shopify.com/t/add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request/653320/4"
+    },
+    {
+      "author": "Peter216",
+      "text": "That gap is exactly why manual cancellation request queues are risky for fast-shipping stores — if staff miss the filter before the picking batch runs, the order still ships. \n If you want customers to complete cancellations directly before fulfillment (instead of sitting in a pending request state), you can use a self-serve Order Status / Customer Account block with a strict time-lock window (e.g., 15–60 minutes after checkout) that only allows cancellation while the order is still unfulfilled. \n Full transparency: I built an app on the Shopify App Store called “SmartCancel – Order Edit” to handle this directly — when eligible, it cancels the unfulfilled order immediately with optional auto-restock, auto-refund, cancellation reason tracking, and an optional retention discount offer before confirming. Happy to share more details if that fits your workflow!",
+      "at": "2026-12-16T12:46:55.925Z",
+      "url": "https://community.shopify.com/t/add-order-cancellation-requested-trigger-to-shopify-flow-parity-with-new-return-request/653320/5"
+    }
+  ],
+  "comments_complete": true
+}

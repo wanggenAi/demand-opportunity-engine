@@ -1,0 +1,134 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47770",
+  "collected_at": "2026-12-16T13:26:15.907862+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47770",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47770/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47770/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47770/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47770",
+    "id": 7043042298,
+    "node_id": "I_kwDOC4Q8Qs8AAAABo8xL-g",
+    "number": 47770,
+    "title": "MCP Server Trigger on n8n Cloud: tools/list response truncated after 14 bytes (curl error 56, malformed chunked encoding)",
+    "user": {
+      "login": "rcastelar73-hue",
+      "id": 290871801,
+      "node_id": "U_kgDOEVZZ-Q",
+      "avatar_url": "https://avatars.githubusercontent.com/u/290871801?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/rcastelar73-hue",
+      "html_url": "https://github.com/rcastelar73-hue",
+      "followers_url": "https://api.github.com/users/rcastelar73-hue/followers",
+      "following_url": "https://api.github.com/users/rcastelar73-hue/following{/other_user}",
+      "gists_url": "https://api.github.com/users/rcastelar73-hue/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/rcastelar73-hue/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/rcastelar73-hue/subscriptions",
+      "organizations_url": "https://api.github.com/users/rcastelar73-hue/orgs",
+      "repos_url": "https://api.github.com/users/rcastelar73-hue/repos",
+      "events_url": "https://api.github.com/users/rcastelar73-hue/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/rcastelar73-hue/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-16T03:34:44Z",
+    "updated_at": "2026-12-16T03:49:08Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "\n<!-- Please follow the template below. Skip the questions that are not relevant to you. -->\n\n## Describe the problem/error/question\n\n\nHi n8n team,\n\nInstance: rcastelar73.app.n8n.cloud (n8n Cloud, upgraded from trial to a paid plan on 2026-12-13).\n\nProblem\nWith the MCP Server Trigger node (Streamable HTTP, Bearer auth), the tools/list response inside a session is cut off. Clients such as Claude Code (directly and through mcp-remote) cannot load the tool list.\n\nReproduction (plain curl, no MCP client involved)\n1. POST initialize -> 200 OK, 178 bytes, valid response (serverInfo MCP_Server_Trigger 0.1.0).\n2. POST notifications/initialized with the returned mcp-session-id -> 202 Accepted.\n3. POST tools/list with the same mcp-session-id -> HTTP 200, content-type text/event-stream, transfer-encoding chunked, but only 14 bytes arrive (\"data: {\\\"result\") and curl exits with error 56: \"Malformed encoding found in chunked-encoding\".\n\nWhat I ruled out\n- It happens on two different workflows, including a minimal one with the MCP Server Trigger and a single built-in tool (Calculator), so it is not caused by my tool definitions.\n- tools/call inside a session works and returns the full response.\n- It is reproducible every time (at least 4 runs on 2026-12-15 and 2026-12-16).\n- Example failing request: 2026-12-16 03:10:42 GMT, Cloudflare Ray ID a6aa7f16f916c03f-GIG.\n\nWhat changed\nOn 2026-12-10, tools/list without a session returned the full tool list. Since 2026-12-13, tools/list without a session returns 400 \"Bad Request: Server not initialized\" and tools/list with a session is truncated as above. I do not know whether this is related to my plan upgrade or to a platform update.\n\nQuestions\n1. Is this a known issue with the MCP Server Trigger or with the Cloud edge/proxy in front of it?\n2. Which n8n version is my instance running, and can it be changed or pinned?\n3. Is there a recommended workaround so MCP clients can list tools?\n\nI can share workflow exports and the exact curl commands (token omitted). Thank you.",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47770/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47770/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @rcastelar73-hue,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9970\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9970](https://linear.app/n8n/issue/GHC-9970)",
+      "at": "2026-12-16T03:34:57Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47770#issuecomment-7758250588"
+    },
+    {
+      "author": "donleco2474",
+      "text": "That curl error 56 malformed chunked encoding on text/event-stream strongly points to a proxy or gateway buffer truncating the SSE frame when the tools/list payload begins streaming. Since tools/call works fine, the upstream transport mechanism is likely dropping the chunk terminator during the SSE handshake. Let me know what your edge proxy settings look like or if you've checked the Cloudflare edge logs for that Ray ID, and I can help you trace the chunk transmission layer.",
+      "at": "2026-12-16T03:45:20Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47770#issuecomment-7758439340"
+    }
+  ],
+  "comments_complete": true
+}

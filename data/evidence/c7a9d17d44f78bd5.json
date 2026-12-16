@@ -1,0 +1,112 @@
+{
+  "source_api_url": "https://api.github.com/repos/TotallyNotAHackerTrustMeIAmADolphin/boardproof/issues/460",
+  "collected_at": "2026-12-16T13:26:15.907862+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/TotallyNotAHackerTrustMeIAmADolphin/boardproof/issues/460",
+    "repository_url": "https://api.github.com/repos/TotallyNotAHackerTrustMeIAmADolphin/boardproof",
+    "labels_url": "https://api.github.com/repos/TotallyNotAHackerTrustMeIAmADolphin/boardproof/issues/460/labels{/name}",
+    "comments_url": "https://api.github.com/repos/TotallyNotAHackerTrustMeIAmADolphin/boardproof/issues/460/comments",
+    "events_url": "https://api.github.com/repos/TotallyNotAHackerTrustMeIAmADolphin/boardproof/issues/460/events",
+    "html_url": "https://github.com/TotallyNotAHackerTrustMeIAmADolphin/boardproof/issues/460",
+    "id": 7052888668,
+    "node_id": "I_kwDOVcHdn88AAAABpGKKXA",
+    "number": 460,
+    "title": "Field report: power-board audit, 21 tool findings (triage)",
+    "user": {
+      "login": "TotallyNotAHackerTrustMeIAmADolphin",
+      "id": 60357333,
+      "node_id": "MDQ6VXNlcjYwMzU3MzMz",
+      "avatar_url": "https://avatars.githubusercontent.com/u/60357333?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/TotallyNotAHackerTrustMeIAmADolphin",
+      "html_url": "https://github.com/TotallyNotAHackerTrustMeIAmADolphin",
+      "followers_url": "https://api.github.com/users/TotallyNotAHackerTrustMeIAmADolphin/followers",
+      "following_url": "https://api.github.com/users/TotallyNotAHackerTrustMeIAmADolphin/following{/other_user}",
+      "gists_url": "https://api.github.com/users/TotallyNotAHackerTrustMeIAmADolphin/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/TotallyNotAHackerTrustMeIAmADolphin/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/TotallyNotAHackerTrustMeIAmADolphin/subscriptions",
+      "organizations_url": "https://api.github.com/users/TotallyNotAHackerTrustMeIAmADolphin/orgs",
+      "repos_url": "https://api.github.com/users/TotallyNotAHackerTrustMeIAmADolphin/repos",
+      "events_url": "https://api.github.com/users/TotallyNotAHackerTrustMeIAmADolphin/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/TotallyNotAHackerTrustMeIAmADolphin/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 12886307487,
+        "node_id": "LA_kwDOVcHdn88AAAADABVynw",
+        "url": "https://api.github.com/repos/TotallyNotAHackerTrustMeIAmADolphin/boardproof/labels/task",
+        "name": "task",
+        "color": "c5def5",
+        "default": false,
+        "description": "Ticket: a plain task",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-16T13:06:41Z",
+    "updated_at": "2026-12-16T13:07:34Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "Field report from a peer session that audited a real power-electronics board (an MPPT charger, KiCad 10.0.7) with the toolsets. 21 items, highest value first. Each item becomes its own ticket when picked up; this issue is the triage list.\r\n\r\n## Checks that would have caught the two worst real defects (found only by reading netlists by hand)\r\n\r\n- [ ] 13. Symbol-pin vs footprint-pad coverage: a check that every copper pad of a footprint maps to a symbol pin. An embedded MOSFET symbol had pins 1-5 only, so pads 6-8 and the exposed drain pad had no net (the full current through one small pad). Plus a power-stage topology check: in a half bridge, high-side S = low-side D = switch node and low-side S = GND (one leg had D and S swapped, which shorts the output through the body diodes).\r\n- [ ] 10. Report nets with one connection, passives with a floating pin, and a power IC whose VIN is fed by nothing (a VIN on a single-instance global label; a resistor pad floating). ERC hides these among hundreds of warnings.\r\n- [ ] 9. check_voltage_ratings(net_max_v): capacitor and FET rating against the net voltage, from part data (by hand, a 100 V part was misread as 50 V).\r\n- [ ] 20. Datasheet parameter extraction for power parts (FET Qg, Qrr, Rth, SOA; gate driver UVLO, propagation delay, VBS, source and sink current). A hand-written calculation read UVLO volts as amps.\r\n\r\n## Bugs\r\n\r\n- [ ] 7. search_parts: the only provider (LCSC) returns HTTP 500 from its CDN; BOM stock lookups stop after 3 failures.\r\n- [ ] 14. compare_footprints_to_library refuses every easyeda2kicad `.kicad_mod` (\"not a footprint file\"); validate_klc reads the same files.\r\n- [ ] 18. load_toolset(\"sourcing\") answered already_loaded while the client still listed the tools as deferred.\r\n- [ ] 17. sch_run_erc: the wrong sheet is reported for several lib_symbol_mismatch items; localized (German) text comes out garbled.\r\n\r\n## Usability\r\n\r\n- [ ] 5. ERC, DRC and BOM results of 150-450 KB overflow the client's limit: add summary, max_items and a severity filter.\r\n- [ ] 6. Force English kicad-cli output (LANG=C or equivalent).\r\n- [ ] 16. check_bom_against_lcsc reads only the `LCSC` field (the project also uses `LCSC Part` and `Supplier Part`, giving 34 false \"missing\"); it ignores MPN and compares no value or voltage.\r\n- [ ] 11. Put BOM errors in a structured `errors[]` list (a package mismatch was buried in text).\r\n- [ ] 8/19. The tier index has 889 parts, so almost every power part is \"unknown\"; filter_parts needs a multi-GB index and has no online parametric fallback.\r\n- [ ] 15. fetch_datasheet: no fallback when LCSC blocks (the symbol's Datasheet URL, the manufacturer).\r\n- [ ] 1/2. project_open: natural-sort references; explain symbol_count against footprint_count (193 against 137).\r\n- [ ] 12. Document that toolsets loaded with load_toolset stay deferred in Claude Code and need a ToolSearch.\r\n- [ ] 21. No path from a KiCad power stage to a runnable SPICE testbench; writing it by hand took most of the simulation time.\r\n- [ ] 4. A report_feedback tool, so client sessions can file feedback when no maintainer session is running.\r\n\r\n## Worked well\r\n\r\n- 3. project_open's gate line (\"NOT_RUN ... call verify_board\") makes the next step obvious.\r\n\r\nMore items are expected from the board's schematic fix and PCB rework.\r\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/TotallyNotAHackerTrustMeIAmADolphin/boardproof/issues/460/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/TotallyNotAHackerTrustMeIAmADolphin/boardproof/issues/460/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "TotallyNotAHackerTrustMeIAmADolphin",
+      "text": "Repro material for items 14 and 17 exists on the maintainer machine (read only):\r\n\r\n- 14: an easyeda2kicad PG-TDSON-8 (5.0 x 6.0 mm, exposed pad) footprint that validate_klc reads and compare_footprints_to_library refuses; 17 more files from the same library fail the same way.\r\n- 17: a full sch_run_erc output in which the lib_symbol_mismatch items of the power-stage parts are reported under the wrong sheet, and the German descriptions show garbled umlauts.\r\n",
+      "at": "2026-12-16T13:07:07Z",
+      "url": "https://github.com/TotallyNotAHackerTrustMeIAmADolphin/boardproof/issues/460#issuecomment-7771678371"
+    },
+    {
+      "author": "TotallyNotAHackerTrustMeIAmADolphin",
+      "text": "Item 17, more detail: in the raw kicad-cli 10.0.7 ERC JSON, every lib_symbol_mismatch item for the power-stage parts sits under another sheet's entry, while the sheet that holds those parts lists none. So the wrong sheet probably comes from kicad-cli itself (library-level checks filed under one sheet that uses the library). Likely fix on the boardproof side: re-map each item to the sheet that holds its reference designator. Check this against the KiCad source before building.\r\n",
+      "at": "2026-12-16T13:07:34Z",
+      "url": "https://github.com/TotallyNotAHackerTrustMeIAmADolphin/boardproof/issues/460#issuecomment-7771692525"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://hn.algolia.com/api/v1/items/50879366",
-  "collected_at": "2026-12-14T17:20:06.748771+00:00",
+  "collected_at": "2026-12-16T13:26:15.907862+00:00",
   "source": {
     "author": "hackerthemonkey",
     "children": [
@@ -170,6 +170,21 @@
         "title": null,
         "type": "comment",
         "url": null
+      },
+      {
+        "author": "GertLH",
+        "children": [],
+        "created_at": "2026-12-16T06:00:37.000Z",
+        "created_at_i": 1797400837,
+        "id": 50915533,
+        "options": [],
+        "parent_id": 50879366,
+        "points": null,
+        "story_id": 50879366,
+        "text": "For mental model, we use deterministic tool called Enola (<a href=\"https:&#x2F;&#x2F;github.com&#x2F;enola-labs&#x2F;enola\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;enola-labs&#x2F;enola</a>).<p>For AI SDLC, that has quite a bit in the workflow.\nUsing Codex and Claude Code as harness at the moment. Enola is part of the hook, to ensure that agents do not introduce technical debt. In CI, Github Actions, we run Enola. This means that in PR comments, the line-by-line comparison is irrelevant, we rely on enola findings, which tells us whether the PR needs extra attention or not. Before deploy, we also run benchmarks, so we essentially test the whole system against metrics to detect any regression.",
+        "title": null,
+        "type": "comment",
+        "url": null
       }
     ],
     "created_at": "2026-12-13T18:15:20.000Z",
@@ -177,7 +192,7 @@
     "id": 50879366,
     "options": [],
     "parent_id": null,
-    "points": 6,
+    "points": 7,
     "story_id": 50879366,
     "text": "Which LLM-assisted workflows have you found to work best in terms of both precisely implementing human intent and leaving the author with a clear mental model of the system’s behaviour (as close as possible to the mental model they would have had if they had written the code manually) including both the what and the how",
     "title": "Ask HN: How do you use LLMs to write code without losing your mental model?",
@@ -250,6 +265,12 @@
       "text": "At any time during my workflow I get confused by the agent or my mental model even becomes remotely overwhelmed? I often like to use the \"/wait-what?\", which is a skill by Matt pocock ( https://github.com/mattpocock/skills ). It makes the AI explain again with more context and in simple English and I've yet I've been unable to continue all my work after that - always set my mental model straight. Sometimes it could be as simple as having confidence and a concept or a mental model by saying, \" Please explain wherever you are and where we're going in an easy to understand example with a real world explanation\" It seems like opus loves to reference a kitchen anaology, but I seem to get it every time haha.",
       "at": "2026-12-14T00:20:43.000Z",
       "url": "https://news.ycombinator.com/item?id=50883279"
+    },
+    {
+      "author": "GertLH",
+      "text": "For mental model, we use deterministic tool called Enola ( https://github.com/enola-labs/enola ). For AI SDLC, that has quite a bit in the workflow.\nUsing Codex and Claude Code as harness at the moment. Enola is part of the hook, to ensure that agents do not introduce technical debt. In CI, Github Actions, we run Enola. This means that in PR comments, the line-by-line comparison is irrelevant, we rely on enola findings, which tells us whether the PR needs extra attention or not. Before deploy, we also run benchmarks, so we essentially test the whole system against metrics to detect any regression.",
+      "at": "2026-12-16T06:00:37.000Z",
+      "url": "https://news.ycombinator.com/item?id=50915533"
     }
   ],
   "comments_complete": true
