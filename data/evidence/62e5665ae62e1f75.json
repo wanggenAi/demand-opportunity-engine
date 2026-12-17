@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50921867",
+  "collected_at": "2026-12-17T08:23:16.229627+00:00",
+  "source": {
+    "author": "tasn",
+    "children": [],
+    "created_at": "2026-12-16T16:26:47.000Z",
+    "created_at_i": 1797438407,
+    "id": 50921867,
+    "options": [],
+    "parent_id": null,
+    "points": 2,
+    "story_id": 50921867,
+    "text": "Due to slow Rust compilation times and long-running AI agents, I do most of my work on a beefy machine I ssh into rather than my laptop. That works great except for two things. Every time I suspended my laptop, I had to ssh back in and reattach tmux (I often have multiple terminal windows, each with a different tmux session). And ssh agent forwarding would fail inside those sessions, because the new connection gets a different agent socket than the one the tmux session started with.<p>dssh runs your normal ssh client, so ~&#x2F;.ssh&#x2F;config, ProxyJump, keys, the agent and known_hosts work as usual. The server only needs sh and tmux (or screen, or zellij). It works with any ssh server, so there&#x27;s no additional daemon, nothing to install, no open ports, and no root required. It&#x27;s also very small, so there&#x27;s less room for errors.<p>Since I already use tmux, I realized I didn&#x27;t need any fancy server-side code to maintain active sessions. tmux already does that, which made this project very simple.<p>dssh detects disconnects by using ssh&#x27;s own keepalives, and automatically attaches the same tmux session when connecting again. To get ssh-agent forwarding to work, it sets a stable SSH_AUTH_SOCK for each session (based on its name), and automatically repoints it to the most recent forwarded socket on every reconnect. So agent forwarding continues to work for long-running sessions.<p>As opposed to mosh, Eternal Terminal, and autossh, dssh integrates well with tmux on the server side, works well with agent forwarding, is very simple, and requires no server installation. I am a huge fan of mosh, and I&#x27;m hoping to add some of mosh&#x27;s cool handling of bad network conditions.<p>I&#x27;ve been using it as my daily driver for the past week and it&#x27;s been a huge improvement to my workflow. I just run `dssh -s proj1 my-build-machine` and continue right where I left off. I built it for myself (Claude did a lot of the heavy lifting), and I&#x27;m sharing it here in case anyone finds it useful or has any ideas on how to make it better.",
+    "title": "Show HN: Dssh – Durable SSH sessions with working agent forwarding",
+    "type": "story",
+    "url": "https://github.com/tasn/dssh"
+  },
+  "comments": [],
+  "comments_complete": true
+}

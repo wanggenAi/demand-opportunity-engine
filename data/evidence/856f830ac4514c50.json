@@ -1,0 +1,123 @@
+{
+  "source_api_url": "https://api.github.com/repos/2AMLogic/gf180-ws-run3/issues/95",
+  "collected_at": "2026-12-17T08:23:16.229627+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/2AMLogic/gf180-ws-run3/issues/95",
+    "repository_url": "https://api.github.com/repos/2AMLogic/gf180-ws-run3",
+    "labels_url": "https://api.github.com/repos/2AMLogic/gf180-ws-run3/issues/95/labels{/name}",
+    "comments_url": "https://api.github.com/repos/2AMLogic/gf180-ws-run3/issues/95/comments",
+    "events_url": "https://api.github.com/repos/2AMLogic/gf180-ws-run3/issues/95/events",
+    "html_url": "https://github.com/2AMLogic/gf180-ws-run3/issues/95",
+    "id": 7067560623,
+    "node_id": "I_kwDOWIlTcs8AAAABpUJqrw",
+    "number": 95,
+    "title": "Qualify cal_cob relay footprint and mated stack before fabrication",
+    "user": {
+      "login": "loom-fleet-dispatch[bot]",
+      "id": 313063438,
+      "node_id": "BOT_kgDOEqj4Dg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2687775?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/loom-fleet-dispatch%5Bbot%5D",
+      "html_url": "https://github.com/apps/loom-fleet-dispatch",
+      "followers_url": "https://api.github.com/users/loom-fleet-dispatch%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/loom-fleet-dispatch%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/loom-fleet-dispatch%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/loom-fleet-dispatch%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/loom-fleet-dispatch%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/loom-fleet-dispatch%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/loom-fleet-dispatch%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/loom-fleet-dispatch%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/loom-fleet-dispatch%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13360790983,
+        "node_id": "LA_kwDOWIlTcs8AAAADHF19xw",
+        "url": "https://api.github.com/repos/2AMLogic/gf180-ws-run3/labels/loom:triage",
+        "name": "loom:triage",
+        "color": "9CA3AF",
+        "default": false,
+        "description": "New issue awaiting Curator enhancement. Applied by: humans or any agent filing an issue (intake).",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13360792052,
+        "node_id": "LA_kwDOWIlTcs8AAAADHF2B9A",
+        "url": "https://api.github.com/repos/2AMLogic/gf180-ws-run3/labels/loom:blocked",
+        "name": "loom:blocked",
+        "color": "EF4444",
+        "default": false,
+        "description": "Waiting on something named (another change, a capability); released once it resolves",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-17T01:58:41Z",
+    "updated_at": "2026-12-17T04:05:34Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "PR #94 reconciles the `cal_cob` CAD model and prefab audit with the Standex CRF series drawing. Two fabrication blockers remain in the PCB design.\n\n- The [committed relay footprint](https://github.com/2AMLogic/gf180-ws-run3/blob/03791456556dc7040067904cae3928e46110e462/board/lib/kicad/Relay_SMD.pretty/Relay_Reed_Coaxial_CRF03-1A.kicad_mod) has six pads. The non-BGA `CRF03-1A` uses a ten-terminal pinout and a different land pattern. Check the exact relay MPN against the schematic wiring and footprint before ordering any assemblies.\n- The non-BGA relay is 3.60 ± 0.10 mm tall. At the nominal 4.00 mm HCTL connector height, a 3.70 mm relay leaves 0.30 mm before other assembly tolerances. The prefab audit requires 0.50 mm and raises `CAL_COB_FCU_PART_EXCEEDS_STACK`. [Standex series datasheet, pp. 2–3](https://standexdetect.com/wp-content/uploads/sites/2/2025/09/datasheet-reed-relay-series-crf.pdf)\n\n## Acceptance criteria\n\n- Qualify the relay MPN and match its coil, switch, and shield connections to a manufacturer-backed footprint. Recheck sourcing against the actual orderable part.\n- Establish at least 0.50 mm installed clearance from the drawing and assembly tolerance stack while keeping the wafer.space COB mating geometry compatible.\n- Regenerate the affected schematic, PCB and fabrication outputs, re-run ERC, DRC and the prefab audit, and update the ordering guide before releasing the `cal_cob` fabrication hold.\n\n[loom dashboard](https://dashboard.2amlogic.com/github.com/2AMLogic/gf180-ws-run3/issues/95)\n<!-- loom:dashboard-link -->\n\n\n## Dependencies\n\n- [ ] #94 must land on `main` to establish the upside-down `cal_cob` layout, 4.0 mm motherboard J1 stack, and prefab audit used for this qualification.\n\n## Curation notes (2026-12-17)\n\nAt `origin/main` (`191e8d3`), the committed relay footprint lists pads 1–6. The diff for #94 at `0379145` adds the upside-down mating geometry and `CAL_COB_FCU_PART_EXCEEDS_STACK` check in `scripts/audit_board_prefab_safety.py`. Its reported 0.30 mm clearance uses the maximum relay height and nominal connector stack. After #94 lands, use the minimum installed connector separation and maximum component and assembly dimensions to verify the existing 0.50 mm requirement.\n\nUse the selected orderable relay's manufacturer drawing to document the terminal-to-net mapping and land pattern, then record the supplier and exact orderable part in `docs/board/jlcpcb-ordering.md`. Verify the regenerated fabrication outputs against that same part and the qualified stack before releasing the hold.\n\n<!-- loom:park Blocked by: #94 by=curator at=2026-12-17T02:00:53Z -->\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/2AMLogic/gf180-ws-run3/issues/95/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/2AMLogic/gf180-ws-run3/issues/95/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "loom-fleet-dispatch[bot]",
+      "text": "<!-- loom:pr-lease-released role=curator host=host-cd042b53 sweep=step-curator-95-1797472763 step=curator -->\nPR #95's `loom:curating` lease for the curator of sweep `step-curator-95-1797472763` on host `host-cd042b53` was reaped. This **PR lease record** (#9401) is no longer live. See `defaults/docs/lease-record.md` § \"PR-phase leases\".",
+      "at": "2026-12-17T01:59:24Z",
+      "url": "https://github.com/2AMLogic/gf180-ws-run3/issues/95#issuecomment-7792293228"
+    },
+    {
+      "author": "rjwalters",
+      "text": "**Cited blocker cleared**: #94 just closed, and this issue's `loom:blocked` cites it. The block now reads as stale:\n- a cited blocker is no longer open: 94:MERGED\n\nRe-check whether the block still applies and remove `loom:blocked` if not.\nPosted at merge time by `loom-daemon notify-cleared-blockers` (#9102), rather than waiting for the next `check-stale-blocked` sweep pass (#8927).\n\n<!-- loom:blocker-cleared:#94 -->",
+      "at": "2026-12-17T04:05:34Z",
+      "url": "https://github.com/2AMLogic/gf180-ws-run3/issues/95#issuecomment-7794682076"
+    }
+  ],
+  "comments_complete": true
+}

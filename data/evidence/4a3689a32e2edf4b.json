@@ -1,6 +1,6 @@
 {
   "source_url": "https://community.shopify.com/t/735279.json",
-  "collected_at": "2026-12-15T21:36:38.737120+00:00",
+  "collected_at": "2026-12-17T08:23:16.229627+00:00",
   "source": {
     "post_stream": {
       "posts": [
@@ -12,15 +12,15 @@
           "cooked": "<p>Since Shopify’s own purchase orders replaced Stocky for a lot of stores, I’ve been looking at how stores match three things before paying a supplier: what was ordered, what was received, and what the invoice says.</p>\n<p>Do you check line by line, in a spreadsheet, or mostly trust the invoice? And what catches you out most often: short deliveries, extra items you didn’t order, or prices that changed on the invoice?</p>\n<p>To be upfront, I’m building a small read-only app for this, so I’m asking to get the details right. I’m not linking anything here.</p>",
           "post_number": 1,
           "post_type": 1,
-          "posts_count": 5,
+          "posts_count": 15,
           "updated_at": "2026-12-15T16:29:03.192Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
-          "incoming_link_count": 2,
-          "reads": 12,
-          "readers_count": 11,
-          "score": 27.4,
+          "incoming_link_count": 7,
+          "reads": 29,
+          "readers_count": 28,
+          "score": 115.8,
           "yours": false,
           "topic_id": 735279,
           "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
@@ -43,7 +43,7 @@
           "actions_summary": [
             {
               "id": 2,
-              "count": 1
+              "count": 5
             }
           ],
           "moderator": false,
@@ -67,11 +67,16 @@
             {
               "id": "heart",
               "type": "emoji",
+              "count": 4
+            },
+            {
+              "id": "+1",
+              "type": "emoji",
               "count": 1
             }
           ],
           "current_user_reaction": null,
-          "reaction_users_count": 1,
+          "reaction_users_count": 5,
           "current_user_used_main_reaction": false,
           "can_accept_answer": false,
           "can_unaccept_answer": false,
@@ -87,15 +92,15 @@
           "cooked": "<p>Hi <a class=\"mention\" href=\"/u/thinktanklab\">@thinktanklab</a>,<br>\nWe don’t run a stock-heavy store ourselves, so this is the version I’d suggest to merchants, not a war story. The short answer is: line by line, but only for the lines that don’t match. Nobody needs to eyeball 200 rows that are fine.</p>\n<p>A simple way to do the three-way match in a sheet:</p>\n<ol>\n<li>Put the invoice in one tab (SKU, invoice qty, invoice unit price) and what you actually received in another (SKU, received qty). The received numbers come from the purchase order or whatever you counted at the door.</li>\n<li>Add two columns next to the invoice:</li>\n</ol>\n<pre><code class=\"lang-plaintext\">D2: =SUMIF(Received!A:A, A2, Received!B:B)\nE2: =B2 - D2\n</code></pre>\n<p>(D = received qty, E = billed minus received. Anything other than 0 is a short delivery or an item you were billed for and didn’t get.)<br>\n3. Do the same for price: compare the invoice unit price with the price on the PO. Filter for differences and only chase those.</p>\n<p>From what I’d expect (not from data): short deliveries and partial shipments are the usual ones, then price changes between the PO and the invoice, then substitutions. A fourth one that rarely fits in a line-by-line check is freight, duties and handling fees, which show up as an extra line or a separate invoice and quietly change what each unit really cost you.</p>\n<p>If you’re building something here, two cases I’d test it against: one PO delivered in several shipments with a single invoice at the end, and an invoice that arrives before the goods do.<br>\nDanny from Samita team</p>",
           "post_number": 2,
           "post_type": 1,
-          "posts_count": 5,
+          "posts_count": 15,
           "updated_at": "2026-12-15T17:12:22.658Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 1,
-          "reads": 10,
-          "readers_count": 9,
-          "score": 37.0,
+          "reads": 21,
+          "readers_count": 20,
+          "score": 54.2,
           "yours": false,
           "topic_id": 735279,
           "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
@@ -119,7 +124,7 @@
           "actions_summary": [
             {
               "id": 2,
-              "count": 2
+              "count": 3
             }
           ],
           "moderator": false,
@@ -142,11 +147,11 @@
             {
               "id": "heart",
               "type": "emoji",
-              "count": 2
+              "count": 3
             }
           ],
           "current_user_reaction": null,
-          "reaction_users_count": 2,
+          "reaction_users_count": 3,
           "current_user_used_main_reaction": false,
           "can_accept_answer": false,
           "can_unaccept_answer": false,
@@ -161,15 +166,15 @@
           "cooked": "<p>Another area worth considering is when the supplier’s product identifiers or units of measurement don’t match what’s recorded in Shopify.</p>\n<p>For example, a supplier might invoice five cartons while the merchant tracks inventory as 60 individual units. Without proper mapping, a correct delivery could easily be flagged as a discrepancy.</p>\n<p>I’d also consider situations where the correct quantity is delivered, but some items are damaged or unsuitable for sale. The invoice and purchase order might match, yet the merchant still needs to request a credit note or replacement.</p>\n<p>Beyond identifying discrepancies, it would be useful to distinguish between issues that are still awaiting supplier confirmation and those that have already been resolved. This could help merchants avoid repeatedly investigating the same issue before approving payments.</p>\n<p>Duplicate invoice detection would also be worth considering.</p>\n<p>Hope this gives you another perspective!</p>",
           "post_number": 3,
           "post_type": 1,
-          "posts_count": 5,
+          "posts_count": 15,
           "updated_at": "2026-12-15T17:31:13.867Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 1,
-          "reads": 9,
-          "readers_count": 8,
-          "score": 21.8,
+          "reads": 17,
+          "readers_count": 16,
+          "score": 38.4,
           "yours": false,
           "topic_id": 735279,
           "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
@@ -193,7 +198,7 @@
           "actions_summary": [
             {
               "id": 2,
-              "count": 1
+              "count": 2
             }
           ],
           "moderator": false,
@@ -216,11 +221,11 @@
             {
               "id": "heart",
               "type": "emoji",
-              "count": 1
+              "count": 2
             }
           ],
           "current_user_reaction": null,
-          "reaction_users_count": 1,
+          "reaction_users_count": 2,
           "current_user_used_main_reaction": false,
           "can_accept_answer": false,
           "can_unaccept_answer": false,
@@ -235,15 +240,15 @@
           "cooked": "<p>From a small maker shop side, the thing that catches us out most is partial deliveries. Suppliers often invoice everything up front and ship what’s in stock, so we get billed for items that show up two weeks later or not at all. We check against what we received, never against the order: unpack and count with the invoice in hand, mark each line received, short, or damaged, and only pay for what came in. Anything short gets a note on the invoice and an email to the supplier the same day.</p>\n<p>The other one is units. We buy jars, lids and labels in cases or rolls but track them per unit, so the invoice looks wrong until someone converts it. Writing the case count on the PO next to the per-unit count saves a lot of confusion. Same with damaged goods: the quantity matches, but a few are broken, so we photograph them at delivery and ask for credit before paying.</p>\n<p>Also put the freight against the shipment, so your real per-unit cost includes it. Otherwise margins look better than they are.</p>",
           "post_number": 4,
           "post_type": 1,
-          "posts_count": 5,
+          "posts_count": 15,
           "updated_at": "2026-12-15T17:56:16.919Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
           "incoming_link_count": 1,
-          "reads": 8,
-          "readers_count": 7,
-          "score": 21.6,
+          "reads": 17,
+          "readers_count": 16,
+          "score": 38.4,
           "yours": false,
           "topic_id": 735279,
           "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
@@ -266,7 +271,7 @@
           "actions_summary": [
             {
               "id": 2,
-              "count": 1
+              "count": 2
             }
           ],
           "moderator": false,
@@ -289,11 +294,11 @@
             {
               "id": "heart",
               "type": "emoji",
-              "count": 1
+              "count": 2
             }
           ],
           "current_user_reaction": null,
-          "reaction_users_count": 1,
+          "reaction_users_count": 2,
           "current_user_used_main_reaction": false,
           "can_accept_answer": false,
           "can_unaccept_answer": false,
@@ -308,15 +313,15 @@
           "cooked": "<p><a class=\"mention\" href=\"/u/keepbatch\">@KeepBatch</a>’s point about partial deliveries is the one I’d build the whole check around, because it decides what “matched” even means. Three things make it easier.</p>\n<p>Keep the purchase order open for the short lines instead of closing it. Then the late part is received against the same order, and your “billed but not received” list is simply the open lines. When the rest turns up two weeks later, nobody has to work out which invoice it belongs to.</p>\n<p>Count stock that is still on order before you reorder. If a line came in short and you reorder from the shelf count alone, you end up with the same item twice once the late part arrives.</p>\n<p>Set the pack size once per product (12 per case, 500 per roll) and convert at receiving, so the invoice can stay in cases while Shopify only ever sees units.</p>\n<p>Disclosure: I’m the developer of Reorder Planner, which works this way. You receive a delivery in full or in part, the rest stays open on the purchase order, stock on order is counted in the reorder suggestions, and pack size and supplier lead time are set per product. The free plan covers 5 purchase orders a month: <a href=\"https://apps.shopify.com/reorder-planner-1\" class=\"inline-onebox\">Supplyline Purchase Orders - Reorder planner and forecasting, an alternative to Stocky | Shopify App Store</a></p>",
           "post_number": 5,
           "post_type": 1,
-          "posts_count": 5,
+          "posts_count": 15,
           "updated_at": "2026-12-15T18:35:29.795Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
-          "incoming_link_count": 0,
-          "reads": 6,
-          "readers_count": 5,
-          "score": 1.2,
+          "incoming_link_count": 1,
+          "reads": 15,
+          "readers_count": 14,
+          "score": 23.0,
           "yours": false,
           "topic_id": 735279,
           "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
@@ -345,7 +350,12 @@
           "read": true,
           "user_title": null,
           "bookmarked": false,
-          "actions_summary": [],
+          "actions_summary": [
+            {
+              "id": 2,
+              "count": 1
+            }
+          ],
           "moderator": false,
           "admin": false,
           "staff": false,
@@ -358,6 +368,674 @@
           "can_view_edit_history": true,
           "wiki": false,
           "post_url": "/t/how-do-you-check-a-supplier-invoice-against-what-actually-arrived/735279/5",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [
+            {
+              "id": "heart",
+              "type": "emoji",
+              "count": 1
+            }
+          ],
+          "current_user_reaction": null,
+          "reaction_users_count": 1,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1972266,
+          "username": "thinktanklab",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/9d8465/{size}.png",
+          "created_at": "2026-12-16T02:43:11.907Z",
+          "cooked": "<p>Thanks everyone, this is really helpful.</p>\n<p><a class=\"mention\" href=\"/u/samita-danny\">@Samita-Danny</a>, only chasing the lines that don’t match makes a lot of sense, and both your test cases are on my list: several shipments against one invoice, and an invoice that arrives before the goods.</p>\n<p>dolia_goprofit and <a class=\"mention\" href=\"/u/keepbatch\">@KeepBatch</a>, the pack-size point (invoiced in cases, tracked per unit) is one I hadn’t weighed enough, thank you.</p>\n<p><a class=\"mention\" href=\"/u/keepbatch\">@KeepBatch</a>, when a supplier ships part of an order, do you check each delivery as it comes in, or wait for the final invoice and check everything at once?</p>",
+          "post_number": 6,
+          "post_type": 1,
+          "posts_count": 15,
+          "updated_at": "2026-12-16T02:43:11.907Z",
+          "reply_count": 1,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 10,
+          "readers_count": 9,
+          "score": 37.0,
+          "yours": false,
+          "topic_id": 735279,
+          "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "bookmarked": false,
+          "actions_summary": [
+            {
+              "id": 2,
+              "count": 2
+            }
+          ],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1656701,
+          "hidden": false,
+          "trust_level": 0,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-do-you-check-a-supplier-invoice-against-what-actually-arrived/735279/6",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [
+            {
+              "id": "heart",
+              "type": "emoji",
+              "count": 2
+            }
+          ],
+          "current_user_reaction": null,
+          "reaction_users_count": 2,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1972293,
+          "username": "mrashid_1",
+          "avatar_template": "/user_avatar/community.shopify.com/mrashid_1/{size}/297217_2.png",
+          "created_at": "2026-12-16T03:42:24.059Z",
+          "cooked": "<p>Check each delivery as it arrives — waiting for the final invoice is where partial shipments get messy.</p>\n<p>A practical way to set it up:</p>\n<ol>\n<li>Keep one purchase order for the full order, but record every delivery against it separately, with the date, box count, and quantities actually received.</li>\n<li>Keep a running total per SKU: ordered, received so far, and still outstanding. The purchase order stays open until the outstanding quantity reaches zero or you formally cancel the balance.</li>\n<li>Match each invoice line against the cumulative received quantity, not just the latest box. If an invoice covers goods that have not arrived yet, flag that line as unmatched rather than paying it as if it were complete.</li>\n<li>Log damaged or wrong items separately from shortages. A short shipment is still owed to you; damaged stock usually needs a credit, replacement, or return, and mixing the two makes supplier follow-up much harder.</li>\n<li>Take a quick photo of the packing slip and any damaged cartons at receiving. It takes seconds and settles most quantity disputes later.</li>\n</ol>\n<p>That gives you a clean audit trail for every partial delivery, and the final invoice check becomes a simple comparison instead of a reconstruction job.</p>\n<p>Hope that helps you tighten up the receiving process.</p>",
+          "post_number": 7,
+          "post_type": 1,
+          "posts_count": 15,
+          "updated_at": "2026-12-16T03:42:24.059Z",
+          "reply_count": 0,
+          "reply_to_post_number": 6,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 9,
+          "readers_count": 8,
+          "score": 1.8,
+          "yours": false,
+          "topic_id": 735279,
+          "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": "Shopify Partner",
+          "title_is_group": true,
+          "reply_to_user": {
+            "id": 1656701,
+            "username": "thinktanklab",
+            "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/9d8465/{size}.png"
+          },
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1324227,
+          "hidden": false,
+          "trust_level": 2,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-do-you-check-a-supplier-invoice-against-what-actually-arrived/735279/7",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1972499,
+          "username": "websensepro",
+          "avatar_template": "/user_avatar/community.shopify.com/websensepro/{size}/132469_2.png",
+          "created_at": "2026-12-16T07:24:33.456Z",
+          "cooked": "<p>Hello <a class=\"mention\" href=\"/u/thinktanklab\">@thinktanklab</a> ,</p>\n<p>One native Shopify purchase order limitation your app should handle cleanly is late freight reconciliation and credit notes. When a store receives inventory against a native purchase order today and the carrier freight invoice arrives two weeks later, Shopify does not retroactively recalculate unit costs across already received stock.</p>\n<p>Similarly, native purchase orders lack credit adjustments for damaged items, forcing merchants to track supplier credits outside Shopify completely.</p>\n<p>Thanks!!</p>",
+          "post_number": 8,
+          "post_type": 1,
+          "posts_count": 15,
+          "updated_at": "2026-12-16T07:24:33.456Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 7,
+          "readers_count": 6,
+          "score": 1.4,
+          "yours": false,
+          "topic_id": 735279,
+          "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": "Shopify Partner",
+          "title_is_group": true,
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 450853,
+          "hidden": false,
+          "trust_level": 2,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-do-you-check-a-supplier-invoice-against-what-actually-arrived/735279/8",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1974304,
+          "username": "thinktanklab",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/9d8465/{size}.png",
+          "created_at": "2026-12-17T03:13:36.002Z",
+          "cooked": "<p>Thanks <a class=\"mention\" href=\"/u/mrashid_1\">@mrashid_1</a>, checking each delivery against a running total makes sense, and keeping shortages apart from damaged items is a good point. <a class=\"mention\" href=\"/u/websensepro\">@websensepro</a>, good point on freight invoices that arrive after the stock, and on credits for damaged goods.</p>\n<p>Here’s the kind of line I keep coming back to (made-up numbers): ordered 6, received 4, billed 6. That’s $32.80 for 2 units that never arrived.</p>\n<p><div class=\"lightbox-wrapper\"><a class=\"lightbox\" href=\"https://canada1.discourse-cdn.com/shopifyforum/original/4X/c/a/2/ca20902b0889c0014c3636cbe67ef34077d881e4.png\" data-download-href=\"/uploads/short-url/sQ6dlvm3UZkGPITPQpNCL0kp4HO.png?dl=1\" title=\"post2-problem-visual\" rel=\"noopener nofollow ugc\"><img src=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/c/a/2/ca20902b0889c0014c3636cbe67ef34077d881e4_2_690x388.png\" alt=\"post2-problem-visual\" data-base62-sha1=\"sQ6dlvm3UZkGPITPQpNCL0kp4HO\" width=\"690\" height=\"388\" srcset=\"https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/c/a/2/ca20902b0889c0014c3636cbe67ef34077d881e4_2_690x388.png, https://canada1.discourse-cdn.com/shopifyforum/optimized/4X/c/a/2/ca20902b0889c0014c3636cbe67ef34077d881e4_2_1035x582.png 1.5x, https://canada1.discourse-cdn.com/shopifyforum/original/4X/c/a/2/ca20902b0889c0014c3636cbe67ef34077d881e4.png 2x\" data-dominant-color=\"252F36\"><div class=\"meta\"><svg class=\"fa d-icon d-icon-far-image svg-icon\" aria-hidden=\"true\"><use href=\"#far-image\"></use></svg><span class=\"filename\">post2-problem-visual</span><span class=\"informations\">1200×675 92.4 KB</span><svg class=\"fa d-icon d-icon-discourse-expand svg-icon\" aria-hidden=\"true\"><use href=\"#discourse-expand\"></use></svg></div></a></div></p>\n<p>When a supplier owes you a credit like that, do you pay the invoice in full and wait for the credit note, or pay only for what arrived and tell them why?</p>",
+          "post_number": 9,
+          "post_type": 1,
+          "posts_count": 15,
+          "updated_at": "2026-12-17T03:13:36.002Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 6,
+          "readers_count": 5,
+          "score": 31.2,
+          "yours": false,
+          "topic_id": 735279,
+          "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "bookmarked": false,
+          "actions_summary": [
+            {
+              "id": 2,
+              "count": 2
+            }
+          ],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1656701,
+          "hidden": false,
+          "trust_level": 0,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-do-you-check-a-supplier-invoice-against-what-actually-arrived/735279/9",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [
+            {
+              "id": "+1",
+              "type": "emoji",
+              "count": 1
+            },
+            {
+              "id": "heart",
+              "type": "emoji",
+              "count": 1
+            }
+          ],
+          "current_user_reaction": null,
+          "reaction_users_count": 2,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1974352,
+          "username": "mrashid_1",
+          "avatar_template": "/user_avatar/community.shopify.com/mrashid_1/{size}/297217_2.png",
+          "created_at": "2026-12-17T03:40:40.343Z",
+          "cooked": "<p>In your example I would pay only for the 4 units that arrived, and put the shortfall in writing on the same day rather than paying for 6 and chasing a credit afterwards.</p>\n<p>The practical split I recommend is:</p>\n<ol>\n<li><strong>Pay the undisputed amount on time</strong> — the received quantity at the agreed unit price, plus any freight that was genuinely incurred. This keeps the relationship and your payment terms intact.</li>\n<li><strong>Hold only the disputed line value</strong> and reference the purchase order, packing list, and your receiving count in the remittance note, so the supplier can match it without guessing.</li>\n<li><strong>Ask for either a corrected invoice or a credit note before the next payment run</strong>, with a specific date. If they will ship the missing 2 units instead, get that confirmed in writing with a dispatch date.</li>\n<li><strong>Keep the claim open in your records</strong> until the credit or goods arrive — do not close the purchase order at 6 received just to make the paperwork tidy.</li>\n</ol>\n<p>The exception is where your supplier agreement explicitly requires payment in full with credits applied later, or where withholding would trigger a shipment hold you cannot afford. In that case, still raise the discrepancy before paying and get the credit amount and date confirmed by email first.</p>\n<p>Once money has left your account, a missing-goods credit becomes much harder to prioritise on the supplier’s side, so settling only what you can verify is the safer default.</p>",
+          "post_number": 10,
+          "post_type": 1,
+          "posts_count": 15,
+          "updated_at": "2026-12-17T03:40:40.343Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 6,
+          "readers_count": 5,
+          "score": 1.2,
+          "yours": false,
+          "topic_id": 735279,
+          "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": "Shopify Partner",
+          "title_is_group": true,
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1324227,
+          "hidden": false,
+          "trust_level": 2,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-do-you-check-a-supplier-invoice-against-what-actually-arrived/735279/10",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1974467,
+          "username": "thinktanklab",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/9d8465/{size}.png",
+          "created_at": "2026-12-17T04:57:53.908Z",
+          "cooked": "<p>Thanks <a class=\"mention\" href=\"/u/mrashid_1\">@mrashid_1</a>, that’s a clear way to split it: pay what you can verify on time, hold only the disputed line, and keep the claim open until the credit or the goods arrive. Not closing the PO at 6 just to tidy the paperwork is a good point.</p>\n<p>For anyone who does it this way: where do you keep track of open claims until the credit note arrives? In Shopify, your accounting app, or a spreadsheet?</p>",
+          "post_number": 11,
+          "post_type": 1,
+          "posts_count": 15,
+          "updated_at": "2026-12-17T04:57:53.908Z",
+          "reply_count": 1,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 5,
+          "readers_count": 4,
+          "score": 5.8,
+          "yours": false,
+          "topic_id": 735279,
+          "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1656701,
+          "hidden": false,
+          "trust_level": 0,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-do-you-check-a-supplier-invoice-against-what-actually-arrived/735279/11",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1974468,
+          "username": "mrashid_1",
+          "avatar_template": "/user_avatar/community.shopify.com/mrashid_1/{size}/297217_2.png",
+          "created_at": "2026-12-17T04:59:24.285Z",
+          "cooked": "<p>Glad that helped. I would keep the open claim in the accounting app if it supports a debit/credit note or a disputed-bill status, because that is where the money will eventually be reconciled. Shopify inventory can show what actually arrived, but it does not really track the supplier owing you money.</p>\n<p>If the accounting app is too rigid, a simple spreadsheet works well as the control log: PO number, supplier, invoice, quantity ordered/received, amount held, date claimed, and expected credit date. Review it weekly and only close a line when the credit note or replacement goods arrive. The key is one clear place, not notes scattered across emails.</p>",
+          "post_number": 12,
+          "post_type": 1,
+          "posts_count": 15,
+          "updated_at": "2026-12-17T04:59:24.285Z",
+          "reply_count": 0,
+          "reply_to_post_number": 11,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 5,
+          "readers_count": 4,
+          "score": 0.8,
+          "yours": false,
+          "topic_id": 735279,
+          "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": "Shopify Partner",
+          "title_is_group": true,
+          "reply_to_user": {
+            "id": 1656701,
+            "username": "thinktanklab",
+            "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/9d8465/{size}.png"
+          },
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1324227,
+          "hidden": false,
+          "trust_level": 2,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-do-you-check-a-supplier-invoice-against-what-actually-arrived/735279/12",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1974689,
+          "username": "SocialAutoPost",
+          "avatar_template": "/user_avatar/community.shopify.com/socialautopost/{size}/420198_2.png",
+          "created_at": "2026-12-17T07:23:54.678Z",
+          "cooked": "<p>Hi <a class=\"mention\" href=\"/u/thinktanklab\">@thinktanklab</a>, wherever it lives, one should give each open claim two dates: the day you told the supplier and the day you’ll chase them.</p>\n<p>Most lists of claims have the amount and the PO, and that’s fine for week one. They fail in week six, because nothing tells anyone to look again. With a chase date you can sort by it on Monday and the list runs itself.</p>\n<p>One more column helps: what closes it. “Credit note”, “replacement units” or “deduct from next invoice”. Otherwise the units turn up, someone receives them, and the credit note also gets claimed.</p>",
+          "post_number": 13,
+          "post_type": 1,
+          "posts_count": 15,
+          "updated_at": "2026-12-17T07:23:54.678Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 4,
+          "readers_count": 3,
+          "score": 0.4,
+          "yours": false,
+          "topic_id": 735279,
+          "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": "Shopify Partner",
+          "title_is_group": true,
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 707767,
+          "hidden": false,
+          "trust_level": 2,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-do-you-check-a-supplier-invoice-against-what-actually-arrived/735279/13",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1974742,
+          "username": "danielcollins",
+          "avatar_template": "/user_avatar/community.shopify.com/danielcollins/{size}/419672_2.png",
+          "created_at": "2026-12-17T07:37:03.944Z",
+          "cooked": "<p>The follow-up date idea is the part most people miss, because an open claim without a next check date tends to disappear once the next shipment arrives. I would also attach the packing photos and the supplier’s reply to that same log entry, so whoever picks it up later does not have to reconstruct the story from email threads. A weekly five-minute review of anything older than two weeks keeps small shortages from becoming write-offs.</p>",
+          "post_number": 14,
+          "post_type": 1,
+          "posts_count": 15,
+          "updated_at": "2026-12-17T07:37:03.944Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 4,
+          "readers_count": 3,
+          "score": 0.4,
+          "yours": false,
+          "topic_id": 735279,
+          "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1650879,
+          "hidden": false,
+          "trust_level": 1,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-do-you-check-a-supplier-invoice-against-what-actually-arrived/735279/14",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1974874,
+          "username": "thinktanklab",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/9d8465/{size}.png",
+          "created_at": "2026-12-17T08:19:06.464Z",
+          "cooked": "<p>Thanks <a class=\"mention\" href=\"/u/mrashid_1\">@mrashid_1</a> and <a class=\"mention\" href=\"/u/socialautopost\">@SocialAutoPost</a>, and danielcollins too. A chase date plus a note of what closes each claim (credit note, replacement units or a deduction from the next invoice) is a simple fix, and it would stop the same shortage being credited twice. Keeping the packing photos and the supplier’s reply on the same claim makes a lot of sense too.</p>\n<p>One more question for all of you: how do your suppliers usually send invoices? PDF by email, a photo on WhatsApp, an Excel sheet, a CSV, or paper in the box? And do you type them in by hand?</p>",
+          "post_number": 15,
+          "post_type": 1,
+          "posts_count": 15,
+          "updated_at": "2026-12-17T08:19:06.464Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 2,
+          "readers_count": 1,
+          "score": 0,
+          "yours": false,
+          "topic_id": 735279,
+          "topic_slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1656701,
+          "hidden": false,
+          "trust_level": 0,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/how-do-you-check-a-supplier-invoice-against-what-actually-arrived/735279/15",
           "category_expert_approved_group": null,
           "needs_category_expert_approval": null,
           "can_manage_category_expert_posts": false,
@@ -377,22 +1055,67 @@
         1971955,
         1971961,
         1971981,
-        1972007
+        1972007,
+        1972266,
+        1972293,
+        1972499,
+        1974304,
+        1974352,
+        1974467,
+        1974468,
+        1974689,
+        1974742,
+        1974874
       ]
     },
     "timeline_lookup": [
       [
         1,
+        2
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        9,
         0
       ]
     ],
     "user_badges": {
       "users": {
+        "450853": {
+          "id": 450853,
+          "badge_ids": [
+            32,
+            114,
+            121,
+            128,
+            135
+          ]
+        },
+        "707767": {
+          "id": 707767,
+          "badge_ids": [
+            32,
+            113,
+            120,
+            125
+          ]
+        },
+        "1324227": {
+          "id": 1324227,
+          "badge_ids": [
+            113,
+            120,
+            125
+          ]
+        },
         "1420608": {
           "id": 1420608,
           "badge_ids": [
             111,
-            118
+            119
           ]
         },
         "1596493": {
@@ -409,10 +1132,18 @@
             116
           ]
         },
+        "1650879": {
+          "id": 1650879,
+          "badge_ids": [
+            109,
+            117
+          ]
+        },
         "1651967": {
           "id": 1651967,
           "badge_ids": [
-            108
+            108,
+            116
           ]
         }
       },
@@ -447,15 +1178,15 @@
           "badge_grouping_id": 3,
           "badge_type_id": 2
         },
-        "110": {
-          "id": 110,
-          "name": "50 Posts",
-          "slug": "50-posts",
-          "description": "Way to go! You've posted 50 times in the Shopify Community",
+        "111": {
+          "id": 111,
+          "name": "100 Posts",
+          "slug": "100-posts",
+          "description": "100 posts! Thanks for being an engaged member of the Shopify Community",
           "icon": "file-signature",
           "image_url": null,
           "badge_grouping_id": 7,
-          "badge_type_id": 3
+          "badge_type_id": 2
         },
         "114": {
           "id": 114,
@@ -517,15 +1248,15 @@
           "badge_grouping_id": 7,
           "badge_type_id": 3
         },
-        "111": {
-          "id": 111,
-          "name": "100 Posts",
-          "slug": "100-posts",
-          "description": "100 posts! Thanks for being an engaged member of the Shopify Community",
+        "110": {
+          "id": 110,
+          "name": "50 Posts",
+          "slug": "50-posts",
+          "description": "Way to go! You've posted 50 times in the Shopify Community",
           "icon": "file-signature",
           "image_url": null,
           "badge_grouping_id": 7,
-          "badge_type_id": 2
+          "badge_type_id": 3
         },
         "122": {
           "id": 122,
@@ -567,11 +1298,11 @@
           "badge_grouping_id": 9,
           "badge_type_id": 3
         },
-        "119": {
-          "id": 119,
-          "name": "100 Likes",
-          "slug": "100-likes",
-          "description": "Your contributions have earned you 100 likes",
+        "120": {
+          "id": 120,
+          "name": "250 Likes",
+          "slug": "250-likes",
+          "description": "Your expertise has earned you 250 likes!",
           "icon": "thumbs-up",
           "image_url": null,
           "badge_grouping_id": 8,
@@ -607,21 +1338,21 @@
           "badge_grouping_id": 8,
           "badge_type_id": 1
         },
-        "120": {
-          "id": 120,
-          "name": "250 Likes",
-          "slug": "250-likes",
-          "description": "Your expertise has earned you 250 likes!",
+        "119": {
+          "id": 119,
+          "name": "100 Likes",
+          "slug": "100-likes",
+          "description": "Your contributions have earned you 100 likes",
           "icon": "thumbs-up",
           "image_url": null,
           "badge_grouping_id": 8,
           "badge_type_id": 2
         },
-        "116": {
-          "id": 116,
-          "name": "10 Likes",
-          "slug": "10-likes",
-          "description": "You've received 10 likes",
+        "118": {
+          "id": 118,
+          "name": "50 Likes",
+          "slug": "50-likes",
+          "description": "Your contributions have earned you 50 likes",
           "icon": "thumbs-up",
           "image_url": null,
           "badge_grouping_id": 8,
@@ -647,11 +1378,41 @@
           "badge_grouping_id": 9,
           "badge_type_id": 1
         },
-        "118": {
-          "id": 118,
-          "name": "50 Likes",
-          "slug": "50-likes",
-          "description": "Your contributions have earned you 50 likes",
+        "116": {
+          "id": 116,
+          "name": "10 Likes",
+          "slug": "10-likes",
+          "description": "You've received 10 likes",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
+          "badge_type_id": 3
+        },
+        "124": {
+          "id": 124,
+          "name": "10 Accepted Solutions",
+          "slug": "10-accepted-solutions",
+          "description": "10 of your replies have been accepted as solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 3
+        },
+        "128": {
+          "id": 128,
+          "name": "100 Accepted Solutions",
+          "slug": "100-accepted-solutions",
+          "description": "Congratulations! You've provided 100 accepted solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
+          "badge_type_id": 2
+        },
+        "117": {
+          "id": 117,
+          "name": "25 Likes",
+          "slug": "25-likes",
+          "description": "With 25 likes, your posts are popular",
           "icon": "thumbs-up",
           "image_url": null,
           "badge_grouping_id": 8,
@@ -666,36 +1427,6 @@
           "image_url": null,
           "badge_grouping_id": 7,
           "badge_type_id": 3
-        },
-        "124": {
-          "id": 124,
-          "name": "10 Accepted Solutions",
-          "slug": "10-accepted-solutions",
-          "description": "10 of your replies have been accepted as solutions",
-          "icon": "check",
-          "image_url": null,
-          "badge_grouping_id": 9,
-          "badge_type_id": 3
-        },
-        "117": {
-          "id": 117,
-          "name": "25 Likes",
-          "slug": "25-likes",
-          "description": "With 25 likes, your posts are popular",
-          "icon": "thumbs-up",
-          "image_url": null,
-          "badge_grouping_id": 8,
-          "badge_type_id": 3
-        },
-        "128": {
-          "id": 128,
-          "name": "100 Accepted Solutions",
-          "slug": "100-accepted-solutions",
-          "description": "Congratulations! You've provided 100 accepted solutions",
-          "icon": "check",
-          "image_url": null,
-          "badge_grouping_id": 9,
-          "badge_type_id": 2
         }
       }
     },
@@ -711,12 +1442,12 @@
     "fancy_title": "How do you check a supplier invoice against what actually arrived?",
     "id": 735279,
     "title": "How do you check a supplier invoice against what actually arrived?",
-    "posts_count": 5,
+    "posts_count": 15,
     "created_at": "2026-12-15T16:29:03.024Z",
-    "views": 37,
-    "reply_count": 0,
-    "like_count": 5,
-    "last_posted_at": "2026-12-15T18:35:29.795Z",
+    "views": 105,
+    "reply_count": 2,
+    "like_count": 17,
+    "last_posted_at": "2026-12-17T08:19:06.464Z",
     "visible": true,
     "closed": false,
     "archived": false,
@@ -724,7 +1455,7 @@
     "archetype": "regular",
     "slug": "how-do-you-check-a-supplier-invoice-against-what-actually-arrived",
     "category_id": 95,
-    "word_count": 920,
+    "word_count": 2121,
     "deleted_at": null,
     "user_id": 1656701,
     "featured_link": null,
@@ -739,7 +1470,7 @@
     "unpinned": null,
     "pinned": false,
     "current_post_number": 1,
-    "highest_post_number": 5,
+    "highest_post_number": 15,
     "deleted_by": null,
     "actions_summary": [
       {
@@ -783,19 +1514,119 @@
     "bookmarked": false,
     "topic_timer": {
       "id": 3440,
-      "execute_at": "2027-06-13T18:35:29.795Z",
+      "execute_at": "2027-06-15T08:19:06.464Z",
       "duration_minutes": 259200,
       "based_on_last_post": true,
       "status_type": "close",
       "category_id": null
     },
-    "message_bus_last_id": 48,
-    "participant_count": 5,
+    "message_bus_last_id": 125,
+    "participant_count": 9,
     "show_read_indicator": false,
     "thumbnails": null,
     "slow_mode_enabled_until": null,
     "board_memberships": [],
     "related_topics": [
+      {
+        "fancy_title": "How are you getting supplier deliveries into Shopify stock?",
+        "id": 735274,
+        "title": "How are you getting supplier deliveries into Shopify stock?",
+        "slug": "how-are-you-getting-supplier-deliveries-into-shopify-stock",
+        "posts_count": 10,
+        "reply_count": 1,
+        "highest_post_number": 10,
+        "image_url": null,
+        "created_at": "2026-12-15T15:52:41.037Z",
+        "last_posted_at": "2026-12-16T14:59:32.646Z",
+        "bumped": true,
+        "bumped_at": "2026-12-16T14:59:32.646Z",
+        "archetype": "regular",
+        "unseen": false,
+        "pinned": false,
+        "unpinned": null,
+        "excerpt": "Hi all, hope the holiday rush is treating you well! \nQuick disclosure: we make inventory tools for Shopify stores, so I’m asking as a builder, not a store owner. No pitch, I’m just trying to learn. \nWhen a supplier deliv&hellip;",
+        "visible": true,
+        "closed": false,
+        "archived": false,
+        "bookmarked": null,
+        "liked": null,
+        "tags": [
+          {
+            "id": 751,
+            "name": "product-supplier",
+            "slug": "product-supplier"
+          },
+          {
+            "id": 2716,
+            "name": "inventory-management",
+            "slug": "inventory-management"
+          }
+        ],
+        "tags_descriptions": {},
+        "like_count": 11,
+        "views": 114,
+        "category_id": 180,
+        "featured_link": null,
+        "op_like_count": 6,
+        "has_accepted_answer": false,
+        "can_have_answer": false,
+        "posters": [
+          {
+            "extras": "latest",
+            "description": "Original Poster, Most Recent Poster",
+            "user": {
+              "id": 1655575,
+              "username": "aislepop",
+              "avatar_template": "/user_avatar/community.shopify.com/aislepop/{size}/422057_2.png",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 450853,
+              "username": "websensepro",
+              "avatar_template": "/user_avatar/community.shopify.com/websensepro/{size}/132469_2.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 1465002,
+              "username": "hassaandev",
+              "avatar_template": "/user_avatar/community.shopify.com/hassaandev/{size}/421921_2.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": null,
+            "description": "Recent Poster",
+            "user": {
+              "id": 1420608,
+              "username": "Samita-Danny",
+              "avatar_template": "/user_avatar/community.shopify.com/samita-danny/{size}/374400_2.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": null,
+            "description": "Recent Poster",
+            "user": {
+              "id": 742388,
+              "username": "SyedWajahat",
+              "avatar_template": "/user_avatar/community.shopify.com/syedwajahat/{size}/421346_2.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 1
+            }
+          }
+        ]
+      },
       {
         "fancy_title": "How are Shopify merchants proving goods received against supplier invoices?",
         "id": 613945,
@@ -828,7 +1659,7 @@
         ],
         "tags_descriptions": {},
         "like_count": 2,
-        "views": 320,
+        "views": 324,
         "category_id": 95,
         "featured_link": null,
         "op_like_count": 2,
@@ -890,98 +1721,6 @@
         ]
       },
       {
-        "fancy_title": "Shopify merchants — what’s one spreadsheet/file you still have to manually compare with Shopify?",
-        "id": 672538,
-        "title": "Shopify merchants — what’s one spreadsheet/file you still have to manually compare with Shopify?",
-        "slug": "shopify-merchants-what-s-one-spreadsheet-file-you-still-have-to-manually-compare-with-shopify",
-        "posts_count": 13,
-        "reply_count": 3,
-        "highest_post_number": 14,
-        "image_url": null,
-        "created_at": "2026-08-25T18:50:49.077Z",
-        "last_posted_at": "2026-12-04T07:40:02.218Z",
-        "bumped": true,
-        "bumped_at": "2026-12-04T07:40:02.218Z",
-        "archetype": "regular",
-        "unseen": false,
-        "pinned": false,
-        "unpinned": null,
-        "excerpt": "Shopify merchants — what’s one spreadsheet/file you still have to manually compare with Shopify? \nI’m curious about the operational work that still happens outside Shopify. \nFor example, do you regularly compare Shopify &hellip;",
-        "visible": true,
-        "closed": false,
-        "archived": false,
-        "bookmarked": null,
-        "liked": null,
-        "tags": [
-          {
-            "id": 2068,
-            "name": "customizations",
-            "slug": "customizations"
-          }
-        ],
-        "tags_descriptions": {},
-        "like_count": 5,
-        "views": 650,
-        "category_id": 95,
-        "featured_link": null,
-        "op_like_count": 1,
-        "has_accepted_answer": false,
-        "can_have_answer": false,
-        "posters": [
-          {
-            "extras": null,
-            "description": "Original Poster",
-            "user": {
-              "id": 1634720,
-              "username": "vedasuite",
-              "avatar_template": "/user_avatar/community.shopify.com/vedasuite/{size}/410082_2.png",
-              "trust_level": 2
-            }
-          },
-          {
-            "extras": null,
-            "description": "Frequent Poster",
-            "user": {
-              "id": 1635457,
-              "username": "Dharmendra_Ahluwalia",
-              "avatar_template": "/user_avatar/community.shopify.com/dharmendra_ahluwalia/{size}/410612_2.png",
-              "trust_level": 1
-            }
-          },
-          {
-            "extras": null,
-            "description": "Frequent Poster",
-            "user": {
-              "id": 1551327,
-              "username": "Easify-Jennifer",
-              "avatar_template": "/user_avatar/community.shopify.com/easify-jennifer/{size}/348207_2.png",
-              "primary_group_name": "merchant",
-              "trust_level": 2
-            }
-          },
-          {
-            "extras": null,
-            "description": "Recent Poster",
-            "user": {
-              "id": 1642140,
-              "username": "DavidFerreira",
-              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/d/f6c823/{size}.png",
-              "trust_level": 1
-            }
-          },
-          {
-            "extras": "latest",
-            "description": "Most Recent Poster",
-            "user": {
-              "id": 1654760,
-              "username": "OpsByMC",
-              "avatar_template": "/user_avatar/community.shopify.com/opsbymc/{size}/421677_2.png",
-              "trust_level": 0
-            }
-          }
-        ]
-      },
-      {
         "fancy_title": "How are you currently managing purchase orders and supplier inventory in Shopify?",
         "id": 636598,
         "title": "How are you currently managing purchase orders and supplier inventory in Shopify?",
@@ -1019,7 +1758,7 @@
         ],
         "tags_descriptions": {},
         "like_count": 8,
-        "views": 1785,
+        "views": 1794,
         "category_id": 95,
         "featured_link": null,
         "op_like_count": 2,
@@ -1079,29 +1818,34 @@
         ]
       },
       {
-        "fancy_title": "Stocky replacement for receiving supplier invoices: how we handle it now",
-        "id": 719055,
-        "title": "Stocky replacement for receiving supplier invoices: how we handle it now",
-        "slug": "stocky-replacement-for-receiving-supplier-invoices-how-we-handle-it-now",
-        "posts_count": 2,
+        "fancy_title": "Received the wrong quantity?",
+        "id": 630676,
+        "title": "Received the wrong quantity?",
+        "slug": "received-the-wrong-quantity",
+        "posts_count": 5,
         "reply_count": 0,
-        "highest_post_number": 2,
+        "highest_post_number": 5,
         "image_url": null,
-        "created_at": "2026-11-19T17:57:25.880Z",
-        "last_posted_at": "2026-11-23T09:21:02.382Z",
+        "created_at": "2026-06-02T20:53:21.764Z",
+        "last_posted_at": "2026-11-17T10:45:23.762Z",
         "bumped": true,
-        "bumped_at": "2026-11-19T17:57:26.082Z",
+        "bumped_at": "2026-11-17T10:45:23.762Z",
         "archetype": "regular",
         "unseen": false,
         "pinned": false,
         "unpinned": null,
-        "excerpt": "With Stocky going away, one of the jobs many of us relied on it for is receiving stock from supplier invoices: checking each line, updating quantities and keeping unit costs right. \nI’m one of the developers of ShelfIn, &hellip;",
+        "excerpt": "If your counts go wrong right after a supplier delivery, you need to look into how you are receiving the shipments. The common version: a delivery gets marked received against the PO based on a quick box count, but a few&hellip;",
         "visible": true,
         "closed": false,
         "archived": false,
         "bookmarked": null,
         "liked": null,
         "tags": [
+          {
+            "id": 4770,
+            "name": "shop-performance",
+            "slug": "shop-performance"
+          },
           {
             "id": 1103,
             "name": "inventory",
@@ -1114,44 +1858,86 @@
           }
         ],
         "tags_descriptions": {},
-        "like_count": 5,
-        "views": 125,
-        "category_id": 186,
+        "like_count": 0,
+        "views": 321,
+        "category_id": 95,
         "featured_link": null,
-        "op_like_count": 5,
+        "op_like_count": 0,
         "has_accepted_answer": false,
         "can_have_answer": false,
         "posters": [
           {
-            "extras": "latest single",
-            "description": "Original Poster, Most Recent Poster",
+            "extras": null,
+            "description": "Original Poster",
             "user": {
-              "id": 1652277,
-              "username": "Marwuko",
-              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/m/e274bd/{size}.png",
-              "trust_level": 0
+              "id": 1620105,
+              "username": "MiloDeMilo",
+              "avatar_template": "/user_avatar/community.shopify.com/milodemilo/{size}/401503_2.png",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 1620929,
+              "username": "order_ops_guy",
+              "avatar_template": "/user_avatar/community.shopify.com/order_ops_guy/{size}/404508_2.png",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 1166672,
+              "username": "DougInOr",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/d/f14d63/{size}.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": null,
+            "description": "Recent Poster",
+            "user": {
+              "id": 1300333,
+              "username": "SealSubs-Roan",
+              "avatar_template": "/user_avatar/community.shopify.com/sealsubs-roan/{size}/278057_2.png",
+              "primary_group_name": "merchant",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": "latest",
+            "description": "Most Recent Poster",
+            "user": {
+              "id": 1620061,
+              "username": "clearstock",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/c/848f3c/{size}.png",
+              "trust_level": 1
             }
           }
         ]
       },
       {
-        "fancy_title": "Sale or return - how to record inventory from different suppliers and invoices",
-        "id": 391002,
-        "title": "Sale or return - how to record inventory from different suppliers and invoices",
-        "slug": "sale-or-return-how-to-record-inventory-from-different-suppliers-and-invoices",
-        "posts_count": 4,
-        "reply_count": 1,
-        "highest_post_number": 5,
+        "fancy_title": "Shopify merchants — what’s one spreadsheet/file you still have to manually compare with Shopify?",
+        "id": 672538,
+        "title": "Shopify merchants — what’s one spreadsheet/file you still have to manually compare with Shopify?",
+        "slug": "shopify-merchants-what-s-one-spreadsheet-file-you-still-have-to-manually-compare-with-shopify",
+        "posts_count": 13,
+        "reply_count": 3,
+        "highest_post_number": 14,
         "image_url": null,
-        "created_at": "2025-01-30T09:27:30.000Z",
-        "last_posted_at": "2026-04-21T12:27:51.776Z",
+        "created_at": "2026-08-25T18:50:49.077Z",
+        "last_posted_at": "2026-12-04T07:40:02.218Z",
         "bumped": true,
-        "bumped_at": "2026-04-21T12:27:51.776Z",
+        "bumped_at": "2026-12-04T07:40:02.218Z",
         "archetype": "regular",
         "unseen": false,
         "pinned": false,
         "unpinned": null,
-        "excerpt": "We are developing a site for our bookstore, and one of the features we’re going to need is a method of recording the inventory that comes from different suppliers, at a specific date. \nFor example, if we had 10 publisher&hellip;",
+        "excerpt": "Shopify merchants — what’s one spreadsheet/file you still have to manually compare with Shopify? \nI’m curious about the operational work that still happens outside Shopify. \nFor example, do you regularly compare Shopify &hellip;",
         "visible": true,
         "closed": false,
         "archived": false,
@@ -1159,50 +1945,58 @@
         "liked": null,
         "tags": [
           {
-            "id": 4770,
-            "name": "shop-performance",
-            "slug": "shop-performance"
+            "id": 2068,
+            "name": "customizations",
+            "slug": "customizations"
           }
         ],
         "tags_descriptions": {},
-        "like_count": 0,
-        "views": 188,
+        "like_count": 5,
+        "views": 662,
         "category_id": 95,
         "featured_link": null,
-        "op_like_count": 0,
-        "has_accepted_answer": true,
+        "op_like_count": 1,
+        "has_accepted_answer": false,
         "can_have_answer": false,
         "posters": [
           {
             "extras": null,
             "description": "Original Poster",
             "user": {
-              "id": 1026456,
-              "username": "Thepaddylad",
-              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/ee7513/{size}.png",
-              "primary_group_name": "merchant",
+              "id": 1634720,
+              "username": "vedasuite",
+              "avatar_template": "/user_avatar/community.shopify.com/vedasuite/{size}/410082_2.png",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 1635457,
+              "username": "Dharmendra_Ahluwalia",
+              "avatar_template": "/user_avatar/community.shopify.com/dharmendra_ahluwalia/{size}/410612_2.png",
               "trust_level": 1
             }
           },
           {
             "extras": null,
-            "description": "Frequent Poster, Accepted Answer",
+            "description": "Frequent Poster",
             "user": {
-              "id": 504341,
-              "username": "AutomyzeInvPlan",
-              "avatar_template": "/user_avatar/community.shopify.com/automyzeinvplan/{size}/241578_2.png",
-              "primary_group_name": "shopifypartner",
-              "trust_level": 1
+              "id": 1551327,
+              "username": "Easify-Jennifer",
+              "avatar_template": "/user_avatar/community.shopify.com/easify-jennifer/{size}/348207_2.png",
+              "primary_group_name": "merchant",
+              "trust_level": 2
             }
           },
           {
             "extras": null,
             "description": "Recent Poster",
             "user": {
-              "id": 1462553,
-              "username": "marinadelao",
-              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/m/71c47a/{size}.png",
-              "primary_group_name": "shopifystaff",
+              "id": 1642140,
+              "username": "DavidFerreira",
+              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/d/f6c823/{size}.png",
               "trust_level": 1
             }
           },
@@ -1210,9 +2004,9 @@
             "extras": "latest",
             "description": "Most Recent Poster",
             "user": {
-              "id": 1620808,
-              "username": "Cathexes",
-              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/c/58f4c7/{size}.png",
+              "id": 1654760,
+              "username": "OpsByMC",
+              "avatar_template": "/user_avatar/community.shopify.com/opsbymc/{size}/421677_2.png",
               "trust_level": 0
             }
           }
@@ -1223,11 +2017,11 @@
     "has_cached_summary": true,
     "ai_summary": {
       "id": 1953811,
-      "summarized_text": "The discussion centers on matching supplier invoices against purchase orders and goods actually received, especially after stores moved away from Stocky. The main recommendation is to compare quantities and prices line by line, but investigate only discrepancies rather than manually reviewing every matching item. A spreadsheet can flag billed-versus-received quantity differences and invoice prices that differ from the purchase order.\n\nPartial deliveries emerged as the most important complication: suppliers may invoice goods that arrive later or never arrive. Suggested practices include counting items at delivery, recording short or damaged goods, notifying suppliers promptly, and keeping the purchase order open until outstanding quantities arrive. Other issues include converting supplier pack sizes (such as cases or rolls) to Shopify’s unit counts, tracking damaged goods for credits or replacements, checking duplicate invoices, and allocating freight and fees to product costs.\n\nNo single process or tool was selected. The discussion remains open, with several edge cases identified for any matching system, including multiple shipments against one order and invoices arriving before the goods.",
+      "summarized_text": "The discussion centers on reconciling supplier invoices with purchase orders and goods actually received, especially when deliveries are partial. The recommended approach is to record each delivery as it arrives, keep a purchase order open while quantities remain outstanding, and compare invoice lines with cumulative received quantities and agreed prices. Exceptions—shortages, price changes, substitutions, damaged goods, and pack-size conversions—should be tracked separately; cartons or rolls may need conversion to the individual units Shopify records. Freight and later-arriving credit notes also need accounting, since Shopify may not update received stock costs retroactively.\n\nFor a shortage, the suggested default is to pay the verified, undisputed amount and hold only the disputed value, notifying the supplier promptly with supporting records. Keep each claim in one accounting-system log or spreadsheet with the PO and invoice, amount held, evidence, follow-up date, and how it will be closed (credit, replacement, or deduction). Review open claims regularly and do not close them until resolved, avoiding duplicate credits or lost follow-ups.\n\nThe discussion offers a practical workflow but does not settle how merchants handle invoice intake. The final question about invoice formats and manual entry remains unanswered.",
       "algorithm": "gpt-6-luna",
       "outdated": false,
       "created_at": "2026-12-15T16:32:17.929Z",
-      "updated_at": "2026-12-15T18:38:37.251Z"
+      "updated_at": "2026-12-17T08:21:39.149Z"
     },
     "is_category_expert_question": null,
     "has_livestream": null,
@@ -1251,29 +2045,29 @@
       "notification_level": 1,
       "participants": [
         {
-          "id": 1648062,
-          "username": "Rohit_Dhiman",
-          "avatar_template": "/user_avatar/community.shopify.com/rohit_dhiman/{size}/418118_2.png",
-          "post_count": 1,
+          "id": 1656701,
+          "username": "thinktanklab",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/9d8465/{size}.png",
+          "post_count": 5,
           "primary_group_name": null,
           "flair_name": null,
           "flair_url": null,
           "flair_color": null,
           "flair_bg_color": null,
           "flair_group_id": null,
-          "trust_level": 1
+          "trust_level": 0
         },
         {
-          "id": 1596493,
-          "username": "dolia_goprofit",
-          "avatar_template": "/user_avatar/community.shopify.com/dolia_goprofit/{size}/384674_2.png",
-          "post_count": 1,
+          "id": 1324227,
+          "username": "mrashid_1",
+          "avatar_template": "/user_avatar/community.shopify.com/mrashid_1/{size}/297217_2.png",
+          "post_count": 3,
           "primary_group_name": "shopifypartner",
-          "flair_name": "shopifypartner",
+          "flair_name": null,
           "flair_url": null,
-          "flair_color": "",
-          "flair_bg_color": "",
-          "flair_group_id": 50,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
           "trust_level": 2
         },
         {
@@ -1303,9 +2097,9 @@
           "trust_level": 2
         },
         {
-          "id": 1656701,
-          "username": "thinktanklab",
-          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/9d8465/{size}.png",
+          "id": 1650879,
+          "username": "danielcollins",
+          "avatar_template": "/user_avatar/community.shopify.com/danielcollins/{size}/419672_2.png",
           "post_count": 1,
           "primary_group_name": null,
           "flair_name": null,
@@ -1313,7 +2107,59 @@
           "flair_color": null,
           "flair_bg_color": null,
           "flair_group_id": null,
-          "trust_level": 0
+          "trust_level": 1
+        },
+        {
+          "id": 450853,
+          "username": "websensepro",
+          "avatar_template": "/user_avatar/community.shopify.com/websensepro/{size}/132469_2.png",
+          "post_count": 1,
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 2
+        },
+        {
+          "id": 1648062,
+          "username": "Rohit_Dhiman",
+          "avatar_template": "/user_avatar/community.shopify.com/rohit_dhiman/{size}/418118_2.png",
+          "post_count": 1,
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 1
+        },
+        {
+          "id": 707767,
+          "username": "SocialAutoPost",
+          "avatar_template": "/user_avatar/community.shopify.com/socialautopost/{size}/420198_2.png",
+          "post_count": 1,
+          "primary_group_name": "shopifypartner",
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 2
+        },
+        {
+          "id": 1596493,
+          "username": "dolia_goprofit",
+          "avatar_template": "/user_avatar/community.shopify.com/dolia_goprofit/{size}/384674_2.png",
+          "post_count": 1,
+          "primary_group_name": "shopifypartner",
+          "flair_name": "shopifypartner",
+          "flair_url": null,
+          "flair_color": "",
+          "flair_bg_color": "",
+          "flair_group_id": 50,
+          "trust_level": 2
         }
       ],
       "created_by": {
@@ -1322,9 +2168,9 @@
         "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/9d8465/{size}.png"
       },
       "last_poster": {
-        "id": 1648062,
-        "username": "Rohit_Dhiman",
-        "avatar_template": "/user_avatar/community.shopify.com/rohit_dhiman/{size}/418118_2.png"
+        "id": 1656701,
+        "username": "thinktanklab",
+        "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/t/9d8465/{size}.png"
       }
     },
     "bookmarks": []

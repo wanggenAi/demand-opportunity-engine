@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://hn.algolia.com/api/v1/items/50905886",
-  "collected_at": "2026-12-16T13:26:15.907862+00:00",
+  "collected_at": "2026-12-17T08:23:16.229627+00:00",
   "source": {
     "author": "windsor",
     "children": [
@@ -478,6 +478,21 @@
                         "title": null,
                         "type": "comment",
                         "url": null
+                      },
+                      {
+                        "author": "14u2c",
+                        "children": [],
+                        "created_at": "2026-12-16T20:15:57.000Z",
+                        "created_at_i": 1797452157,
+                        "id": 50925418,
+                        "options": [],
+                        "parent_id": 50917637,
+                        "points": null,
+                        "story_id": 50905886,
+                        "text": "&gt; only happens when people work (and nightlies, if teams still does those), on the weekend you could probably shut down all the CI without much effect.<p>Not anymore, alas. Seems to be the norm many places to have agents work overnight.",
+                        "title": null,
+                        "type": "comment",
+                        "url": null
                       }
                     ],
                     "created_at": "2026-12-16T10:46:31.000Z",
@@ -890,7 +905,23 @@
       },
       {
         "author": "znpy",
-        "children": [],
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-16T22:42:15.000Z",
+            "created_at_i": 1797460935,
+            "id": 50927361,
+            "options": [],
+            "parent_id": 50917110,
+            "points": null,
+            "story_id": 50905886,
+            "text": "This is so funny. History repeats itself! You can (and should) just do things :)",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
         "created_at": "2026-12-16T09:45:18.000Z",
         "created_at_i": 1797414318,
         "id": 50917110,
@@ -902,6 +933,37 @@
         "title": null,
         "type": "comment",
         "url": null
+      },
+      {
+        "author": "switchbak",
+        "children": [
+          {
+            "author": "windsor",
+            "children": [],
+            "created_at": "2026-12-16T22:34:41.000Z",
+            "created_at_i": 1797460481,
+            "id": 50927286,
+            "options": [],
+            "parent_id": 50922613,
+            "points": null,
+            "story_id": 50905886,
+            "text": "A guiding principle for us is that we want to give people their time back.<p>You can be super technical but not necessarily care about getting bogged down in the tiny-but-important details.<p>We support containerization in the sense that you can boot up a DM and run a custom OCI image of your choice. It will still be hardware-virtualized, so you won&#x27;t be sharing kernels, but we&#x27;d still give you that one-click feel so you get all the benefits of traditional containerization.<p>Because of our disagg arch, scaling up vertically comes naturally as a consequence and not an edge case we have to stitch on, i.e. we&#x27;d just move you and place you on a bigger machine with all your data still intact. We try to design things from the ground up with this principle of minimizing edge cases.<p>These are complex but very valid asks from you. I agree that things should just _work_, and you shouldn&#x27;t have to think about it after your DMs are off and running!",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-16T17:19:07.000Z",
+        "created_at_i": 1797441547,
+        "id": 50922613,
+        "options": [],
+        "parent_id": 50905886,
+        "points": null,
+        "story_id": 50905886,
+        "text": "So I&#x27;ve been frustrated with Lambda, EC2 and the rest of the AWS ecosystem in much the same way, for a very long time. At first blush it seemed half baked, but it does appear there&#x27;s something real here.<p>My main question: does this move us away from containers and back into the maintaining systems approach? (pets, etc). Do you have plans to support containers on these, or does that impose other constraints?<p>I see you do online VM migration, can you support scaling up vertically on the fly? I look at internal AWS tooling like Aurora where they appear to do something like that (perhaps it&#x27;s half baked too), and I get a little jealous.<p>I&#x27;ve spent so much bloody time getting autoscaling working with K8S lately, something like this would sure have been nice to just be able to side-step the issue.",
+        "title": null,
+        "type": "comment",
+        "url": null
       }
     ],
     "created_at": "2026-12-15T15:10:39.000Z",
@@ -909,7 +971,7 @@
     "id": 50905886,
     "options": [],
     "parent_id": null,
-    "points": 125,
+    "points": 129,
     "story_id": 50905886,
     "text": "When I was young and naïve, I was in love with AWS Lambda. Only billed when it&#x27;s used. Super cheap when billed. Then I got older, lost the rosy glasses, and started asking it for things.<p>No root access? Fine, I&#x27;ll live. No Docker? Really?? Nothing can run longer than 15 minutes? Seriously!? I can&#x27;t even write a file outside &#x2F;tmp? Come on! And keeping that file around until tomorrow takes a VPC, a security group and a mount target? There&#x27;s gotta be an easier way...<p>So I went back to EC2. A real computer, finally. But it&#x27;s a fixed size, and scaling up requires a PhD in distributed systems. I was told to use an Auto Scaling Group (which, it turns out, scales by adding more machines, not by growing the one I have). So I learned ECS, where I got less control for more money. Boooo... Then Fargate. WTF is a Fargate?? Then EKS. Do I really need fucking Kubernetes for a weekend project?? Then Elastic Beanstalk. Am I in Jack and the Beanstalk now? Fee-fi-fo-fum.<p>Scaling down is a research project. The disk is either instance storage, which is fixed and dies with the box, or an EBS volume, which comes with ALLLL the pain of yet another AWS service and its weird rules. It grows, but only once every six hours, and then I still have to resize the filesystem by hand. I learned that one the hard way when my production database needed to auto-resize twice in under six hours and couldn&#x27;t. The managing team told me to kick rocks, and production was bricked for hours over something that should have been a cloud primitive from the get-go.<p>And the disk never shrinks. To shrink your disk, you have to make a NEW smaller volume, copy every byte over and swap the disks. I pay for every GB I provisioned, not every GB I use. Well, until two weeks ago, when AWS launched Adaptive Volumes that bill for what&#x27;s actually stored. But only if my OS sends TRIM. And only on big volumes, because under 250 GB they cost more. And the free baseline IOPS are gone, so now I pay for those separately. And the full savings need a detach and reattach, which for a boot disk means stopping the instance. And they can&#x27;t be Multi-AZ, which launched the same day. WTF!?<p>So I gave up and kept my one little EC2 box. I could turn it off at night, but now I need to wait for it to boot every morning. I just checked before writing this to remind myself: it&#x27;s not usable until TWO FUCKING MINUTES after I make the API call.<p>Dozens of seconds for each new box is not gonna cut it for my quadrillion agents. So I left my EC2 box on, but every month that dastardly AWS bill makes me wanna cry.<p>What I actually wanted was a computer that acts like Lambda when nothing is running on it and like EC2 when something is.<p>When I&#x27;m not using it, it should cost nothing. When I&#x27;m using it, especially for serious workloads, it should be a real Linux box with root access. And properly virtualized, with its own kernel. And a disk that&#x27;s still there tomorrow. Or in ten years. And a disk that automatically grows when it fills up, without me having to babysit it. And if the disk can resize, might as well resize the CPU and RAM too! This should all happen live, and ideally instantly, without needing to reboot, and without me incidentally getting an AWS certification.<p>We&#x27;re in the cloud for cryin&#x27; out loud. Whatever happened to the virtualization I used to know and love!? The E in EC2 literally stands for Elastic.<p>Surprisingly, this primitive I wanted didn&#x27;t exist. So I built it.<p>I&#x27;m calling it a Dedalus Machine, or a DM for short. It sleeps when idle and wakes in milliseconds with all of your files still there. CPU, RAM and storage resize live, no reboot. And it&#x27;s a real VM with its own kernel, root, Docker and &#x2F;dev&#x2F;kvm, so yes, DMs inside your DM.<p>Here&#x27;s how it works...<p>I took inspiration from the database folks and disaggregated the compute layer from the storage layer. This was actually non-trivial to realize, so I will save you the months of deep thinking.\nSun Micro used to say &quot;The network is the computer&quot; (Cloudflare owns that trademark now, lol). Actually, it turns out that the disk is the computer. Writes land in a local journal at local-disk speed before they get checkpointed off the host (WAL blocks over S3 pattern).<p>To make this all work, my team and I (invented and) use dedalusfs, a 100% POSIX-compliant filesystem backed by object storage with no disk underneath it at all. DMs run either dedalusfs or a plain block device (ext4, xfs, btrfs, APFS, your pick). The compute can come and go while your files stay put, safe and sound in S3’s 11 nines of durability. Btw, we learned the hard way not to use FUSE (if you use FUSE, I pray for you). Engineering all of this is a story for another day and deserves a separate post in its own right.<p>When a DM is idle, it goes to sleep and stops using CPU and RAM. When something pokes it, the DM will wake up in milliseconds with all of your files still there. Independent of disk size! This is because the disk isn&#x27;t welded to the box. In fact, this box can live in a different AZ, region, or even cloud, and can migrate to and from each. But that&#x27;s yet again another story for another day.<p>Because everything is separated, CPU, RAM and storage can all resize while the DM is running, without a reboot, with storage holding up to however much S3 will let me put in it (read: infinite). And if the host dies, the DM automatically comes back on a new host at its last committed filesystem state, which was safely stored in object storage.<p>Under the hood, the compute engine is powered by a real VM with its own kernel, root, Docker, Docker-in-Docker and &#x2F;dev&#x2F;kvm, so yes, you can run VMs inside your VM. Or, might I say, DMs inside your DM.<p>I got 99 problems, but the E ain&#x27;t one. Now my only problem is agents sliding into my DMs.<p>Take one for a spin at <a href=\"https:&#x2F;&#x2F;dedaluslabs.ai\">https:&#x2F;&#x2F;dedaluslabs.ai</a>. Docs at <a href=\"https:&#x2F;&#x2F;docs.dedaluslabs.ai\">https:&#x2F;&#x2F;docs.dedaluslabs.ai</a>.<p>Let me know what you think!",
     "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
@@ -1122,6 +1184,12 @@
       "url": "https://news.ycombinator.com/item?id=50917762"
     },
     {
+      "author": "14u2c",
+      "text": "> only happens when people work (and nightlies, if teams still does those), on the weekend you could probably shut down all the CI without much effect. Not anymore, alas. Seems to be the norm many places to have agents work overnight.",
+      "at": "2026-12-16T20:15:57.000Z",
+      "url": "https://news.ycombinator.com/item?id=50925418"
+    },
+    {
       "author": "nr378",
       "text": "> A forced reboot can lose file changes made after the last completed checkpoint. This includes writes a program asked Linux to save with fsync if those writes have not reached the checkpoint. I understand the attraction of fs-on-object-storage but it's a shame it comes with this downside.",
       "at": "2026-12-15T23:04:13.000Z",
@@ -1264,6 +1332,24 @@
       "text": ">  and scaling up requires a PhD in distributed systems. this line of arguing reminds me of that comment to the windows terminal where one of the developers from microsoft rejected a feature request saying that a specific rendering technique would require a phd in <something> ... and then the user requesting the feature went ahead and implemented that in a weekend. without the phd in <something> and before AI. edit: found it:  https://github.com/microsoft/terminal/issues/10362   https://github.com/microsoft/terminal/issues/10362#issuecomm...  said: \"I believe what you’re doing is describing something that might be considered an entire doctoral research project in performant terminal emulation as “extremely simple” somewhat combatively.\"",
       "at": "2026-12-16T09:45:18.000Z",
       "url": "https://news.ycombinator.com/item?id=50917110"
+    },
+    {
+      "author": "windsor",
+      "text": "This is so funny. History repeats itself! You can (and should) just do things :)",
+      "at": "2026-12-16T22:42:15.000Z",
+      "url": "https://news.ycombinator.com/item?id=50927361"
+    },
+    {
+      "author": "switchbak",
+      "text": "So I've been frustrated with Lambda, EC2 and the rest of the AWS ecosystem in much the same way, for a very long time. At first blush it seemed half baked, but it does appear there's something real here. My main question: does this move us away from containers and back into the maintaining systems approach? (pets, etc). Do you have plans to support containers on these, or does that impose other constraints? I see you do online VM migration, can you support scaling up vertically on the fly? I look at internal AWS tooling like Aurora where they appear to do something like that (perhaps it's half baked too), and I get a little jealous. I've spent so much bloody time getting autoscaling working with K8S lately, something like this would sure have been nice to just be able to side-step the issue.",
+      "at": "2026-12-16T17:19:07.000Z",
+      "url": "https://news.ycombinator.com/item?id=50922613"
+    },
+    {
+      "author": "windsor",
+      "text": "A guiding principle for us is that we want to give people their time back. You can be super technical but not necessarily care about getting bogged down in the tiny-but-important details. We support containerization in the sense that you can boot up a DM and run a custom OCI image of your choice. It will still be hardware-virtualized, so you won't be sharing kernels, but we'd still give you that one-click feel so you get all the benefits of traditional containerization. Because of our disagg arch, scaling up vertically comes naturally as a consequence and not an edge case we have to stitch on, i.e. we'd just move you and place you on a bigger machine with all your data still intact. We try to design things from the ground up with this principle of minimizing edge cases. These are complex but very valid asks from you. I agree that things should just _work_, and you shouldn't have to think about it after your DMs are off and running!",
+      "at": "2026-12-16T22:34:41.000Z",
+      "url": "https://news.ycombinator.com/item?id=50927286"
     }
   ],
   "comments_complete": true

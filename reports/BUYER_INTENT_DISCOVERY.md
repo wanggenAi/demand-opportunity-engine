@@ -1,9 +1,9 @@
 # BUYER INTENT DISCOVERY
 
-Checked: 2026-12-16T13:26:15.907862+00:00
+Checked: 2026-12-17T08:23:16.229627+00:00
 
-Verified explicit commercial buyers: 170; published within 7 days: 21.
-Intent types: {'PAID_TASK': 7, 'PROCUREMENT_REQUEST': 25, 'HIRING': 19, 'QUOTE_REQUESTED': 19, 'BOUNTY': 53, 'BUDGET_STATED': 39, 'AGENT_OR_VENDOR_REQUEST': 7, 'WILLING_TO_PAY': 1}
+Verified explicit commercial buyers: 171; published within 7 days: 21.
+Intent types: {'PAID_TASK': 7, 'PROCUREMENT_REQUEST': 26, 'HIRING': 19, 'QUOTE_REQUESTED': 19, 'BOUNTY': 53, 'BUDGET_STATED': 39, 'AGENT_OR_VENDOR_REQUEST': 7, 'WILLING_TO_PAY': 1}
 Commercial intent is not a verified budget or a promise of purchase. Exact buyer-authored sentences and legitimate source paths are mandatory. No outbound messages sent.
 
 ## Independent source strategies
@@ -19,11 +19,11 @@ Additional families attempted this run: 9.
 ### public founder/operator job community
 
 - Access: Discourse public category/topic JSON; https://community.n8n.io/c/jobs/13.json?order=created
-- Records inspected: 17; primary pages opened: 12; collected observations: 12
-- Verified buyer requests: 10; explicit commercial signals: 10
+- Records inspected: 17; primary pages opened: 11; collected observations: 11
+- Verified buyer requests: 9; explicit commercial signals: 9
 - Limitations: Two newest-topic pages, not complete market coverage; max 200 extra replies per topic. Incomplete competition remains UNKNOWN unless observed high.; Last activity is not publication time. Only substantive buyer-authored follow-ups can renew a lead.
 - Errors: []
-- Audit snapshots: data/evidence/f5663f332d6bc9b1.json#sha256=811f78e87f76d4b5097cd47faad8e0e355bb7ced1e901c8eddc992115d313f75, data/evidence/d9f0be47fa047f2c.json#sha256=943526de27fb56e708a3d81f9ac7fbeae81398b281cb697b754449ee9adb70ce
+- Audit snapshots: data/evidence/f5663f332d6bc9b1.json#sha256=d0530e500d2bc80280ecbdabe92ab1fe0d1369e71b637d85533eeb06b8c12060, data/evidence/d9f0be47fa047f2c.json#sha256=ce01e58a29820008361d6ce1e3f094dacd8064e2c506874fffc818c0b4c00607
 
 ### public freelance/job listings
 
@@ -32,7 +32,7 @@ Additional families attempted this run: 9.
 - Verified buyer requests: 0; explicit commercial signals: 0
 - Limitations: Employer application pages not verified. No employer-authored quote invented from aggregator job labels.; Legal warning - Hey, thanks for using Remotive's API, we appreciate it! Please note that API documentation and access is granted so that developers can share our jobs further. Please do not submit Remotive jobs to third Party websites, including but not limited to: Jooble, Neuvoo, Google Jobs, LinkedIn Jobs. Please link back to the URL found on Remotive AND mention Remotive as a source in order to Remotive to get traffic from your listing. If you don't do that, we'll terminate your API access, sorry! Jobs displayed are delayed by 24 hours, the goal being that jobs are attributed to Remotive on various platforms. Displaying our jobs in order to collect signups/email addresses to show a listing constitutes a breach of our terms of services. We offer a private, paid-for API, please email us at hello(at)remotive(dot)io for more information (starting budget is $5k/mo). Please find out terms of services on https://remotive.com/api-documentation. Please note that there is absolutely no need to request Remotive Job data too frequently. Typically, you only need to GET Remotive job data through this API a couple of times a day (we advise max. 4 times a day). Our data is not changing much faster than that anyway. Note that excessive requests will be blocked. Many thanks (Rodolphe & the Remotive team!)
 - Errors: []
-- Audit snapshots: data/evidence/071898d5d7cef09e.json#sha256=ee838b83f1cfc9452fd735f42ea916cc1df37f10dfb855ce50d6dac42dd36a78
+- Audit snapshots: data/evidence/071898d5d7cef09e.json#sha256=da22cf6d0dea7b16599ec7ecc7715ad9e51f26ed5072eee82b1e0d61033cb9f9
 
 ### public procurement/RFQ
 
@@ -40,8 +40,8 @@ Additional families attempted this run: 9.
 - Records inspected: 20; primary pages opened: 0; collected observations: 0
 - Verified buyer requests: 0; explicit commercial signals: 0
 - Limitations: Search returned procurement notices; up to three detail pages attempted. No buyer request promoted: eligibility, exact remote scope, submission deadline and award status require manual verification.
-- Errors: [{"url": "https://www.contractsfinder.service.gov.uk/notice/9440c0f9-a9f1-43da-ae6c-1f814a9ef1ca", "error": "HTTPError: HTTP Error 403: Forbidden"}, {"url": "https://www.contractsfinder.service.gov.uk/notice/8c87b941-6fd0-42b2-82bf-85663d995501", "error": "HTTPError: HTTP Error 403: Forbidden"}, {"url": "https://www.contractsfinder.service.gov.uk/notice/16f21f14-03c4-4704-8315-1b87ca44d69d", "error": "HTTPError: HTTP Error 403: Forbidden"}]
-- Audit snapshots: data/evidence/50e3af0542f19c3a.json#sha256=ed2f828cefd19936ce88ae826eee8701341fbbc9fecd8e8eacc4c3d278031dc0
+- Errors: [{"url": "https://www.contractsfinder.service.gov.uk/notice/4181775c-b335-47f7-b6b4-5f32b0155f13", "error": "HTTPError: HTTP Error 403: Forbidden"}, {"url": "https://www.contractsfinder.service.gov.uk/notice/3f7f5212-e503-4c2c-997f-f97b6ec9dce2", "error": "HTTPError: HTTP Error 403: Forbidden"}, {"url": "https://www.contractsfinder.service.gov.uk/notice/1cacc039-e68d-48cb-a250-fe044870d829", "error": "HTTPError: HTTP Error 403: Forbidden"}]
+- Audit snapshots: data/evidence/50e3af0542f19c3a.json#sha256=2543c9b44e794deeaec04d8a139979fdee89598a1fbfb68e661ecd398fac3074
 
 ### public bounty/paid task
 
@@ -68,16 +68,16 @@ Additional families attempted this run: 9.
 - Verified buyer requests: 0; explicit commercial signals: 0
 - Limitations: No structured primary buyer requests extracted; static shell is not commercial proof. No login or anti-bot evasion.
 - Errors: []
-- Audit snapshots: data/evidence/b5d67d420401a4bb.json#sha256=5f235af2592f0ee62b17371234b6ae52fef83b2af3e94442cbc6a5e2ced67a45
+- Audit snapshots: data/evidence/b5d67d420401a4bb.json#sha256=fd570afc14221a5320d5475187e4a9968b2d2e6ccc2e36c24a48a0ce23d6b0a7
 
 ### freelance project marketplace (Freelancer)
 
 - Access: bounded public HTTP/JSON; no authenticated endpoint; https://www.freelancer.com/jobs/product-sourcing/
-- Records inspected: 11; primary pages opened: 1; collected observations: 1
+- Records inspected: 12; primary pages opened: 1; collected observations: 1
 - Verified buyer requests: 1; explicit commercial signals: 1
 - Limitations: Public bidCount includes competitors; only first 20 proposals may be visible. Employer identity often unresolved. Task budget is not agreement to our pilot.
 - Errors: []
-- Audit snapshots: data/evidence/abf73d1fa5782498.json#sha256=7f9ed6b5e11b98460e2ef9b88bcddefe94f334256135fd14e977c6ee9f4a4d7f, data/evidence/7130388cda328f46.json#sha256=f27e2228aeef1074620a116ba00b4bc9b714641cacd40bd8b1c416daba6f2ebf
+- Audit snapshots: data/evidence/abf73d1fa5782498.json#sha256=2ccbbe933873025174139c4e20d3fe71ab775e1273c0b487c3ab092e2062e0bc, data/evidence/7130388cda328f46.json#sha256=3c617da665c953f252faf0be73afd2ec290976e8209e6585593e1482aabe2fb3
 
 ### freelance project marketplace (Freelancer)
 
@@ -86,25 +86,25 @@ Additional families attempted this run: 9.
 - Verified buyer requests: 0; explicit commercial signals: 0
 - Limitations: A different query/category on Freelancer does not count as another independent family.
 - Errors: []
-- Audit snapshots: data/evidence/eb34b643617bda88.json#sha256=659cf1f726dda927616f8373fe7a1307bd71c2f039a0e16ea2661615224e44c4
+- Audit snapshots: data/evidence/eb34b643617bda88.json#sha256=66214a476640b6f10aefd969340e753604237ac266656256410dd7cdf7bed21e
 
 ### commerce operator community (Shopify)
 
 - Access: bounded public HTTP/JSON; no authenticated endpoint; https://community.shopify.com/latest.json
-- Records inspected: 30; primary pages opened: 3; collected observations: 3
+- Records inspected: 30; primary pages opened: 2; collected observations: 2
 - Verified buyer requests: 0; explicit commercial signals: 0
 - Limitations: Latest activity is not original publication; support questions are PRODUCT_SIGNAL, not SALES. No more than four primary topics per run.
 - Errors: []
-- Audit snapshots: data/evidence/bda5dc3c1eb46ea5.json#sha256=cc93980f931764fa02584bb46b0928ef5bf7fc2b27eef2c48ac613d7bb80cf79, data/evidence/7d5c60bd112018dc.json#sha256=b105b3f637326392b00fa7babb90a29cff4e3853754d682a9795b984ea541966, data/evidence/d418b9c55452ed40.json#sha256=7b32c19d238b1cefcfbebf5c05eb137b27a8af08242ca4905f74fb6b4427f787, data/evidence/ad241bd746c442a9.json#sha256=17c4c4700fa380312bbeb3a237df5f756ffe4418aff6cd4b8b83296a2d450c8a
+- Audit snapshots: data/evidence/bda5dc3c1eb46ea5.json#sha256=121a4c8e64c6f94c681ec10fbcba4ec33fd7a69d40f148ad2c68c4aafa798416, data/evidence/8f72a8744c9806f4.json#sha256=22cf7399942bad3f51487cc1f87f975cd038abb0ad906718529509ba36ff4a80, data/evidence/4a3689a32e2edf4b.json#sha256=80f4e579271d1fc046f6d7d0f9641abc441d4e2df423b9895c9e23a48e9f3ebb
 
 ### founder community (Indie Hackers)
 
 - Access: bounded public HTTP/JSON; no authenticated endpoint; https://www.indiehackers.com/
-- Records inspected: 28; primary pages opened: 1; collected observations: 0
+- Records inspected: 28; primary pages opened: 3; collected observations: 0
 - Verified buyer requests: 0; explicit commercial signals: 0
 - Limitations: Only server-rendered public pages. robots disallows /api/ and sign-in; neither used. Founder self-promotion is not a buyer.
 - Errors: []
-- Audit snapshots: data/evidence/6548833164b0e7c9.json#sha256=071d06253128ba6876530a807a18366f5a9e0de0119b3857b1843b4c4b299ccb, data/evidence/15f756966bc22c5d.json#sha256=955a8fbddece815186c0c94f3f0177de57ee661f74ddc584e46928789871001c
+- Audit snapshots: data/evidence/6548833164b0e7c9.json#sha256=43c373fe5c4ae7d13afc18d18fc86d0e5afd20de4110251d0d33943d7bd1fefb, data/evidence/15f756966bc22c5d.json#sha256=9d0f5a81c4477f5d4a55810a180c6075c3a15407e59c5206a9a23d9cfd7b6e54, data/evidence/15397f267011853a.json#sha256=dac78ecc8a636ce7507dde0fd5063ccbecabf00d1fc10a0a840e6a1e4b947e3f, data/evidence/a3d267fa80045aa9.json#sha256=738a077222b942ab9080a5b0363f55add5201a6493250ae6bcbcd2199c22f26a
 
 ### international physical-goods RFQ (TradeKey)
 
@@ -113,9 +113,24 @@ Additional families attempted this run: 9.
 - Verified buyer requests: 2; explicit commercial signals: 2
 - Limitations: Physical goods buyers do not automatically buy research. Contact requires platform sign-in; no access bypass. No bid-count visibility => UNKNOWN.
 - Errors: []
-- Audit snapshots: data/evidence/3914e4f508c84945.json#sha256=44fd12d5b88eef1ed2d5344900cea4eb634df41017122e40fd0c376afdd5b9fb, data/evidence/2691f0a7874a63ae.json#sha256=536bae8a15f51ad8555fc77dd0d24dd06e58cb199a71e1ee089172b7b1b08dfe, data/evidence/8afaca8c9ddc9d3b.json#sha256=359b7710a5ebca91540f2d32163a29dfb990dd7b8ed04b68fca7d6588cf56dce
+- Audit snapshots: data/evidence/3914e4f508c84945.json#sha256=61fb727290910e82d7927e913ffc07c25eab28bfcfeca447cf45ebccb111fff8, data/evidence/37bfe991788c906a.json#sha256=26109d692593f8a9775cb4d7ee8b4775382ae1ca6b892f99a3d47ed2d862261c, data/evidence/165b61d255e67cef.json#sha256=0a2945d8ff73ac4fe5e8050a0f3582ecac00d15dcaee93992ba0f2ae84ce7070
 
 ## Primary commercial evidence (distinct source URLs)
+
+### AUD-RD | Procurement Intelligence — controlled technical and commercial bid comparison
+
+- Source: https://github.com/ebrahimzadehah-svg/parmis-platform/issues/37
+- Buyer: GitHub:ebrahimzadehah-svg; published_at: 2026-12-17T00:01:05Z; last_activity_at: 2026-12-17T00:01:05Z
+- Intent: PROCUREMENT_REQUEST; exact quote: Scope chosen: buyer-side industrial equipment RFQ technical/commercial evaluation from approved requisition to award recommendation.
+- Need (primary text): AUD-RD | Procurement Intelligence — controlled technical and commercial bid comparison
+# Independent decision dossier — 2026-12-17
+Related #12, #14, #20, #22, #25; integration comment 7777405754 and owner clarification 7782441472. Owner decision pending; no implementation authorization. Queue checked: #21 solar, #25 commercial, #27 concrete, #30 energy (final supplement 7787161483), #35 manufacturing; AUD-RD and Procurement searches returned no independent procurement bid-comparison dossier. Scope chosen: buyer-side industrial equipment RFQ technical/commercial evaluation from approved requisition to award recommendation. Exclude customer-facing tender/sales (CLAUDE.md says tender built last
+- Contact/application: https://github.com/ebrahimzadehah-svg/parmis-platform/issues/37; public profile: https://github.com/ebrahimzadehah-svg
+- Competition: LOW; replies=0; providers=0; complete=True
+- REMOTE_NOW scope: Remote supplier verification / RFQ comparison for one SKU; proposed price: USD 100–250 (proposed discovery pilot; buyer budget unverified)
+- Dependencies: ['PARTNER_REQUIRED: on-site QC, warehouse or freight execution', 'SPECIALIST_REQUIRED: compliance/customs/category expertise']; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports. PARTNER_REQUIRED: on-site QC, warehouse or freight execution; SPECIALIST_REQUIRED: compliance/customs/category expertise
+- First-message angle: Which SKU, destination and supplier are you evaluating? I can scope a remote verification memo; physical QC is separate.
+- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; partner/specialist capability not currently controlled
 
 ### Weekly AI News Digest - Part 1 of 2 — 2026-W51
 
@@ -144,7 +159,7 @@ _2026-12-09 13:34 IST → 2026-12-16 13:34 IST · 73 article(s)_
 ### [BOUNTY $925] zhangjiayang6835-cyber/bounty-plaza#4431 — [Bounty] Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT,
 
 - Source: https://github.com/digitopia376-sketch/bounty-board/issues/3
-- Buyer: GitHub:digitopia376-sketch; published_at: 2026-12-16T00:11:52Z; last_activity_at: 2026-12-16T12:12:17Z
+- Buyer: GitHub:digitopia376-sketch; published_at: 2026-12-16T00:11:52Z; last_activity_at: 2026-12-16T21:56:56Z
 - Intent: BOUNTY; exact quote: [BOUNTY $925] zhangjiayang6835-cyber/bounty-plaza#4431 — [Bounty] Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT,
 - Need (primary text): [BOUNTY $925] zhangjiayang6835-cyber/bounty-plaza#4431 — [Bounty] Bounty W1-3 (15 USDC): v0.4 Base Sepolia deploy and test report (DRAFT,
 **Prime :** $925
@@ -156,7 +171,7 @@ _2026-12-09 13:34 IST → 2026-12-16 13:34 IST · 73 article(s)_
 Réclamer : commente `/claim` sur cette issue.
 Commission courtier : 10 %.
 - Contact/application: https://github.com/digitopia376-sketch/bounty-board/issues/3; public profile: https://github.com/digitopia376-sketch
-- Competition: LOW; replies=3; providers=0; complete=True
+- Competition: LOW; replies=6; providers=0; complete=True
 - REMOTE_NOW scope: Remote diagnosis of one failing workflow, with reproduction and recovery checklist; proposed price: USD 100–200 diagnostic; USD 300–600 implementation only after scope agreement (proposal, not budget)
 - Dependencies: []; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports.
 - First-message angle: Is this still blocking your workflow? I can scope a remote reproduction and recovery audit; what is the daily volume and cost of failures?
@@ -280,7 +295,7 @@ Trusted owner and a clean static vet at the pinned commit. Still worth a glance.
 ### China Automotive Parts Sourcing Expert
 
 - Source: https://www.freelancer.com/projects/sourcing/china-automotive-parts-sourcing-expert
-- Buyer: Freelancer:unresolved-employer; published_at: 2026-12-14T16:59:55+00:00; last_activity_at: 2026-12-16T03:29:45+00:00
+- Buyer: Freelancer:unresolved-employer; published_at: 2026-12-14T16:59:55+00:00; last_activity_at: 2026-12-16T10:56:24+00:00
 - Intent: BUDGET_STATED; exact quote: Budget: $250-750 USD
 - Need (primary text): China Automotive Parts Sourcing Expert
 # China-Based Automotive Parts Sourcing Specialist
@@ -299,7 +314,7 @@ Candidates based in Shanghai, Zhejiang, Jiangsu or Shandong are preferred.
 - Air, oil, fuel and cabin filters
 -
 - Contact/application: https://www.freelancer.com/projects/sourcing/china-automotive-parts-sourcing-expert; public profile:
-- Competition: HIGH; replies=11; providers=6; complete=False
+- Competition: HIGH; replies=12; providers=6; complete=False
 - REMOTE_NOW scope: Remote supplier verification / RFQ comparison for one SKU; proposed price: USD 100–250 (proposed discovery pilot; buyer budget unverified)
 - Dependencies: ['PARTNER_REQUIRED: on-site QC, warehouse or freight execution', 'SPECIALIST_REQUIRED: compliance/customs/category expertise', 'Employer identity unresolved publicly; required portfolio must be truthful; confirm exact scope and milestone before accepting']; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports. PARTNER_REQUIRED: on-site QC, warehouse or freight execution; SPECIALIST_REQUIRED: compliance/customs/category expertise; Project budget covers original full scope, not our narrower research. No assumed permission to substitute deliverables.
 - First-message angle: Which SKU, destination and supplier are you evaluating? I can scope a remote verification memo; physical QC is separate.
@@ -605,7 +620,7 @@ Hiring: Freelance n8n Automation Developer – DPDA Growth
 - REMOTE_NOW scope: One buyer-specified remote workflow: agree inputs/output, implement in authorized sandbox, test cases and handover; no unscoped rebuild; proposed price: USD 100–200 paid scoping pilot; implementation quote after access/scope review (proposal, not buyer budget)
 - Dependencies: ['Buyer-approved narrow scope and actual relevant portfolio/timezone fit must be checked']; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports. Platform reply/application rules apply; private DM competition is unobservable.
 - First-message angle: Which first workflow and acceptance criteria should a small paid pilot cover? I will disclose actual experience and only quote after checking authorized access and scope.
-- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; source closed/removed
+- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; source closed/removed; 7–14-day demand is VALIDATE until buyer activity is renewed
 
 ### [Discovery] Validate sourcing pain with 2–3 additional interviews
 
@@ -631,7 +646,7 @@ The current product hypothesis is based on one interview. Validate whether suppl
 - REMOTE_NOW scope: Remote supplier verification / RFQ comparison for one SKU; proposed price: USD 100–250 (proposed discovery pilot; buyer budget unverified)
 - Dependencies: []; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports.
 - First-message angle: Which SKU, destination and supplier are you evaluating? I can scope a remote verification memo; physical QC is separate.
-- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; 7–14-day demand is VALIDATE until buyer activity is renewed
+- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; source verification is future-dated or older than 7 days; 7–14-day demand is VALIDATE until buyer activity is renewed
 
 ### [New initiative] XIM Audio (licensed music production data for AI training)
 
@@ -659,7 +674,7 @@ XIM Audio Inc. (Canada) licenses music production data for AI training: stems, D
 - REMOTE_NOW scope: Remote supplier verification / RFQ comparison for one SKU; proposed price: USD 100–250 (proposed discovery pilot; buyer budget unverified)
 - Dependencies: []; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports.
 - First-message angle: Which SKU, destination and supplier are you evaluating? I can scope a remote verification memo; physical QC is separate.
-- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; 7–14-day demand is VALIDATE until buyer activity is renewed
+- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; source verification is future-dated or older than 7 days; 7–14-day demand is VALIDATE until buyer activity is renewed
 
 ### China Textile Sourcing Agent Needed
 
@@ -843,7 +858,7 @@ IN YOUR PROPOSAL, PLEASE ANSWER:
 - REMOTE_NOW scope: Remote supplier verification / RFQ comparison for one SKU; proposed price: USD 100–250 (proposed discovery pilot; buyer budget unverified)
 - Dependencies: ['Employer identity unresolved publicly; required portfolio must be truthful; confirm exact scope and milestone before accepting']; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports.; Project budget covers original full scope, not our narrower research. No assumed permission to substitute deliverables.
 - First-message angle: Which SKU, destination and supplier are you evaluating? I can scope a remote verification memo; physical QC is separate.
-- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; missing concrete target profile; 7–14-day demand is VALIDATE until buyer activity is renewed; competition high or unmeasured
+- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; source verification is future-dated or older than 7 days; missing concrete target profile; 7–14-day demand is VALIDATE until buyer activity is renewed; competition high or unmeasured
 
 ### [HIRING] n8n & AI Automation Developer – Long-Term Startup Partnership (Remote)
 
@@ -880,7 +895,7 @@ I’m the founder of  Cozarf Digital , an early-stage AI automation agency focus
 - REMOTE_NOW scope: One buyer-specified remote workflow: agree inputs/output, implement in authorized sandbox, test cases and handover; no unscoped rebuild; proposed price: USD 100–200 paid scoping pilot; implementation quote after access/scope review (proposal, not buyer budget)
 - Dependencies: ['Buyer-approved narrow scope and actual relevant portfolio/timezone fit must be checked']; effort: 2–4 hours diagnostic; implementation estimate after discovery; risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports. Platform reply/application rules apply; private DM competition is unobservable.
 - First-message angle: Which first workflow and acceptance criteria should a small paid pilot cover? I will disclose actual experience and only quote after checking authorized access and scope.
-- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; source closed/removed; 7–14-day demand is VALIDATE until buyer activity is renewed
+- DO NOW gate failures: zero-cost acquisition not verified: UNKNOWN; source closed/removed; freshness gate failed: >14 days without verified buyer activity <=7 days
 
 ### Build and integrate the seven 24/7 revenue nodes in the production marketplace
 

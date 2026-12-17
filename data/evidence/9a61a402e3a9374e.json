@@ -1,0 +1,109 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50921885",
+  "collected_at": "2026-12-17T08:23:16.229627+00:00",
+  "source": {
+    "author": "kilzimir",
+    "children": [
+      {
+        "author": "artifix",
+        "children": [
+          {
+            "author": "kilzimir",
+            "children": [
+              {
+                "author": "artifix",
+                "children": [],
+                "created_at": "2026-12-16T17:45:17.000Z",
+                "created_at_i": 1797443117,
+                "id": 50923004,
+                "options": [],
+                "parent_id": 50922937,
+                "points": null,
+                "story_id": 50921885,
+                "text": "Its just a custom loop-based harness that calls out to models. The goal is to tightly control the input and verify the output. I use it for builds, reviews, tests and audits.",
+                "title": null,
+                "type": "comment",
+                "url": null
+              }
+            ],
+            "created_at": "2026-12-16T17:40:52.000Z",
+            "created_at_i": 1797442852,
+            "id": 50922937,
+            "options": [],
+            "parent_id": 50922249,
+            "points": null,
+            "story_id": 50921885,
+            "text": "Makes sense! What do you mean by the custom agentic harness? Is it for continuous maintainability or just to properly test and review the tool before deployment?",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-16T16:53:31.000Z",
+        "created_at_i": 1797440011,
+        "id": 50922249,
+        "options": [],
+        "parent_id": 50921885,
+        "points": null,
+        "story_id": 50921885,
+        "text": "I&#x27;ve automated plenty of processes for my company and for clients. But only by using a custom agentic harness I build myself so that I can ensure quality, flexibility and stability. Just having AI write something you can deploy immediately doesn&#x27;t give you any quality &#x2F; security guarantees.<p>Funny you ask this because I saw somewhere today that someone was complaining that everyone seem to be building their own custom tools with AI and not using more stable &#x2F; mature version that are out there and freely available.<p>I&#x27;m conflicted on that point because sometimes a tool has to be tuned to bespoke processes of a company, yet at the same time, custom tools will create a maintenance burden long after you leave.<p>At any rate, for a centralised place, wiki for product documentation &#x2F; wiki &#x2F; how-tos, github or internal equivalent for all tool repos.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "tnkuehne",
+        "children": [],
+        "created_at": "2026-12-16T21:12:22.000Z",
+        "created_at_i": 1797455542,
+        "id": 50926243,
+        "options": [],
+        "parent_id": 50921885,
+        "points": null,
+        "story_id": 50921885,
+        "text": "Hey, we had a similar problem. We started out by putting all tools on Cloudflare behind Cloudflare Access. But this wasn&#x27;t as easy for our non-technical people, and things like connecting to external systems like Slack weren&#x27;t nice. So we created <a href=\"https:&#x2F;&#x2F;github.com&#x2F;widefleet&#x2F;widefleet\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;widefleet&#x2F;widefleet</a> as this central place, with SSO by default and groups from your IDP and easy to maintain connections to external systems. Would be curious about your feedback",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-16T16:28:13.000Z",
+    "created_at_i": 1797438493,
+    "id": 50921885,
+    "options": [],
+    "parent_id": null,
+    "points": 1,
+    "story_id": 50921885,
+    "text": "I’ve been tasked to go through all the departments at our company, understand their processes and automate unnecessary manual processes.<p>We’ve started the process and it is tempting to replace existing processes with LLM created tools. I think this could be amazing but I can also easily picture it quickly going wrong.<p>How have you approached this? Do you have a centralised place for all such tools and automations?",
+    "title": "Ask HN: How are you automating processes in your company using vibe-coded tools?",
+    "type": "story",
+    "url": null
+  },
+  "comments": [
+    {
+      "author": "artifix",
+      "text": "I've automated plenty of processes for my company and for clients. But only by using a custom agentic harness I build myself so that I can ensure quality, flexibility and stability. Just having AI write something you can deploy immediately doesn't give you any quality / security guarantees. Funny you ask this because I saw somewhere today that someone was complaining that everyone seem to be building their own custom tools with AI and not using more stable / mature version that are out there and freely available. I'm conflicted on that point because sometimes a tool has to be tuned to bespoke processes of a company, yet at the same time, custom tools will create a maintenance burden long after you leave. At any rate, for a centralised place, wiki for product documentation / wiki / how-tos, github or internal equivalent for all tool repos.",
+      "at": "2026-12-16T16:53:31.000Z",
+      "url": "https://news.ycombinator.com/item?id=50922249"
+    },
+    {
+      "author": "kilzimir",
+      "text": "Makes sense! What do you mean by the custom agentic harness? Is it for continuous maintainability or just to properly test and review the tool before deployment?",
+      "at": "2026-12-16T17:40:52.000Z",
+      "url": "https://news.ycombinator.com/item?id=50922937"
+    },
+    {
+      "author": "artifix",
+      "text": "Its just a custom loop-based harness that calls out to models. The goal is to tightly control the input and verify the output. I use it for builds, reviews, tests and audits.",
+      "at": "2026-12-16T17:45:17.000Z",
+      "url": "https://news.ycombinator.com/item?id=50923004"
+    },
+    {
+      "author": "tnkuehne",
+      "text": "Hey, we had a similar problem. We started out by putting all tools on Cloudflare behind Cloudflare Access. But this wasn't as easy for our non-technical people, and things like connecting to external systems like Slack weren't nice. So we created  https://github.com/widefleet/widefleet  as this central place, with SSO by default and groups from your IDP and easy to maintain connections to external systems. Would be curious about your feedback",
+      "at": "2026-12-16T21:12:22.000Z",
+      "url": "https://news.ycombinator.com/item?id=50926243"
+    }
+  ],
+  "comments_complete": true
+}

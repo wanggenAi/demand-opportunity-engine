@@ -1,0 +1,124 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/47882",
+  "collected_at": "2026-12-17T08:23:16.229627+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/47882",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/47882/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/47882/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/47882/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/47882",
+    "id": 7056391438,
+    "node_id": "I_kwDOC4Q8Qs8AAAABpJf9Dg",
+    "number": 47882,
+    "title": "UI does not support adding Postgres vector store with a custom schema in an agent",
+    "user": {
+      "login": "skion",
+      "id": 532192,
+      "node_id": "MDQ6VXNlcjUzMjE5Mg==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/532192?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/skion",
+      "html_url": "https://github.com/skion",
+      "followers_url": "https://api.github.com/users/skion/followers",
+      "following_url": "https://api.github.com/users/skion/following{/other_user}",
+      "gists_url": "https://api.github.com/users/skion/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/skion/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/skion/subscriptions",
+      "organizations_url": "https://api.github.com/users/skion/orgs",
+      "repos_url": "https://api.github.com/users/skion/repos",
+      "events_url": "https://api.github.com/users/skion/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/skion/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 4,
+    "created_at": "2026-12-16T15:44:03Z",
+    "updated_at": "2026-12-16T20:16:18Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nWhen adding a PostgreSQL Vector Store to an Agent via the UI it does not support a custom (i.e. not `public`) schema and this message is shown:\n\n<img width=\"548\" height=\"213\" alt=\"afbeelding\" src=\"https://github.com/user-attachments/assets/b3bdc13e-d00b-49cc-b30a-f5104eb514d6\" />\n\nThis seems like a but, since:\n\n1. Asking the AI agent to add the vector store somehow bypasses the regex check and does add it (however subsequently saving via the UI then still does not work):\n  \n  <img width=\"1439\" height=\"244\" alt=\"afbeelding\" src=\"https://github.com/user-attachments/assets/1a98085d-15ce-4ef8-9602-2f6b11eaa8c4\" />\n\n3. Adding the exact same vector store to a Workflow rather than an Agent works.\n\n\n### To Reproduce\n\n1. Create new Agent\n2. Add Vector Store with a custom PostgreSQL schema under Knowledge\n3. Observe message in UI\n\n### Expected behavior\n\nVectors tore is added correctly.\n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 3.6.5\n- platform: docker (cloud)\n- nodeJsVersion: 26.14.0\n- nodeEnv: production\n- database: sqlite\n- executionMode: regular\n- concurrency: 5\n- license: enterprise (sandbox)\n- consumerId: 00000000-0000-0000-0000-000000000000\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n## pruning\n\n- enabled: true\n- maxAge: 168 hours\n- maxCount: 2500 executions\n\n## client\n\n- userAgent: mozilla/5.0 (x11; linux x86_64; rv:162.0) gecko/20100101 firefox/162.0\n- isTouchDevice: false\n\n## cluster\n\n- instanceCount: 1\n- versions: 3.6.5\n- instances:\n  - instanceKey: 4be5308a-e913-4653-bd71-3e8a093a3c54, hostId: main-fynch-n8n-6444b65f54-d48f7, instanceType: main, instanceRole: leader, version: 3.6.5\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2026-12-16T15:43:04.601Z\n\n### Operating System\n\nHosted n8n\n\n### n8n Version\n\n3.6.5\n\n### Node.js Version\n\nHosted n8n\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nn8n cloud",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/47882/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/47882/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @skion,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9973\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9973](https://linear.app/n8n/issue/GHC-9973)",
+      "at": "2026-12-16T15:44:14Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47882#issuecomment-7776617255"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "Could you share the exact schema name and the validation error shown when adding the Postgres Vector Store under Agent → Knowledge? The report says a workflow accepts the same store while the Agent UI rejects it, but does not include the error text or a minimal schema/table configuration. Those details should help narrow down whether the validation differs in the Agent path or whether another field is involved.",
+      "at": "2026-12-16T16:05:16Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47882#issuecomment-7777261880"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "Could you share the exact schema name and the validation error shown when adding the Postgres Vector Store under Agent → Knowledge? The report says the same store works in a workflow but is rejected in the Agent UI; a minimal table/schema configuration would also help distinguish an Agent-path validation difference from another field.",
+      "at": "2026-12-16T17:06:08Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47882#issuecomment-7779056420"
+    },
+    {
+      "author": "skion",
+      "text": "In my case the schema is `support` and the table is `faq_embeddings`. They are in the first image, including the regex they are being matched to.",
+      "at": "2026-12-16T20:16:18Z",
+      "url": "https://github.com/n8n-io/n8n/issues/47882#issuecomment-7784371656"
+    }
+  ],
+  "comments_complete": true
+}
