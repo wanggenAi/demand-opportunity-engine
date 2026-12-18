@@ -1,0 +1,66 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50934456",
+  "collected_at": "2026-12-18T08:09:25.644241+00:00",
+  "source": {
+    "author": "leojuriolli7",
+    "children": [
+      {
+        "author": "meteerkan1919",
+        "children": [
+          {
+            "author": "leojuriolli7",
+            "children": [],
+            "created_at": "2026-12-17T22:46:31.000Z",
+            "created_at_i": 1797547591,
+            "id": 50944087,
+            "options": [],
+            "parent_id": 50941265,
+            "points": null,
+            "story_id": 50934456,
+            "text": "Thanks! If you&#x27;re into fragrances, would love any feedback about the site! Cheers",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-17T19:33:58.000Z",
+        "created_at_i": 1797536038,
+        "id": 50941265,
+        "options": [],
+        "parent_id": 50934456,
+        "points": null,
+        "story_id": 50934456,
+        "text": "I think it makes a lot of sense. lol ahaha :)",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-17T11:56:19.000Z",
+    "created_at_i": 1797508579,
+    "id": 50934456,
+    "options": [],
+    "parent_id": null,
+    "points": 2,
+    "story_id": 50934456,
+    "text": "hi HN,<p>I built ParfumTracker, a fragrance price tracker website. Since I&#x27;ve lurked here for a long time, I want to preface by saying I don&#x27;t think it&#x27;s as impressive as other stuff I&#x27;ve seen here, like a new OS or database engine. But I am still proud of how it turned out, and it solved a big problem for me.<p>I am from Brazil and niche fragrances are already absurdly expensive, so I started buying from US discounters and LLMs weren&#x27;t being thorough enough on the search for the best deal, taking too long or being innacurate. Needless to say, opening 10 tabs manually was also not great.<p>So I built ParfumTracker (<a href=\"https:&#x2F;&#x2F;parfumtracker.app&#x2F;en\" rel=\"nofollow\">https:&#x2F;&#x2F;parfumtracker.app&#x2F;en</a>) in October. It scans 23 US fragrance stores I trust every 2 hours (Some, every 30 minutes because they&#x27;re frequently doing flash sales) and compares them by total price and price per mL. I am currently tracking 25K in-stock fragrances and 81K live offers on a $10 Cloudflare budget.<p>I can filter retail bottles vs testers and miniatures, can see 180-day price history and get a 0-100 deal score against historical prices. I also added price&#x2F;restock alerts to catch when something goes below usual or gets back in stock (E-mail, web push, Discord, Telegram or webhooks available as channels).<p>Anyone interested in fragrances, please try it out, I think it will be useful to you! It&#x27;s free with no ads (I do have some affiliate links with stores, but never affects price sorting), and It&#x27;s been rewarding to build it. Would love any feedback.<p>As a dev, my most interesting anecdote building it is retailer catalog matching. How do I know a product from Store A and B are the same perfume? Stores rename releases constantly, group gift-sets, samples and body lotions together, mix up concentration (EDP x EDT), and more...<p>Initially, I tried using GPT 6 Luna to match listings. Accuracy was not great regardless of my prompting and examples, it could not understand flanker and concentration edge cases, and cost was too much (I even got to the point of using my Codex sub locally to match, burned 200% of my Pro sub lol)<p>So I (mostly claude) ended up training two small custom ML models instead: A bottle classifier that decides if a variant is actually one standalone single-scent bottle, and a release matcher that retrieves up to 30 candidate canonical releases and scores each listing-release pair.<p>Both are gradient-boosted tree models exported to JSON, and inference runs directly in TS inside Cloudflare Workers. High-confidence matches auto-publish, clear new releases create a new entry, and anything in the middle stays unresolved for review so bad matches don&#x27;t pollute prices.<p>Back to LLM subscriptions, it&#x27;s interesting how AI has shifted building things: I could never get this built before Opus 5.5. It required so much knowledge I didn&#x27;t have before, and so much optimization to keep it cheap (certainly there&#x27;s more I could do still). On a Brazil note, Pro&#x2F;max subs are too expensive here, not nearly comparable to USD 100 that Americans pay, so I subscribed to ChatGPT Pro and Claude Pro for just 1 month and had that deadline to get it built and polished. Luckily, it did work out :)<p>The rest of the stack is TypeScript (Effect), Next.js on Cloudflare Workers (OpenNext), Cloudflare Workflows&#x2F;Queues&#x2F;R2, and PlanetScale Postgres via Hyperdrive. Everything runs on a $20 monthly budget total (PS + CF).",
+    "title": "Show HN: ParfumTracker – Track fragrance prices across the US and pay less",
+    "type": "story",
+    "url": "https://parfumtracker.app/en"
+  },
+  "comments": [
+    {
+      "author": "meteerkan1919",
+      "text": "I think it makes a lot of sense. lol ahaha :)",
+      "at": "2026-12-17T19:33:58.000Z",
+      "url": "https://news.ycombinator.com/item?id=50941265"
+    },
+    {
+      "author": "leojuriolli7",
+      "text": "Thanks! If you're into fragrances, would love any feedback about the site! Cheers",
+      "at": "2026-12-17T22:46:31.000Z",
+      "url": "https://news.ycombinator.com/item?id=50944087"
+    }
+  ],
+  "comments_complete": true
+}

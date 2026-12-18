@@ -1,6 +1,6 @@
 # SOURCE YIELD
 
-Observed: 2026-12-17T08:23:16.229627+00:00; evaluated: 2026-12-17T08:23:16.229627+00:00
+Observed: 2026-12-18T08:09:25.644241+00:00; evaluated: 2026-12-18T08:09:25.644241+00:00
 
 Four NEW independent ecosystems: Freelancer project marketplace, Shopify commerce operators, Indie Hackers founders, TradeKey RFQs. Two Freelancer categories count as one family. Existing n8n/Remotive/procurement/Reddit/Algora paths remain separately audited.
 Inspected = distinct listing records where keys are available; otherwise adapter listing inspections. Resolved buyer pages = primary pages with explicit commercial buyers, including physical-goods RFQs. Fresh column is original publication <=7 days, not recent seller replies. All yields are from this run only; retained old observations do not inflate them.

@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48120",
+  "collected_at": "2026-12-18T08:09:25.644241+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48120",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48120/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48120/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48120/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48120",
+    "id": 7092766307,
+    "node_id": "I_kwDOC4Q8Qs8AAAABpsMGYw",
+    "number": 48120,
+    "title": "Valid IANA timezone identifiers missing from timezone options",
+    "user": {
+      "login": "0xliam",
+      "id": 4653939,
+      "node_id": "MDQ6VXNlcjQ2NTM5Mzk=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/4653939?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/0xliam",
+      "html_url": "https://github.com/0xliam",
+      "followers_url": "https://api.github.com/users/0xliam/followers",
+      "following_url": "https://api.github.com/users/0xliam/following{/other_user}",
+      "gists_url": "https://api.github.com/users/0xliam/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/0xliam/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/0xliam/subscriptions",
+      "organizations_url": "https://api.github.com/users/0xliam/orgs",
+      "repos_url": "https://api.github.com/users/0xliam/repos",
+      "events_url": "https://api.github.com/users/0xliam/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/0xliam/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-18T02:16:26Z",
+    "updated_at": "2026-12-18T02:16:38Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nSome valid IANA timezone identifiers are missing from the timezone options provided by n8n.\n\nFor example, `Australia/Melbourne` is a valid timezone identifier supported by Node.js, but it is missing from the timezone options exposed by n8n.\n\nThis means users cannot select certain valid timezones through the UI, and setting the default timezone e.g. `GENERIC_TIMEZONE=Australia/Melbourne` results in the error `Default - Default timezone not valid`.\n\nThis was raised in #17408 but the issue was closed.\n\n### To Reproduce\n\n1. Set `GENERIC_TIMEZONE=Australia/Melbourne`\n2. Start N8N and create a scheduled workflow\n3. The Timezone field will show `Default - Default timezone not valid` and `Australia/Melbourne` will not appear in the timezone options.\n\n### Expected behavior\n\nAll IANA timezones should be accepted.\n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 3.5.6\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.13.1\n- nodeEnv: production\n- database: postgres\n- executionMode: regular\n- concurrency: -1\n- license: enterprise (production)\n- consumerId: 7a175fbe-d13f-4dee-86d2-ad54a8607ec9\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n## pruning\n\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\n## client\n\n- userAgent: mozilla/5.0 (macintosh; intel mac os x 10_15_7) applewebkit/605.1.15 (khtml, like gecko) version/27.2 safari/605.1.15\n- isTouchDevice: false\n\n## cluster\n\n- instanceCount: 1\n- versions: 3.5.6\n- instances:\n  - instanceKey: de428b9b-8d78-4809-b1a1-af056c33f190, hostId: main-product-n8n-n8n-54bf799fbd-4jkkj, instanceType: main, instanceRole: leader, version: 3.5.6\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2026-12-18T02:15:06.407Z\n\n### Operating System\n\nUbuntu 24.04.4 LTS\n\n### n8n Version\n\n3.5.6\n\n### Node.js Version\n\n26.13.1\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48120/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48120/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @0xliam,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9988\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9988](https://linear.app/n8n/issue/GHC-9988)",
+      "at": "2026-12-18T02:16:36Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48120#issuecomment-7827889449"
+    }
+  ],
+  "comments_complete": true
+}

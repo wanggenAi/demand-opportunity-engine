@@ -1,0 +1,128 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48069",
+  "collected_at": "2026-12-18T08:09:25.644241+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48069",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48069/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48069/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48069/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48069",
+    "id": 7082107087,
+    "node_id": "I_kwDOC4Q8Qs8AAAABpiBgzw",
+    "number": 48069,
+    "title": "MCP Client Tool: a failed SSE connect leaves the transport reconnecting",
+    "user": {
+      "login": "efekamak",
+      "id": 259931703,
+      "node_id": "U_kgDOD34-Nw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/259931703?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/efekamak",
+      "html_url": "https://github.com/efekamak",
+      "followers_url": "https://api.github.com/users/efekamak/followers",
+      "following_url": "https://api.github.com/users/efekamak/following{/other_user}",
+      "gists_url": "https://api.github.com/users/efekamak/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/efekamak/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/efekamak/subscriptions",
+      "organizations_url": "https://api.github.com/users/efekamak/orgs",
+      "repos_url": "https://api.github.com/users/efekamak/repos",
+      "events_url": "https://api.github.com/users/efekamak/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/efekamak/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-17T15:56:58Z",
+    "updated_at": "2026-12-17T16:03:57Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Bug Description\n\n`connectMcpClient` does not close the SSE transport when `client.connect` fails.\n\n`SSEClientTransport` rejects the start, but its `EventSource` stays open. The `eventsource` package then retries network errors on its own, about every 3 seconds, with no upper limit. The `catch` in `connectMcpClient` also removes the abort listener, so cancelling the workflow cannot close that transport either. Every failed connection to an unreachable SSE server leaves a stream reconnecting for the life of the n8n process.\n\nThis is the connect-failure path in `packages/@n8n/nodes-langchain/nodes/mcp/shared/utils.ts`. It is still present on current `master`.\n\nRelated history, not a fix for this path:\n- #17821 reported an MCP SSE reconnect loop and was closed on 2025-11-14 after no follow-up, not because this path was fixed.\n- #20043 tried to fix #17821 and was closed without merging.\n- The merged follow-up does not close the transport in this `catch`.\n\n## To Reproduce\n\n1. Add an MCP Client Tool to an AI Agent and set the transport to Server Sent Events (SSE).\n2. Point it at a URL where nothing is listening, for example `http://127.0.0.1:9/sse`, and run the workflow.\n3. The node errors. After the execution has finished, the n8n process keeps sending GET requests to that URL every few seconds.\n\nThe same behavior shows up against the real MCP SDK pointed at a closed port: 1 attempt before `connect` rejects, then more attempts afterward. A unit test that expects `transport.close()` to be called on connect failure fails on current `master`.\n\n## Expected behavior\n\nWhen `client.connect` fails, `connectMcpClient` closes the SSE transport, the same way this file already closes the client. No further reconnect attempts are made. The Streamable HTTP path stays unchanged.\n\n## Debug Info\n\nNot an instance debug report. Reproduced from current `master` source (`packages/@n8n/nodes-langchain/nodes/mcp/shared/utils.ts`, `connectMcpClient`).\n\n## Environment\n\n- Operating System: any (reproduced from source, not from one host)\n- n8n Version: current `master`\n- Node.js Version: current CI Node\n- Database: SQLite (default)\n- Execution mode: main (default)\n- Hosting: self hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48069/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48069/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @efekamak,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9984\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9984](https://linear.app/n8n/issue/GHC-9984)",
+      "at": "2026-12-17T15:57:07Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48069#issuecomment-7811863129"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50941442",
+  "collected_at": "2026-12-18T08:09:25.644241+00:00",
+  "source": {
+    "author": "KraftyOne",
+    "children": [],
+    "created_at": "2026-12-17T19:45:40.000Z",
+    "created_at_i": 1797536740,
+    "id": 50941442,
+    "options": [],
+    "parent_id": null,
+    "points": 1,
+    "story_id": 50941442,
+    "text": "Hi HN,<p>We built DBOS Rust, an open-source Rust library for Postgres-native durable execution.<p>The idea behind durable execution is to checkpoint every step your program takes in a database so that if a process stops (fails, intentionally suspends, or a machine dies), your program can recover from those checkpoints to restore its exact state and continue from where it left off instead of starting over. In practice, this makes it easier to build reliable systems for use cases like AI agents, data synchronization, payments, or anything that takes minutes, days, or weeks to complete.<p>What makes DBOS different from other durable execution solutions like Temporal is its architecture. Most durable execution solutions rely on external orchestration, where a central orchestrator coordinates every workflow. By contrast, DBOS makes durable execution Postgres-native: this open-source Rust library runs inside your application and uses your Postgres database as the orchestrator, so you can obtain durable execution without an external orchestrator or third-party SaaS.<p>To try it out, check out the quickstart:<p><a href=\"https:&#x2F;&#x2F;docs.dbos.dev&#x2F;quickstart?language=rust\" rel=\"nofollow\">https:&#x2F;&#x2F;docs.dbos.dev&#x2F;quickstart?language=rust</a><p>We&#x27;d love to hear feedback from the Rust community, particularly on the programming model and API design.",
+    "title": "Show HN: DBOS Rust – Postgres-Native Durable Execution in Rust",
+    "type": "story",
+    "url": "https://github.com/dbos-inc/dbos-transact-rust"
+  },
+  "comments": [],
+  "comments_complete": true
+}

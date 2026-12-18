@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48080",
+  "collected_at": "2026-12-18T08:09:25.644241+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48080",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48080/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48080/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48080/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48080",
+    "id": 7083182713,
+    "node_id": "I_kwDOC4Q8Qs8AAAABpjDKeQ",
+    "number": 48080,
+    "title": "CLI: `n8n execute` error for a missing start node names only the Execute Workflow Trigger",
+    "user": {
+      "login": "bozsikarmand",
+      "id": 3045180,
+      "node_id": "MDQ6VXNlcjMwNDUxODA=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/3045180?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/bozsikarmand",
+      "html_url": "https://github.com/bozsikarmand",
+      "followers_url": "https://api.github.com/users/bozsikarmand/followers",
+      "following_url": "https://api.github.com/users/bozsikarmand/following{/other_user}",
+      "gists_url": "https://api.github.com/users/bozsikarmand/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/bozsikarmand/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/bozsikarmand/subscriptions",
+      "organizations_url": "https://api.github.com/users/bozsikarmand/orgs",
+      "repos_url": "https://api.github.com/users/bozsikarmand/repos",
+      "events_url": "https://api.github.com/users/bozsikarmand/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/bozsikarmand/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-17T16:49:09Z",
+    "updated_at": "2026-12-17T16:49:27Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nWhen `n8n execute` runs a workflow that has no node it can start from, it fails with:\n\n> Missing node to start execution\n> Please make sure the workflow you're calling contains an Execute Workflow Trigger node\n\nThe CLI starts from an enabled Execute Workflow Trigger or Manual Trigger (`findCliWorkflowStart` in `packages/cli/src/utils.ts`). The message names only the Execute Workflow Trigger, and \"the workflow you're calling\" refers to a sub-workflow call. A user who runs a workflow from the command line is not calling it from another workflow, so the message points them to the wrong node. For a workflow that has only a Schedule Trigger, the usual fix is to add a Manual Trigger.\n\nThe message also does not say that CLI mode skips disabled start nodes.\n\nThe sub-workflow case uses the same message, and there it is correct.\n\n### To Reproduce\n\n1. Import a workflow that has only a Schedule Trigger and a Set node.\n2. Run `n8n execute --id <ID>`. If an n8n instance runs in the same container, set `N8N_RUNNERS_BROKER_PORT` to a free port for the command.\n3. The command fails with the message above.\n\n### Expected behavior\n\nThe CLI message names both nodes the CLI can start from and says that they must be enabled, for example: \"Please make sure the workflow contains an enabled Manual Trigger or Execute Workflow Trigger node\". The sub-workflow message stays as it is.\n\nPR #46954 implements this.\n\n### Debug Info\n\nNot applicable: the error comes from the CLI, without the editor UI.\n\n### Operating System\n\nDocker (`n8nio/n8n` image on Linux)\n\n### n8n Version\n\n3.5.5\n\n### Node.js Version\n\n26.13.1 (bundled in the `n8nio/n8n:3.5.5` image)\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48080/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48080/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @bozsikarmand,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9986\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9986](https://linear.app/n8n/issue/GHC-9986)",
+      "at": "2026-12-17T16:49:24Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48080#issuecomment-7813418003"
+    }
+  ],
+  "comments_complete": true
+}

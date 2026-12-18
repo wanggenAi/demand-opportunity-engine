@@ -1,0 +1,128 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48093",
+  "collected_at": "2026-12-18T08:09:25.644241+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48093",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48093/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48093/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48093/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48093",
+    "id": 7084712767,
+    "node_id": "I_kwDOC4Q8Qs8AAAABpkgjPw",
+    "number": 48093,
+    "title": "Workflow review policy read failures skip the publish review requirement",
+    "user": {
+      "login": "EddieMurphy89",
+      "id": 142191175,
+      "node_id": "U_kgDOCHmqRw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/142191175?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/EddieMurphy89",
+      "html_url": "https://github.com/EddieMurphy89",
+      "followers_url": "https://api.github.com/users/EddieMurphy89/followers",
+      "following_url": "https://api.github.com/users/EddieMurphy89/following{/other_user}",
+      "gists_url": "https://api.github.com/users/EddieMurphy89/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/EddieMurphy89/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/EddieMurphy89/subscriptions",
+      "organizations_url": "https://api.github.com/users/EddieMurphy89/orgs",
+      "repos_url": "https://api.github.com/users/EddieMurphy89/repos",
+      "events_url": "https://api.github.com/users/EddieMurphy89/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/EddieMurphy89/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 10081993897,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACWO8EqQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:lifecycle",
+        "name": "team:lifecycle",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Lifecycle & Governance team",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-17T18:03:29Z",
+    "updated_at": "2026-12-17T18:13:36Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nWhen the stored workflow-review policy exists but cannot be decoded, the workflow-review feature is treated as disabled and the publish guard does not require an approved review. A team-project workflow version can then be activated without a review decision; an open `changes_requested` review is also not reported. A missing settings row still correctly means the feature is disabled.\n\n### To Reproduce\n\n1. On a licensed, self-hosted instance, enable the instance policy: `POST /rest/settings/security` with `{\"workflowReviews\":{\"enabled\":true,\"alwaysRequired\":true}}`.\n2. Create a team-project workflow, publish version `v1`, save a change so the workflow has version `v2`, and leave `v2` without an approved review.\n3. Activate `v2` with `POST /rest/workflows/<id>/activate` and `{\"versionId\":\"v2\"}`. Expected: `409` with reason `review_required`; `activeVersionId` stays `v1`.\n4. Corrupt only the stored policy row, e.g. `UPDATE settings SET value = left(value, length(value) - 1) WHERE key = 'security.workflowReviews';`.\n5. Repeat the same activation. Observed: the response succeeds, `activeVersionId` becomes `v2`, and the triggers are registered.\n6. Repeat with an open `changes_requested` review on `v2`. Observed: the workflow is still published and the review decision is not reported.\n\n### Expected behavior\n\nIf the policy row exists but cannot be decoded, publishing a team-project version should not silently fall back to \"workflow reviews disabled\". The activation should be refused with `review_required`, or with `changes_requested` when that is the open review decision. A missing row should keep the documented disabled behavior.\n\n### Debug Info\n\n- Tested on `master` at `5f81e57e8be02f29ccac0d70269d665c2a8430de` (in-tree version `3.4.1`; the vulnerable read is also present on later master).\n- The settings row is `security.workflowReviews`; the failure is a decode/parse failure of an existing row.\n- No stack trace is required; the behavior is a successful activation with no review-related error.\n\n### Environment\n\n- Operating System: Ubuntu Linux 22.04\n- n8n Version: 3.4.1\n- Node.js Version: 26.x\n- Database: PostgreSQL\n- Execution mode: main\n- Hosting: self hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48093/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48093/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @EddieMurphy89,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9987\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9987](https://linear.app/n8n/issue/GHC-9987)",
+      "at": "2026-12-17T18:03:41Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48093#issuecomment-7815666214"
+    }
+  ],
+  "comments_complete": true
+}

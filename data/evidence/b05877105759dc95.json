@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48124",
+  "collected_at": "2026-12-18T08:09:25.644241+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48124",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48124/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48124/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48124/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48124",
+    "id": 7094733337,
+    "node_id": "I_kwDOC4Q8Qs8AAAABpuEKGQ",
+    "number": 48124,
+    "title": "Redis Chat Memory node crashes process with unhandled Promise rejection on Redis client error events",
+    "user": {
+      "login": "PraneetNS",
+      "id": 153388531,
+      "node_id": "U_kgDOCSSF8w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/153388531?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/PraneetNS",
+      "html_url": "https://github.com/PraneetNS",
+      "followers_url": "https://api.github.com/users/PraneetNS/followers",
+      "following_url": "https://api.github.com/users/PraneetNS/following{/other_user}",
+      "gists_url": "https://api.github.com/users/PraneetNS/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/PraneetNS/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/PraneetNS/subscriptions",
+      "organizations_url": "https://api.github.com/users/PraneetNS/orgs",
+      "repos_url": "https://api.github.com/users/PraneetNS/repos",
+      "events_url": "https://api.github.com/users/PraneetNS/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/PraneetNS/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-18T04:52:41Z",
+    "updated_at": "2026-12-18T04:52:53Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nIn `packages/@n8n/nodes-langchain/nodes/memory/MemoryRedisChat/MemoryRedisChat.node.ts`, `supplyData` attaches an `async` listener that calls `await client.quit()` and throws a `NodeOperationError` directly on `node-redis`'s `EventEmitter`:\n\n```ts\nclient.on('error', async (error: Error) => {\n\tawait client.quit();\n\tthrow new NodeOperationError(this.getNode(), 'Redis Error: ' + error.message);\n});\n```\n\nBecause `EventEmitter.emit('error', ...)` does not await or catch Promises returned by listeners, every Redis socket or connection error results in an unhandled Promise rejection (`NodeOperationError`) that crashes the Node.js worker process (and calling `client.quit()` before lazy connection in `@langchain/redis` also rejects with a closed-client error). Additionally, `closeFunction` calls `void client.disconnect()` unconditionally even when `client.isOpen` is `false`.\n\n### To Reproduce\n\n1. Configure a **Redis Chat Memory** node with an unreachable Redis endpoint (or interrupt the Redis connection during execution).\n2. Execute the workflow / emit an `'error'` event on the `node-redis` client created in `MemoryRedisChat.supplyData()`.\n3. Observe an unhandled Promise rejection (`unhandledRejection`) containing `NodeOperationError` instead of cleanly logged error handling, or a closed-client rejection when `closeFunction()` runs before the client opens.\n\n### Expected behavior\n\nThe `'error'` listener logs errors synchronously via `this.logger?.error(...)` without returning a rejected Promise or calling `client.quit()`, and `closeFunction` only disconnects open clients (`if (client.isOpen)`), matching sibling Redis nodes (`VectorStoreRedis`).\n\n### Debug Info\n\nReproduced in local n8n monorepo (`packages/@n8n/nodes-langchain`, `v3.7.0` on `master`) via `EventEmitter` error emission test on `MemoryRedisChat.supplyData()`.\n\n### Operating System\n\nWindows 11\n\n### n8n Version\n\n3.7.0 (monorepo `master`)\n\n### Node.js Version\n\n24.13.0\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48124/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48124/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @PraneetNS,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9991\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9991](https://linear.app/n8n/issue/GHC-9991)",
+      "at": "2026-12-18T04:52:51Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48124#issuecomment-7830600354"
+    }
+  ],
+  "comments_complete": true
+}

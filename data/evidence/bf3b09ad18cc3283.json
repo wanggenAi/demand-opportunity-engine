@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/Neziahtech/streampay/issues/838",
-  "collected_at": "2026-12-17T08:23:16.229627+00:00",
+  "collected_at": "2026-12-18T08:09:25.644241+00:00",
   "source": {
     "url": "https://api.github.com/repos/Neziahtech/streampay/issues/838",
     "repository_url": "https://api.github.com/repos/Neziahtech/streampay",
@@ -59,20 +59,62 @@
     ],
     "state": "open",
     "locked": false,
-    "assignees": [],
+    "assignees": [
+      {
+        "login": "ajulaybeeb",
+        "id": 224918194,
+        "node_id": "U_kgDODWf6sg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/224918194?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/ajulaybeeb",
+        "html_url": "https://github.com/ajulaybeeb",
+        "followers_url": "https://api.github.com/users/ajulaybeeb/followers",
+        "following_url": "https://api.github.com/users/ajulaybeeb/following{/other_user}",
+        "gists_url": "https://api.github.com/users/ajulaybeeb/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/ajulaybeeb/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/ajulaybeeb/subscriptions",
+        "organizations_url": "https://api.github.com/users/ajulaybeeb/orgs",
+        "repos_url": "https://api.github.com/users/ajulaybeeb/repos",
+        "events_url": "https://api.github.com/users/ajulaybeeb/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/ajulaybeeb/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      }
+    ],
     "milestone": null,
-    "comments": 1,
+    "comments": 3,
     "created_at": "2026-12-15T23:50:10Z",
-    "updated_at": "2026-12-16T15:41:35Z",
+    "updated_at": "2026-12-17T16:09:31Z",
     "closed_at": null,
-    "assignee": null,
+    "assignee": {
+      "login": "ajulaybeeb",
+      "id": 224918194,
+      "node_id": "U_kgDODWf6sg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/224918194?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ajulaybeeb",
+      "html_url": "https://github.com/ajulaybeeb",
+      "followers_url": "https://api.github.com/users/ajulaybeeb/followers",
+      "following_url": "https://api.github.com/users/ajulaybeeb/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ajulaybeeb/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ajulaybeeb/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ajulaybeeb/subscriptions",
+      "organizations_url": "https://api.github.com/users/ajulaybeeb/orgs",
+      "repos_url": "https://api.github.com/users/ajulaybeeb/repos",
+      "events_url": "https://api.github.com/users/ajulaybeeb/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ajulaybeeb/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
     "author_association": "OWNER",
     "issue_field_values": [],
     "type": null,
     "status": {
-      "id": 2,
-      "name": "Backlog",
-      "category": "backlog"
+      "id": 3,
+      "name": "Todo",
+      "category": "planned"
     },
     "active_lock_reason": null,
     "sub_issues_summary": {
@@ -146,10 +188,22 @@
   },
   "comments": [
     {
-      "author": "solaawojobi00-bit",
-      "text": "@solaawojobi00-bit has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:e97ffa7d-7a59-4ee8-b2ad-e84464e2f835 -->\n<!-- wave:app-text-start -->\n> This one fits what I work on.\n> \n> After the contract split, scripts/drill_*.sh only covers the old single-contract case. Nothing tests freezing two contracts, or the gap where withdraw_many can settle between the two freezes.\n> \n> I'll add a drill script next to scripts/key_rotation_drill.ts, run from scripts/run_all_drills.sh. It will cover admin and governor compromise separately, assert that withdraws fail after containment and that balances are conserved, and update docs/INCIDENT_RUNBOOK.md with the freeze order.\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/7d1789cd-1e87-41d2-8dff-95bcae60ff07) or assign @solaawojobi00-bit to this issue.",
-      "at": "2026-12-16T15:41:35Z",
-      "url": "https://github.com/Neziahtech/streampay/issues/838#issuecomment-7776531157"
+      "author": "Nwapu-TrustJah",
+      "text": "@Nwapu-TrustJah has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:672f72c1-9949-4c29-8581-1c0c7f44e2da -->\n<!-- wave:app-text-start -->\n> Hi maintainers, I'd like to apply for #838 and will wait for assignment before opening a PR.\n> ​I've reviewed the split-contract incident geometry and existing harness (docs/INCIDENT_RUNBOOK.md, scripts/run_all_drills.sh, scripts/drill_common.sh, scripts/key_rotation_drill.ts, docs/KEY_COMPROMISE_TEMPLATE.md, docs/rotation-runbook.md, .github/workflows/key-rotation-drill.yml, and SECURITY.md).\n> ​Plan:\n> ​1. Map Harness & Freeze Ordering\n> ​Inspect the drill scripts and split contract interfaces (core/stream vs. admin) to see how local/sandbox pairs deploy and tear down.\n> ​Define and document the exact dual-contract freeze order to close the race where withdraw_many settles between freezing the first and second contract.\n> ​2. Single-Command Drill Script\n> ​Build an automated drill runnable from one command against a fresh local/sandbox pair using ephemeral keys only (no real keys or manual steps), printing a timed containment/recovery report with deterministic pass/fail assertions.\n> ​Admin compromise: wrong-order/unauthorized freeze attempts -> ordered dual freeze -> assert withdraw, withdraw_many, and governance fail -> recover (or explicitly log any missing capability like one-time admin wiring with a follow-up) -> unfreeze and assert conserved balances.\n> ​Governor compromise: seed attacker pending proposals -> ordered dual freeze -> assert containment halts settlement/governance -> rotate governor, handle pending proposals, unfreeze, and verify accrual is preserved and balances match exactly.\n> ​Edge cases: mid-batch withdraw_many partial settlement, compromised-key freeze attempts, and pending attacker proposals.\n> ​3. Runbook & Rotation Wiring\n> ​Update docs/INCIDENT_RUNBOOK.md with freeze ordering, commands, and expected outputs.\n> ​Wire into scripts/run_all_drills.sh (or document why not), keep existing drills green, and include the full transcript in the PR with Closes #838.\n> ​Ready once assigned!\n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/7d1789cd-1e87-41d2-8dff-95bcae60ff07) or assign @Nwapu-TrustJah to this issue.",
+      "at": "2026-12-17T14:31:10Z",
+      "url": "https://github.com/Neziahtech/streampay/issues/838#issuecomment-7809237338"
+    },
+    {
+      "author": "ajulaybeeb",
+      "text": "@ajulaybeeb has applied to work on this issue as part of the **Stellar Wave Program**'s 12th wave.\n\n<!-- wave:application-id:a60f967f-21b3-4d63-b741-26806736497d -->\n<!-- wave:app-text-start -->\n> Hi maintainer, I would like to take on this issue \n<!-- wave:app-text-end -->\n\nℹ️ **Repo Maintainers**: To accept this application, [review their application](https://www.drips.network/wave/maintainers/issues/7d1789cd-1e87-41d2-8dff-95bcae60ff07) or assign @ajulaybeeb to this issue.",
+      "at": "2026-12-17T15:27:11Z",
+      "url": "https://github.com/Neziahtech/streampay/issues/838#issuecomment-7810921751"
+    },
+    {
+      "author": "drips-wave[bot]",
+      "text": "Congratulations, @ajulaybeeb! 🎉 Your application was accepted by the repo's maintainers, and the issue is **due on December 23, 2026**.\n\n**🧑‍💻 @ajulaybeeb**: Please resolve the issue such that the repo's maintainers have enough time to review your contribution before the due date. You'll earn Points for completing the issue on-time, which will make you eligible for a share of the **Stellar Wave Program**'s reward pool.\n\n> [!WARNING]\n> When opening a PR, please [link it to this issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) to ensure it gets tracked accurately. Points are awarded when **this issue is marked as completed** by the maintainer.\n\n**🤠 Repo maintainers**: Please keep an eye on the contributor's progress and review their work before the due date. You can manage this issue, including adjusting its complexity and points, [here](https://www.drips.network/wave/maintainers/issues/7d1789cd-1e87-41d2-8dff-95bcae60ff07).\n\n🌊 Happy Wave 🌊",
+      "at": "2026-12-17T16:09:31Z",
+      "url": "https://github.com/Neziahtech/streampay/issues/838#issuecomment-7812185116"
     }
   ],
   "comments_complete": true

@@ -1,0 +1,110 @@
+{
+  "source_api_url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/67",
+  "collected_at": "2026-12-18T08:09:25.644241+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/67",
+    "repository_url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp",
+    "labels_url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/67/labels{/name}",
+    "comments_url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/67/comments",
+    "events_url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/67/events",
+    "html_url": "https://github.com/refactory-lgcns6th/venfit-mock-erp/issues/67",
+    "id": 7096702027,
+    "node_id": "I_kwDOWDeULM8AAAABpv8USw",
+    "number": 67,
+    "title": "feat : [mock-erp] 최초·최종 유효 견적 기록: 순위 없는 공급사 견적 쓰기와 승인 이력 위치 결정",
+    "user": {
+      "login": "salieri009",
+      "id": 136323010,
+      "node_id": "U_kgDOCCAfwg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/136323010?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/salieri009",
+      "html_url": "https://github.com/salieri009",
+      "followers_url": "https://api.github.com/users/salieri009/followers",
+      "following_url": "https://api.github.com/users/salieri009/following{/other_user}",
+      "gists_url": "https://api.github.com/users/salieri009/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/salieri009/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/salieri009/subscriptions",
+      "organizations_url": "https://api.github.com/users/salieri009/orgs",
+      "repos_url": "https://api.github.com/users/salieri009/repos",
+      "events_url": "https://api.github.com/users/salieri009/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/salieri009/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13306148611,
+        "node_id": "LA_kwDOWDeULM8AAAADGRu3Aw",
+        "url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/labels/enhancement",
+        "name": "enhancement",
+        "color": "a2eeef",
+        "default": true,
+        "description": "New feature or request",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13306148658,
+        "node_id": "LA_kwDOWDeULM8AAAADGRu3Mg",
+        "url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/labels/question",
+        "name": "question",
+        "color": "d876e3",
+        "default": true,
+        "description": "Further information is requested",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-18T07:18:41Z",
+    "updated_at": "2026-12-18T07:18:41Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### 영역\n\nvenfit-mock-erp (mock ERP VDF·도담 외부 API, Ven:Fit 연동 계약)\n\n### 작업 목적\n\n2026-12-16 요구사항은 최초 유효 견적과 최종 유효 견적을 각각 승인받아 ERP에 반영하게 한다(FR-ERP-003, FR-ERP-005, FR-ERP-013, NFR-CR-011 / 기능 HOF-02, HOF-03, SYS-05).\n- 최초 유효 견적은 \"순위·선정 사유·선정 승인 없이\" 반영한다(FR-ERP-003).\n- 내용이 같으면 중복 등록하지 않는다. 미협상이면 \"동일 견적 한 건에 두 유형의 승인이 조회돼야 한다\"(NFR-CR-011).\n\n지금 견적 관련 외부 쓰기는 VDF `POST /purchase/quote-handoffs`와 도담 `POST /purchase/sites/{site}/quote-inbox`뿐이다. 둘 다 순위·묶음 사유가 붙은 추천 견적 묶음을 받는다. 그래서 순위 없는 최초 견적을 표현할 수 없고, 최초·최종 구분도 없다. 요구사항 명세서 25쪽 검토 73번(FR-ERP-013)도 \"ERP별 최초·최종·지연 견적과 선정 결과의 저장·재조회 범위\"를 확보하라고 한다.\n\n### 실제 ERP 조사 결과\n\n| ERP | 공급사 견적을 기록하는 곳 | 수정·재견적 | 최초·최종 구분 |\n| --- | --- | --- | --- |\n| Odoo 18 (VDF 원형) | 공급사별 RFQ `purchase.order`(`draft`·`sent`)와 행 `purchase.order.line`. 대안 RFQ는 `purchase.order.group`으로 묶는다. 외부 PR 품목행을 가리키는 필드는 없다 | 같은 RFQ 행을 고친다. 판(버전) 연결 필드는 없다 | 없음 |\n| SAP S/4HANA 2025 (참고) | RFQ와 별도 문서인 Supplier Quotation(`A_SupplierQuotation`·`A_SupplierQuotationItem`). 견적 품목이 RFQ 품목과 PR 품목을 함께 가리킨다. 외부 시스템은 SOAP `SupplierQuotationS4Request_In`으로 만들 수 있다(견적 외부 ID 필수, Submitted·Awarded 상태만) | `Submit`은 한 번뿐이고, 제출 뒤에도 같은 문서를 고친다. 바뀐 내용은 History에만 남는다. 버전(Revise)은 별도 영역인 Product Sourcing 견적에 있다 | 없음. 승인 워크플로는 낙찰에 걸리고 견적 내용 자체를 승인하는 단계는 없다 |\n| 국산 ERP (도담 원형) | 도담 원형인 뉴젠 K-ERP 공식 제안서의 구매 흐름은 \"청구품의> 발주> 입고의뢰> 입고검사> 입고처리\"이고, 견적등록은 영업 쪽에만 있다. 더존 iCUBE도 구매 흐름에 견적이 없다. 구매 견적이 공개 문서로 확인되는 것은 이카운트 `단가요청`(거래처·품목코드·수량·단가 입력, 주문내용·발주계획에서 불러오기)과 더존 ERP 10 전자구매 소개서(마케팅 소개 자료 수준, 투찰입력: 입찰금액·첨부, 구매요청 자동불러오기)다 | 이카운트는 단가요청조회에서 원 전표를 고쳐 저장한다. 차수를 따로 남기는 기능은 공개 문서에서 찾지 못했다 | 이카운트 공개 문서에서 찾지 못함. 다른 제품은 확인하지 못함 |\n\nOdoo 18·SAP 표준에는 \"최초 유효 견적·최종 유효 견적\" 역할이나 한 견적에 승인 두 건을 연결하는 구조가 없고, 이카운트 공개 자료에서도 확인되지 않았다.\n\n현재 mock 내부에는 이미 공급사 견적 문서가 있다. 다만 순위·사유 없이 견적을 단독으로 등록하는 외부 쓰기 경로로는 열려 있지 않다.\n- VDF: 발송 건 `purchase_order`(`draft`·`sent`)와 회신 견적 `vendor_offer`(revision). 직원 경로 `POST /purchase/purchase-orders/{order_id}/offers`\n- 도담: `rfq`·`rfq_vendor`와 회신 견적 `rfq_response`(revision). 직원 경로 `POST /purchase/sites/{site}/rfqs/{no}/vendors/{vendor}/responses`\n\n### 작업 내용 (제안)\n\n**실제 ERP에 있는 것: 공급사별 견적 문서 기록 (순위·사유 없이)**\n- VDF: Odoo RFQ처럼 공급사별 발송 건과 회신 견적(품목, 수량, 단가, 납기)을 기록하는 외부 쓰기를 연다. 내부의 `purchase_order`·`vendor_offer`를 그대로 쓴다.\n- 도담: 원형인 K-ERP에는 구매 견적 문서가 없다. 아래 팀 결정 5에 따른다.\n- 순위·선정 사유는 받지 않는다. 기존 `quote-handoffs`·`quote-inbox`는 건드리지 않는다.\n\n**실제 ERP에 없는 것: 팀 결정으로 넘긴다** (아래)\n\n### 팀 결정 필요\n\n1. **최초·최종 승인 이력을 어디에 둘지**: 실제 ERP에 근거가 있는 안은 두 가지다.\n   - (가) 최초·최종 내용이 같으면 ERP에 견적 문서 한 건만 남기고, 최초·최종 승인과 ERP 등록 번호의 연결은 Ven:Fit에 둔다(협상으로 견적 내용이 바뀔 때의 덮어쓰기·버전 방식은 결정 3에서 정한다). FR-ERP-013이 \"벤핏은 … 승인 내역을 실제 ERP 등록 내역과 … 연결하여 관리\"라고 적은 것과 맞는다. NFR-CR-011의 \"조회\"는 Ven:Fit에서 조회하는 것으로 읽는다.\n   - (나) SAP Product Sourcing처럼 견적에 버전을 두고 이전 버전을 읽기 전용으로 남긴다. 승인 이력은 여전히 ERP 밖에 둔다.\n   - 제안은 (가)다. ERP 안에 승인 두 건을 남기는 구조는 실제 ERP 근거가 없다.\n2. **같은 견적을 다시 보낼 때 무엇으로 막을지**: Odoo는 External ID(`ir.model.data`, `(module, name)` 고유)로 레코드를 찾는다. `BaseModel.load()`를 쓰면 External ID와 레코드를 한 호출로 적재할 수 있다. SAP SOAP은 견적·품목 외부 ID를 필수로 받는다(같은 외부 ID 재전송 동작은 공개 문서로 확인하지 못함). 이카운트 Open API에는 단가요청 입력 API가 없고, 구매입력 API의 `UPLOAD_SER_NO`는 여러 행을 한 전표로 묶는 순번일 뿐 중복 방지 기능은 문서에 없다. 지금 mock은 PR 등록에 `external_id`·`interface_key`를, 추천 견적 묶음에 `approval_key`·`handoff_key`를 쓴다. 견적 기록에는 어느 키를 쓸지 정한다(접수 결과 조회 Issue 결정 3의 외부 참조 길이·고유성과 함께 정한다).\n3. **수정 견적을 어떻게 남길지**: 실제 ERP는 같은 문서를 고치거나(SAP 표준, 이카운트 단가요청) 새 버전을 만든다(SAP Product Sourcing). 지금 mock 내부는 revision을 올린다. HOF-05(인계 후 수정 견적)와 함께 정한다.\n4. **기존 쓰기 범위와의 관계**: 현재 `venfit-integration.md` 기준 Ven:Fit 외부 쓰기는 PR 등록(쓰기 ①)과 추천 견적 전송(쓰기 ②) 두 곳뿐이다(메일 제외). 12/16 요구는 견적 기록과 선정 기록(별도 Issue)을 더한다. 바뀐 범위를 연동 문서에 적는다.\n5. **도담 견적 기록 대상**: 도담 원형인 K-ERP 구매에는 견적 문서가 없다.\n   - (가) K-ERP 원형을 지켜 도담에는 견적 기록을 두지 않는다. 지금 `quote_inbox`가 안고 있는 문제(\"K-ERP 참고 모델에 없던 임시 설계\")가 그대로 남는다.\n   - (나) 이카운트 `단가요청`처럼 거래처·품목·수량·단가를 남기는 구매 견적을 둔다. 도담 내부에 이미 `rfq`·`rfq_vendor`·`rfq_response` 테이블이 있으므로 이를 재사용하는 외부 쓰기 경로를 연다(기존 직원 경로는 선행 `rfq`·`rfq_vendor`가 필요하고 멱등 키가 없으므로, 필요 시 RFQ·거래처 생성과 외부 참조·멱등 처리를 함께 넣는다). 이 경우 README에 도담의 참고 ERP로 이카운트를 더했다고 적는다.\n   - 제안은 (나)다. 선정 기록 Issue의 도담 안도 (나)를 전제로 한다.\n\n### 완료 조건\n\n- [ ] 팀이 위 결정 1~5를 정한다\n- [ ] (구현할 때) 순위·사유 없이 공급사 견적을 기록하는 VDF(및 결정 5에 따라 도담) 외부 쓰기와 조회가 추가된다\n- [ ] `venfit-integration.md`의 쓰기 목록, \"실제 ERP 근거\" 표, \"아직 합의가 필요한 것\"이 갱신된다\n- [ ] mock_companies 자동 테스트가 통과한다\n\n### 다른 영역 영향\n\nVen:Fit ERP 어댑터의 견적 기록 쓰기(OPS-01, HOF-02·03)와 멱등 키(SYS-03). 기존 `quote-handoffs`·`quote-inbox`를 쓰는 화면·테스트는 그대로다.\n\n### 참고 사항\n\n- 조사 기준일 2026-12-17, 기준 코드 `develop` 1c8280a. 요구사항은 2026-12-16 기준이며 그 뒤 중앙 시트 변경은 확인하지 않았다.\n- 도담 `quote_inbox`는 README와 `venfit-integration.md`에 K-ERP 참고 모델에 없던 임시 설계라고 적혀 있다.\n- 지금 두 ERP의 추천 견적 재전송 비교 해시에는 `selection_reason`이 들어가지 않는다. 같은 키로 사유만 바꾸면 처음 사유가 돌아온다.\n- Odoo 18: [purchase_order.py](https://github.com/odoo/odoo/blob/18.0/addons/purchase/models/purchase_order.py#L18-L107), [대안 RFQ (purchase.py)](https://github.com/odoo/odoo/blob/18.0/addons/purchase_requisition/models/purchase.py#L10-L43), [ir.model.data 고유 인덱스](https://github.com/odoo/odoo/blob/18.0/odoo/addons/base/models/ir_model.py#L2233-L2300), [BaseModel.load](https://github.com/odoo/odoo/blob/18.0/odoo/models.py#L1279), [RFQ 문서](https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/purchase/manage_deals/rfq.html)\n- SAP: [Supplier Quotation API (API_QTN_PROCESS)](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91af7f8d3acd47da90d33aaacfcd0d59/87a40bc9b4db43d89fcbb6e10dd152fe.html), [Manage Supplier Quotations](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/e4eadbb277ab4372b8635d0a8bb9141e.html), [SupplierQuotationS4Request_In](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91af7f8d3acd47da90d33aaacfcd0d59/be29573bbeec4f3a8bf5801c61a73541.html), [Product Sourcing 견적 버전](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/16e6b1ec6dd64cce9ef768e79f2d24b2.html), [Supplier Quotation 워크플로](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/f8075a8a79ef4472a795a8064d3d05dd.html)\n- 국산 ERP: [뉴젠 K-ERP 제안서 P.12·P.16·P.17](https://www.newzensolution.co.kr/common/download.jsp?dirNm=data/ppt&fNm=K-ERP_%EC%A0%9C%EC%95%88%EC%84%9C.pdf), [더존 iCUBE 구매관리 매뉴얼 P.6](https://www.douzoneon.com/s1/down/manual/icube_logistics_03.pdf), [이카운트 견적(단가)요청](https://www.ecount.com/kr/ecount/product/purchasing_purchase-request), [이카운트 FAQ: 단가요청 입력](https://www.ecount.com/kr/ecount/service/faq-view?record_sid=8717O2O6PDT7M6W), [이카운트 FAQ: 단가요청 수정](https://www.ecount.com/kr/ecount/service/faq-view?record_sid=7WCMJ59A2H71G5B), [이카운트 오픈 API](https://www.ecount.com/kr/ecount/product/erp_open-api), [이카운트 FAQ: UPLOAD_SER_NO](https://www.ecount.com/kr/ecount/service/faq-view?record_sid=86M69TUEVS66V1S), [더존 ERP 10 소개서 P.19](https://kr.object.ncloudstorage.com/nowis/erpnmore2024/ERP%2010_240726.pdf)\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/67/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/67/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

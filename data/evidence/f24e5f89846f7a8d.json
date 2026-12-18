@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48122",
+  "collected_at": "2026-12-18T08:09:25.644241+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48122",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48122/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48122/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48122/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48122",
+    "id": 7094122727,
+    "node_id": "I_kwDOC4Q8Qs8AAAABpte45w",
+    "number": 48122,
+    "title": "`round()` expression rounds some halves down, e.g. `(1.005).round(2)` returns `1`",
+    "user": {
+      "login": "OMD-123",
+      "id": 167901945,
+      "node_id": "U_kgDOCgH6-Q",
+      "avatar_url": "https://avatars.githubusercontent.com/u/167901945?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/OMD-123",
+      "html_url": "https://github.com/OMD-123",
+      "followers_url": "https://api.github.com/users/OMD-123/followers",
+      "following_url": "https://api.github.com/users/OMD-123/following{/other_user}",
+      "gists_url": "https://api.github.com/users/OMD-123/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/OMD-123/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/OMD-123/subscriptions",
+      "organizations_url": "https://api.github.com/users/OMD-123/orgs",
+      "repos_url": "https://api.github.com/users/OMD-123/repos",
+      "events_url": "https://api.github.com/users/OMD-123/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/OMD-123/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-18T04:02:50Z",
+    "updated_at": "2026-12-18T04:03:02Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "`{{ (1.005).round(2) }}` returns `1` instead of `1.01`. `round()` uses `toFixed`, which rounds the stored binary value, and 1.005 is stored as 1.00499999999999989. Other examples: `(2.675).round(2)` gives `2.67` and `(1.45).round(1)` gives `1.4`. Spreadsheet `ROUND` gives 1.01, 2.68 and 1.5. This affects workflows that round prices, tax or currency amounts.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48122/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48122/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @OMD-123,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9989\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9989](https://linear.app/n8n/issue/GHC-9989)",
+      "at": "2026-12-18T04:03:00Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48122#issuecomment-7829739550"
+    }
+  ],
+  "comments_complete": true
+}

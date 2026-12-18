@@ -1,0 +1,110 @@
+{
+  "source_api_url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/68",
+  "collected_at": "2026-12-18T08:09:25.644241+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/68",
+    "repository_url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp",
+    "labels_url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/68/labels{/name}",
+    "comments_url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/68/comments",
+    "events_url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/68/events",
+    "html_url": "https://github.com/refactory-lgcns6th/venfit-mock-erp/issues/68",
+    "id": 7096702447,
+    "node_id": "I_kwDOWDeULM8AAAABpv8V7w",
+    "number": 68,
+    "title": "feat : [mock-erp] 업체 선정 결과 기록(발주 없음): 도담 단가확정형 선정, VDF 처리 결정",
+    "user": {
+      "login": "salieri009",
+      "id": 136323010,
+      "node_id": "U_kgDOCCAfwg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/136323010?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/salieri009",
+      "html_url": "https://github.com/salieri009",
+      "followers_url": "https://api.github.com/users/salieri009/followers",
+      "following_url": "https://api.github.com/users/salieri009/following{/other_user}",
+      "gists_url": "https://api.github.com/users/salieri009/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/salieri009/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/salieri009/subscriptions",
+      "organizations_url": "https://api.github.com/users/salieri009/orgs",
+      "repos_url": "https://api.github.com/users/salieri009/repos",
+      "events_url": "https://api.github.com/users/salieri009/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/salieri009/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13306148611,
+        "node_id": "LA_kwDOWDeULM8AAAADGRu3Aw",
+        "url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/labels/enhancement",
+        "name": "enhancement",
+        "color": "a2eeef",
+        "default": true,
+        "description": "New feature or request",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13306148658,
+        "node_id": "LA_kwDOWDeULM8AAAADGRu3Mg",
+        "url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/labels/question",
+        "name": "question",
+        "color": "d876e3",
+        "default": true,
+        "description": "Further information is requested",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-18T07:18:43Z",
+    "updated_at": "2026-12-18T07:18:43Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### 영역\n\nvenfit-mock-erp (mock ERP VDF·도담 외부 API, Ven:Fit 연동 계약)\n\n### 작업 목적\n\n구매 담당자는 품목별 업체 한 곳과 선정 근거를 확정해 ERP에 기록하고, 이 단계에서 실제 발주서는 만들지 않는다(FR-ERP-006, FR-ERP-003 / 기능 HOF-01~03). 경쟁 경로는 최신 유효 견적을, 계약 경로는 FR-SUP-006에서 고른 계약을 선정에 연결한다.\n\n지금 외부 API에는 발주와 떨어진 선정 기록이 없다. 기존 `selection_reason`은 추천 견적 묶음 하나에 붙는 사유다. 내부에서는 VDF `award`가 낙찰과 동시에 발주를 확정하고, 도담은 직원이 발주를 등록할 때 업체를 고른다.\n\n### 실제 ERP 조사 결과\n\n| ERP | 선정(낙찰)을 무엇으로 표현하나 | 발주 없이 선정만 남기나 | 선정·탈락 사유 필드 |\n| --- | --- | --- | --- |\n| Odoo 18 (VDF 원형) | 독립된 선정 문서가 없다. 대안 비교 화면의 Choose(`action_choose`)는 같은 품목을 가진 다른 미확정 RFQ 행의 수량을 0으로 바꿀 뿐이다. 대안 RFQ 취소는 발주 확정(`button_confirm`) 때 \"Cancel Alternatives\"로 일어난다 | 아니오. 선정 결과는 확정된 발주로 남는다 | 없음 |\n| SAP S/4HANA 2025 (참고) | 견적 헤더 상태 `Awarded`와 품목 `AwardedQuantity`. 여러 견적에 수량을 나눠 낙찰할 수 있다. 낙찰은 승인 워크플로를 거친다. Product Sourcing에는 별도 선정안 문서 Awarding Scenario가 있다 | 아니오. 낙찰이 승인되면 RFQ에 정한 후속 문서(수량계약·금액계약·표준 발주, 단 RSI는 표준 발주만)가 자동으로 만들어진다. 후속 문서 없이 낙찰만 남기는 설정은 공개 문서에서 찾지 못했다 | 공개 문서에서 구조화 필드를 찾지 못함(메모·첨부만) |\n| 국산 ERP (도담 원형) | 이카운트: `단가요청진행단계` → `단가요청비교현황` → `[확정단가선택/수정]` → `[단가확정/저장(F8)]`로 확정 단가·거래처를 저장한다. 품목별로 원하는 단가만 확정할 수 있고 마감 뒤에도 단가표가 남는다. 더존 ERP 10 전자구매 소개서: 업체선정방식(총액별, 품목별), \"입찰결과서 확정, 거래처선정(우선협상, 최종선정, 유찰 등) 관련 통지\", \"업체 선정 완료 후 입찰결과서가 자동 생성\". 더존 iCUBE: `청구품의등록`에 거래처·품번·품의수량을 적고 `청구품의승인등록`으로 승인한다. 도담 원형인 K-ERP 청구품의에 거래처 칸이 있는지는 확인하지 못했다 | 이카운트는 예. 발주서는 다음 단계에서 `발주서입력`의 `[단가요청]`으로 불러와 따로 만든다. ERP 10 소개서는 다음 단계를 \"입찰 완료 → ERP에 발주(PO) 생성\"으로 설명한다. iCUBE는 품의 승인 뒤 `발주등록`에서 `품의승인적용`으로 발주한다 | 공개 문서에서 찾지 못함. 이카운트 FAQ에 사유 칸이 없다. iCUBE 품의 승인 화면의 `승인사유`(선택)는 승인에 대한 사유다 |\n\n### 작업 내용 (제안)\n\n**도담: 이카운트 `단가확정`처럼 선정 확정을 발주와 따로 기록한다**\n- 견적 기록 Issue의 도담 구매 견적(결정 5 (나))을 비교해, 품목별 확정 거래처·확정 단가를 저장한다(이카운트 `단가확정/저장`).\n- 발주는 만들지 않는다. 직원이 발주 등록에서 확정 건을 불러와 발주한다(이카운트 `발주서입력`의 `[단가요청]` 불러오기).\n- 저장하는 값은 출처에 있는 것(근거 견적·품의 행, 품목, 거래처, 확정 단가)만 둔다. 선정 근거는 결정 2에 따른다.\n- 견적 기록 Issue의 결정 5가 (가)이면 도담에는 비교할 견적이 없다. 그때는 iCUBE 청구품의처럼 품의에 거래처를 지정하는 방식만 남는데, K-ERP 청구품의에 거래처 칸이 있는지 확인되지 않았으므로 다시 정한다.\n\n**VDF: Odoo 18에는 발주와 떨어진 선정 기록이 없다.** 아래 팀 결정 1에 따른다.\n\n### 팀 결정 필요\n\n1. **VDF 선정 기록을 어떻게 할지**\n   - (가) Odoo 그대로 둔다. VDF ERP에는 선정 기록을 쓰지 않고, 선정 결과와 근거는 Ven:Fit에 남긴다. 발주는 지금처럼 VDF 직원이 만든다.\n   - (나) 경쟁 경로는 SAP처럼 견적 헤더에 낙찰 상태(`Awarded`), 품목에 낙찰 수량(`AwardedQuantity`)을 표시한다. 단 SAP은 낙찰 승인 뒤 후속 문서를 자동으로 만들고 mock은 만들지 않으므로 이 차이를 문서에 적고, README의 VDF 참고 ERP에도 SAP을 덧붙인다.\n   - FR-ERP-006은 ERP 기록을 요구한다. (가)를 고르면 VDF에서는 이 요구를 \"ERP에 선정 기록 기능 없음\"으로 처리하는 근거를 OPS-01 연동 규격에 남겨야 한다.\n2. **선정 근거를 어디에 둘지**: 조사한 ERP 어디에도 공개된 구조화 사유 필드가 없다. 자유 텍스트 메모로 받을지, Ven:Fit에만 둘지 정한다. 구조화 필드를 mock에 더하면 실제 ERP 근거가 없다고 표시한다.\n3. **품목행당 업체 한 곳 제약**: SAP은 수량 분할 낙찰을 허용한다. \"한 품목행에 두 업체를 동시에 확정할 수 없다\"는 Ven:Fit 규칙(FR-ERP-006)이다. 이 검사를 ERP mock에도 둘지, Ven:Fit에서만 할지 정한다.\n4. **계약 경로 선정**: 계약 경로는 견적이 없으므로 견적 대신 계약을 선정에 연결한다(FR-ERP-006, NFR-CR-012). 계약 조회 Issue 제안대로 VDF에만 계약을 두면, VDF 결정 1 (나)의 \"견적에 낙찰 표시\"만으로는 VDF 무견적 계약 선정을 담을 수 없다. VDF·도담 각각에서 계약 경로 선정을 ERP에 기록할지(별도 선정 레코드 등), Ven:Fit에만 남길지 계약 조회 Issue 결정 1과 함께 정한다.\n5. **기존 쓰기 범위와의 관계**: 선정 기록은 현재 `venfit-integration.md` 기준 외부 쓰기 두 곳(PR 등록, 추천 견적 전송) 밖에 있다. 견적 기록 Issue의 결정 4와 함께 정한다.\n\n### 완료 조건\n\n- [ ] 팀이 위 결정 1~5를 정한다\n- [ ] (구현할 때) 결정된 대상 ERP(도담·VDF)의 선정 기록과 조회가 추가되고, 발주는 만들어지지 않는다\n- [ ] `venfit-integration.md`의 쓰기 목록과 \"실제 ERP 근거\" 표가 갱신된다\n- [ ] mock_companies 자동 테스트가 통과한다\n\n### 다른 영역 영향\n\nVen:Fit ERP 어댑터의 선정 기록 쓰기(OPS-01, HOF-03)와 승인 대조(SYS-05). 도담은 직원 화면(`dodam/web/index.html`) 발주 등록에서 선정 기록을 불러오는 변경이 생기고, 결정 1 (나)를 고르면 VDF 직원 화면(`vdf/web/index.html`, PR #62로 최근 갱신)에도 낙찰 표시가 추가된다.\n\n### 참고 사항\n\n- 조사 기준일 2026-12-17, 기준 코드 `develop` 1c8280a. 요구사항은 2026-12-16 기준이며 그 뒤 중앙 시트 변경은 확인하지 않았다.\n- Odoo 18: [action_choose](https://github.com/odoo/odoo/blob/18.0/addons/purchase_requisition/models/purchase.py#L302-L330), [button_confirm과 대안 처리](https://github.com/odoo/odoo/blob/18.0/addons/purchase_requisition/models/purchase.py#L111-L126), [대안 경고 마법사](https://github.com/odoo/odoo/blob/18.0/addons/purchase_requisition/wizard/purchase_requisition_alternative_warning.py#L7-L23), [Call for tenders 문서](https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/purchase/manage_deals/calls_for_tenders.html)\n- SAP: [Compare Supplier Quotations](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/14cf681cd716412baaf04199e3c96782.html), [Follow-On Documents](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/64b88cf327ec4ed18715d596f7fbb299.html), [Supplier Quotation 워크플로](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/f8075a8a79ef4472a795a8064d3d05dd.html), [Manage Awarding Scenarios](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/af56421b0d944da9a13a0ebcd6c02e20.html), [A_SupplierQuotationItem](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/91af7f8d3acd47da90d33aaacfcd0d59/786362673a7f45c694af940c97cabb47.html), [Reasons in Product Sourcing](https://help.sap.com/docs/SAP_S4HANA_ON-PREMISE/af9ef57f504840d2b81be8667206d485/a4bf041274994e348512cc8bd2592420.html)\n- 국산 ERP: [이카운트 FAQ: 단가요청 비교 후 단가확정·발주서 작성](https://www.ecount.com/kr/ecount/service/faq-view?record_sid=86M6BP6WT156USU), [이카운트 FAQ: 매입처 견적 입력과 단가확정](https://www.ecount.com/kr/ecount/service/faq-view?record_sid=8717O2O6PDT7M6W), [이카운트 견적(단가)요청](https://www.ecount.com/kr/ecount/product/purchasing_purchase-request), [더존 ERP 10 소개서 P.18·P.19](https://kr.object.ncloudstorage.com/nowis/erpnmore2024/ERP%2010_240726.pdf), [더존 iCUBE 구매관리 매뉴얼 P.10~12](https://www.douzoneon.com/s1/down/manual/icube_logistics_03.pdf)\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/68/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/refactory-lgcns6th/venfit-mock-erp/issues/68/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

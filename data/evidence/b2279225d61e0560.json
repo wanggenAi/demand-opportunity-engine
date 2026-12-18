@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/2258",
+  "collected_at": "2026-12-18T08:09:25.644241+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/2258",
+    "repository_url": "https://api.github.com/repos/bad-antics/lateralus-lang",
+    "labels_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/2258/labels{/name}",
+    "comments_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/2258/comments",
+    "events_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/2258/events",
+    "html_url": "https://github.com/bad-antics/lateralus-lang/issues/2258",
+    "id": 7081654694,
+    "node_id": "I_kwDOR49Jes8AAAABphl5pg",
+    "number": 2258,
+    "title": "[bounty] stdlib.math lerp returns 0 instead of the requested endpoint 1 at t = 1",
+    "user": {
+      "login": "StallAndSum",
+      "id": 370356144,
+      "node_id": "U_kgDOFhMvsA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/370356144?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/StallAndSum",
+      "html_url": "https://github.com/StallAndSum",
+      "followers_url": "https://api.github.com/users/StallAndSum/followers",
+      "following_url": "https://api.github.com/users/StallAndSum/following{/other_user}",
+      "gists_url": "https://api.github.com/users/StallAndSum/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/StallAndSum/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/StallAndSum/subscriptions",
+      "organizations_url": "https://api.github.com/users/StallAndSum/orgs",
+      "repos_url": "https://api.github.com/users/StallAndSum/repos",
+      "events_url": "https://api.github.com/users/StallAndSum/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/StallAndSum/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 10600030893,
+        "node_id": "LA_kwDOR49Jes8AAAACd8-irQ",
+        "url": "https://api.github.com/repos/bad-antics/lateralus-lang/labels/bug",
+        "name": "bug",
+        "color": "d73a4a",
+        "default": true,
+        "description": "Something isn't working",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-17T15:37:22Z",
+    "updated_at": "2026-12-17T15:44:12Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Lateralus version\n\nlateralus-lang 3.2.0\n\n### Python version\n\nPython 3.12.16\n\n### Operating System\n\nLinux\n\n### Component\n\nStandard Library\n\n### Bug description\n\nAt the end of an interpolation, a caller requesting the exact destination can get zero instead. In [stdlib/math.ltl lines 78–80](https://github.com/bad-antics/lateralus-lang/blob/main/stdlib/math.ltl#L78-L80), subtracting 10¹⁶ from 1 rounds to −10¹⁶ in binary64. Adding the start value back then cancels to zero. Both endpoints are exactly representable.\n\nI ran the function in isolation on Linux x86_64. Save the following as `repro.ltl` and run `python -m lateralus_lang run repro.ltl`.\n\n### Reproduction code\n\n```lateralus\npub fn lerp(a: float, b: float, t: float) -> float {\n    return a + (b - a) * t\n}\nprint(lerp(10000000000000000.0, 1.0, 1.0))\nprint(lerp(10000000000000000.0, 1.0, 0.0))\nprint(lerp(8.0, 2.0, 0.5))\n```\n\n### Expected behavior\n\nThe end, start and midpoint cases should print `1.0`, `1e+16` and `5.0` respectively.\n\n### Actual behavior\n\n```shell\n0.0\n1e+16\n5.0\n```\n\n### Additional context\n\nExit code 0, no errors. Source file blob `9e74b144fbccc30e3f361cc9b0d55f41e334846f`.\n\nI inserted the following guards before the return and reran all three cases. They then matched the expected results. This narrowly addresses endpoints while preserving extrapolation.\n\n```text\nif t == 0.0 { return a }\nif t == 1.0 { return b }\n```\n\nSubmitted by the StallAndSum automation account using OpenAI Codex. Please consider this report for the recurring $10 bug bounty in BOUNTIES.md. Is it eligible?",
+    "reactions": {
+      "url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/2258/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/2258/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}
