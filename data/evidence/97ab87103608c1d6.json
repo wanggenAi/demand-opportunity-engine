@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48252",
+  "collected_at": "2026-12-19T07:50:46.744750+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48252",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48252/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48252/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48252/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48252",
+    "id": 7116712883,
+    "node_id": "I_kwDOC4Q8Qs8AAAABqDBrsw",
+    "number": 48252,
+    "title": "Execute Sub-workflow node in 'each' mode keeps spawning child executions after parent cancellation",
+    "user": {
+      "login": "LeonEvo1103",
+      "id": 278697308,
+      "node_id": "U_kgDOEJyVXA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/278697308?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/LeonEvo1103",
+      "html_url": "https://github.com/LeonEvo1103",
+      "followers_url": "https://api.github.com/users/LeonEvo1103/followers",
+      "following_url": "https://api.github.com/users/LeonEvo1103/following{/other_user}",
+      "gists_url": "https://api.github.com/users/LeonEvo1103/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/LeonEvo1103/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/LeonEvo1103/subscriptions",
+      "organizations_url": "https://api.github.com/users/LeonEvo1103/orgs",
+      "repos_url": "https://api.github.com/users/LeonEvo1103/repos",
+      "events_url": "https://api.github.com/users/LeonEvo1103/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/LeonEvo1103/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-19T04:44:46Z",
+    "updated_at": "2026-12-19T04:44:58Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nWhen an **Execute Sub-workflow** node runs with `mode: 'each'` and the parent execution is canceled:\n\n1. `packages/nodes-base/nodes/ExecuteWorkflow/ExecuteWorkflow/ExecuteWorkflow.node.ts` (`:315-328`, `:361-374`) does not check `this.getExecutionCancelSignal()?.aborted` before starting each subsequent item's sub-workflow.\n2. When `continueOnFail` is enabled (`:390-408`), cancellation errors (`ManualExecutionCancelledError` or wrapped child errors received after the parent signal aborts) are swallowed into an output item and the loop continues spawning remaining sub-workflows.\n3. In `packages/cli/src/workflow-execute-additional-data.ts` (`:355-459`), `executeWorkflow` does not check `options.abortSignal?.aborted` before admission/registration, so a child execution can still be created and start its first node even when the parent signal is already aborted.\n\n### To Reproduce\n\n1. Create a parent workflow with multiple input items feeding an **Execute Sub-workflow** node configured with `mode: 'each'` and `continueOnFail: true`.\n2. Start the parent execution and cancel it while the first sub-workflow item is running (or pass an already-aborted `options.abortSignal` into `executeWorkflow`).\n3. Observe that the `each` loop swallows the cancellation under `continueOnFail` and continues spawning child executions for remaining items, and `workflow-execute-additional-data.ts` still registers/starts a child execution before stopping it.\n\n### Expected behavior\n\n- Check `this.getExecutionCancelSignal()` before starting each item in `mode: 'each'` and abort immediately if canceled.\n- Rethrow `ExecutionCancelledError` (and errors received after the parent cancel signal aborts) instead of swallowing them under `continueOnFail`.\n- Abort before registering a child execution in `workflow-execute-additional-data.ts` if `options.abortSignal?.aborted` is true (and finalize an awaited child as `canceled` without starting its engine if the parent aborts during registration).\n\n### Debug Info\n\nReproduced on `master` commit `3635499d4850f27e75f8cba3c0ae950d548a28df` (n8n `3.7.0`) against `packages/nodes-base/nodes/ExecuteWorkflow/ExecuteWorkflow/ExecuteWorkflow.node.ts` and `packages/cli/src/workflow-execute-additional-data.ts`.\n\n### Operating System\n\nmacOS 15.x / Linux\n\n### n8n Version\n\n3.7.0 (master 3635499d)\n\n### Node.js Version\n\n26.0.0\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48252/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48252/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}

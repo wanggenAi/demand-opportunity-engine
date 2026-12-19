@@ -1,0 +1,130 @@
+{
+  "source_api_url": "https://api.github.com/repos/EnergyInnovation/eps-us/issues/447",
+  "collected_at": "2026-12-19T07:50:46.744750+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/EnergyInnovation/eps-us/issues/447",
+    "repository_url": "https://api.github.com/repos/EnergyInnovation/eps-us",
+    "labels_url": "https://api.github.com/repos/EnergyInnovation/eps-us/issues/447/labels{/name}",
+    "comments_url": "https://api.github.com/repos/EnergyInnovation/eps-us/issues/447/comments",
+    "events_url": "https://api.github.com/repos/EnergyInnovation/eps-us/issues/447/events",
+    "html_url": "https://github.com/EnergyInnovation/eps-us/issues/447",
+    "id": 7110027880,
+    "node_id": "I_kwDODOIMus8AAAABp8pqaA",
+    "number": 447,
+    "title": "Transmission costs: add peak-load growth driver, base O&M on peak load, fix off-grid cost term and start-year cost splits",
+    "user": {
+      "login": "dobrien13",
+      "id": 111890597,
+      "node_id": "U_kgDOBqtQpQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111890597?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dobrien13",
+      "html_url": "https://github.com/dobrien13",
+      "followers_url": "https://api.github.com/users/dobrien13/followers",
+      "following_url": "https://api.github.com/users/dobrien13/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dobrien13/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dobrien13/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dobrien13/subscriptions",
+      "organizations_url": "https://api.github.com/users/dobrien13/orgs",
+      "repos_url": "https://api.github.com/users/dobrien13/repos",
+      "events_url": "https://api.github.com/users/dobrien13/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dobrien13/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 6727361618,
+        "node_id": "LA_kwDODOIMus8AAAABkPtkUg",
+        "url": "https://api.github.com/repos/EnergyInnovation/eps-us/labels/5.0",
+        "name": "5.0",
+        "color": "0052CC",
+        "default": false,
+        "description": "",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 6740028443,
+        "node_id": "LA_kwDODOIMus8AAAABkbysGw",
+        "url": "https://api.github.com/repos/EnergyInnovation/eps-us/labels/5.1",
+        "name": "5.1",
+        "color": "0052CC",
+        "default": false,
+        "description": "",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 7419468872,
+        "node_id": "LA_kwDODOIMus8AAAABujwcSA",
+        "url": "https://api.github.com/repos/EnergyInnovation/eps-us/labels/Electricity",
+        "name": "Electricity",
+        "color": "DEBAE0",
+        "default": false,
+        "description": "",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-18T19:46:49Z",
+    "updated_at": "2026-12-18T19:46:49Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": {
+      "id": 17660668,
+      "node_id": "IT_kwDOBrORbs4BDXr8",
+      "name": "Feature",
+      "description": "A request, idea, or new functionality",
+      "color": "blue",
+      "created_at": "2024-02-14T02:44:59Z",
+      "updated_at": "2024-10-08T20:21:28Z",
+      "is_enabled": true
+    },
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Problem\nTransmission capital spending only grows with new power plant capacity, at a low per-MW cost (`TCCpUNEC` = $18,921/MW in 2012 $, about $26/kW in 2025 $). Transmission O&M grows with total plant capacity (nameplate).\n\nLBL's December 2026 review of transmission costs finds most spending is driven by replacing aging lines, reliability and load growth, not new plants. Because nameplate capacity grows faster than peak load, O&M grows too fast in clean-power scenarios. By 2050, under BAU nameplate grows 68% while peak load grows 32%. Under Climate Ambition the figures are 129% and 66%.\n\n## Proposed changes\n\n**Ready for 5.0 (tested):**\n- [ ] **Add a load-growth cost.** Add `Change in Peak Load * TCCpUIiPL Transmission Construction Cost per Unit Increase in Peak Load` to `Transmission Construction Costs` and its BAU twin. The new input is set up like `DCCpUIiPL`, with a CSV at `InputData/elec/TCCpUIiPL/`. With the value at 0, the outputs compared under Climate Ambition match the current model exactly.\n- [ ] **Grow O&M with peak load.** Set `Transmission OM Costs = Peak Electricity Load Growth Relative to Start Year * SYTaDC Start Year Transmission OM Costs`, plus the BAU twin. `Electricity Generation Capacity Relative to Start Year` and its BAU twin then become unused and can be removed.\n- [ ] **Remove the transmission term from off-grid costs.** `Off Grid Electricity Cost per Unit Energy` and its BAU twin add `TCCpUNEC` to the cost of off-grid supply. Off-grid supply doesn't use the grid, and this cost is never actually charged. It only skews the choice between grid and off-grid power. With a higher `TCCpUNEC`, off-grid power for green hydrogen falls by 18% in 2040 under Climate Ambition. Robbie's notes expected the opposite direction.\n- [ ] **Re-split start-year transmission costs** in `SYTaDC`. Most of the $16.6B O&M figure is payments to other owners for using their lines ([EIA](https://www.eia.gov/todayinenergy/detail.php?id=47316)). LBL excludes these to avoid counting them twice. Our total already matches LBL's (about $50B, 2025 $), but the split doesn't. Change it from $20.9B capital / $14.9B O&M to about $27.3B / $9.1B (2012 $). This matters because O&M grows over time and start-year capital does not.\n\n**Needs sourcing (5.0 if time allows):**\n- [ ] **`TCCpUIiPL` value.** Tested at about $450/kW in 2025 $ ($319k/MW in 2012 $). That is LBL's roughly $10B a year of load-driven spending (25% of about $40B) divided by about 22 GW a year of peak growth, from [NERC's 224 GW ten-year forecast](https://www.utilitydive.com/news/nerc-10-year-peak-demand-forecast-jumps-24-on-new-data-center-loads/810955/). The model's own peak grows only about 8 GW a year to 2030, and dividing by that would give about $940/kW. Decide which peak growth to divide by. Build the value in a workbook with live formulas.\n- [ ] **`TCCpUNEC` value.** Tested at about $125/kW in 2025 $ ($89k/MW in 2012 $). LBL's [interconnection cost data](https://emp.lbl.gov/interconnection_costs) averages about $194/kW for completed projects, but that includes the plant's own connection line. The model already counts that line for wind and solar in the spur line cost input (`CCaMC-SLCCpUC`), so use only the network-upgrade part. Costs vary by technology by about 2x (wind ~$103, storage ~$151, gas ~$150, solar ~$216/kW), so one value for all technologies is fine.\n\n**Later / open:**\n- [ ] Optional: make existing-network capital change over time instead of staying at the start-year value. The re-split above already raises start-year capital by about 31%, so this isn't needed for 5.0.\n- [ ] Compare state transmission costs per kWh against LBL's regional figures.\n- [ ] Add the new `TCCpUIiPL` CSV to every regional and state data folder. Models without it won't load.\n\n## Tested effect\nAll four 5.0 changes together, with the placeholder values above, compared with develop 9858f25e:\n\n| 2050 | BAU | Climate Ambition |\n|---|---|---|\n| Electricity supplier costs recovered in rates, per unit delivered | +0.8% | +1.2% |\n| Transmission, distribution and storage cost | +2.0% | +3.2% |\n| CO2e emissions | 0.0% | −0.2% |\n\nThe cost gap between Climate Ambition and BAU in 2050 rises from $32.0B to $34.6B (2012 $). Robbie's version without the two corrections gives $36.6B.\n\n## Sources\n- LBL, Transmission Cost Trends (Dec 2026): https://eta-publications.lbl.gov/sites/default/files/2026-12/transmission_cost_trends_final.pdf\n- EIA, utility transmission O&M (2019): https://www.eia.gov/todayinenergy/detail.php?id=47316\n- EIA, utility grid spending (2023): https://www.eia.gov/todayinenergy/detail.php?id=63724\n- NERC peak demand forecast (via Utility Dive): https://www.utilitydive.com/news/nerc-10-year-peak-demand-forecast-jumps-24-on-new-data-center-loads/810955/\n- LBNL interconnection costs: https://emp.lbl.gov/interconnection_costs",
+    "reactions": {
+      "url": "https://api.github.com/repos/EnergyInnovation/eps-us/issues/447/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/EnergyInnovation/eps-us/issues/447/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

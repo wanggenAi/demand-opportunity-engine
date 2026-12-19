@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48177",
+  "collected_at": "2026-12-19T07:50:46.744750+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48177",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48177/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48177/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48177/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48177",
+    "id": 7100692448,
+    "node_id": "I_kwDOC4Q8Qs8AAAABpzv34A",
+    "number": 48177,
+    "title": "[BUG] get_node_types mcp tool returns one merged type for custom/community nodes with multiple versions (ignores @version conditions)",
+    "user": {
+      "login": "unattended-debugger",
+      "id": 111000515,
+      "node_id": "U_kgDOBp27ww",
+      "avatar_url": "https://avatars.githubusercontent.com/u/111000515?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/unattended-debugger",
+      "html_url": "https://github.com/unattended-debugger",
+      "followers_url": "https://api.github.com/users/unattended-debugger/followers",
+      "following_url": "https://api.github.com/users/unattended-debugger/following{/other_user}",
+      "gists_url": "https://api.github.com/users/unattended-debugger/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/unattended-debugger/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/unattended-debugger/subscriptions",
+      "organizations_url": "https://api.github.com/users/unattended-debugger/orgs",
+      "repos_url": "https://api.github.com/users/unattended-debugger/repos",
+      "events_url": "https://api.github.com/users/unattended-debugger/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/unattended-debugger/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-18T11:17:18Z",
+    "updated_at": "2026-12-18T19:05:09Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nFor custom nodes, the MCP get_node_types tool returns the same merged type for every requested version. Built-in nodes aren't affected.\n\n### What happens\n\nNodeCatalogService.getSynthesizedNodeTypeDefinition calls synthesizeNodeTypeDef(description) with no version. That function calls generateNodeTypeFile(description), which does not run filterPropertiesForVersion. generateNodeTypeFile ([L3552](https://github.com/n8n-io/n8n/blob/aee725d9617d9d59cfd7726b342034ccdc065655/packages/%40n8n/workflow-sdk/src/generate-types/generate-types.ts#L3552)) is marked @deprecated in favour of generateSingleVersionTypeFile.\n\nFor a node that ships as one description with version: [1, 1.1] and uses displayOptions.show['@version']:\n\n- Properties from all versions are merged into one ...Params interface.\n- The @version conditions are dropped.\n- When two versions declare a property with the same name but a different type, only the first definition survives. This hides type changes between versions.\n- The version argument has no effect. No version, \"1\" and \"1.1\" return identical content.\n\nBuilt-in nodes aren't affected because their per-version files are generated at build time with generateSingleVersionTypeFile.\n\n### To Reproduce\n\nRun these through @n8n/workflow-sdk, the same generator the synthesis path calls:\n\n```ts\nimport { generateNodeTypeFile, generateSingleVersionTypeFile } from '@n8n/workflow-sdk';\n\nconst gte = { _cnd: { gte: 1.1 } };\nconst description = {\n  displayName: 'Demo', name: 'CUSTOM.demoNode', group: ['transform'], description: 'demo',\n  version: [1, 1.1], defaultVersion: 1.1, defaults: { name: 'Demo' },\n  inputs: ['main'], outputs: ['main'], credentials: [],\n  properties: [\n    { displayName: 'Enable Masking', name: 'enableMasking', type: 'boolean', default: false,\n      displayOptions: { show: { '@version': [1] } } },\n    { displayName: 'History Mode', name: 'historyMode', type: 'options', default: 'fields',\n      options: [{ name: 'Fields', value: 'fields' }, { name: 'JSON', value: 'json' }],\n      displayOptions: { show: { '@version': [gte] } } },\n    { displayName: 'Entities', name: 'entities', type: 'string', default: '',\n      displayOptions: { show: { '@version': [1] } } },\n    { displayName: 'Entities', name: 'entities', type: 'multiOptions', default: [],\n      options: [{ name: 'Person', value: 'person' }, { name: 'Email', value: 'email' }],\n      displayOptions: { show: { '@version': [gte] } } },\n  ],\n};\n\ngenerateNodeTypeFile(description);               // what get_node_types returns\ngenerateSingleVersionTypeFile(description, 1);\ngenerateSingleVersionTypeFile(description, 1.1);\n```\n\n*Actual:* generateNodeTypeFile, which is what get_node_types returns for any requested version:\n\n\nenableMasking?: boolean | Expression<boolean>;\nhistoryMode?: 'fields' | 'json' | Expression<string>;\nentities?: string | Expression<string>;\n\n\nProperties from both versions are mixed, and entities keeps only the version 1 type.\n\n*Expected:* what generateSingleVersionTypeFile already produces:\n\n- Version 1:\n  \n  enableMasking?: boolean | Expression<boolean>;\n  entities?: string | Expression<string>;\n  \n- Version 1.1:\n  \n  historyMode?: 'fields' | 'json' | Expression<string>;\n  entities?: Array<'person' | 'email'>;\n \n\n### Impact\n\nAI Agents that rely/use get_node_types generate workflows with parameters that are invalid for the chosen typeVersion. They also use the wrong value type for same-named parameters. This affects every custom or community node that declares several versions in one description. search_nodes still shows the raw @version conditions, so only get_node_types is wrong.\n\n\n### Debug Info\n\n### Where\n\nLine references are pinned to commit aee725d961 (2026-12-18).\n\n- [synthesize-type-def.ts L34](https://github.com/n8n-io/n8n/blob/aee725d9617d9d59cfd7726b342034ccdc065655/packages/cli/src/modules/mcp-registry/synthesize-type-def.ts#L34): synthesizeNodeTypeDef calls generateNodeTypeFile(visibleDescription) with no version.\n- [node-catalog.service.ts L848](https://github.com/n8n-io/n8n/blob/aee725d9617d9d59cfd7726b342034ccdc065655/packages/cli/src/node-catalog/node-catalog.service.ts#L848): getSynthesizedNodeTypeDefinition calls synthesizeNodeTypeDef(description) without the resolved version.\n- [node-catalog.service.ts L655](https://github.com/n8n-io/n8n/blob/aee725d9617d9d59cfd7726b342034ccdc065655/packages/cli/src/node-catalog/node-catalog.service.ts#L655): getUninstalledNodeTypeDefinition does the same.\n- [generate-types.ts L3552](https://github.com/n8n-io/n8n/blob/aee725d9617d9d59cfd7726b342034ccdc065655/packages/%40n8n/workflow-sdk/src/generate-types/generate-types.ts#L3552): generateNodeTypeFile, marked @deprecated. [L3239](https://github.com/n8n-io/n8n/blob/aee725d9617d9d59cfd7726b342034ccdc065655/packages/%40n8n/workflow-sdk/src/generate-types/generate-types.ts#L3239) is generateSingleVersionTypeFile.\n\n### Suggested fix\n\nPass the resolved version through, and call generateSingleVersionTypeFile(description, version) when the description declares more than one version. Pick the version from request.version, then defaultVersion, then the maximum. Single-version descriptions can keep the current output.\n\n### Related\n\n- #32885 added synthesis for custom and community nodes.\n- #34232 and #39960 fixed @version handling in generateSingleVersionTypeFile and filterPropertiesForVersion, but the synthesis path doesn't call that function.\n\n### Environment\n\n- Source checked at n8n commit aee725d9617d9d59cfd7726b342034ccdc065655 (master, 2026-12-18).\n- Generator behaviour verified with @n8n/workflow-sdk 0.38.4.\n\n### Operating System\n\nmacOs 27.2.1\n\n### n8n Version\n\n2.41.4\n\n### Node.js Version\n\n24.41.0\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48177/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48177/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}

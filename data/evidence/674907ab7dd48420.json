@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/AvocadoGG1/lorawan-trash-sensor/issues/53",
+  "collected_at": "2026-12-19T07:50:46.744750+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/AvocadoGG1/lorawan-trash-sensor/issues/53",
+    "repository_url": "https://api.github.com/repos/AvocadoGG1/lorawan-trash-sensor",
+    "labels_url": "https://api.github.com/repos/AvocadoGG1/lorawan-trash-sensor/issues/53/labels{/name}",
+    "comments_url": "https://api.github.com/repos/AvocadoGG1/lorawan-trash-sensor/issues/53/comments",
+    "events_url": "https://api.github.com/repos/AvocadoGG1/lorawan-trash-sensor/issues/53/events",
+    "html_url": "https://github.com/AvocadoGG1/lorawan-trash-sensor/issues/53",
+    "id": 7116289785,
+    "node_id": "I_kwDOVIGcAs8AAAABqCn2-Q",
+    "number": 53,
+    "title": "Fix export.py BOM grouping mislabeling (SW2, D2, 0R tolerance) and add verified LCSC SKUs (no-IPEX RAK3172, U3)",
+    "user": {
+      "login": "AvocadoGG1",
+      "id": 108194314,
+      "node_id": "U_kgDOBnLqCg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/108194314?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/AvocadoGG1",
+      "html_url": "https://github.com/AvocadoGG1",
+      "followers_url": "https://api.github.com/users/AvocadoGG1/followers",
+      "following_url": "https://api.github.com/users/AvocadoGG1/following{/other_user}",
+      "gists_url": "https://api.github.com/users/AvocadoGG1/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/AvocadoGG1/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/AvocadoGG1/subscriptions",
+      "organizations_url": "https://api.github.com/users/AvocadoGG1/orgs",
+      "repos_url": "https://api.github.com/users/AvocadoGG1/repos",
+      "events_url": "https://api.github.com/users/AvocadoGG1/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/AvocadoGG1/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 12672814840,
+        "node_id": "LA_kwDOVIGcAs8AAAAC81vO-A",
+        "url": "https://api.github.com/repos/AvocadoGG1/lorawan-trash-sensor/labels/bug",
+        "name": "bug",
+        "color": "d73a4a",
+        "default": true,
+        "description": "Something isn't working",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-19T03:58:56Z",
+    "updated_at": "2026-12-19T03:58:56Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "BOM generation and sourcing bugs in `hardware/gen/export.py:72-101`, `hardware/gen/design.py:46-48, 56-62, 75-79, 115-118, 146-149`, and `hardware/fab/trash-sensor-node-revA-bom.csv`:\n\n1. **`export.py` BOM grouping drops distinct values and descriptions:** Grouping by `(mpn or value, fp, dnp)` and copying `Value` and `Description` from `parts[0]` only corrupts the committed BOM:\n   - Line 33: `SW1 SW2,2,RESET,...` — `SW2` (`BOOT` in `design.py:79` and the CPL file) is mislabelled `RESET` (flagged as a warning by `tools/check_fab.py`).\n   - Line 8: `D1 D2,2,MBR0520L,...,Schottky 20 V 0.5 A SOD-123 (USB input)` — `D2` (solar input) is mislabelled `(USB input)`.\n   - Line 26: `R7 R19,2,0R,...,RC0603JR-070RL,Resistor 0R 1% 0603` — `design.py:48` hardcodes `1%` even for the 5% jumper `RC0603JR-070RL`.\n2. **Missing LCSC / supplier SKUs & unresolved part conflicts (`docs/revA-review.md:98-100, 106-108`):**\n   - `export.py` outputs no LCSC part-number column for JLCPCB PCBA.\n   - JLCPCB's `C18548052` (`RAK3172-9-SM-NI`) listing states `\"IPEX interface\"`, whereas Rev A routes RF pin 12 to `J9` and requires the **no-IPEX** variant (an IPEX module leaves the board with no antenna connection).\n   - `U3` (`TPS22917DBVR`) showed 0 stock at DigiKey (`DBVT` alternate is unrecorded).\n\n- [ ] Fix `hardware/gen/export.py` so grouped lines don't lose distinct values/descriptions (or split lines whose `value` differs) and fix the `0R` description in `hardware/gen/design.py:48`.\n- [ ] Add verified LCSC/supplier SKUs to `design.py` and `export.py` — confirming a no-IPEX `RAK3172` RF-pin SKU and a stocked `U3` SKU/alternate.\n- [ ] Regenerate `hardware/fab/trash-sensor-node-revA-bom.csv` and confirm `python tools/check_fab.py` passes with no `SW2` value warning.\n\n**Done when** the exported BOM has accurate labels/tolerances, verified PCBA SKUs, and passes `check_fab.py` cleanly. No hardware needed.",
+    "reactions": {
+      "url": "https://api.github.com/repos/AvocadoGG1/lorawan-trash-sensor/issues/53/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/AvocadoGG1/lorawan-trash-sensor/issues/53/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

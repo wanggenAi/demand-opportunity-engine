@@ -1,0 +1,121 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48253",
+  "collected_at": "2026-12-19T07:50:46.744750+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48253",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48253/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48253/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48253/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48253",
+    "id": 7116713114,
+    "node_id": "I_kwDOC4Q8Qs8AAAABqDBsmg",
+    "number": 48253,
+    "title": "HTTP Request V3 node does not abort in-flight requests when execution is canceled",
+    "user": {
+      "login": "LeonEvo1103",
+      "id": 278697308,
+      "node_id": "U_kgDOEJyVXA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/278697308?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/LeonEvo1103",
+      "html_url": "https://github.com/LeonEvo1103",
+      "followers_url": "https://api.github.com/users/LeonEvo1103/followers",
+      "following_url": "https://api.github.com/users/LeonEvo1103/following{/other_user}",
+      "gists_url": "https://api.github.com/users/LeonEvo1103/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/LeonEvo1103/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/LeonEvo1103/subscriptions",
+      "organizations_url": "https://api.github.com/users/LeonEvo1103/orgs",
+      "repos_url": "https://api.github.com/users/LeonEvo1103/repos",
+      "events_url": "https://api.github.com/users/LeonEvo1103/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/LeonEvo1103/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-19T04:44:48Z",
+    "updated_at": "2026-12-19T04:54:10Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nWhile `HttpRequestV3.node.ts` checks execution cancellation between items and during batch delays (`:368-389`), it does not pass the execution cancel `AbortSignal` into in-flight HTTP requests:\n\n- `HttpRequestV3` uses the legacy request helper path (`packages/@n8n/backend-network/src/http/legacy-request.ts` -> `axios/legacy.ts`), whose `IRequestOptions` and Axios config converter do not accept or forward an `abortSignal`.\n- Stopping an execution while a buffered or streaming HTTP Request V3 call is in flight leaves the underlying Axios request running until remote completion or socket timeout, and under `continueOnFail` a stream or settlement cancellation error can be converted into a regular error item.\n\n### To Reproduce\n\n1. Create a workflow with an **HTTP Request (V3)** node calling a slow or streaming endpoint (with or without `continueOnFail` enabled).\n2. Start the execution and cancel it while the HTTP request is in flight or streaming response chunks.\n3. Observe that the underlying Axios request does not receive an `AbortSignal` (`ERR_CANCELED` is never triggered) and continues running until remote completion or timeout.\n\n### Expected behavior\n\n- Add an optional `abortSignal` to `IRequestOptions` and forward it to Axios `signal` when supplied (leaving callers without a signal unchanged).\n- Pass `this.getExecutionCancelSignal()` from `HttpRequestV3` (excluding it from UI/pagination expression data) and check cancellation after settlement and on stream errors before `continueOnFail` converts it into an item.\n\n### Debug Info\n\nReproduced on `master` commit `3635499d4850f27e75f8cba3c0ae950d548a28df` (n8n `3.7.0`) against `packages/nodes-base/nodes/HttpRequest/V3/HttpRequestV3.node.ts` and `packages/@n8n/backend-network/src/http/{legacy-request,axios/legacy}.ts`.\n\n### Operating System\n\nmacOS 15.x / Linux\n\n### n8n Version\n\n3.7.0 (master 3635499d)\n\n### Node.js Version\n\n26.0.0\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48253/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48253/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}

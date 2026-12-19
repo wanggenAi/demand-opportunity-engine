@@ -1,0 +1,110 @@
+{
+  "source_api_url": "https://api.github.com/repos/Dione-b/caatinga/issues/467",
+  "collected_at": "2026-12-19T07:50:46.744750+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/Dione-b/caatinga/issues/467",
+    "repository_url": "https://api.github.com/repos/Dione-b/caatinga",
+    "labels_url": "https://api.github.com/repos/Dione-b/caatinga/issues/467/labels{/name}",
+    "comments_url": "https://api.github.com/repos/Dione-b/caatinga/issues/467/comments",
+    "events_url": "https://api.github.com/repos/Dione-b/caatinga/issues/467/events",
+    "html_url": "https://github.com/Dione-b/caatinga/issues/467",
+    "id": 7114970396,
+    "node_id": "I_kwDOSazuBM8AAAABqBXVHA",
+    "number": 467,
+    "title": "client: contract errors carry no code or name, the binding's error map is unused, and two codes mean the same rejection",
+    "user": {
+      "login": "Dione-b",
+      "id": 85364327,
+      "node_id": "MDQ6VXNlcjg1MzY0MzI3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/85364327?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Dione-b",
+      "html_url": "https://github.com/Dione-b",
+      "followers_url": "https://api.github.com/users/Dione-b/followers",
+      "following_url": "https://api.github.com/users/Dione-b/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Dione-b/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Dione-b/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Dione-b/subscriptions",
+      "organizations_url": "https://api.github.com/users/Dione-b/orgs",
+      "repos_url": "https://api.github.com/users/Dione-b/repos",
+      "events_url": "https://api.github.com/users/Dione-b/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Dione-b/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 10926521667,
+        "node_id": "LA_kwDOSazuBM8AAAACi0V9Qw",
+        "url": "https://api.github.com/repos/Dione-b/caatinga/labels/bug",
+        "name": "bug",
+        "color": "d73a4a",
+        "default": true,
+        "description": "Something isn't working",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 11757710386,
+        "node_id": "LA_kwDOSazuBM8AAAACvNBsMg",
+        "url": "https://api.github.com/repos/Dione-b/caatinga/labels/area:%20error-handling",
+        "name": "area: error-handling",
+        "color": "8134af",
+        "default": false,
+        "description": "Error normalization, CaatingaError, error codes",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-19T01:43:16Z",
+    "updated_at": "2026-12-19T02:40:42Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "3.17.0 improved the message for undocumented contract errors. Three gaps remain.\n\n## 1. The error object carries no code or name\n\nFor a contract rejection from `simulate()` / `read()` (`packages/client/src/client/transaction-simulate.ts:58-85,107-112`):\n\n- variant with a doc comment: `returned a contract error: <doc text>.`, without the number;\n- variant without one: `returned an undocumented contract error #<code>.`, and only when the SDK's `errorTypes` has exactly one matching key.\n\nThere is no `contractErrorCode` field and no variant name, and the registered binding's exported `Errors` map (which does have `{ 9: { message: \"ActaNotApproved\" } }`) is not used. Apps that want to explain a rejection re-simulate through the generated binding and parse `Error(Contract, #N)` out of `tx.simulation.error`. The CLI keeps the code in the hint; the client does not.\n\nExpected: `error.contractError = { code, name? }` on the thrown `CaatingaError`, the name taken from the registered binding when the doc comment is empty, and the raw simulation error kept as `cause`.\n\n## 2. One rejection, two codes\n\nThe same contract-level rejection is `CAATINGA_XDR_RESULT_FAILED` through `read()` / `simulate()` and `CAATINGA_XDR_SUBMIT_FAILED` through `invoke()`. The docs say automation must key on the code, but `docs/errors.md:93-94` describes `XDR_RESULT_FAILED` only as an unrecognized submit payload and nowhere states the equivalence. Expected: one code for \"the contract said no\", or the equivalence documented.\n\n## 3. No warning for undocumented variants\n\nThe doc comment of a `#[contracterror]` variant is what the runtime message is built from. Nothing in `ctg build` / `ctg doctor` warns about variants without one (the templates were documented in 3.17.0; user contracts are not checked).\n\nChecked against `main` at `c522923` (3.17.0). Reported in Latam Caatinga Bounties friction logs: zemscript oracle backend (items 6, 7), Octoul ZK (F-026, F-034).\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/Dione-b/caatinga/issues/467/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/Dione-b/caatinga/issues/467/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

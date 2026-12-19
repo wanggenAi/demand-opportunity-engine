@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/SorriSystems/vouchd/issues/590",
+  "collected_at": "2026-12-19T07:50:46.744750+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/SorriSystems/vouchd/issues/590",
+    "repository_url": "https://api.github.com/repos/SorriSystems/vouchd",
+    "labels_url": "https://api.github.com/repos/SorriSystems/vouchd/issues/590/labels{/name}",
+    "comments_url": "https://api.github.com/repos/SorriSystems/vouchd/issues/590/comments",
+    "events_url": "https://api.github.com/repos/SorriSystems/vouchd/issues/590/events",
+    "html_url": "https://github.com/SorriSystems/vouchd/issues/590",
+    "id": 7115398252,
+    "node_id": "I_kwDOTtPwzM8AAAABqBxcbA",
+    "number": 590,
+    "title": "[P2][cli] doctor crashes with unhandled EPIPE when stdout pipe closes",
+    "user": {
+      "login": "Riansherin",
+      "id": 140217951,
+      "node_id": "U_kgDOCFuOXw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/140217951?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Riansherin",
+      "html_url": "https://github.com/Riansherin",
+      "followers_url": "https://api.github.com/users/Riansherin/followers",
+      "following_url": "https://api.github.com/users/Riansherin/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Riansherin/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Riansherin/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Riansherin/subscriptions",
+      "organizations_url": "https://api.github.com/users/Riansherin/orgs",
+      "repos_url": "https://api.github.com/users/Riansherin/repos",
+      "events_url": "https://api.github.com/users/Riansherin/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Riansherin/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 11723928466,
+        "node_id": "LA_kwDOTtPwzM8AAAACuszzkg",
+        "url": "https://api.github.com/repos/SorriSystems/vouchd/labels/bug",
+        "name": "bug",
+        "color": "d73a4a",
+        "default": true,
+        "description": "Something isn't working",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-19T02:25:09Z",
+    "updated_at": "2026-12-19T05:32:49Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Engine Version\n\nvouchd-plugin v0.4.4-wave2\n\n### Operating System\n\nLinux (x64)\n\n### What Happened\n\nCorrection: filed stdout EPIPE claim does not reproduce; doctor crashes with unhandled stdin write EPIPE when the binary exits fast before answering --serve; raw evidence in my comment below.\n\n### Triage & Payout Metadata\n- **Submission Channel**: Public GitHub Issue (Issue-Only)\n- **Beta Activation ID**: DROP-WAVE2\n- **Activation Slot**: slot1/10\n- **Device ID**: d1d64056028808a0\n- **GitHub Handle**: @Riansherin\n- **Solana Payout Wallet**: `DSKsufVvhPuAGbxRTVrsru3DECEVYfSdgB5PZ8qqd2Pm`\n- **Attestation**: valid, full attestation mapping in comment below\n- **Diagnostics**: Linux, Node 24, license valid, slot1, expires 2026-12-21T23:19Z (2026-12-22 06:19 WIB)\n\n### Summary\n`doctor` (v0.4.4) dies with an unhandled `EPIPE` when its stdout pipe closes early (e.g. piping into `head`), instead of exiting quietly.\n\n### Proof of Concept\nRun `doctor` with stdout piped to a consumer that closes the pipe early (e.g. `doctor | head -1`). Doctor keeps writing, hits `EPIPE`, and crashes with an unhandled error/stack.\n\n### Expected\nHandle `EPIPE` on stdout and exit quietly (conventional SIGPIPE behavior), without a crash dump.\n\n### Actual\nUnhandled `EPIPE` crash.\n\n### Impact\nScripted/piped doctor runs report a crash instead of a clean exit, breaking automation that truncates output.\n\n### Minimal Sanitized JSON Fixture\n\n```json\n{  \"command\": \"doctor | head -1\",  \"result\": \"unhandled EPIPE crash\"}\n```\n\n### Stdout / Stderr Output\n\n```shell\ndoctor | head -1 -> unhandled EPIPE\n```",
+    "reactions": {
+      "url": "https://api.github.com/repos/SorriSystems/vouchd/issues/590/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/SorriSystems/vouchd/issues/590/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}
