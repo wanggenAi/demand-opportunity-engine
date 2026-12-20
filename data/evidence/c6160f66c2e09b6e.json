@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48283",
+  "collected_at": "2026-12-20T08:02:53.021051+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48283",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48283/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48283/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48283/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48283",
+    "id": 7132118281,
+    "node_id": "I_kwDOC4Q8Qs8AAAABqRt9CQ",
+    "number": 48283,
+    "title": "extractFromAICalls treats $fromAI text inside a quoted argument as another call",
+    "user": {
+      "login": "savealamb",
+      "id": 361336614,
+      "node_id": "U_kgDOFYmPJg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/361336614?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/savealamb",
+      "html_url": "https://github.com/savealamb",
+      "followers_url": "https://api.github.com/users/savealamb/followers",
+      "following_url": "https://api.github.com/users/savealamb/following{/other_user}",
+      "gists_url": "https://api.github.com/users/savealamb/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/savealamb/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/savealamb/subscriptions",
+      "organizations_url": "https://api.github.com/users/savealamb/orgs",
+      "repos_url": "https://api.github.com/users/savealamb/repos",
+      "events_url": "https://api.github.com/users/savealamb/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/savealamb/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-20T04:40:50Z",
+    "updated_at": "2026-12-20T04:40:59Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\n`extractFromAICalls` (`packages/workflow/src/from-ai-parse-utils.ts`) treats the text `$fromAI(` inside a quoted argument as another call. After parsing a call, it keeps searching from inside that call's arguments.\n\nSo a description that mentions `$fromAI` adds an argument that does not exist, or makes a valid expression fail to parse.\n\n### To Reproduce\n\n```ts\nextractFromAICalls(\"$fromAI('key', 'use $fromAI(other) here')\");\n// returns two entries: the real one and { key: 'other', type: 'string' }\n\nextractFromAICalls(\"$fromAI('key', 'mention $fromAI( here')\");\n// throws: Unbalanced parentheses while parsing $fromAI call: here')\n```\n\nIn the editor this corresponds to a tool parameter such as `{{ $fromAI('key', 'use $fromAI(other) here') }}`.\n\n### Expected behavior\n\nBoth return one entry, for `key`, with the quoted text as its description.\n\n### Debug Info\n\nNot taken from a running instance. Reproduced with the package's unit tests against a source checkout of master (0caa2266).\n\n### Operating System\n\nLinux\n\n### n8n Version\n\n3.7.0 (master, 0caa2266)\n\n### Node.js Version\n\n24\n\n### Database\n\nNot applicable (unit test)\n\n### Execution mode\n\nNot applicable (unit test)\n\n### Hosting\n\nSource checkout\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48283/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48283/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @savealamb,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10010\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10010](https://linear.app/n8n/issue/GHC-10010)",
+      "at": "2026-12-20T04:40:58Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48283#issuecomment-7880622864"
+    }
+  ],
+  "comments_complete": true
+}

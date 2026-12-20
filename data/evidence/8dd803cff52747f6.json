@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48284",
+  "collected_at": "2026-12-20T08:02:53.021051+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48284",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48284/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48284/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48284/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48284",
+    "id": 7132118834,
+    "node_id": "I_kwDOC4Q8Qs8AAAABqRt_Mg",
+    "number": 48284,
+    "title": "isObjectEmpty throws on objects without a prototype",
+    "user": {
+      "login": "savealamb",
+      "id": 361336614,
+      "node_id": "U_kgDOFYmPJg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/361336614?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/savealamb",
+      "html_url": "https://github.com/savealamb",
+      "followers_url": "https://api.github.com/users/savealamb/followers",
+      "following_url": "https://api.github.com/users/savealamb/following{/other_user}",
+      "gists_url": "https://api.github.com/users/savealamb/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/savealamb/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/savealamb/subscriptions",
+      "organizations_url": "https://api.github.com/users/savealamb/orgs",
+      "repos_url": "https://api.github.com/users/savealamb/repos",
+      "events_url": "https://api.github.com/users/savealamb/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/savealamb/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-20T04:40:54Z",
+    "updated_at": "2026-12-20T04:41:04Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\n`isObjectEmpty` (`packages/workflow/src/utils.ts`) throws when the object has no usable `constructor`, because it reads `obj.constructor.name`.\n\nThis happens for objects without a prototype, which Node's `querystring.parse` returns for example, and for objects that have a `constructor` key set to `null`, which can come from a JSON payload.\n\n### To Reproduce\n\n```ts\nisObjectEmpty(Object.create(null));\n// TypeError: Cannot read properties of undefined (reading 'name')\n\nisObjectEmpty({ constructor: null });\n// TypeError: Cannot read properties of null (reading 'name')\n```\n\n### Expected behavior\n\nNo error. An empty object without a prototype is empty (`true`), and an object with keys is not (`false`).\n\n### Debug Info\n\nNot taken from a running instance. Reproduced with the package's unit tests against a source checkout of master (0caa2266).\n\n### Operating System\n\nLinux\n\n### n8n Version\n\n3.7.0 (master, 0caa2266)\n\n### Node.js Version\n\n24\n\n### Database\n\nNot applicable (unit test)\n\n### Execution mode\n\nNot applicable (unit test)\n\n### Hosting\n\nSource checkout\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48284/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48284/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @savealamb,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10011\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10011](https://linear.app/n8n/issue/GHC-10011)",
+      "at": "2026-12-20T04:41:02Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48284#issuecomment-7880623752"
+    }
+  ],
+  "comments_complete": true
+}

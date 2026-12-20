@@ -1,0 +1,128 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48270",
+  "collected_at": "2026-12-20T08:02:53.021051+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48270",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48270/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48270/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48270/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48270",
+    "id": 7127860127,
+    "node_id": "I_kwDOC4Q8Qs8AAAABqNqDnw",
+    "number": 48270,
+    "title": "MCP Client Tool: a tool call running longer than the client cache TTL (default 5 min) is killed with \"MCP error -32000: Connection closed\" because the idle-eviction sweep ignores in-flight calls",
+    "user": {
+      "login": "nbalint481-rgb",
+      "id": 312735693,
+      "node_id": "U_kgDOEqP3zQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/312735693?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/nbalint481-rgb",
+      "html_url": "https://github.com/nbalint481-rgb",
+      "followers_url": "https://api.github.com/users/nbalint481-rgb/followers",
+      "following_url": "https://api.github.com/users/nbalint481-rgb/following{/other_user}",
+      "gists_url": "https://api.github.com/users/nbalint481-rgb/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/nbalint481-rgb/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/nbalint481-rgb/subscriptions",
+      "organizations_url": "https://api.github.com/users/nbalint481-rgb/orgs",
+      "repos_url": "https://api.github.com/users/nbalint481-rgb/repos",
+      "events_url": "https://api.github.com/users/nbalint481-rgb/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/nbalint481-rgb/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-19T21:31:09Z",
+    "updated_at": "2026-12-19T21:33:47Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nWith the MCP Client Tool node (typeVersion 1.4, session cache enabled), any single tool call that runs longer than the McpClientsManager idle TTL (`N8N_MCP_CLIENT_CACHE_TTL_MS`, default 5 minutes) fails with\n\n`MCP error -32000: Connection closed`\n\nroughly 300-330 s after the call started. The MCP server is healthy and keeps the stream alive (SSE comments / `notifications/progress` every 15 s), the call is simply cut by n8n itself.\n\nCause (traced in source, `n8n@2.50.16`, and the code on `master` is the same):\n\n- `packages/@n8n/nodes-langchain/nodes/mcp/shared/runtime.ts`: the client is cached per `${executionId}:${node.name}`. `manager.getOrConnect(cacheKey, ...)` sets `lastUsedAt = Date.now()` at the START of the call, and `manager.refresh(cacheKey)` is only called AFTER all tool calls of the item finished (\"Bump the entry's idle timer at the end ...\").\n- `packages/@n8n/nodes-langchain/nodes/mcp/shared/McpClientsManager.ts`: a sweep runs every `EVICTION_INTERVAL_MS = 30_000` and `evictStale()` calls `remove(key)` for every entry with `now - entry.lastUsedAt > cacheTtl`. There is no notion of an in-flight call, so a call that is still running is \"idle\" from the manager's point of view.\n- `remove()` closes the client, so the pending `callTool` rejects with `-32000 Connection closed`.\n\nThis matches the observed timing exactly: the failure always happens at the first sweep after 300 s, i.e. between 300 s and 330 s (measured 305-306 s, 9 of 9 runs).\n\nIt is not a network or server limit: the same call (SSE with progress notifications) made directly against the server with a plain HTTP client, without n8n, runs 340 s fine, and an HTTP Request node waiting for the same duration also succeeds.\n\n### To Reproduce\n\n1. Run any MCP server (Streamable HTTP) that has a tool which simply waits N seconds and then returns text (we used one that sends an SSE `notifications/progress` every 15 s while waiting, so no proxy or client can consider the connection idle).\n2. In a workflow: Webhook -> AI Agent (Tools Agent V3) with an MCP Client Tool node (HTTP Streamable, `Include: All`, set `Options > Timeout` to 1200000 ms so the node timeout does not interfere).\n3. Ask the agent to call the wait tool with 420 s.\n4. After about 305 s the tool step fails with `MCP error -32000: Connection closed`, while the server logs the client closing the connection.\n5. Compare: with 240 s the call returns normally.\n\nResults (same server, same node):\n\n| wait | result |\n|---|---|\n| 150 s | ok |\n| 240 s | ok |\n| 420 s (progress notifications every 15 s) | Connection closed at ~305 s |\n| 420 s (SSE comment keepalive) | Connection closed at ~305 s |\n| 420 s (silent JSON response) | Connection closed at ~305 s |\n\nRunning calls in parallel does not help as a workaround: the Tools Agent executes the tool calls of one assistant message sequentially, so no second call refreshes the timer while the first one runs.\n\n### Expected behavior\n\nA tool call that is still running must never be evicted by the idle sweep. The idle TTL should only measure the time since the last activity, with an in-flight call counting as activity. For example one of:\n\n- keep an in-flight counter on the cache entry (increment before `callTool`, decrement in a `finally`) and skip eviction while it is > 0, then set `lastUsedAt = now` when it drops to 0, or\n- call `manager.refresh(cacheKey)` periodically (or on each received progress notification) while a call is pending, or\n- at least bump `lastUsedAt` in a `finally` around each `runToolCall`, so the end of the call is not the only refresh point (this alone would not fix the issue: it would still cut calls longer than the TTL).\n\n`refresh()` is documented as \"call after long-running tool calls\", but the eviction happens before the call can ever finish, so it cannot take effect for exactly the long-running calls it is meant for.\n\nRaising `N8N_MCP_CLIENT_CACHE_TTL_MS` is only a workaround for self-hosted instances; on n8n Cloud the variable cannot be set, so tool calls are effectively limited to about 5 minutes there (long data processing, report generation, code execution tools).\n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 2.50.16\n- platform: docker (cloud)\n- nodeJsVersion: 26.15.1\n- nodeEnv: production\n- database: sqlite\n- executionMode: regular\n- concurrency: 5\n- license: enterprise (sandbox)\n- consumerId: 00000000-0000-0000-0000-000000000000\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n## pruning\n\n- enabled: true\n- maxAge: 168 hours\n- maxCount: 2500 executions\n\n## client\n\n- userAgent: mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/157.0.0.0 safari/537.36\n- isTouchDevice: false\n\n## cluster\n\n- instanceCount: 1\n- versions: 2.50.16\n- instances:\n  - instanceKey: 5c6c0006-7b0b-4dce-bf7d-893612b8c31e, hostId: main-nbalint481-n8n-c9d8595cc-nfwkw, instanceType: main, instanceRole: leader, version: 2.50.16\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2026-12-19T21:28:07.442Z\n\n### Operating System\n\nn8n Cloud (managed, Docker) - underlying host OS not exposed to the user\n\n### n8n Version\n\n2.50.16\n\n### Node.js Version\n\n26.15.1\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nn8n cloud",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48270/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48270/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @nbalint481-rgb,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10006\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10006](https://linear.app/n8n/issue/GHC-10006)",
+      "at": "2026-12-19T21:31:18Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48270#issuecomment-7875057082"
+    }
+  ],
+  "comments_complete": true
+}

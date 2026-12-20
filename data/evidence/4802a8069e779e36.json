@@ -1,0 +1,180 @@
+{
+  "source_api_url": "https://api.github.com/repos/mojtaba-arvin/demand-forecast-kit/issues/523",
+  "collected_at": "2026-12-20T08:02:53.021051+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/mojtaba-arvin/demand-forecast-kit/issues/523",
+    "repository_url": "https://api.github.com/repos/mojtaba-arvin/demand-forecast-kit",
+    "labels_url": "https://api.github.com/repos/mojtaba-arvin/demand-forecast-kit/issues/523/labels{/name}",
+    "comments_url": "https://api.github.com/repos/mojtaba-arvin/demand-forecast-kit/issues/523/comments",
+    "events_url": "https://api.github.com/repos/mojtaba-arvin/demand-forecast-kit/issues/523/events",
+    "html_url": "https://github.com/mojtaba-arvin/demand-forecast-kit/issues/523",
+    "id": 7118921918,
+    "node_id": "I_kwDOV3dG888AAAABqFIgvg",
+    "number": 523,
+    "title": "research(retail): qualify single-holder SourceX dataset route for #120",
+    "user": {
+      "login": "mojtaba-arvin",
+      "id": 6056661,
+      "node_id": "MDQ6VXNlcjYwNTY2NjE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/6056661?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mojtaba-arvin",
+      "html_url": "https://github.com/mojtaba-arvin",
+      "followers_url": "https://api.github.com/users/mojtaba-arvin/followers",
+      "following_url": "https://api.github.com/users/mojtaba-arvin/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mojtaba-arvin/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mojtaba-arvin/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mojtaba-arvin/subscriptions",
+      "organizations_url": "https://api.github.com/users/mojtaba-arvin/orgs",
+      "repos_url": "https://api.github.com/users/mojtaba-arvin/repos",
+      "events_url": "https://api.github.com/users/mojtaba-arvin/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mojtaba-arvin/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13299138681,
+        "node_id": "LA_kwDOV3dG888AAAADGLDAeQ",
+        "url": "https://api.github.com/repos/mojtaba-arvin/demand-forecast-kit/labels/data",
+        "name": "data",
+        "color": "ededed",
+        "default": false,
+        "description": null,
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13299138687,
+        "node_id": "LA_kwDOV3dG888AAAADGLDAfw",
+        "url": "https://api.github.com/repos/mojtaba-arvin/demand-forecast-kit/labels/research",
+        "name": "research",
+        "color": "ededed",
+        "default": false,
+        "description": null,
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-19T08:37:23Z",
+    "updated_at": "2026-12-19T09:01:04Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Outcome\n\nQualify a single-holder, rights-cleared commercial retail dataset through SourceX as a new acquisition route for parent Issue #120. This is a sourcing qualification task, not acceptance of a dataset or authorization to purchase.\n\n## Evidence discovered\n\nSourceX publicly describes three potentially complementary data families:\n\n- [Retail POS transactions](https://sourcex.si/datasets/retail-point-of-sale-transactions): receipt-level lines, quantities, prices, returns/voids, store and timestamp.\n- [Inventory ledger histories](https://sourcex.si/datasets/inventory-ledger-histories): item-location stock movements, receipt/issue/transfer events, balance snapshots, source-document links, and replenishment orders.\n- [Purchase-order histories](https://sourcex.si/datasets/purchase-order-histories): PO issue/line data, supplier tokens, revisions, supplier acknowledgments, receipt postings and quantities.\n\nThe pages describe sourcing from established businesses and licensing per data holder, but also state that supply is not guaranteed and no files move before a signed license. The catalog pages are specifications, not evidence that a matching retail partner or dataset is currently available.\n\n## Required single-holder specification\n\nSourceX must confirm that the POS, inventory ledger and PO/receipt records originate from the **same retail operator and the same underlying source estate**, with stable joinable tokens for SKU/item, store/location, supplier and PO/line. Do not stitch unrelated holders or unrelated datasets.\n\nRequired evidence before acceptance:\n\n1. Rights: source owner, authority to license each source system and record class, exact dataset licence, permitted commercial/product use, derived-data and redistribution rights, geography, retention and deletion terms.\n2. Sales: original POS receipt/line IDs, item/store IDs, event timestamps, quantities, returns, voids and cancellations.\n3. Stock: timestamped numeric on-hand snapshots and stock movement ledger with event types, signed quantities, stock status, effective time and recorded time.\n4. Procurement: stable PO and PO-line IDs, supplier IDs, order creation timestamps, item/location IDs, ordered quantities, revisions and supplier acknowledgments.\n5. Physical receipt: per-PO-line receipt IDs, actual dock/physical-arrival timestamp, received quantity, partial receipts, reversals/returns and source document. An ERP posting timestamp alone is not proof of physical arrival.\n6. Lead time: realized supplier lead time derived from the original PO event to independently evidenced physical arrival, with date/time semantics and supplier identity preserved through stable pseudonyms.\n7. Chronology: enough per-series history for the frozen #75 protocol. The 180-day training window + 14-day purge + 30 non-overlapping 14-day holdout windows already requires at least 614 days before any separate calibration allocation; verify per-series coverage, not only collection-wide dates.\n8. Sample diligence: redacted data dictionary, source-system lineage, exact row grain, join tests, missingness, coverage, checksum/version manifest and a small authorized sample before commitment.\n\n## Commercial and vendor diligence\n\n- SourceX's request page lists budget bands beginning at USD 250,000; no budget or purchase approval has been provided. Do not submit a budget commitment, sign terms, incur fees or purchase data without explicit owner approval.\n- SourceX's trust page states SOC 2 Type II, ISO/IEC 27001 and ISO/IEC 27701 are in progress and reports have not yet been issued. Request its current security pack, DPA, subprocessors, processing locations, incident/retention terms and company/legal-entity verification before any transfer.\n- No request has been submitted and no email has been sent. Public contact listed by SourceX: hello@sourcex.si.\n\n## Related research\n\n- Parent gate: [#120](https://github.com/mojtaba-arvin/demand-forecast-kit/issues/120)\n- Frozen independent outcome gate: [#75](https://github.com/mojtaba-arvin/demand-forecast-kit/issues/75)\n- Shared research in [commands RFS AIIF-008](https://github.com/mojtaba-arvin/commands/blob/96f8435682d2ee3cc06228672d4176ec91da39b7/rfs/aiif/008-demand-intelligence-forecasting/dataset-sourcing-research.md): first-party ERP/POS/WMS/MES exports are the primary route; public M5/Favorita/Rossmann sources are forecasting benchmarks, not full-chain operational evidence.\n\n## Acceptance criteria\n\n- [ ] SourceX confirms availability of one retail operator whose POS, stock ledger and PO/receipt tables are mutually joinable.\n- [ ] A source-specific rights and licensing pack permits the intended commercial product/evaluation use.\n- [ ] The data dictionary and authorized sample prove all #120 fields and actual physical receipt semantics.\n- [ ] Per-series chronology and cohort minima pass the unchanged #75 protocol.\n- [ ] Security, privacy, de-identification, retention and deletion diligence is accepted.\n- [ ] A written quote and complete commercial terms are reviewed; purchase remains a separate explicit owner decision.\n- [ ] If no qualifying holder is available, record the exact response and keep #120 open without weakening its gate.\n\n## Current status\n\n**Promising acquisition route; no dataset qualified.** This issue does not authorize contact, purchase, data transfer, or a change to #120/#75 acceptance criteria.",
+    "reactions": {
+      "url": "https://api.github.com/repos/mojtaba-arvin/demand-forecast-kit/issues/523/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/mojtaba-arvin/demand-forecast-kit/issues/523/timeline",
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "mojtaba-arvin",
+      "text": "New qualification route added for this issue: [SourceX Cin7 inventory and order datasets](https://sourcex.si/datasets/cin7).\n\nThis is a potentially cleaner single-holder route than stitching separate POS, inventory-ledger and PO systems: one seller's Cin7 account can contain sales stages, purchases/stock received, products, stock documents, transfers, stocktakes, assemblies and location-level availability.\n\nImportant limits from the source profile:\n- Availability is a current snapshot only; historical on-hand must be rebuilt from complete stock documents and reconciled to the extract snapshot.\n- Cin7 Core and Omni are separate schemas and must not be pooled without an explicit mapping.\n- Sale/purchase stages show current document state, not the full edit history; migrated history may be opening balances only.\n- Stock-received/batch-origin dates are not independent proof of physical arrival. Require a dock/receiving scan, carrier POD or equivalent physical event plus quantities and PO-line joins.\n- Require original PO creation/authorization timestamps, stable SKU/location/supplier/PO-line keys, complete movement classes and adequate per-series chronology.\n\nThe route is recorded as candidate #26 in the candidate register and roadmap via [PR #526](https://github.com/mojtaba-arvin/demand-forecast-kit/pull/526). It is not accepted evidence; no partner was contacted and no purchase was made.",
+      "at": "2026-12-19T09:00:47Z",
+      "url": "https://github.com/mojtaba-arvin/demand-forecast-kit/issues/523#issuecomment-7864284136"
+    },
+    {
+      "author": "mojtaba-arvin",
+      "text": "## Cin7-first qualification specification (no request submitted)\n\nFor a lower-ambiguity single-holder route, prefer one retailer's **single Cin7 product/account** (Core or Omni; do not mix schemas) before attempting a multi-system POS + ledger + PO bundle.\n\nA supplier/sample should be rejected before purchase unless the following can be shown:\n\n1. **Holder and rights:** named legal data owner (may be pseudonymized in the technical sample), evidence it controls the account/export and has authority to license every included sales channel; exact dataset-specific licence, permitted research/commercial use, derivative/publication rights, retention/deletion terms, and any marketplace/POS restrictions.\n2. **Retail demand:** actual POS/store sales, not wholesale/manual orders; source-channel and store/location IDs; line-level SKU and quantity; business date plus event timestamp/time zone; returns, voids, credits and cancellations separately represented; dated product and location mappings.\n3. **Historical on-hand:** complete opening balances and all stock-received, sale shipment/issue, adjustment, transfer, stocktake, assembly/production and other stock-affecting events. Rebuild SKU-location balances chronologically and reconcile sampled dates to independently dated stocktake/snapshot balances. Report coverage and reconciliation rate by SKU-location; do not infer missing balances.\n4. **Procurement and suppliers:** original PO creation and authorization times; stable PO and PO-line IDs; stable supplier token; SKU, location, ordered quantity/UOM, revisions and cancellations; partial/over receipts and returns.\n5. **Physical arrival:** a contemporaneous dock/receiving scan, carrier proof-of-delivery, gate event or equivalent physical evidence, with actual received quantities and an auditable join to PO lines. ERP stock-received/posting dates alone do not pass.\n6. **Chronology:** at least 614 usable days per eligible series before any additional calibration allocation, with the frozen 180-day training + 14-day purge + 30 non-overlapping 14-day holdout design and existing cohort minima unchanged.\n7. **Completeness and reproducibility:** source-system/version, extraction date, schema/data dictionary, row counts, date coverage, key uniqueness/null rates, event-type counts, timezone/UOM semantics, migration/opening-balance boundary, checksums and a redacted sample sufficient to reproduce joins and balance reconstruction.\n8. **Security:** de-identification review, processing/subprocessor/location details, access controls, secure transfer, incident terms and deletion confirmation before any raw transfer.\n\nFor Cin7 specifically, test the full-document export (not header-only API summaries), determine whether activity logs are available, and validate a sample of shipped Advanced Sales and purchase receipt lines. The route remains unqualified until a sample passes the checks and rights are documented. This is a draft acceptance specification only: no external request, email, purchase or budget commitment has been made.",
+      "at": "2026-12-19T09:01:04Z",
+      "url": "https://github.com/mojtaba-arvin/demand-forecast-kit/issues/523#issuecomment-7864287962"
+    }
+  ],
+  "comments_complete": true
+}

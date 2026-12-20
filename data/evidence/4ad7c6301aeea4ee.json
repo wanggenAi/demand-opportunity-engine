@@ -1,0 +1,128 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48277",
+  "collected_at": "2026-12-20T08:02:53.021051+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48277",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48277/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48277/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48277/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48277",
+    "id": 7131099727,
+    "node_id": "I_kwDOC4Q8Qs8AAAABqQvyTw",
+    "number": 48277,
+    "title": "MCP Server Trigger publishes empty input schemas for tools with Zod v4 schemas (regression in 2.50.x)",
+    "user": {
+      "login": "dszp",
+      "id": 19248125,
+      "node_id": "MDQ6VXNlcjE5MjQ4MTI1",
+      "avatar_url": "https://avatars.githubusercontent.com/u/19248125?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dszp",
+      "html_url": "https://github.com/dszp",
+      "followers_url": "https://api.github.com/users/dszp/followers",
+      "following_url": "https://api.github.com/users/dszp/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dszp/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dszp/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dszp/subscriptions",
+      "organizations_url": "https://api.github.com/users/dszp/orgs",
+      "repos_url": "https://api.github.com/users/dszp/repos",
+      "events_url": "https://api.github.com/users/dszp/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dszp/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 8582010757,
+        "node_id": "LA_kwDOC4Q8Qs8AAAAB_4cXhQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:nodes",
+        "name": "team:nodes",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Nodes team",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-20T02:47:48Z",
+    "updated_at": "2026-12-20T02:53:56Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nSince 2.50.15, the MCP Server Trigger publishes a malformed `inputSchema` for any connected tool whose schema is a Zod v4 object. `tools/list` returns no `properties`. The Zod object's internal structure appears under `default` instead:\n\n```json\n{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"type\": \"object\",\n  \"additionalProperties\": {},\n  \"default\": { \"def\": { \"innerType\": { \"...\": \"...\" }, \"type\": \"default\" }, \"type\": \"default\" }\n}\n```\n\nMCP clients can't see parameter names or types, so they send every argument as a string. The trigger then validates the call against the real Zod schema and rejects any non-string argument:\n\n```\nInvalid input: expected number, received string → at hoursWorked\nInvalid input: expected array, received string → at dedupFields\n```\n\nTools whose arguments are all strings still work, so the break is easy to miss.\n\n**Cause**\n\n`packages/@n8n/nodes-langchain/nodes/mcp/McpTrigger/McpServer.ts` builds each tool's schema with:\n\n```js\ninputSchema: zodToDraft202012(tool.schema, { removeAdditionalStrategy: 'strict' })\n```\n\nIn `@n8n/ai-utilities/json-schema`, `zodToDraft202012` passes the schema straight to the third-party `zod-to-json-schema` package, which supports only Zod v3:\n\n```js\nfunction zodToDraft202012(schema, options) {\n  return toDraft202012(zodToJsonSchema /* from 'zod-to-json-schema' */ (schema, { ...options, target: 'jsonSchema7' }));\n}\n```\n\nn8n itself now ships Zod 4.6.7. The same package already has a Zod v4-aware helper, `zodSchemaToJsonSchema`, which calls `schema.toJSONSchema()` when it exists. `zodToDraft202012` doesn't use it.\n\n**Suggested fix:** in `zodToDraft202012`, convert Zod v4 schemas with `schema.toJSONSchema()`, the same way `zodSchemaToJsonSchema` does, and use `zod-to-json-schema` only for v3 schemas.\n\nMCP clients tested: Claude Code (direct HTTP) and a Claude.ai remote connector. Both receive the same empty schema, which means the problem is on the server side.\n\n### To Reproduce\n\n1. On n8n 2.50.15 or 2.50.16, create a workflow with an MCP Server Trigger.\n2. Connect a tool node whose schema is built with Zod v4. We saw this with the community node `n8n-nodes-autotask` 2.30.1, which builds its tool schemas with n8n's own top-level `zod` (v4) so that n8n's `instanceof ZodType` checks pass.\n3. Call `initialize`, then `tools/list`, against the trigger's endpoint.\n4. Look at any tool's `inputSchema`: it has no `properties`.\n5. Call a tool that takes a number or array argument from any MCP client. The call fails Zod validation.\n\n### Expected behavior\n\n`inputSchema` contains `properties`, `required`, and the correct types, as it did on 2.49.9. The same workflow published correct schemas before the upgrade from 2.49.9 to 2.50.15.\n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 2.50.16\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.15.1\n- nodeEnv: production\n- database: postgres\n- executionMode: scaling (single-main)\n- concurrency: -1\n- license: enterprise (production) (community version registered with free key)\n- consumerId: [redacted]\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: database\n\n## pruning\n\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\n## client\n\n- userAgent: mozilla/5.0 (iphone; cpu iphone os 18_7 like mac os x) applewebkit/605.1.15 (khtml, like gecko) version/27.3 mobile/15e148 safari/604.1\n- isTouchDevice: true\n\n## cluster\n\n- instanceCount: 2\n- versions: 2.50.16\n- instances:\n  - instanceKey: 622abca0-787c-48a9-9420-a186251af9c2, hostId: main-306d57dfb36b, instanceType: main, instanceRole: leader, version: 2.50.16\n  - instanceKey: 4bd7f252-1743-4e95-a3f8-ecf974f05506, hostId: worker-b51ad7332b27, instanceType: worker, instanceRole: unset, version: 2.50.16\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2026-12-20T02:44:32.886Z\n\n### Operating System\n\nAlmaLinux 10.3 (Docker/Podman, official n8nio/n8n image)\n\n### n8n Version\n\n2.50.16\n\n### Node.js Version\n\nv26.15.1\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nqueue\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48277/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48277/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @dszp,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10007\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10007](https://linear.app/n8n/issue/GHC-10007)",
+      "at": "2026-12-20T02:47:58Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48277#issuecomment-7879249431"
+    }
+  ],
+  "comments_complete": true
+}

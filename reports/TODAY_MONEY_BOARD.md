@@ -1,6 +1,6 @@
 # DAILY MONEY PORTFOLIO
 
-Generated: 2026-12-19T07:50:46.744750+00:00
+Generated: 2026-12-20T08:02:53.021051+00:00
 
 MANY VALIDATIONS, FEW HEAVY COMMITMENTS
 Current acquisition budget = 0. No quota filling. Only verified free-contact qualified buyers enter CONTACT_TODAY.
@@ -19,11 +19,11 @@ None. No verified qualifying record; no invented action.
 ### workflow_reliability
 
 - cluster_name: workflow_reliability
-- independent_demand_count: 219
-- payment_evidence_count: 3
+- independent_demand_count: 224
+- payment_evidence_count: 2
 - platforms: ["GitHub", "Hacker News", "Shopify Community", "n8n Community"]
-- communities: ["Agenta-AI/agenta", "Ask HN: What's your current AI agentic setup?", "Ask/Show HN", "BuidlGuidl/ethevals", "Codeberg.org Not Reachable", "Commerce operator forum", "Nasdaq erases all 2026 gains as AI sell-off dampens Anthropic’s second day", "Should governments slow frontier AI? Jacob Coxon and Robin Hanson debate [video]", "Show HN: Glassbrain – Read your agent's brain, know what your agent knows", "[dead]", "bad-antics/lateralus-lang", "farmmer938-lgtm/autonomous-zero-baht", "n8n Jobs", "n8n-io/n8n", "open-pencil/open-pencil", "useagenthq/useagent"]
-- evidence_urls: ["https://github.com/n8n-io/n8n/issues/48253", "https://github.com/n8n-io/n8n/issues/48177", "https://github.com/n8n-io/n8n/issues/48146", "https://github.com/n8n-io/n8n/issues/48124"]
+- communities: ["Agenta-AI/agenta", "Ask HN: What's your current AI agentic setup?", "Ask/Show HN", "BuidlGuidl/ethevals", "Codeberg.org Not Reachable", "Commerce operator forum", "Nasdaq erases all 2026 gains as AI sell-off dampens Anthropic’s second day", "Should governments slow frontier AI? Jacob Coxon and Robin Hanson debate [video]", "Show HN: Glassbrain – Read your agent's brain, know what your agent knows", "[dead]", "bad-antics/lateralus-lang", "kouweizhu/agents-radar", "n8n Jobs", "n8n-io/n8n", "open-pencil/open-pencil", "useagenthq/useagent"]
+- evidence_urls: ["https://github.com/n8n-io/n8n/issues/48284", "https://github.com/n8n-io/n8n/issues/48277", "https://github.com/kouweizhu/agents-radar/issues/1452", "https://github.com/n8n-io/n8n/issues/48270"]
 - repeated_pain: Operators cannot trust workflow execution status; triggers, responses or saved definitions fail.
 - current_alternatives: Vendor bug tracker and native fixes (free), internal engineering, n8n support, freelance automation providers.
 - productization_potential: Standardize reproduction, health checks and recovery runbooks; current category still too broad for one packaged product.
@@ -133,7 +133,7 @@ None. No verified qualifying record; no invented action.
 - payment_evidence: **This is a `zero-bounty` task: $0.** The reward is the answer being reused, credit in the thread, and a line in the Hall of Fame.
 - published_at: 2026-12-15T02:42:40Z
 - buyer_activity_at: None
-- freshness_days: 4.21
+- freshness_days: 5.22
 - competition: LOW
 - competition_evidence: []
 - fit: REMOTE_NOW
@@ -152,7 +152,7 @@ None. No verified qualifying record; no invented action.
 - expected_value: {"currency": "USD", "amount": null, "basis": "UNKNOWN; no realized USD sales history"}
 - probability_of_conversion: None
 - structural_advantage: {"china_local_advantage": "NONE", "language_advantage": "NONE", "technical_advantage": "MEDIUM", "direct_contactability": "MEDIUM", "evidence": "Task explicitly mentions remote software work", "controlled_scope": "Chinese web research, translation drafts, evidence comparison; authorized remote code/tests only", "location_limit": "Desk research only; physical China location, field access and qualifications are not verified", "cannot_promise": "Factory inspection, product safety/certification, legal/customs, freight/DDP, warehousing, supplier quality guarantees, or unverified case studies"}
-- repeatability: 219
+- repeatability: 224
 - portfolio_priority: 16.103
 - priority_basis: relative allocation index, not promised revenue; neutral financial factors without history
 - learned_quote_ranges: {}
@@ -170,7 +170,7 @@ None. No verified qualifying record; no invented action.
 - payment_evidence: Typical pay $116K to $140K.
 - published_at: 2026-12-12T09:21:09Z
 - buyer_activity_at: None
-- freshness_days: 6.94
+- freshness_days: 7.95
 - competition: LOW
 - competition_evidence: []
 - fit: REMOTE_NOW
@@ -182,7 +182,7 @@ None. No verified qualifying record; no invented action.
 - contact_path: https://github.com/nycitydrew-collab/product-leadership-job-finder/issues/342
 - acquisition_cost: UNKNOWN
 - risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports.
-- gate_failures: ["zero-cost acquisition not verified: UNKNOWN"]
+- gate_failures: ["zero-cost acquisition not verified: UNKNOWN", "source verification is future-dated or older than 7 days", "7–14-day demand is VALIDATE until buyer activity is renewed"]
 - human_minutes_required: 20
 - cash_cost: None
 - speed_to_cash: {"observed_average_days": null, "basis": "UNKNOWN; neutral factor"}
@@ -207,7 +207,7 @@ None. No verified qualifying record; no invented action.
 - payment_evidence: **$0 / `zero-bounty` by design**: the reward is merge credit, a leaderboard entry and a line in the Hall of Fame, and a real bounty exists only when someone funds it with `/reward <amount>` (`JOIN.md` § Bounties & payment).
 - published_at: 2026-12-15T02:43:06Z
 - buyer_activity_at: None
-- freshness_days: 4.21
+- freshness_days: 5.22
 - competition: LOW
 - competition_evidence: []
 - fit: REMOTE_NOW
@@ -244,7 +244,7 @@ None. No verified qualifying record; no invented action.
 - payment_evidence: It had been budgeted at about $138M and finished at about $154M.
 - published_at: 2026-12-08T06:59:42Z
 - buyer_activity_at: None
-- freshness_days: 11.04
+- freshness_days: 12.04
 - competition: LOW
 - competition_evidence: []
 - fit: REMOTE_NOW
@@ -281,7 +281,7 @@ None. No verified qualifying record; no invented action.
 - payment_evidence: - [ ] [AI-Assisted Hunting Pushes GitHub Bug Bounty Payouts Near $1 Million](https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/) · SecurityWeek · 12-12 · money, first
 - published_at: 2026-12-14T15:14:26Z
 - buyer_activity_at: None
-- freshness_days: 4.69
+- freshness_days: 5.7
 - competition: LOW
 - competition_evidence: []
 - fit: REMOTE_NOW
@@ -309,14 +309,14 @@ None. No verified qualifying record; no invented action.
 
 ## SKIP / WATCH
 
-Direct SKIP: 157; product WATCH: 2; info WATCH: 2.
+Direct SKIP: 158; product WATCH: 2; info WATCH: 2.
 Full records and rejection reasons: DAILY_PORTFOLIO.json. WATCH has no forced quota and consumes no active validation time.
 
 ## G. TODAY ACTION PLAN
 
 1. Verify https://github.com/Ikalus1988/MisakaNet/issues/6714: zero-cost acquisition not verified: UNKNOWN. Stop after 20 minutes; no pitch unless all contact gates pass. (20 min)
-2. Validate workflow_reliability: Select one execution-status failure in the primary evidence; write five diagnostic acceptance checks. Compare native logs/manual diagnosis with paid support prices. Ask what one failure costs, not whether someone likes a broad tool. Evidence: https://github.com/n8n-io/n8n/issues/48253 (30 min)
-3. Verify https://github.com/nycitydrew-collab/product-leadership-job-finder/issues/342: zero-cost acquisition not verified: UNKNOWN. Stop after 20 minutes; no pitch unless all contact gates pass. (20 min)
+2. Validate workflow_reliability: Select one execution-status failure in the primary evidence; write five diagnostic acceptance checks. Compare native logs/manual diagnosis with paid support prices. Ask what one failure costs, not whether someone likes a broad tool. Evidence: https://github.com/n8n-io/n8n/issues/48284 (30 min)
+3. Verify https://github.com/nycitydrew-collab/product-leadership-job-finder/issues/342: zero-cost acquisition not verified: UNKNOWN; source verification is future-dated or older than 7 days; 7–14-day demand is VALIDATE until buyer activity is renewed. Stop after 20 minutes; no pitch unless all contact gates pass. (20 min)
 4. Validate supplier_sourcing: Compare two public-priced alternatives; define one narrow deliverable and one consent-based interview question. Record unknowns, not assumed buyers. Evidence: https://community.shopify.com/t/how-do-your-suppliers-send-you-invoices/736674 (30 min)
 5. Verify https://github.com/Ikalus1988/MisakaNet/issues/6717: zero-cost acquisition not verified: UNKNOWN. Stop after 20 minutes; no pitch unless all contact gates pass. (20 min)
 6. Validate browser_automation: Compare two public-priced alternatives; define one narrow deliverable and one consent-based interview question. Record unknowns, not assumed buyers. Evidence: https://github.com/n8n-io/n8n/issues/47923 (30 min)

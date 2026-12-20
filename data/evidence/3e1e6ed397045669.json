@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48282",
+  "collected_at": "2026-12-20T08:02:53.021051+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48282",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48282/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48282/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48282/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48282",
+    "id": 7132117754,
+    "node_id": "I_kwDOC4Q8Qs8AAAABqRt6-g",
+    "number": 48282,
+    "title": "findDisplayedProperty returns undefined for nested fields shown based on a sibling value",
+    "user": {
+      "login": "savealamb",
+      "id": 361336614,
+      "node_id": "U_kgDOFYmPJg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/361336614?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/savealamb",
+      "html_url": "https://github.com/savealamb",
+      "followers_url": "https://api.github.com/users/savealamb/followers",
+      "following_url": "https://api.github.com/users/savealamb/following{/other_user}",
+      "gists_url": "https://api.github.com/users/savealamb/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/savealamb/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/savealamb/subscriptions",
+      "organizations_url": "https://api.github.com/users/savealamb/orgs",
+      "repos_url": "https://api.github.com/users/savealamb/repos",
+      "events_url": "https://api.github.com/users/savealamb/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/savealamb/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-20T04:40:46Z",
+    "updated_at": "2026-12-20T04:40:57Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\n`findDisplayedProperty` (`packages/workflow/src/node-helpers.ts`) returns `undefined` for a property inside a `collection` or `fixedCollection` when that property's `displayOptions` depend on another field in the same collection or the same row.\n\nWhile descending, it checks each child's `displayOptions` against the wrong values: the root parameters for the first nested level, and a path built from the child name with a leading dot (for example `.attributesValues`) for deeper levels, which resolves to nothing.\n\nCallers are affected. `extractValue` in `packages/core` throws \"Could not find property\" for such a parameter, and the load options lookup in `dynamic-node-parameters.service.ts` finds no routing for it.\n\n### To Reproduce\n\nWith a node description like this:\n\n```ts\n{\n\tdisplayName: 'Create', name: 'create', type: 'fixedCollection', default: {},\n\toptions: [{\n\t\tdisplayName: 'Attr', name: 'attrs',\n\t\tvalues: [\n\t\t\t{ displayName: 'Source', name: 'source', type: 'string', default: '' },\n\t\t\t{ displayName: 'Field A', name: 'field', type: 'string', default: '', displayOptions: { show: { source: ['a'] } } },\n\t\t\t{ displayName: 'Field B', name: 'field', type: 'string', default: '', displayOptions: { show: { source: ['b'] } } },\n\t\t],\n\t}],\n}\n```\n\ncall\n\n```ts\nfindDisplayedProperty(\n\t'parameters.create.attrs[0].field',\n\tproperties,\n\t{ create: { attrs: [{ source: 'a' }] } },\n\tnull,\n\tnull,\n);\n```\n\nIt returns `undefined`. The same happens for a child of a `collection` that is shown based on a sibling value.\n\n### Expected behavior\n\nIt returns the \"Field A\" property, since `source` is `a` in that row. This is how the editor evaluates the same `displayOptions`.\n\n### Debug Info\n\nNot taken from a running instance. Reproduced with the package's unit tests against a source checkout of master (0caa2266).\n\n### Operating System\n\nLinux\n\n### n8n Version\n\n3.7.0 (master, 0caa2266)\n\n### Node.js Version\n\n24\n\n### Database\n\nNot applicable (unit test)\n\n### Execution mode\n\nNot applicable (unit test)\n\n### Hosting\n\nSource checkout\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48282/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48282/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @savealamb,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10009\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10009](https://linear.app/n8n/issue/GHC-10009)",
+      "at": "2026-12-20T04:40:56Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48282#issuecomment-7880622527"
+    }
+  ],
+  "comments_complete": true
+}

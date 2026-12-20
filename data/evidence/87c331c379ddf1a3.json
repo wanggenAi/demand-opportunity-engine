@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48253",
-  "collected_at": "2026-12-19T07:50:46.744750+00:00",
+  "collected_at": "2026-12-20T08:02:53.021051+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/48253",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -72,9 +72,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 1,
+    "comments": 2,
     "created_at": "2026-12-19T04:44:48Z",
-    "updated_at": "2026-12-19T04:54:10Z",
+    "updated_at": "2026-12-19T20:05:10Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "NONE",
@@ -116,6 +116,19 @@
     "pinned_comment": null,
     "score": 1.0
   },
-  "comments": [],
-  "comments_complete": false
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @LeonEvo1103,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10005\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10005](https://linear.app/n8n/issue/GHC-10005)",
+      "at": "2026-12-19T04:44:57Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48253#issuecomment-7861034845"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The issue points to two separate cancellation paths: the legacy request helper does not forward an AbortSignal to Axios, and stream/settlement cancellation may then be treated as an ordinary error under continueOnFail. The useful fix boundary appears to be the request options → Axios config conversion, plus passing the execution cancel signal from HttpRequest V3 and preserving cancellation before continueOnFail handles the error. Please ensure that signal stays out of pagination/UI expression data as described. I have not verified the reported behavior or proposed changes locally.",
+      "at": "2026-12-19T20:05:10Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48253#issuecomment-7873848473"
+    }
+  ],
+  "comments_complete": true
 }
