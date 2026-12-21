@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48284",
-  "collected_at": "2026-12-20T08:02:53.021051+00:00",
+  "collected_at": "2026-12-21T08:49:42.614233+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/48284",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -50,9 +50,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 1,
+    "comments": 2,
     "created_at": "2026-12-20T04:40:54Z",
-    "updated_at": "2026-12-20T04:41:04Z",
+    "updated_at": "2026-12-20T17:05:25Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "NONE",
@@ -100,6 +100,12 @@
       "text": "Hey @savealamb,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10011\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10011](https://linear.app/n8n/issue/GHC-10011)",
       "at": "2026-12-20T04:41:02Z",
       "url": "https://github.com/n8n-io/n8n/issues/48284#issuecomment-7880623752"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The throw is isolated to the `readStreamClasses.has(obj.constructor.name)` part of the condition: for a null-prototype object `constructor` is undefined, and for `{ constructor: null }` it is null. Guarding that lookup (or checking the constructor before reading its name) lets both inputs reach the existing `Object.keys(obj).length === 0` fallback, while preserving the stream-class check when a usable constructor exists.",
+      "at": "2026-12-20T17:05:25Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48284#issuecomment-7890867305"
     }
   ],
   "comments_complete": true

@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/Jolls/arx/issues/577",
+  "collected_at": "2026-12-21T08:49:42.614233+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/Jolls/arx/issues/577",
+    "repository_url": "https://api.github.com/repos/Jolls/arx",
+    "labels_url": "https://api.github.com/repos/Jolls/arx/issues/577/labels{/name}",
+    "comments_url": "https://api.github.com/repos/Jolls/arx/issues/577/comments",
+    "events_url": "https://api.github.com/repos/Jolls/arx/issues/577/events",
+    "html_url": "https://github.com/Jolls/arx/issues/577",
+    "id": 7148724343,
+    "node_id": "I_kwDOUGv4O88AAAABqhjgdw",
+    "number": 577,
+    "title": "Purchasing and sourcing handlers: share the create/update and edit-page code (#505 follow-up, G1)",
+    "user": {
+      "login": "Jolls",
+      "id": 8637642,
+      "node_id": "MDQ6VXNlcjg2Mzc2NDI=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/8637642?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Jolls",
+      "html_url": "https://github.com/Jolls",
+      "followers_url": "https://api.github.com/users/Jolls/followers",
+      "following_url": "https://api.github.com/users/Jolls/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Jolls/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Jolls/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Jolls/subscriptions",
+      "organizations_url": "https://api.github.com/users/Jolls/orgs",
+      "repos_url": "https://api.github.com/users/Jolls/repos",
+      "events_url": "https://api.github.com/users/Jolls/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Jolls/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 11984003732,
+        "node_id": "LA_kwDOUGv4O88AAAACyk1ilA",
+        "url": "https://api.github.com/repos/Jolls/arx/labels/area:%20refactor",
+        "name": "area: refactor",
+        "color": "bfd4f2",
+        "default": false,
+        "description": "Code cleanup, no behavior change",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-21T05:18:50Z",
+    "updated_at": "2026-12-21T05:18:50Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Goal\nRemove the repeated create/update and edit-page code in the purchasing and sourcing handlers. These findings from the [2026-12-11 review](https://github.com/Jolls/arx/blob/main/docs/code-review-2026-12-11.md) were not covered by any #505 child issue. The [finding ledger](https://github.com/Jolls/arx/blob/main/docs/code-review-2026-12-11/LEDGER.md#g1) lists them as open group G1.\n\n## Scope\nLine numbers in the lane tables predate the #508 file split; the current locations are below.\n\n**Sourcing** ([B1](https://github.com/Jolls/arx/blob/main/docs/code-review-2026-12-11/B1.md))\n- **B1#5:** `SupplierPartCreate` and `SupplierPartUpdate` (`sourcing.go`) run the same ~45-line sequence and differ only in the link write and the error re-render. Fix: one `saveSupplierPart` that both handlers call.\n- **B1#7:** the sourcing page map is built 3 times (`PartSourcing`, `SupplierPartEdit`, `renderSourcingWithError`), and the mfg-parts map 3 times (`mfg_parts.go`). Fix: one `renderSourcing(…, opts)` and one `renderMfgParts(…, opts)`, plus `mfgPartFromForm`.\n\n**Purchasing** ([B3](https://github.com/Jolls/arx/blob/main/docs/code-review-2026-12-11/B3.md))\n- **B3#5:** PO line-form parsing takes four hops (`extractPolRows` → `map[string]polRow` → `polRowToArgs` → `polLine`, in `pos.go`). Fix: parse straight to typed `purchasing.POLine`s.\n- **B3#6:** `po_edit.html` is rendered from 6 places, each rebuilding the same map and contact lookups. Fix: one `renderPOForm`, and one `blankForClone` for `PODuplicate`/`POStartRFQ`.\n- **B3#9:** `rfqScanLine` (`pos.go`) is a third copy of `purchasing.RFQGroupLine`. Fix: `buildRFQGrid` takes `[]purchasing.RFQGroupLine`.\n- **B3#12:** `SuppliersCreate`/`SupplierUpdate` render `supplier_edit.html` from 8 places, and the contact handlers render `contact_edit.html` from 6. Fix: `renderSupplierEdit`/`renderContactEdit` plus one validation func per form.\n- **B3#17:** RFQ quote numbering (`fmt.Sprintf(\"%sR%d\", rfqBaseNumber(…))`, two sequential reads) lives in the handler. Fix: `purchasing.Service.NextQuoteNumber` with one query.\n\n## Out of scope\n- Parsing supplier and contact path ids once (#570). It touches the same handlers, so do whichever lands second as a rebase, not a merge of both.\n\n## Acceptance\n- Each pair or set named above shares one code path.\n- Rendered pages, form field names, redirects and error messages are unchanged. Characterization tests are written first.\n- `go build`/`vet`/`test` pass; integration tests pass against the local container.\n\n## Notes\n- Follow-up to #505. Model: Sonnet. Size: M, possibly split into sourcing and purchasing PRs.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/Jolls/arx/issues/577/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/Jolls/arx/issues/577/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

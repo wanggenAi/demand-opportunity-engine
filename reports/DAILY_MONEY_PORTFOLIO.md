@@ -1,6 +1,6 @@
 # DAILY MONEY PORTFOLIO
 
-Generated: 2026-12-20T08:02:53.021051+00:00
+Generated: 2026-12-21T08:49:42.614233+00:00
 
 MANY VALIDATIONS, FEW HEAVY COMMITMENTS
 Current acquisition budget = 0. No quota filling. Only verified free-contact qualified buyers enter CONTACT_TODAY.
@@ -19,11 +19,11 @@ None. No verified qualifying record; no invented action.
 ### workflow_reliability
 
 - cluster_name: workflow_reliability
-- independent_demand_count: 224
+- independent_demand_count: 225
 - payment_evidence_count: 2
 - platforms: ["GitHub", "Hacker News", "Shopify Community", "n8n Community"]
 - communities: ["Agenta-AI/agenta", "Ask HN: What's your current AI agentic setup?", "Ask/Show HN", "BuidlGuidl/ethevals", "Codeberg.org Not Reachable", "Commerce operator forum", "Nasdaq erases all 2026 gains as AI sell-off dampens Anthropic’s second day", "Should governments slow frontier AI? Jacob Coxon and Robin Hanson debate [video]", "Show HN: Glassbrain – Read your agent's brain, know what your agent knows", "[dead]", "bad-antics/lateralus-lang", "kouweizhu/agents-radar", "n8n Jobs", "n8n-io/n8n", "open-pencil/open-pencil", "useagenthq/useagent"]
-- evidence_urls: ["https://github.com/n8n-io/n8n/issues/48284", "https://github.com/n8n-io/n8n/issues/48277", "https://github.com/kouweizhu/agents-radar/issues/1452", "https://github.com/n8n-io/n8n/issues/48270"]
+- evidence_urls: ["https://news.ycombinator.com/item?id=50978406", "https://github.com/n8n-io/n8n/issues/48284", "https://github.com/n8n-io/n8n/issues/48277", "https://github.com/kouweizhu/agents-radar/issues/1452"]
 - repeated_pain: Operators cannot trust workflow execution status; triggers, responses or saved definitions fail.
 - current_alternatives: Vendor bug tracker and native fixes (free), internal engineering, n8n support, freelance automation providers.
 - productization_potential: Standardize reproduction, health checks and recovery runbooks; current category still too broad for one packaged product.
@@ -42,11 +42,11 @@ None. No verified qualifying record; no invented action.
 ### supplier_sourcing
 
 - cluster_name: supplier_sourcing
-- independent_demand_count: 29
+- independent_demand_count: 30
 - payment_evidence_count: 2
 - platforms: ["GitHub", "Hacker News", "Shopify Community"]
 - communities: ["AddisonJPratt/CAD-ADE", "Anita-1908/ANITA-KUMARI", "Ask/Show HN", "Commerce operator forum", "Luminous-Dynamics/symtropy", "Mobioos/hrmsmob", "gary23w/f-ck_data_brokers", "lakesidegamedev/AHDGame", "n8n-io/n8n", "zack-hum/coffee-intelligence-v1.1"]
-- evidence_urls: ["https://community.shopify.com/t/how-do-your-suppliers-send-you-invoices/736674", "https://github.com/Mobioos/hrmsmob/issues/1395", "https://community.shopify.com/t/how-are-you-getting-supplier-deliveries-into-shopify-stock/735274", "https://github.com/lakesidegamedev/AHDGame/issues/8850"]
+- evidence_urls: ["https://community.shopify.com/t/how-does-one-go-about-buying-stocks-from-various-suppliers/743002", "https://community.shopify.com/t/how-do-your-suppliers-send-you-invoices/736674", "https://github.com/Mobioos/hrmsmob/issues/1395", "https://community.shopify.com/t/how-are-you-getting-supplier-deliveries-into-shopify-stock/735274"]
 - repeated_pain: supplier sourcing
 - current_alternatives: Manual research, spreadsheets and existing service providers.
 - productization_potential: Needs a narrower job-to-be-done and payment evidence.
@@ -65,11 +65,11 @@ None. No verified qualifying record; no invented action.
 ### browser_automation
 
 - cluster_name: browser_automation
-- independent_demand_count: 22
+- independent_demand_count: 23
 - payment_evidence_count: 1
 - platforms: ["GitHub", "Hacker News", "Shopify Community"]
 - communities: ["After a year of tinkering, my factory is finally running smoothly", "Ask/Show HN", "Commerce operator forum", "Understanding Email Encryption (2025)", "datnguyenquy94/news-radar", "n8n-io/n8n", "useagenthq/useagent", "wxt040218-source/agents-radar"]
-- evidence_urls: ["https://github.com/n8n-io/n8n/issues/47923", "https://github.com/n8n-io/n8n/issues/47696", "https://github.com/wxt040218-source/agents-radar/issues/58", "https://news.ycombinator.com/item?id=50869595"]
+- evidence_urls: ["https://community.shopify.com/t/product-csv-import-checklist-handles-skus-prices-and-images/743032", "https://github.com/n8n-io/n8n/issues/47923", "https://github.com/n8n-io/n8n/issues/47696", "https://github.com/wxt040218-source/agents-radar/issues/58"]
 - repeated_pain: Repeated manual browser work is costly or brittle.
 - current_alternatives: Playwright, Selenium, vendor APIs and open-source browser agents.
 - productization_potential: Needs one repeated workflow and paying buyers before standardization.
@@ -133,7 +133,7 @@ None. No verified qualifying record; no invented action.
 - payment_evidence: **This is a `zero-bounty` task: $0.** The reward is the answer being reused, credit in the thread, and a line in the Hall of Fame.
 - published_at: 2026-12-15T02:42:40Z
 - buyer_activity_at: None
-- freshness_days: 5.22
+- freshness_days: 6.25
 - competition: LOW
 - competition_evidence: []
 - fit: REMOTE_NOW
@@ -152,7 +152,7 @@ None. No verified qualifying record; no invented action.
 - expected_value: {"currency": "USD", "amount": null, "basis": "UNKNOWN; no realized USD sales history"}
 - probability_of_conversion: None
 - structural_advantage: {"china_local_advantage": "NONE", "language_advantage": "NONE", "technical_advantage": "MEDIUM", "direct_contactability": "MEDIUM", "evidence": "Task explicitly mentions remote software work", "controlled_scope": "Chinese web research, translation drafts, evidence comparison; authorized remote code/tests only", "location_limit": "Desk research only; physical China location, field access and qualifications are not verified", "cannot_promise": "Factory inspection, product safety/certification, legal/customs, freight/DDP, warehousing, supplier quality guarantees, or unverified case studies"}
-- repeatability: 224
+- repeatability: 225
 - portfolio_priority: 16.103
 - priority_basis: relative allocation index, not promised revenue; neutral financial factors without history
 - learned_quote_ranges: {}
@@ -170,7 +170,7 @@ None. No verified qualifying record; no invented action.
 - payment_evidence: Typical pay $116K to $140K.
 - published_at: 2026-12-12T09:21:09Z
 - buyer_activity_at: None
-- freshness_days: 7.95
+- freshness_days: 8.98
 - competition: LOW
 - competition_evidence: []
 - fit: REMOTE_NOW
@@ -189,7 +189,7 @@ None. No verified qualifying record; no invented action.
 - expected_value: {"currency": "USD", "amount": null, "basis": "UNKNOWN; no realized USD sales history"}
 - probability_of_conversion: None
 - structural_advantage: {"china_local_advantage": "NONE", "language_advantage": "NONE", "technical_advantage": "MEDIUM", "direct_contactability": "MEDIUM", "evidence": "Task explicitly mentions remote software work", "controlled_scope": "Chinese web research, translation drafts, evidence comparison; authorized remote code/tests only", "location_limit": "Desk research only; physical China location, field access and qualifications are not verified", "cannot_promise": "Factory inspection, product safety/certification, legal/customs, freight/DDP, warehousing, supplier quality guarantees, or unverified case studies"}
-- repeatability: 29
+- repeatability: 30
 - portfolio_priority: 16.103
 - priority_basis: relative allocation index, not promised revenue; neutral financial factors without history
 - learned_quote_ranges: {}
@@ -207,7 +207,7 @@ None. No verified qualifying record; no invented action.
 - payment_evidence: **$0 / `zero-bounty` by design**: the reward is merge credit, a leaderboard entry and a line in the Hall of Fame, and a real bounty exists only when someone funds it with `/reward <amount>` (`JOIN.md` § Bounties & payment).
 - published_at: 2026-12-15T02:43:06Z
 - buyer_activity_at: None
-- freshness_days: 5.22
+- freshness_days: 6.25
 - competition: LOW
 - competition_evidence: []
 - fit: REMOTE_NOW
@@ -226,7 +226,44 @@ None. No verified qualifying record; no invented action.
 - expected_value: {"currency": "USD", "amount": null, "basis": "UNKNOWN; no realized USD sales history"}
 - probability_of_conversion: None
 - structural_advantage: {"china_local_advantage": "LOW", "language_advantage": "NONE", "technical_advantage": "MEDIUM", "direct_contactability": "MEDIUM", "evidence": "Task explicitly mentions China/Chinese", "controlled_scope": "Chinese web research, translation drafts, evidence comparison; authorized remote code/tests only", "location_limit": "Desk research only; physical China location, field access and qualifications are not verified", "cannot_promise": "Factory inspection, product safety/certification, legal/customs, freight/DDP, warehousing, supplier quality guarantees, or unverified case studies"}
-- repeatability: 22
+- repeatability: 23
+- portfolio_priority: 16.103
+- priority_basis: relative allocation index, not promised revenue; neutral financial factors without history
+- learned_quote_ranges: {}
+- consumed_outcome_cohorts: []
+- next_action: Desk-check the failed gates in 20 minutes; SKIP if unresolved. No sales message yet.
+
+### Claude handoff: legacy mod inventory and native replacement references
+
+- id: a63b2cf5f27c20bf
+- title: Claude handoff: legacy mod inventory and native replacement references
+- buyer: GitHub:Mal-akai
+- source: https://github.com/Mal-akai/Eternia/issues/10
+- commercial_evidence: | Bountiful (`bountiful`) | `bountiful-neoforge-8.0.0-beta.2.jar` | Bounty board, contracts, rewards; see Eternia_Bounties_V1.0.
+- payment_signal: COMMERCIAL_INTENT
+- payment_evidence: | Bountiful (`bountiful`) | `bountiful-neoforge-8.0.0-beta.2.jar` | Bounty board, contracts, rewards; see Eternia_Bounties_V1.0.
+- published_at: 2026-12-21T01:27:25Z
+- buyer_activity_at: None
+- freshness_days: 0.31
+- competition: LOW
+- competition_evidence: []
+- fit: REMOTE_NOW
+- offer: Remote diagnosis of one failing workflow, with reproduction and recovery checklist
+- suggested_price: USD 100–200 diagnostic; USD 300–600 implementation only after scope agreement (proposal, not budget)
+- observed_budget: {}
+- first_message_angle: Is this still blocking your workflow? I can scope a remote reproduction and recovery audit; what is the daily volume and cost of failures?
+- contact_channel: GitHub
+- contact_path: https://github.com/Mal-akai/Eternia/issues/10
+- acquisition_cost: UNKNOWN
+- risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports.
+- gate_failures: ["zero-cost acquisition not verified: UNKNOWN"]
+- human_minutes_required: 20
+- cash_cost: None
+- speed_to_cash: {"observed_average_days": null, "basis": "UNKNOWN; neutral factor"}
+- expected_value: {"currency": "USD", "amount": null, "basis": "UNKNOWN; no realized USD sales history"}
+- probability_of_conversion: None
+- structural_advantage: {"china_local_advantage": "NONE", "language_advantage": "NONE", "technical_advantage": "MEDIUM", "direct_contactability": "MEDIUM", "evidence": "Task explicitly mentions remote software work", "controlled_scope": "Chinese web research, translation drafts, evidence comparison; authorized remote code/tests only", "location_limit": "Desk research only; physical China location, field access and qualifications are not verified", "cannot_promise": "Factory inspection, product safety/certification, legal/customs, freight/DDP, warehousing, supplier quality guarantees, or unverified case studies"}
+- repeatability: 225
 - portfolio_priority: 16.103
 - priority_basis: relative allocation index, not promised revenue; neutral financial factors without history
 - learned_quote_ranges: {}
@@ -244,7 +281,7 @@ None. No verified qualifying record; no invented action.
 - payment_evidence: It had been budgeted at about $138M and finished at about $154M.
 - published_at: 2026-12-08T06:59:42Z
 - buyer_activity_at: None
-- freshness_days: 12.04
+- freshness_days: 13.08
 - competition: LOW
 - competition_evidence: []
 - fit: REMOTE_NOW
@@ -263,44 +300,7 @@ None. No verified qualifying record; no invented action.
 - expected_value: {"currency": "USD", "amount": null, "basis": "UNKNOWN; no realized USD sales history"}
 - probability_of_conversion: None
 - structural_advantage: {"china_local_advantage": "NONE", "language_advantage": "NONE", "technical_advantage": "MEDIUM", "direct_contactability": "MEDIUM", "evidence": "Task explicitly mentions remote software work", "controlled_scope": "Chinese web research, translation drafts, evidence comparison; authorized remote code/tests only", "location_limit": "Desk research only; physical China location, field access and qualifications are not verified", "cannot_promise": "Factory inspection, product safety/certification, legal/customs, freight/DDP, warehousing, supplier quality guarantees, or unverified case studies"}
-- repeatability: 29
-- portfolio_priority: 16.103
-- priority_basis: relative allocation index, not promised revenue; neutral financial factors without history
-- learned_quote_ranges: {}
-- consumed_outcome_cohorts: []
-- next_action: Desk-check the failed gates in 20 minutes; SKIP if unresolved. No sales message yet.
-
-### [Scout] Candidate events, week of 2026-12-14
-
-- id: f88472d131dc0156
-- title: [Scout] Candidate events, week of 2026-12-14
-- buyer: GitHub:github-actions[bot]
-- source: https://github.com/chokebit/AISec-Timeline/issues/4
-- commercial_evidence: - [ ] [AI-Assisted Hunting Pushes GitHub Bug Bounty Payouts Near $1 Million](https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/) · SecurityWeek · 12-12 · money, first
-- payment_signal: EXPLICIT_BUDGET
-- payment_evidence: - [ ] [AI-Assisted Hunting Pushes GitHub Bug Bounty Payouts Near $1 Million](https://www.securityweek.com/ai-assisted-hunting-pushes-github-bug-bounty-payouts-near-1-million/) · SecurityWeek · 12-12 · money, first
-- published_at: 2026-12-14T15:14:26Z
-- buyer_activity_at: None
-- freshness_days: 5.7
-- competition: LOW
-- competition_evidence: []
-- fit: REMOTE_NOW
-- offer: Remote supplier verification / RFQ comparison for one SKU
-- suggested_price: USD 100–250 (proposed discovery pilot; buyer budget unverified)
-- observed_budget: {}
-- first_message_angle: Which SKU, destination and supplier are you evaluating? I can scope a remote verification memo; physical QC is separate.
-- contact_channel: GitHub
-- contact_path: https://github.com/chokebit/AISec-Timeline/issues/4
-- acquisition_cost: UNKNOWN
-- risk: Payment and exact scope require confirmation; do not pitch unsolicited on bug reports.
-- gate_failures: ["zero-cost acquisition not verified: UNKNOWN"]
-- human_minutes_required: 20
-- cash_cost: None
-- speed_to_cash: {"observed_average_days": null, "basis": "UNKNOWN; neutral factor"}
-- expected_value: {"currency": "USD", "amount": null, "basis": "UNKNOWN; no realized USD sales history"}
-- probability_of_conversion: None
-- structural_advantage: {"china_local_advantage": "LOW", "language_advantage": "NONE", "technical_advantage": "MEDIUM", "direct_contactability": "MEDIUM", "evidence": "Task explicitly mentions China/Chinese", "controlled_scope": "Chinese web research, translation drafts, evidence comparison; authorized remote code/tests only", "location_limit": "Desk research only; physical China location, field access and qualifications are not verified", "cannot_promise": "Factory inspection, product safety/certification, legal/customs, freight/DDP, warehousing, supplier quality guarantees, or unverified case studies"}
-- repeatability: 29
+- repeatability: 30
 - portfolio_priority: 16.103
 - priority_basis: relative allocation index, not promised revenue; neutral financial factors without history
 - learned_quote_ranges: {}
@@ -309,25 +309,25 @@ None. No verified qualifying record; no invented action.
 
 ## SKIP / WATCH
 
-Direct SKIP: 158; product WATCH: 2; info WATCH: 2.
+Direct SKIP: 159; product WATCH: 2; info WATCH: 2.
 Full records and rejection reasons: DAILY_PORTFOLIO.json. WATCH has no forced quota and consumes no active validation time.
 
 ## G. TODAY ACTION PLAN
 
 1. Verify https://github.com/Ikalus1988/MisakaNet/issues/6714: zero-cost acquisition not verified: UNKNOWN. Stop after 20 minutes; no pitch unless all contact gates pass. (20 min)
-2. Validate workflow_reliability: Select one execution-status failure in the primary evidence; write five diagnostic acceptance checks. Compare native logs/manual diagnosis with paid support prices. Ask what one failure costs, not whether someone likes a broad tool. Evidence: https://github.com/n8n-io/n8n/issues/48284 (30 min)
+2. Validate workflow_reliability: Select one execution-status failure in the primary evidence; write five diagnostic acceptance checks. Compare native logs/manual diagnosis with paid support prices. Ask what one failure costs, not whether someone likes a broad tool. Evidence: https://news.ycombinator.com/item?id=50978406 (30 min)
 3. Verify https://github.com/nycitydrew-collab/product-leadership-job-finder/issues/342: zero-cost acquisition not verified: UNKNOWN; source verification is future-dated or older than 7 days; 7–14-day demand is VALIDATE until buyer activity is renewed. Stop after 20 minutes; no pitch unless all contact gates pass. (20 min)
-4. Validate supplier_sourcing: Compare two public-priced alternatives; define one narrow deliverable and one consent-based interview question. Record unknowns, not assumed buyers. Evidence: https://community.shopify.com/t/how-do-your-suppliers-send-you-invoices/736674 (30 min)
+4. Validate supplier_sourcing: Compare two public-priced alternatives; define one narrow deliverable and one consent-based interview question. Record unknowns, not assumed buyers. Evidence: https://community.shopify.com/t/how-does-one-go-about-buying-stocks-from-various-suppliers/743002 (30 min)
 5. Verify https://github.com/Ikalus1988/MisakaNet/issues/6717: zero-cost acquisition not verified: UNKNOWN. Stop after 20 minutes; no pitch unless all contact gates pass. (20 min)
-6. Validate browser_automation: Compare two public-priced alternatives; define one narrow deliverable and one consent-based interview question. Record unknowns, not assumed buyers. Evidence: https://github.com/n8n-io/n8n/issues/47923 (30 min)
-7. Verify https://github.com/jjoljjol/my-homepage/issues/7: zero-cost acquisition not verified: UNKNOWN; source verification is future-dated or older than 7 days; 7–14-day demand is VALIDATE until buyer activity is renewed. Stop after 20 minutes; no pitch unless all contact gates pass. (20 min)
+6. Validate browser_automation: Compare two public-priced alternatives; define one narrow deliverable and one consent-based interview question. Record unknowns, not assumed buyers. Evidence: https://community.shopify.com/t/product-csv-import-checklist-handles-skus-prices-and-images/743032 (30 min)
+7. Verify https://github.com/Mal-akai/Eternia/issues/10: zero-cost acquisition not verified: UNKNOWN. Stop after 20 minutes; no pitch unless all contact gates pass. (20 min)
 8. Validate voice_agent_qa: Draft ten failure-path checks for one existing voice agent and one pass/fail report format. Compare manual QA with vendor test pricing. Prepare a paid-test question for consenting operators; no paid calls, credentials or new agent build. Evidence: https://github.com/Planeshiffhter/agentic-human/issues/2 (30 min)
-9. Verify https://github.com/chokebit/AISec-Timeline/issues/4: zero-cost acquisition not verified: UNKNOWN. Stop after 20 minutes; no pitch unless all contact gates pass. (20 min)
+9. Verify https://github.com/jjoljjol/my-homepage/issues/7: zero-cost acquisition not verified: UNKNOWN; source verification is future-dated or older than 7 days; 7–14-day demand is VALIDATE until buyer activity is renewed. Stop after 20 minutes; no pitch unless all contact gates pass. (20 min)
 10. Record only real messages/replies/quotes/wins/payments and actual human minutes; close failed assumptions. No invented outcomes. (10 min)
 
 Total estimated human time: 230 minutes.
 Expected revenue exposure: UNKNOWN; proposals are not revenue. No dollar forecast without real sales history.
 Highest priority: qualified free buyer contacts, then due follow-ups, then bounded product/edge validations. Empty contacts mean no qualified buyer, not permission to invent one.
-Open quotes: 0; WIP overflow: {'VALIDATE_FIRST': 13}.
+Open quotes: 0; WIP overflow: {'VALIDATE_FIRST': 15}.
 Real WON with delivery status unreported: [].
 Active builds require verified tester commitment, prices, repeated cross-platform paying demand and explicit human active state. Active deliveries require real WON and explicit active state.

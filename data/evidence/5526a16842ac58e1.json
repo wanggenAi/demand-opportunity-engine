@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48177",
-  "collected_at": "2026-12-19T07:50:46.744750+00:00",
+  "collected_at": "2026-12-21T08:49:42.614233+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/48177",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -50,9 +50,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 2,
+    "comments": 4,
     "created_at": "2026-12-18T11:17:18Z",
-    "updated_at": "2026-12-18T19:05:09Z",
+    "updated_at": "2026-12-21T06:27:46Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "NONE",
@@ -94,6 +94,31 @@
     "pinned_comment": null,
     "score": 1.0
   },
-  "comments": [],
-  "comments_complete": false
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @hi-Kartik2004,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9996\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9996](https://linear.app/n8n/issue/GHC-9996)",
+      "at": "2026-12-18T11:17:26Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48177#issuecomment-7838775594"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The reported call path is still present on the pinned source: synthesizeNodeTypeDef imports and calls generateNodeTypeFile(visibleDescription) without a version. That supports the generator mismatch described here; the next thing to verify in a fix is how get_node_types resolves the requested/default version and passes it through both installed and uninstalled-node synthesis paths. The issue repro already distinguishes per-version output from the merged output.",
+      "at": "2026-12-18T19:05:09Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48177#issuecomment-7850546156"
+    },
+    {
+      "author": "Jiayze",
+      "text": "Would this be open to a community PR? I’d pass the resolved version through both custom-node lookup paths and add a regression test where v1 and v1.1 expose different types for the same parameter.",
+      "at": "2026-12-19T17:40:17Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48177#issuecomment-7871667443"
+    },
+    {
+      "author": "unattended-debugger",
+      "text": "Hi @JoseBra, \nLooping you as an expert as I see you've made previous contributions on this topic, would you mind enlightening us if this is expected behaviour or needs a fix?\n\nIf yes, can you help us with the fix or PR review?\n\nThanks!",
+      "at": "2026-12-21T06:25:53Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48177#issuecomment-7903688871"
+    }
+  ],
+  "comments_complete": true
 }

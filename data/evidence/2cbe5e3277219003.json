@@ -1,0 +1,157 @@
+{
+  "source_api_url": "https://api.github.com/repos/jsmigendevelopment/onRails/issues/3618",
+  "collected_at": "2026-12-21T08:49:42.614233+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/jsmigendevelopment/onRails/issues/3618",
+    "repository_url": "https://api.github.com/repos/jsmigendevelopment/onRails",
+    "labels_url": "https://api.github.com/repos/jsmigendevelopment/onRails/issues/3618/labels{/name}",
+    "comments_url": "https://api.github.com/repos/jsmigendevelopment/onRails/issues/3618/comments",
+    "events_url": "https://api.github.com/repos/jsmigendevelopment/onRails/issues/3618/events",
+    "html_url": "https://github.com/jsmigendevelopment/onRails/issues/3618",
+    "id": 7140944615,
+    "node_id": "I_kwDOV4HUD88AAAABqaIq5w",
+    "number": 3618,
+    "title": "Keep an unresolved launch open when the head or attempt generation changes (+3 more, 4 slices)",
+    "user": {
+      "login": "jsmigendevelopment",
+      "id": 349429804,
+      "node_id": "U_kgDOFNPgLA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/349429804?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jsmigendevelopment",
+      "html_url": "https://github.com/jsmigendevelopment",
+      "followers_url": "https://api.github.com/users/jsmigendevelopment/followers",
+      "following_url": "https://api.github.com/users/jsmigendevelopment/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jsmigendevelopment/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jsmigendevelopment/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jsmigendevelopment/subscriptions",
+      "organizations_url": "https://api.github.com/users/jsmigendevelopment/orgs",
+      "repos_url": "https://api.github.com/users/jsmigendevelopment/repos",
+      "events_url": "https://api.github.com/users/jsmigendevelopment/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jsmigendevelopment/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13229979576,
+        "node_id": "LA_kwDOV4HUD88AAAADFJF3uA",
+        "url": "https://api.github.com/repos/jsmigendevelopment/onRails/labels/status:ready",
+        "name": "status:ready",
+        "color": "0e8a16",
+        "default": false,
+        "description": "Ready for a builder",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13483763419,
+        "node_id": "LA_kwDOV4HUD88AAAADI7Hm2w",
+        "url": "https://api.github.com/repos/jsmigendevelopment/onRails/labels/worker:codex",
+        "name": "worker:codex",
+        "color": "10A37F",
+        "default": false,
+        "description": "Codex worker builds this issue",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13524283890,
+        "node_id": "LA_kwDOV4HUD88AAAADJhwx8g",
+        "url": "https://api.github.com/repos/jsmigendevelopment/onRails/labels/priority:p2",
+        "name": "priority:p2",
+        "color": "d93f0b",
+        "default": false,
+        "description": null,
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13527565249,
+        "node_id": "LA_kwDOV4HUD88AAAADJk5DwQ",
+        "url": "https://api.github.com/repos/jsmigendevelopment/onRails/labels/source:research",
+        "name": "source:research",
+        "color": "ededed",
+        "default": false,
+        "description": null,
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 4,
+    "created_at": "2026-12-20T18:28:01Z",
+    "updated_at": "2026-12-21T06:55:04Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "Sliced issue: 4 slices, one PR each, built in parallel. A slice PR says \"Part of #N (slice k)\"; the last slice's PR says \"Fixes #N\". Merged slices are ticked automatically.\n\n## Slices\n- [x] Keep an unresolved launch open when the head or attempt generation changes\n- [ ] Screen bounty candidates with a trusted local policy\n- [ ] Record assignment and claim transitions locally\n- [ ] Build a contribution draft from revision-bound evidence\n\n### Slice 1: Keep an unresolved launch open when the head or attempt generation changes\n\n## Goal\nPrevent a replacement worker from starting while the previous launch for the same work is still unresolved.\n\n## Why\nA revision change alone cannot establish whether an earlier launch took effect. Research: BlueprintLibrary research/blueprintlibrary-413\n\n## Decisions\n- In `launch-op.mjs`, evaluate the original operation's evidence before closing an open key on a changed head or generation. Preserve the existing project, issue and role exclusion. Source: library:research/blueprintlibrary-413/REPORT.md, c80.\n- Keep a pending, incomplete, stale or mismatched readback on hold. A matching original worker remains running. Preserve the existing definite-refusal and conclusive-readback paths. Source: library:research/blueprintlibrary-413/REPORT.md, Recovery rule.\n- Preserve the CLI's exit-code contract and synchronize generated skill copies through the existing sync command. Source: library:implementation/onrails.md and library:research/blueprintlibrary-413/REPORT.md, Recovery rule.\n\n## Acceptance checks\n- [ ] `auto` AC-1: WHEN a start loses its reply and either the head or the ledger generation advances before a conclusive readback THEN lookup returns hold, the original key survives restart and a replacement open for that issue and role fails.\n  Proof - `launch-op.test.mjs` case `unresolved predecessor survives revision change` catches unconditional supersession before evidence is checked.\n- [ ] `auto` AC-2: WHEN the original key is found on its original account and destination THEN lookup reports running and launches nothing, while a changed account or destination cannot settle the operation.\n  Proof - `launch-op.test.mjs` case `original destination owns reconciliation` catches trusting another destination's listing or launching twice after a lost reply.\n- [ ] `auto` AC-3: WHEN the previous start is conclusively refused or absent through the existing authoritative readback path THEN the obsolete key can close and two concurrent replacements admit only one new launch.\n  Proof - `launch-op.test.mjs` case `settled predecessor releases once` catches permanent holds and double admission.\n- [ ] `auto` AC-4: WHEN an unrelated issue or role is opened and the existing eight-case recovery replay runs THEN independent work proceeds and established positive and negative retry cases retain their intended results.\n  Proof - `launch-op.test.mjs` existing replay plus `independent operation remains eligible` catches a global lock or indiscriminate retry denial.\n\n## Out of scope\n#2321 owns the existing operation-key mechanism and #2110 owns ledger registration. Leave provider integrations, scheduling, merge rules and the ledger storage format alone.\n\n## Dependencies\n- **Blocks start:** none\n- **Blocks merge:** none\n- **Already satisfied:** #2321, #2110\n\n## Touches\n- **Modules:** `.agents/skills/coordinate/scripts/launch-op.mjs`, `.agents/skills/coordinate/board.md`, `cli/test/launch-op.test.mjs`, synchronized copies under `.claude/skills/coordinate/` and `plugin/cli/kit/files/core/`\n- **Decoupled:** yes\n\n## Risk flags\n- [ ] Auth or permissions\n- [ ] Secrets or config\n- [ ] Personal data\n- [ ] Money\n- [ ] Schema or migration\n- [ ] New dependency\n- [ ] API contract change\n\n**Lane:** normal\n\nSize: 160-290 changed lines.\n\n---\nAgent post (research apply: plan by GPT-6.3 Astra Max, filed by apply-file.py), for Jay.\n\n### Slice 2: Screen bounty candidates with a trusted local policy\n\n## Goal\nProvide an opt-in `onrails bounty check` command that classifies a structured opportunity as eligible, pending or rejected without executing project code.\n\n## Why\nContributors need a consistent way to exclude unsuitable paid work before committing effort. Research: BlueprintLibrary research/blueprintlibrary-357\n\n## Decisions\n- Read a versioned `bounty.yaml` from an explicitly selected trusted location. Support the JSON-compatible YAML subset with strict field validation and no executable extensions. Default to disabled. Source: report §4 and Family fit.\n- Accept structured evidence for upstream identity, payer, confirmed funding, award terms, repository activity, external contribution history, eligibility, automation permission, disclosure, assignment and competing work. Keep missing policy evidence pending. Source: report §§2 and 4.\n- Reject misleading listings, unsafe access requirements, incompatible policies, conflicting assignments, active competing changes and more than two credible attempts by default. Treat listing content exclusively as data. Source: report §4.\n- Return stable reason codes and the policy revision. Keep account management outside this command. Source: report Family fit and docs/decisions/1098-1.md.\n\n## Acceptance checks\n- [ ] `auto` AC-1: WHEN a complete funded fixture passes every configured check THEN the CLI returns eligible with its canonical issue identity and policy revision.\n  Proof - `bounty-policy.test.mjs` eligible fixture catches a classifier that accepts an amount without verifying the payer and conditions.\n- [ ] `auto` AC-2: WHEN fixtures contain an unconfirmed reward, mirror, synthetic listing, prohibited automation, conflicting assignment, competing PR, three credible attempts or a request for payment, credentials or privileged access THEN each returns the corresponding exclusion reason.\n  Proof - `bounty-admission-matrix.test.mjs` catches permissive defaults and the competition boundary being off by one.\n- [ ] `auto` AC-3: WHEN policy evidence is unknown, configuration is invalid or listing text contains apparent commands and configuration overrides THEN no eligible decision or external effect is produced.\n  Proof - `bounty-input-boundary.test.mjs` uses inert hostile fixtures and process/network spies to catch execution or policy injection.\n\n## Out of scope\nLeave `cli/src/claim.mjs`, normal project settings, usage rules and merge gates unchanged. Record assignment and claim transitions locally owns contribution history. Discovery and publication belong to callers.\n\n## Dependencies\n- Blocks start: none\n- Blocks merge: none\n\n## Touches\n- Modules: cli/bin/cli.mjs, cli/src/bounty-policy.mjs (new), cli/src/bounty-check.mjs (new), cli/test/, cli/README.md\n- Decoupled: no, shares CLI registration with the contribution commands\n\n## Risk flags\n- [x] Auth or permissions\n- [x] Secrets or config\n- [x] Schema or migration\n- [x] API contract change\n\n**Lane:** risky\nSize: 440-680 changed lines.\n\n---\nAgent post (research apply: plan by GPT-6.3 Astra Max, filed by apply-file.py), for Jay.\n\n### Slice 3: Record assignment and claim transitions locally\n\n## Goal\nLet an optional contribution workflow determine the next permitted step from durable assignment and claim history.\n\n## Why\nA contributor needs to distinguish expressed interest, actual authorization and acceptance before proceeding. Research: BlueprintLibrary research/blueprintlibrary-357\n\n## Decisions\n- Add a local, versioned contribution journal keyed by canonical upstream issue with attempt, revision, event identity, evidence reference and policy revision. Reuse the existing local claim lease for concurrent writers. Source: report §§2 and 4 and Family fit.\n- Support configured intent-only, assignment-required, written-authorization and post-merge claim rules. Defaults permit no public action. Never treat intent as assignment. Source: report §§2 and 5.\n- Track discovery, eligibility, assignment when required, submission, merge, award and receipt separately. Preserve cancellation, loss and disqualification reasons. Require an evidence reference for each confirmed transition. Source: report §§4–5.\n- Return a structured proposed next action without performing it. Source: report §4.\n\n## Acceptance checks\n- [ ] `auto` AC-1: WHEN an intent-only acknowledgement is supplied for a workflow requiring written authorization THEN the journal continues to require assignment and does not permit a build.\n  Proof - `bounty-ledger-rules.test.mjs` catches an expression of interest being treated as exclusive permission.\n- [ ] `auto` AC-2: WHEN a configured workflow requires a merged change before a claim THEN premature claim input is refused and a verified merge permits exactly one proposal.\n  Proof - `bounty-ledger-order.test.mjs` catches an early or repeated claim.\n- [ ] `auto` AC-3: WHEN duplicate deliveries, concurrent writers and a restart replay the same transition THEN one history entry remains, and a superseded revision cannot authorize a later action.\n  Proof - `bounty-ledger-replay.test.mjs` catches duplicate records and stale authority crossing revisions.\n- [ ] `auto` AC-4: WHEN a change merges or an award is entered without confirmed receipt evidence THEN the journal never marks it received.\n  Proof - `bounty-ledger-outcomes.test.mjs` catches a merge or promise being recorded as payment.\n\n## Out of scope\nLeave normal `onrails claim` lease behavior and the merge dispatcher unchanged. Screen bounty candidates with a trusted local policy owns initial eligibility. Build a contribution draft from revision-bound evidence owns verification. No network, payment processing or publication.\n\n## Dependencies\n- Blocks start: Screen bounty candidates with a trusted local policy\n- Blocks merge: none\n\n## Touches\n- Modules: cli/bin/cli.mjs, cli/src/claim.mjs (reuse), cli/src/bounty-ledger.mjs (new), cli/test/, cli/README.md\n- Decoupled: no, shares the bounty CLI and policy contract\n\n## Risk flags\n- [x] Schema or migration\n- [x] API contract change\n\n**Lane:** risky\nSize: 400-640 changed lines.\n\n---\nAgent post (research apply: plan by GPT-6.3 Astra Max, filed by apply-file.py), for Jay.\n\n### Slice 4: Build a contribution draft from revision-bound evidence\n\n## Goal\nProduce a publication-ready contribution draft only when the proposed change has reproducible regression evidence and independent review.\n\n## Why\nMaintainers should be able to verify a focused fix from its description and supporting records. Research: BlueprintLibrary research/blueprintlibrary-357\n\n## Decisions\n- Add an optional offline readiness command that consumes structured evidence for repository, base, final revision, test identity, commands, results and reviewer identity. Source: report §4.\n- Require a demonstrated failure before the correction, a passing regression check afterward, successful applicable suite, lint and type checks, plus independent inspection of the complete diff. Require explicit reasons for inapplicable checks. Source: report §4.\n- Render observed behavior, cause, minimal change, actual verification commands, limitations and accurate disclosure from the evidence. Refuse unsupported human-review claims. Source: report §§4–5.\n- Invalidate readiness whenever the final revision, applicable checks or reviewed diff changes. Keep this optional gate separate from ordinary merge policy. Source: report §4.\n\n## Acceptance checks\n- [ ] `auto` AC-1: WHEN a regression fixture fails on the original code and passes on the corrected revision with all required checks and an independent review THEN the command emits a draft and a readiness record tied to the reviewed revision.\n  Proof - `contribution-ready.test.mjs` catches a passing-only test being accepted as demonstrated regression coverage.\n- [ ] `auto` AC-2: WHEN the check is skipped, the reviewer is the builder, unrelated changes are reported, a required result is missing or the revision advances THEN readiness is refused with the specific reason.\n  Proof - `contribution-proof-matrix.test.mjs` catches stale or incomplete evidence authorizing submission.\n- [ ] `auto` AC-3: WHEN a draft is generated from a fixture with limited test coverage and automated assistance THEN it preserves those limitations, quotes only observed commands and makes no unsupported assertion of personal review.\n  Proof - `contribution-draft.test.mjs` catches fabricated verification and misleading authorship.\n- [ ] `agent` AC-4: WHEN an independent reviewer reads the sample draft and matching diff THEN the reviewer can identify the defect, correction and reproduction steps without access to internal notes.\n  Proof - `contribution-draft-review` on the documented sample catches a mechanically complete description that obscures the actual fix.\n\n## Out of scope\nLeave `.agents/skills/coordinate/scripts/head-gate.mjs`, ordinary merge behavior and review selection unchanged. Record assignment and claim transitions locally owns claim history. Callers run the checks and authorize any publication.\n\n## Dependencies\n- Blocks start: Screen bounty candidates with a trusted local policy\n- Blocks merge: Record assignment and claim transitions locally\n\n## Touches\n- Modules: cli/bin/cli.mjs, cli/src/contribution-ready.mjs (new), cli/src/contribution-draft.mjs (new), cli/test/, cli/README.md\n- Decoupled: no, shares CLI registration with the contribution journal\n\n## Risk flags\n- [x] Schema or migration\n- [x] API contract change\n\n**Lane:** risky\nSize: 410-650 changed lines.\n\n---\nAgent post (research apply: plan by GPT-6.3 Astra Max, filed by apply-file.py), for Jay.\n\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/jsmigendevelopment/onRails/issues/3618/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/jsmigendevelopment/onRails/issues/3618/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "jsmigendevelopment",
+      "text": "retry blocked: inputs unchanged\n\nThe build job for #3618-s1 was not started again: its inputs (issue body, labels, base/head commit, brief) are identical to the attempt at 2:58 PM ET Dec 20, which ended: no output.\nChange the issue, its labels or the brief and the next run starts it again (the needs-change label then comes off on its own).\n\n— agent post from the retry gate (deterministic script, _retry_fp.py)",
+      "at": "2026-12-21T00:00:07Z",
+      "url": "https://github.com/jsmigendevelopment/onRails/issues/3618#issuecomment-7897153749"
+    },
+    {
+      "author": "Jay-Smi",
+      "text": "retry blocked: inputs unchanged\n\nThe build job for #3618-s2 was not started again: its inputs (issue body, labels, base/head commit, brief) are identical to the attempt at 2:58 PM ET Dec 20, which ended: no output.\nChange the issue, its labels or the brief and the next run starts it again (the needs-change label then comes off on its own).\n\n— agent post from the retry gate (deterministic script, _retry_fp.py)",
+      "at": "2026-12-21T00:00:10Z",
+      "url": "https://github.com/jsmigendevelopment/onRails/issues/3618#issuecomment-7897154339"
+    },
+    {
+      "author": "Jay-Smi",
+      "text": "retry blocked: inputs unchanged\n\nThe build job for #3618-s3 was not started again: its inputs (issue body, labels, base/head commit, brief) are identical to the attempt at 2:59 PM ET Dec 20, which ended: no output.\nChange the issue, its labels or the brief and the next run starts it again (the needs-change label then comes off on its own).\n\n— agent post from the retry gate (deterministic script, _retry_fp.py)",
+      "at": "2026-12-21T00:00:11Z",
+      "url": "https://github.com/jsmigendevelopment/onRails/issues/3618#issuecomment-7897154741"
+    },
+    {
+      "author": "jsmigendevelopment",
+      "text": "retry blocked: inputs unchanged\n\nThe build job for #3618-s4 was not started again: its inputs (issue body, labels, base/head commit, brief) are identical to the attempt at 2:58 PM ET Dec 20, which ended: no output.\nChange the issue, its labels or the brief and the next run starts it again (the needs-change label then comes off on its own).\n\n— agent post from the retry gate (deterministic script, _retry_fp.py)",
+      "at": "2026-12-21T00:00:13Z",
+      "url": "https://github.com/jsmigendevelopment/onRails/issues/3618#issuecomment-7897155282"
+    }
+  ],
+  "comments_complete": true
+}

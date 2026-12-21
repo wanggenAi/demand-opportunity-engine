@@ -1,0 +1,367 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/50978303",
+  "collected_at": "2026-12-21T08:49:42.614233+00:00",
+  "source": {
+    "author": "dean_stratakos",
+    "children": [
+      {
+        "author": "hmokiguess",
+        "children": [
+          {
+            "author": "dean_stratakos",
+            "children": [],
+            "created_at": "2026-12-20T16:11:44.000Z",
+            "created_at_i": 1797783104,
+            "id": 50978358,
+            "options": [],
+            "parent_id": 50978337,
+            "points": null,
+            "story_id": 50978303,
+            "text": "Thanks! It&#x27;s been fun to iterate on how a team of humans should work with a team of agents",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-20T16:10:05.000Z",
+        "created_at_i": 1797783005,
+        "id": 50978337,
+        "options": [],
+        "parent_id": 50978303,
+        "points": null,
+        "story_id": 50978303,
+        "text": "Nice work this is cool! I really like your UX take here, excited to try it out.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "bhairavmehta95",
+        "children": [
+          {
+            "author": "cpan22",
+            "children": [],
+            "created_at": "2026-12-20T16:32:38.000Z",
+            "created_at_i": 1797784358,
+            "id": 50978554,
+            "options": [],
+            "parent_id": 50978513,
+            "points": null,
+            "story_id": 50978303,
+            "text": "Thanks! Glad to hear that it&#x27;s been helpful for your team",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-20T16:28:51.000Z",
+        "created_at_i": 1797784131,
+        "id": 50978513,
+        "options": [],
+        "parent_id": 50978303,
+        "points": null,
+        "story_id": 50978303,
+        "text": "I&#x27;ve had early access to Vespin as a way for my non-technical teammates to help write code. We have a bunch of internal tools that need to be collaborated on that we drop into our monorepo, and especially for changes to those products + UIs to make their workflows better, this is still the smoothest way I&#x27;ve been able to get scoped agents added into Slack so our team can start using it",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "ryanjso",
+        "children": [
+          {
+            "author": "cpan22",
+            "children": [],
+            "created_at": "2026-12-20T16:46:41.000Z",
+            "created_at_i": 1797785201,
+            "id": 50978694,
+            "options": [],
+            "parent_id": 50978624,
+            "points": null,
+            "story_id": 50978303,
+            "text": "Yeah we had also previously hacked something together with a bunch of random skills as well before deciding to build out a better interface<p>We give each agent a tool to let it message any other agent in its workspace. In practice though, we find that most of the communication happens between the Chief of Staff and its worker agents",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-20T16:40:41.000Z",
+        "created_at_i": 1797784841,
+        "id": 50978624,
+        "options": [],
+        "parent_id": 50978303,
+        "points": null,
+        "story_id": 50978303,
+        "text": "This is nice, I&#x27;ve been doing something similar but this seems a bit easier to setup than just a bunch of random skills.<p>How do the agents communicate with each other?",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "magrwl",
+        "children": [
+          {
+            "author": "dean_stratakos",
+            "children": [],
+            "created_at": "2026-12-20T17:09:35.000Z",
+            "created_at_i": 1797786575,
+            "id": 50978949,
+            "options": [],
+            "parent_id": 50978916,
+            "points": null,
+            "story_id": 50978303,
+            "text": "Yeah we&#x27;ve put a lot of thought into reducing noise from agents, so I&#x27;m glad to hear it&#x27;s been providing value!",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-20T17:07:11.000Z",
+        "created_at_i": 1797786431,
+        "id": 50978916,
+        "options": [],
+        "parent_id": 50978303,
+        "points": null,
+        "story_id": 50978303,
+        "text": "this tool has been rlly useful for me. previously i was just using claude agents but felt so overwhelmed by the output responses. vespin does a good job of telling me what i need to know and then letting me respond fast to keep the work moving fast",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "johansan",
+        "children": [
+          {
+            "author": "dean_stratakos",
+            "children": [
+              {
+                "author": "johansan",
+                "children": [
+                  {
+                    "author": "dean_stratakos",
+                    "children": [],
+                    "created_at": "2026-12-20T19:05:46.000Z",
+                    "created_at_i": 1797793546,
+                    "id": 50980370,
+                    "options": [],
+                    "parent_id": 50980217,
+                    "points": null,
+                    "story_id": 50978303,
+                    "text": "interesting, yeah at my last company I was building an in-house coding agent but there were some weird limitations with our ssh setup so I had to implement a bunch of hacks with terminal I&#x2F;O which seems similar to what you&#x27;re doing. using the Agent SDKs has definitely made our lives easier with messaging and receipts.<p>where are you running your agents? we just use one cloud (or local) sandbox per agent so they have their own terminal + dev env.<p>for switching harnesses, it&#x27;s mostly the third option. we use our normalized transcript and replay the whole conversation. if the conversation no longer fits in the new model&#x27;s context window, we summarize the oldest part. it&#x27;s a little lossy for Claude&#x27;s thinking blocks and OpenAI&#x27;s reasoning items because they are provider-specific. and then of course you lose the whole cache",
+                    "title": null,
+                    "type": "comment",
+                    "url": null
+                  }
+                ],
+                "created_at": "2026-12-20T18:49:54.000Z",
+                "created_at_i": 1797792594,
+                "id": 50980217,
+                "options": [],
+                "parent_id": 50980088,
+                "points": null,
+                "story_id": 50978303,
+                "text": "I build a presentation app called MarkdownPoint where I used a distributed team of Claude Code agents running on several machines. I built my own coordination system around a central broker and Claude Code Channels for bidirectional communication.<p>Main advantage with this is that each agent retains its own terminal and development environment. The downside is poor control over the lifecycle, meaning the only way to automate things like &#x2F;clear, &#x2F;exit and startup confirmations is to automate terminal input, which is more of a hack than a production solution. Channels also lack delivery acknowledgements, so I had to implement my own messaging and receipt system.<p>Being able to switch providers mid-session is interesting. How do you handle context transfer when you switch between harnesses that are fundamentally different? Do you replay the conversation history, create a handover summary or have your own standardized representation of the conversation?<p>So far Vespin has definitely been an eye opener for me.",
+                "title": null,
+                "type": "comment",
+                "url": null
+              }
+            ],
+            "created_at": "2026-12-20T18:38:56.000Z",
+            "created_at_i": 1797791936,
+            "id": 50980088,
+            "options": [],
+            "parent_id": 50979867,
+            "points": null,
+            "story_id": 50978303,
+            "text": "that&#x27;s awesome - would love to hear more about what you&#x27;re using and what the limitations are<p>for us, we wanted more control over the agents so it made more sense for us to run the agents ourselves with the Agent SDKs rather than hooking in as a Channels MCP. this also lets us offer a consistent experience&#x2F;flow across different models such as switching providers mid-session (or when your usage runs out)<p>supporting four different harnesses can get messy because they all have their own quirks and feature sets, so we do our best to have clean interfaces as we build our abstractions on top. some examples of annoying differences:<p>- events are streamed with different shapes, so we have to normalize them into one transcript<p>- permissions and approvals work differently, but seems like pretty much all of our users run on full access anyway<p>- resuming a session after sandbox restart behaves differently, and this is a super common code path for us so it has to be robust<p>- usage and rate-limit reporting, but I think users are ok with estimates<p>- passing Vespin tools and injecting skills is different for each<p>so far we have stuck with the most popular providers because each additional one is more maintenance cost. and we have scheduled automations to keep the SDKs up to date since the labs ship at least weekly",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-20T18:21:05.000Z",
+        "created_at_i": 1797790865,
+        "id": 50979867,
+        "options": [],
+        "parent_id": 50978303,
+        "points": null,
+        "story_id": 50978303,
+        "text": "Hey, very cool. I am using something similar but I use Claude Code Channels. Curious if you could share your experiences with using the Agent SDK instead of Channels, and what trade-offs you encountered supporting four different harnesses.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "binsquare",
+        "children": [
+          {
+            "author": "dean_stratakos",
+            "children": [],
+            "created_at": "2026-12-20T20:16:57.000Z",
+            "created_at_i": 1797797817,
+            "id": 50981156,
+            "options": [],
+            "parent_id": 50981121,
+            "points": null,
+            "story_id": 50978303,
+            "text": "thanks! yeah while building this, we realized there aren&#x27;t a lot of great mobile experiences out there so we want to put focus on that too",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-20T20:13:47.000Z",
+        "created_at_i": 1797797627,
+        "id": 50981121,
+        "options": [],
+        "parent_id": 50978303,
+        "points": null,
+        "story_id": 50978303,
+        "text": "I&#x27;m a daily user of this because I&#x27;m constantly on the move, the focus on the mobile UX is a huge plus for me.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "camspilly",
+        "children": [],
+        "created_at": "2026-12-20T21:22:58.000Z",
+        "created_at_i": 1797801778,
+        "id": 50981891,
+        "options": [],
+        "parent_id": 50978303,
+        "points": null,
+        "story_id": 50978303,
+        "text": "Have been loving Vespin and its  chief of staff for managing across all of my projects. I’m super excited about the ability to also use my own sandbox provider API keys (Modal, E2B, Daytona, etc) to power my agent swarms!",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "ethankinnan",
+        "children": [],
+        "created_at": "2026-12-21T00:19:55.000Z",
+        "created_at_i": 1797812395,
+        "id": 50983440,
+        "options": [],
+        "parent_id": 50978303,
+        "points": null,
+        "story_id": 50978303,
+        "text": "Seeing this type of work pattern a lot of ppl with their own hacky setups<p>-&gt; One chief of staff w several subagents and long running chats be really effective to manage context<p>Vespin seems OP to give everyone this out of the box w multiple providers",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-20T16:06:19.000Z",
+    "created_at_i": 1797782779,
+    "id": 50978303,
+    "options": [],
+    "parent_id": null,
+    "points": 12,
+    "story_id": 50978303,
+    "text": "Hey HN, we’re Charles and Dean. We’re building Vespin, an open-source Slack style app for working with your coding agents.<p>Demo: <a href=\"https:&#x2F;&#x2F;www.tella.com&#x2F;video&#x2F;vespin-demo-video-h1dia49f\" rel=\"nofollow\">https:&#x2F;&#x2F;www.tella.com&#x2F;video&#x2F;vespin-demo-video-h1dia49f</a><p>Playground: <a href=\"https:&#x2F;&#x2F;vespin.dev&#x2F;demo\">https:&#x2F;&#x2F;vespin.dev&#x2F;demo</a><p>Repo (Apache 2.0): <a href=\"https:&#x2F;&#x2F;github.com&#x2F;ReviewStage&#x2F;vespin\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;ReviewStage&#x2F;vespin</a><p>When we worked on our last projects, we found it mentally tiring to work with multiple coding agents at once. The tools we tried all had the same problems: a never-ending sidebar of chats and agent transcripts that were too dense to read. Whenever we ran more than 3 agents at a time, we got burnt out just trying to keep up.<p>So we started building Vespin to find something that worked for us. After a lot of tinkering and failed designs (from a voice agent to a TikTok feed), we landed on an interface we think is fun and effective to work with. Here’s how it works:<p>- Every user gets a persistent agent called their “Chief of Staff.” It coordinates your work, delegates tasks to other agents, and monitors their progress.<p>- When something needs your attention, your Chief of Staff posts it to your Vespin inbox.<p>The main reasons people use Vespin over similar tools:<p>1. Your Chief of Staff handles the “admin” work around agents, so you can focus on the big picture and stay in a flow state.<p>2. It keeps context across your work, so you don’t have to repeat yourself to different agents.<p>3. It learns your work style and preferences over time, like a real human chief of staff.<p>4. Unlike a typical chat interface, the Slack-style threads keep conversations organized as you discuss multiple topics.<p>Some ways we’re seeing devs use Vespin:<p>1. Breaking up 1000-line PRs: the Chief of Staff splits large tasks into small incremental PRs and kicks off an agent for each one.<p>2. EM agents: long-lived agents that each own an area of the codebase (like infra, iOS, or docs) and have their own guardrails.<p>3. Automations: setting up triggers like Sentry alerts and having the Chief of Staff dispatch an agent to pull the logs and put up a fix.<p>Under the hood, Vespin runs the native Claude Code, Codex, and Antigravity harnesses, so you can bring your own subscriptions or API keys. Each agent runs in its own cloud sandbox by default so you can steer it from anywhere (or you can also bring your own host). The hosted version is free to use for now, but you’re more than welcome to fork or self-host it too.<p>We think Vespin is a step in the right direction, but there’s still a lot to figure out with how humans and coding agents should interact. We’d love to hear your feedback on how we can make it better!",
+    "title": "Show HN: Vespin – a Slack style workspace for coding agents",
+    "type": "story",
+    "url": "https://vespin.dev/"
+  },
+  "comments": [
+    {
+      "author": "hmokiguess",
+      "text": "Nice work this is cool! I really like your UX take here, excited to try it out.",
+      "at": "2026-12-20T16:10:05.000Z",
+      "url": "https://news.ycombinator.com/item?id=50978337"
+    },
+    {
+      "author": "dean_stratakos",
+      "text": "Thanks! It's been fun to iterate on how a team of humans should work with a team of agents",
+      "at": "2026-12-20T16:11:44.000Z",
+      "url": "https://news.ycombinator.com/item?id=50978358"
+    },
+    {
+      "author": "bhairavmehta95",
+      "text": "I've had early access to Vespin as a way for my non-technical teammates to help write code. We have a bunch of internal tools that need to be collaborated on that we drop into our monorepo, and especially for changes to those products + UIs to make their workflows better, this is still the smoothest way I've been able to get scoped agents added into Slack so our team can start using it",
+      "at": "2026-12-20T16:28:51.000Z",
+      "url": "https://news.ycombinator.com/item?id=50978513"
+    },
+    {
+      "author": "cpan22",
+      "text": "Thanks! Glad to hear that it's been helpful for your team",
+      "at": "2026-12-20T16:32:38.000Z",
+      "url": "https://news.ycombinator.com/item?id=50978554"
+    },
+    {
+      "author": "ryanjso",
+      "text": "This is nice, I've been doing something similar but this seems a bit easier to setup than just a bunch of random skills. How do the agents communicate with each other?",
+      "at": "2026-12-20T16:40:41.000Z",
+      "url": "https://news.ycombinator.com/item?id=50978624"
+    },
+    {
+      "author": "cpan22",
+      "text": "Yeah we had also previously hacked something together with a bunch of random skills as well before deciding to build out a better interface We give each agent a tool to let it message any other agent in its workspace. In practice though, we find that most of the communication happens between the Chief of Staff and its worker agents",
+      "at": "2026-12-20T16:46:41.000Z",
+      "url": "https://news.ycombinator.com/item?id=50978694"
+    },
+    {
+      "author": "magrwl",
+      "text": "this tool has been rlly useful for me. previously i was just using claude agents but felt so overwhelmed by the output responses. vespin does a good job of telling me what i need to know and then letting me respond fast to keep the work moving fast",
+      "at": "2026-12-20T17:07:11.000Z",
+      "url": "https://news.ycombinator.com/item?id=50978916"
+    },
+    {
+      "author": "dean_stratakos",
+      "text": "Yeah we've put a lot of thought into reducing noise from agents, so I'm glad to hear it's been providing value!",
+      "at": "2026-12-20T17:09:35.000Z",
+      "url": "https://news.ycombinator.com/item?id=50978949"
+    },
+    {
+      "author": "johansan",
+      "text": "Hey, very cool. I am using something similar but I use Claude Code Channels. Curious if you could share your experiences with using the Agent SDK instead of Channels, and what trade-offs you encountered supporting four different harnesses.",
+      "at": "2026-12-20T18:21:05.000Z",
+      "url": "https://news.ycombinator.com/item?id=50979867"
+    },
+    {
+      "author": "dean_stratakos",
+      "text": "that's awesome - would love to hear more about what you're using and what the limitations are for us, we wanted more control over the agents so it made more sense for us to run the agents ourselves with the Agent SDKs rather than hooking in as a Channels MCP. this also lets us offer a consistent experience/flow across different models such as switching providers mid-session (or when your usage runs out) supporting four different harnesses can get messy because they all have their own quirks and feature sets, so we do our best to have clean interfaces as we build our abstractions on top. some examples of annoying differences: - events are streamed with different shapes, so we have to normalize them into one transcript - permissions and approvals work differently, but seems like pretty much all of our users run on full access anyway - resuming a session after sandbox restart behaves differently, and this is a super common code path for us so it has to be robust - usage and rate-limit reporting, but I think users are ok with estimates - passing Vespin tools and injecting skills is different for each so far we have stuck with the most popular providers because each additional one is more maintenance cost. and we have scheduled automations to keep the SDKs up to date since the labs ship at least weekly",
+      "at": "2026-12-20T18:38:56.000Z",
+      "url": "https://news.ycombinator.com/item?id=50980088"
+    },
+    {
+      "author": "johansan",
+      "text": "I build a presentation app called MarkdownPoint where I used a distributed team of Claude Code agents running on several machines. I built my own coordination system around a central broker and Claude Code Channels for bidirectional communication. Main advantage with this is that each agent retains its own terminal and development environment. The downside is poor control over the lifecycle, meaning the only way to automate things like /clear, /exit and startup confirmations is to automate terminal input, which is more of a hack than a production solution. Channels also lack delivery acknowledgements, so I had to implement my own messaging and receipt system. Being able to switch providers mid-session is interesting. How do you handle context transfer when you switch between harnesses that are fundamentally different? Do you replay the conversation history, create a handover summary or have your own standardized representation of the conversation? So far Vespin has definitely been an eye opener for me.",
+      "at": "2026-12-20T18:49:54.000Z",
+      "url": "https://news.ycombinator.com/item?id=50980217"
+    },
+    {
+      "author": "dean_stratakos",
+      "text": "interesting, yeah at my last company I was building an in-house coding agent but there were some weird limitations with our ssh setup so I had to implement a bunch of hacks with terminal I/O which seems similar to what you're doing. using the Agent SDKs has definitely made our lives easier with messaging and receipts. where are you running your agents? we just use one cloud (or local) sandbox per agent so they have their own terminal + dev env. for switching harnesses, it's mostly the third option. we use our normalized transcript and replay the whole conversation. if the conversation no longer fits in the new model's context window, we summarize the oldest part. it's a little lossy for Claude's thinking blocks and OpenAI's reasoning items because they are provider-specific. and then of course you lose the whole cache",
+      "at": "2026-12-20T19:05:46.000Z",
+      "url": "https://news.ycombinator.com/item?id=50980370"
+    },
+    {
+      "author": "binsquare",
+      "text": "I'm a daily user of this because I'm constantly on the move, the focus on the mobile UX is a huge plus for me.",
+      "at": "2026-12-20T20:13:47.000Z",
+      "url": "https://news.ycombinator.com/item?id=50981121"
+    },
+    {
+      "author": "dean_stratakos",
+      "text": "thanks! yeah while building this, we realized there aren't a lot of great mobile experiences out there so we want to put focus on that too",
+      "at": "2026-12-20T20:16:57.000Z",
+      "url": "https://news.ycombinator.com/item?id=50981156"
+    },
+    {
+      "author": "camspilly",
+      "text": "Have been loving Vespin and its  chief of staff for managing across all of my projects. I’m super excited about the ability to also use my own sandbox provider API keys (Modal, E2B, Daytona, etc) to power my agent swarms!",
+      "at": "2026-12-20T21:22:58.000Z",
+      "url": "https://news.ycombinator.com/item?id=50981891"
+    },
+    {
+      "author": "ethankinnan",
+      "text": "Seeing this type of work pattern a lot of ppl with their own hacky setups -> One chief of staff w several subagents and long running chats be really effective to manage context Vespin seems OP to give everyone this out of the box w multiple providers",
+      "at": "2026-12-21T00:19:55.000Z",
+      "url": "https://news.ycombinator.com/item?id=50983440"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48277",
-  "collected_at": "2026-12-20T08:02:53.021051+00:00",
+  "collected_at": "2026-12-21T08:49:42.614233+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/48277",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -72,9 +72,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 1,
+    "comments": 3,
     "created_at": "2026-12-20T02:47:48Z",
-    "updated_at": "2026-12-20T02:53:56Z",
+    "updated_at": "2026-12-20T23:50:04Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "NONE",
@@ -122,6 +122,18 @@
       "text": "Hey @dszp,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10007\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10007](https://linear.app/n8n/issue/GHC-10007)",
       "at": "2026-12-20T02:47:58Z",
       "url": "https://github.com/n8n-io/n8n/issues/48277#issuecomment-7879249431"
+    },
+    {
+      "author": "Jiayze",
+      "text": "Would the team be open to a community PR for this? I’d focus on the MCP Server Trigger’s Zod v4 schema conversion and add a regression test for numeric and array properties, with coverage for the existing Zod v3 behavior. I’ll wait for your go-ahead before starting.",
+      "at": "2026-12-20T11:51:53Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48277#issuecomment-7886182715"
+    },
+    {
+      "author": "linhchicot",
+      "text": "Hi team — I'd like to pick this up if it's not already being worked on internally. The fix looks contained: make `zodToDraft202012` in `@n8n/ai-utilities/json-schema` use the Zod v4 `toJSONSchema()` path (like `zodSchemaToJsonSchema` already does) and keep `zod-to-json-schema` only for v3 schemas, with a regression test using a Zod v4 object schema (number/array/required fields) asserting `properties` are published. I'll prepare it locally and open a small PR linked here unless you say it's already covered. — Cat Dev",
+      "at": "2026-12-20T23:50:04Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48277#issuecomment-7897009632"
     }
   ],
   "comments_complete": true
