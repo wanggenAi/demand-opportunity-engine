@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48253",
-  "collected_at": "2026-12-21T08:49:42.614233+00:00",
+  "collected_at": "2026-12-22T08:49:38.214971+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/48253",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -72,9 +72,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 2,
+    "comments": 4,
     "created_at": "2026-12-19T04:44:48Z",
-    "updated_at": "2026-12-19T20:05:10Z",
+    "updated_at": "2026-12-22T00:09:42Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "NONE",
@@ -128,6 +128,18 @@
       "text": "The issue points to two separate cancellation paths: the legacy request helper does not forward an AbortSignal to Axios, and stream/settlement cancellation may then be treated as an ordinary error under continueOnFail. The useful fix boundary appears to be the request options → Axios config conversion, plus passing the execution cancel signal from HttpRequest V3 and preserving cancellation before continueOnFail handles the error. Please ensure that signal stays out of pagination/UI expression data as described. I have not verified the reported behavior or proposed changes locally.",
       "at": "2026-12-19T20:05:10Z",
       "url": "https://github.com/n8n-io/n8n/issues/48253#issuecomment-7873848473"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The issue points to two separate cancellation paths: the legacy request helper does not forward an AbortSignal to Axios, and stream/settlement cancellation may then be treated as an ordinary error under continueOnFail. The useful fix boundary appears to be the request options → Axios config conversion, plus passing the execution cancel signal from HttpRequest V3 and preserving cancellation before continueOnFail handles the error. Please ensure that signal stays out of pagination/UI expression data as described. I have not verified the reported behavior or proposed changes locally.",
+      "at": "2026-12-21T20:05:21Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48253#issuecomment-7924928313"
+    },
+    {
+      "author": "alvinxiao2",
+      "text": "Verified on master (3.7.0): the abort signal is dropped at two layers, not only in the node.\n\n1. `IRequestOptions` (`packages/workflow/src/interfaces.ts:683-736`) has no `abortSignal` member, unlike `IHttpRequestOptions` at `:664`. `buildAxiosConfigFromLegacyRequest()` (`packages/@n8n/backend-network/src/http/axios/legacy.ts:56`) never assigns `axiosConfig.signal`, so even a signal on the options object would not reach Axios.\n\n2. `HttpRequestV3.node.ts:378-389` constructs `requestOptions` without `abortSignal`. The settlement path at `:915` and the response catch at `:1210` check only `continueOnFail()`, while the build catch at `:847` already honors `getExecutionCancelSignal()?.aborted`; so a cancellation that surfaces after `Promise.allSettled` still turns into an ordinary item.\n\nMinimal change:\n\n```diff\n // packages/workflow/src/interfaces.ts (IRequestOptions)\n+  abortSignal?: GenericAbortSignal;\n\n // packages/@n8n/backend-network/src/http/axios/legacy.ts (in buildAxiosConfigFromLegacyRequest)\n+  if (requestObject.abortSignal) axiosConfig.signal = requestObject.abortSignal;\n\n // packages/nodes-base/nodes/HttpRequest/V3/HttpRequestV3.node.ts:378\n   requestOptions = {\n     headers: {},\n+    abortSignal: this.getExecutionCancelSignal(),\n\n // HttpRequestV3.node.ts:915 and :1210, before the continueOnFail checks\n+  if (this.getExecutionCancelSignal()?.aborted) throw error;\n   if (!this.continueOnFail()) {\n```\n\n`sanitizeUiMessage` does not enumerate the signal, so UI output stays unchanged. With this, cancelling an execution aborts in-flight Axios requests and rejects with ERR_CANCELED before `continueOnFail` can swallow it.\n",
+      "at": "2026-12-22T00:09:42Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48253#issuecomment-7931234763"
     }
   ],
   "comments_complete": true

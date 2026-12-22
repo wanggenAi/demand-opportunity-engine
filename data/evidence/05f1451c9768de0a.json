@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/51001764",
+  "collected_at": "2026-12-22T08:49:38.214971+00:00",
+  "source": {
+    "author": "dwak",
+    "children": [],
+    "created_at": "2026-12-22T04:20:25.000Z",
+    "created_at_i": 1797913225,
+    "id": 51001764,
+    "options": [],
+    "parent_id": null,
+    "points": 2,
+    "story_id": 51001764,
+    "text": "I built Ursa Agent, a free (not open source) task scheduler for Windows. It performs basic task automation functions, while providing extra features to make these kinds of automations less of a hassle.<p>I&#x27;ve managed automated tasks on Windows via Windows Task Scheduler for decades.  It&#x27;s fine for a couple of tasks, but when the job fleet grows much beyond that, the pain points start to become visible.<p>Ursa Agent started as a personal project to solve my specific pain points.  It&#x27;s now at a stage that I think a wider audience may get value from it.<p>Some of what it does beyond Windows Task Scheduler:<p>• Saves stdout&#x2F;stderr + exit code + run status for every task run.<p>• Gives you options for defining task success&#x2F;failure beyond just exit code. Think robocopy.  Or a program that exits with code 0, but prints something to stderr.<p>• Gives you an &quot;at a glance&quot; view of the health of your tasks.<p>• Built-in task types for PowerShell (powershell&#x2F;pwsh), Python, Node.js, C# script files, T-SQL, and plain programs&#x2F;bat&#x2F;cmd.<p>• Option to store your script(s) inline with the task definition.<p>• Options to install missing runtimes in an isolated environment; Runtimes may be isolated or shared.<p>• Secure secret storage (variables) and injection (environment).<p>• Variables &amp; Environment at the node and task level.<p>• Supports multiple triggers per task, including cron expression schedules, directory watch, and remote (http) triggers so your CI or monitoring systems can trigger tasks.<p>• Timeline view so you can see all upcoming scheduled runs, not just the next one.<p>It installs as a Windows service.  You manage it from the included desktop app or a browser on the same machine.\nThere is no sign-up, no license key, no telemetry, and no limit on the number of installs.<p>The business model:  Ursa Agent is free. Forever.\nUrsa Central is a separate paid product for managing multiple Ursa Agent nodes from one dashboard. It includes additional features such as version-controlled settings and task definitions plus alerts.\nIf an Ursa Central license lapses, each Agent continues running its own tasks without interruption. You do not need Central to run Agent (or multiple Agent nodes).<p>It&#x27;s Windows x64 for now.  Other OSes are being considered.<p>It&#x27;s built on .NET 11, written primarily in C#, with Razor Pages for the UI.<p>I&#x27;d like feedback, especially from people running job fleets on Windows servers. Happy to answer any questions.",
+    "title": "Show HN: Ursa Agent – a free task scheduler for Windows",
+    "type": "story",
+    "url": "https://confound-it.com/ursa"
+  },
+  "comments": [],
+  "comments_complete": true
+}

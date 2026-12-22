@@ -1,0 +1,112 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48431",
+  "collected_at": "2026-12-22T08:49:38.214971+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48431",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48431/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48431/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48431/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48431",
+    "id": 7172499862,
+    "node_id": "I_kwDOC4Q8Qs8AAAABq4Oplg",
+    "number": 48431,
+    "title": "Queue mode: a failed execution with a large error sends the full error to Redis in the job-finished message",
+    "user": {
+      "login": "kevintelus",
+      "id": 68131726,
+      "node_id": "MDQ6VXNlcjY4MTMxNzI2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/68131726?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/kevintelus",
+      "html_url": "https://github.com/kevintelus",
+      "followers_url": "https://api.github.com/users/kevintelus/followers",
+      "following_url": "https://api.github.com/users/kevintelus/following{/other_user}",
+      "gists_url": "https://api.github.com/users/kevintelus/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/kevintelus/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/kevintelus/subscriptions",
+      "organizations_url": "https://api.github.com/users/kevintelus/orgs",
+      "repos_url": "https://api.github.com/users/kevintelus/repos",
+      "events_url": "https://api.github.com/users/kevintelus/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/kevintelus/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-22T02:27:57Z",
+    "updated_at": "2026-12-22T03:05:38Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nIn queue mode, when an execution fails, the worker puts the full error object into the `job-finished` message and sends it with Bull's `job.progress()` (`deriveJobFinishedProps` in `packages/cli/src/scaling/job-processor.ts`). Bull writes the message to the job hash and publishes it on the `bull:jobs:progress` channel. Each main, webhook and worker process subscribes to that channel.\n\nThe error has no size limit. One way to get a large error with stock nodes is a failed HTTP Request node: it keeps the request in `error.context.request`, and a string body stays there in full. Then one failed execution sends two times the body size to Redis, and Redis memory increases by approximately 12 times the body size for a short time. With a large body, one failed execution can use all the memory of the Redis instance that the full deployment shares.\n\nMeasured on `n8nio/n8n:2.50.17` with Redis 7.4 (`maxmemory` 1 GB), 1 main and 2 workers (3 subscribers on `bull:jobs:progress`). Each row is one failed execution on a Redis that was restarted before the run. The values come from Redis `INFO`.\n\n| Request body | `total_net_input_bytes` | `total_net_output_bytes` | `used_memory_peak` | Saved execution data |\n| --- | --- | --- | --- | --- |\n| 1 MiB | 2,124,321 | 3,168,494 | 15.0 MB | 1.05 MB |\n| 5 MiB | 10,511,745 | 15,751,259 | 64.9 MB | 5.25 MB |\n| 10 MiB | 21,010,413 | 31,480,044 | 127.8 MB | 10.5 MB |\n| 20 MiB | 41,969,715 | 62,937,623 | 253.5 MB | 21.0 MB |\n| 40 MiB | 83,913,905 | 14,675 | 505.2 MB | 41.9 MB |\n| 80 MiB | 167,799,489 | 14,686 | 1,008.6 MB | 83.9 MB |\n\nIdle `used_memory` was 1.4 MB to 1.9 MB in all runs.\n\nAt 40 MiB and above the message is larger than the default Redis pub/sub output buffer limit (`client-output-buffer-limit pubsub 32mb 8mb 60`). Redis then closes the connection of each subscriber (the Redis log shows one \"closed for overcoming of output buffer limits\" line for each of the 3 clients). No process receives the message, and the main logs `Execution ... ended without a completion event, resolving the wait from the DB`.\n\nThe peak also increases with the number of subscribers. Same 10 MiB body:\n\n| Subscribers | `total_net_output_bytes` | `used_memory_peak` |\n| --- | --- | --- |\n| 3 (1 main, 2 workers) | 31,480,044 | 127.8 MB |\n| 5 (1 main, 4 workers) | 52,458,728 | 153.1 MB |\n| 9 (1 main, 8 workers) | 94,415,705 | 203.8 MB |\n\nI also saw this in a production queue-mode deployment on 2.50.9 (11 subscribers, Redis 6.2, `maxmemory` 1 GB): one failed HTTP Request with a body of approximately 75 MB sent 176 MB to 179 MB to Redis in one minute. Redis ran out of memory and restarted, and each n8n process stopped after the default 10 seconds without Redis (`QUEUE_BULL_REDIS_TIMEOUT_THRESHOLD`).\n\nRelated items that I found when I read the code. I did not measure them:\n\n- `job-failed` sends `errorMsg` and `errorStack` with no size limit (`scaling.service.ts`).\n- `send-chunk` has no size limit. `respond-to-webhook` and `mcp-response` have the limit of the webhook response relay (`N8N_WEBHOOK_RESPONSE_RELAY_SIZE_MAX`).\n- The HTTP Request node keeps a full string body in `error.context.request` (only a Buffer larger than 250,000 bytes is replaced). This is also the reason that the saved execution in the table is as large as the body.\n\nI can open a pull request for the `job-finished` message.\n\n### To Reproduce\n\n1. Start a local queue-mode stack with Docker: Postgres, Redis, 1 main and 2 workers on `n8nio/n8n:2.50.17`.\n\n<details>\n<summary>docker-compose.yml</summary>\n\n```yaml\nname: jobfinished-repro\nx-n8n: &n8n\n  image: n8nio/n8n:2.50.17\n  environment:\n    DB_TYPE: postgresdb\n    DB_POSTGRESDB_HOST: postgres\n    DB_POSTGRESDB_DATABASE: n8n\n    DB_POSTGRESDB_USER: n8n\n    DB_POSTGRESDB_PASSWORD: n8n\n    EXECUTIONS_MODE: queue\n    QUEUE_BULL_REDIS_HOST: redis\n    N8N_ENCRYPTION_KEY: local-repro-key\n    N8N_DIAGNOSTICS_ENABLED: \"false\"\n    N8N_RUNNERS_MAX_PAYLOAD: \"1073741824\"\n  depends_on:\n    postgres: { condition: service_healthy }\n    redis: { condition: service_started }\nservices:\n  postgres:\n    image: postgres:16-alpine\n    environment: { POSTGRES_USER: n8n, POSTGRES_PASSWORD: n8n, POSTGRES_DB: n8n }\n    healthcheck: { test: [\"CMD-SHELL\", \"pg_isready -U n8n\"], interval: 2s, retries: 30 }\n  redis:\n    image: redis:7.4\n    command: [\"redis-server\", \"--maxmemory\", \"1gb\", \"--save\", \"\", \"--appendonly\", \"no\"]\n  main:\n    <<: *n8n\n    ports: [\"127.0.0.1:5698:5678\"]\n  worker:\n    <<: *n8n\n    command: [\"worker\"]\n```\n\n`docker compose up -d --scale worker=2`\n\n</details>\n\n2. Import and publish this workflow (`n8n import:workflow --input=workflow.json`, then `n8n publish:workflow --id=jobFinishedRepro01`). It has a Webhook trigger, a Code node that makes a string of `mb` MiB, and an HTTP Request node that posts the string to a port that refuses the connection.\n\n<details>\n<summary>workflow.json</summary>\n\n```json\n[{\n  \"id\": \"jobFinishedRepro01\",\n  \"name\": \"job-finished size repro\",\n  \"active\": false,\n  \"nodes\": [\n    { \"id\": \"11111111-1111-4111-8111-111111111111\", \"name\": \"Webhook\", \"type\": \"n8n-nodes-base.webhook\", \"typeVersion\": 2, \"position\": [0, 0], \"webhookId\": \"jobfinished-repro\",\n      \"parameters\": { \"path\": \"big\", \"httpMethod\": \"GET\", \"responseMode\": \"onReceived\", \"options\": {} } },\n    { \"id\": \"22222222-2222-4222-8222-222222222222\", \"name\": \"Make large string\", \"type\": \"n8n-nodes-base.code\", \"typeVersion\": 2, \"position\": [220, 0],\n      \"parameters\": { \"jsCode\": \"const mb = Number($input.first().json.query.mb ?? 5);\\nreturn [{ json: { payload: 'x'.repeat(mb * 1024 * 1024) } }];\" } },\n    { \"id\": \"33333333-3333-4333-8333-333333333333\", \"name\": \"HTTP Request\", \"type\": \"n8n-nodes-base.httpRequest\", \"typeVersion\": 4.2, \"position\": [440, 0],\n      \"parameters\": { \"method\": \"POST\", \"url\": \"http://127.0.0.1:9/unreachable\", \"sendBody\": true, \"contentType\": \"raw\", \"rawContentType\": \"text/plain\", \"body\": \"={{ $json.payload }}\", \"options\": {} } }\n  ],\n  \"connections\": {\n    \"Webhook\": { \"main\": [[{ \"node\": \"Make large string\", \"type\": \"main\", \"index\": 0 }]] },\n    \"Make large string\": { \"main\": [[{ \"node\": \"HTTP Request\", \"type\": \"main\", \"index\": 0 }]] }\n  },\n  \"settings\": { \"executionOrder\": \"v1\" }\n}]\n```\n\n</details>\n\n3. Restart Redis to reset `used_memory_peak`, and wait until `redis-cli pubsub numsub bull:jobs:progress` shows 3.\n4. Record `total_net_input_bytes`, `total_net_output_bytes` and `used_memory_peak` from `redis-cli info`.\n5. Call `http://127.0.0.1:5698/webhook/big?mb=10` and wait until the execution has the status `error`.\n6. Read the same values again.\n\nThe result is the same when the body is made without the Code node, with the expression `{{ 'x'.repeat(Number($json.query.mb) * 1024 * 1024) }}` as the body of the HTTP Request node. I tested this variant at 5, 40 and 80 MiB with the default expression engine.\n\n### Expected behavior\n\nThe size of the `job-finished` message does not depend on the size of the error. The process that waits for the job reads only a few fields of the error (for example the message, the name, the node name and the node type), and it reads the saved execution when it needs the full data. A failed execution with a large error does not have an effect on Redis or on other executions.\n\nAs a check, I applied a change to the compiled files of the 2.50.17 image that sends a summary of the error when the error is larger than 64 KiB. With the same workflow, `total_net_input_bytes` for one failed execution was 24 KB to 42 KB for each body size from 1 MiB to 80 MiB, `used_memory_peak` did not increase, and the saved execution kept the full error.\n\n### Debug Info\n\nFrom the local reproduction stack:\n\n- n8nVersion: 2.50.17\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.15.1\n- database: postgres (16)\n- executionMode: scaling (1 main, 2 to 8 workers)\n- Redis: 7.4, `maxmemory` 1gb, default `client-output-buffer-limit`\n- license: community\n- expression engine: default (`vm`)\n\nAn AI coding tool (Claude Code) helped with this reproduction and report. The measurements are from runs on my machine.\n\n### Operating System\n\nAlpine Linux 3.25 (official Docker image), macOS host\n\n### n8n Version\n\n2.50.17\n\n### Node.js Version\n\n26.15.1\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nqueue\n\n### Hosting\n\nself hosted\n\n<!-- chassis:register-skip: upstream bug report in the project template -->\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48431/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48431/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @kevintelus,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10014\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10014](https://linear.app/n8n/issue/GHC-10014)",
+      "at": "2026-12-22T02:28:07Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48431#issuecomment-7934398345"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The Redis amplification here is tied to publishing the full error twice: once in the job hash/progress update and again to each progress subscriber. A bounded completion payload should avoid copying `error.context.request` into `job-finished` while leaving the persisted execution error untouched. It would be useful for the regression coverage to include both a large string request body and enough subscribers to cross the default pub/sub output-buffer limit, since the latter is what turns the memory growth into disconnected workers/main processes.",
+      "at": "2026-12-22T03:05:38Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48431#issuecomment-7935230739"
+    }
+  ],
+  "comments_complete": true
+}

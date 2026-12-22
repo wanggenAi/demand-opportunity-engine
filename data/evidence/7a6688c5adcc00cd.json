@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48146",
-  "collected_at": "2026-12-19T07:50:46.744750+00:00",
+  "collected_at": "2026-12-22T08:49:38.214971+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/48146",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -116,6 +116,19 @@
     "pinned_comment": null,
     "score": 1.0
   },
-  "comments": [],
-  "comments_complete": false
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @0718lol,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-9993\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-9993](https://linear.app/n8n/issue/GHC-9993)",
+      "at": "2026-12-18T08:56:03Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48146#issuecomment-7835559307"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "I checked both current operation handlers. They have the same catch path: when `continueOnFail()` is true they append `prepareErrorData(...)` to `returnData`, then unconditionally reach `throw err`. Returning `returnData` in that branch (or using the node’s established continue-on-fail helper pattern) would prevent the throw; the channel and member handlers both need the same change. I have not tested a workflow reproduction.",
+      "at": "2026-12-18T09:06:19Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48146#issuecomment-7835787153"
+    }
+  ],
+  "comments_complete": true
 }
