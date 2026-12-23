@@ -1,6 +1,6 @@
 {
   "source_url": "https://community.shopify.com/t/743032.json",
-  "collected_at": "2026-12-21T08:49:42.614233+00:00",
+  "collected_at": "2026-12-23T08:44:08.570924+00:00",
   "source": {
     "post_stream": {
       "posts": [
@@ -12,15 +12,15 @@
           "cooked": "<p>Sharing a checklist that helps avoid common product CSV import problems:</p>\n<p>1. Keep the original file unchanged and work on a copy.</p>\n<p>2. Export current products first as a template and backup, especially before an update import.</p>\n<p>3. Use one Handle per product; variants of that product share the Handle and should stay grouped.</p>\n<p>4. Make sure the first row for each product has the required title data.</p>\n<p>5. Enter prices as plain numbers, without currency symbols or thousands commas.</p>\n<p>6. Format SKU and barcode columns as text before opening in a spreadsheet, so values like 00123 do not become 123.</p>\n<p>7. Check option names and values for spelling, spacing and duplicate variant combinations.</p>\n<p>8. Use public, direct image URLs and test them in a private browser window.</p>\n<p>9. Save as UTF-8, and check commas or line breaks inside descriptions are properly quoted.</p>\n<p>10. Test with a small subset or draft products first, then compare product, variant and draft/active counts after import.</p>\n<p>Important: matching Handles can overwrite existing products during an update, so a backup export and a small test import are worth it.</p>\n<p>What checks do you add before importing a large catalog?</p>",
           "post_number": 1,
           "post_type": 1,
-          "posts_count": 9,
+          "posts_count": 11,
           "updated_at": "2026-12-20T19:25:39.765Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
-          "incoming_link_count": 4,
-          "reads": 25,
-          "readers_count": 24,
-          "score": 205.0,
+          "incoming_link_count": 15,
+          "reads": 28,
+          "readers_count": 27,
+          "score": 235.6,
           "yours": false,
           "topic_id": 743032,
           "topic_slug": "product-csv-import-checklist-handles-skus-prices-and-images",
@@ -51,7 +51,7 @@
           "staff": false,
           "user_id": 1658026,
           "hidden": false,
-          "trust_level": 0,
+          "trust_level": 1,
           "deleted_at": null,
           "user_deleted": false,
           "edit_reason": null,
@@ -87,15 +87,15 @@
           "cooked": "<p>One thing worth checking is whether the variant option values match the original export exactly.</p>\n<p>You can end up with the same number of products and variants after an import, but completely different variant IDs. That can break integrations that depend on those IDs.</p>\n<p>A quick comparison of the option values against the original export before importing can save a lot of troubleshooting afterwards.</p>",
           "post_number": 2,
           "post_type": 1,
-          "posts_count": 9,
+          "posts_count": 11,
           "updated_at": "2026-12-20T20:51:21.573Z",
           "reply_count": 1,
           "reply_to_post_number": null,
           "quote_count": 0,
-          "incoming_link_count": 0,
-          "reads": 19,
-          "readers_count": 18,
-          "score": 23.8,
+          "incoming_link_count": 2,
+          "reads": 23,
+          "readers_count": 22,
+          "score": 59.6,
           "yours": false,
           "topic_id": 743032,
           "topic_slug": "product-csv-import-checklist-handles-skus-prices-and-images",
@@ -119,7 +119,7 @@
           "actions_summary": [
             {
               "id": 2,
-              "count": 1
+              "count": 3
             }
           ],
           "moderator": false,
@@ -142,11 +142,11 @@
             {
               "id": "heart",
               "type": "emoji",
-              "count": 1
+              "count": 3
             }
           ],
           "current_user_reaction": null,
-          "reaction_users_count": 1,
+          "reaction_users_count": 3,
           "current_user_used_main_reaction": false,
           "can_accept_answer": false,
           "can_unaccept_answer": false,
@@ -161,15 +161,15 @@
           "cooked": "<p>Good list. Two checks I’d add from the store side:</p>\n<p>First, sort/filter by Handle before importing and look for duplicates you didn’t intend — especially if the file came from a supplier and two similar products were given the same name.</p>\n<p>Second, after the test import, don’t just check the counts in admin. Open two or three products on the actual storefront and click through the variants. That’s where I usually spot a variant image attached to the wrong option, a compare-at price that makes a product look permanently on sale, or stock sitting at the wrong location.</p>\n<p>The backup export before an update import is the one I’d never skip.</p>",
           "post_number": 3,
           "post_type": 1,
-          "posts_count": 9,
+          "posts_count": 11,
           "updated_at": "2026-12-21T01:04:04.246Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
-          "incoming_link_count": 0,
-          "reads": 13,
-          "readers_count": 12,
-          "score": 32.6,
+          "incoming_link_count": 1,
+          "reads": 18,
+          "readers_count": 17,
+          "score": 38.2,
           "yours": false,
           "topic_id": 743032,
           "topic_slug": "product-csv-import-checklist-handles-skus-prices-and-images",
@@ -234,15 +234,15 @@
           "cooked": "<p>Good list, and the additions above (variant option values, duplicate handles, checking on the storefront) are the right ones. What I’d add is a plan for when an import goes wrong, because “keep the backup” only helps if you know how to use it.</p>\n<p>What re-importing the backup can and can’t undo:</p>\n<ul>\n<li>It can restore the old values of products that already existed, if you import the backup file with “Overwrite products with matching handles” ticked. Titles, prices, descriptions and variant values go back to what they were.</li>\n<li>It cannot remove products or variants the bad file created. Those stay until you delete them.</li>\n<li>It cannot bring back a product whose handle you changed in the file, because the new handle is treated as a new product. The old product stays as it was, and you end up with two.</li>\n</ul>\n<p>So before a big import, do these three things:</p>\n<ol>\n<li>Add a batch tag to every row (for example import-2026-12-21). Then Products &gt; filter by that tag shows exactly what the import created, and you can select them all and delete or set them to draft in one go.</li>\n<li>Import as Draft first, check, and only then set them to Active. That way customers never see a half-correct catalogue.</li>\n<li>Do an update import in a quiet period. Inventory and price changes in the file can overwrite what orders did while you were editing the spreadsheet, so a file prepared on Monday and imported on Friday can put old stock numbers back. For stock-only changes, use the inventory import or the bulk editor instead of the full product file.</li>\n</ol>\n<p>After the import, compare the product count and the variant count to the file, and open one product with many variants to confirm the options and images line up.</p>\n<p>Danny from Samita team</p>",
           "post_number": 4,
           "post_type": 1,
-          "posts_count": 9,
+          "posts_count": 11,
           "updated_at": "2026-12-21T01:25:06.759Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
-          "incoming_link_count": 0,
-          "reads": 8,
-          "readers_count": 7,
-          "score": 16.6,
+          "incoming_link_count": 1,
+          "reads": 14,
+          "readers_count": 13,
+          "score": 22.4,
           "yours": false,
           "topic_id": 743032,
           "topic_slug": "product-csv-import-checklist-handles-skus-prices-and-images",
@@ -308,15 +308,15 @@
           "cooked": "<p>One image check I’d add before the import: open a few Image Src URLs in a private window and confirm they actually load, rather than a login page or an expired supplier link. Also check Image Position so the main photo stays first, and that Variant Image is filled only on the variant row it belongs to. After the test import, click each color or size on the storefront and see whether the gallery switches to the matching photo. When an image lands on the wrong variant, is it usually a mismatched option value in the CSV, or images that were never assigned in admin?</p>",
           "post_number": 5,
           "post_type": 1,
-          "posts_count": 9,
+          "posts_count": 11,
           "updated_at": "2026-12-21T02:29:11.348Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
-          "incoming_link_count": 0,
-          "reads": 4,
-          "readers_count": 3,
-          "score": 30.8,
+          "incoming_link_count": 1,
+          "reads": 10,
+          "readers_count": 9,
+          "score": 36.6,
           "yours": false,
           "topic_id": 743032,
           "topic_slug": "product-csv-import-checklist-handles-skus-prices-and-images",
@@ -381,15 +381,15 @@
           "cooked": "<p>Four checks I’d add that catch problems the import preview doesn’t always surface:</p>\n<p><strong>1. Per-location inventory headers.</strong> If you stock at more than one location, the quantity columns are named after your locations (e.g. “Inventory available: Warehouse A”). Those header names must match your location names in Settings &gt; Locations exactly — a renamed location silently drops those quantities into the wrong place or nowhere. Safest route: export one existing product first and copy the inventory headers from that export rather than typing them.</p>\n<p><strong>2. Variant Image must match an Image Src character-for-character.</strong> The URL in <code>Variant Image</code> has to be identical to one of the <code>Image Src</code> values for that Handle, including the query string. A URL that differs by a tracking parameter or a trailing slash imports fine but the variant ends up with no image (or the wrong one) on the product page. I check this by copying the Image Src cell into Variant Image instead of re-typing it.</p>\n<p><strong>3. Price sanity, not just price format.</strong> Two quick spreadsheet filters before importing: (a) <code>Variant Price</code> must be greater than 0 on every variant row — a blank price row can create a variant that shows as free or breaks the buy button; (b) <code>Variant Compare At Price</code> should be either blank or strictly greater than <code>Variant Price</code>. A compare-at price equal to or lower than the price imports without error but produces no sale badge, which looks like a theme bug later.</p>\n<p><strong>4. Status vs. Published.</strong> <code>Status</code> = active only makes the product active in admin. If <code>Published</code> is FALSE, the product still won’t appear on the Online Store, which is a classic “import worked but products are missing” cause. For a test import I deliberately use Status = draft first, verify variants/prices/images in admin, then flip to active in bulk from the Products list.</p>\n<p>One more: Shopify doesn’t enforce unique SKUs, but duplicate SKUs across different Handles will confuse most inventory and fulfilment apps later. A quick duplicate check on the SKU column (excluding intentional blanks) is worth the minute it takes.</p>",
           "post_number": 6,
           "post_type": 1,
-          "posts_count": 9,
+          "posts_count": 11,
           "updated_at": "2026-12-21T03:06:52.137Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
-          "incoming_link_count": 0,
-          "reads": 5,
-          "readers_count": 4,
-          "score": 31.0,
+          "incoming_link_count": 1,
+          "reads": 10,
+          "readers_count": 9,
+          "score": 36.8,
           "yours": false,
           "topic_id": 743032,
           "topic_slug": "product-csv-import-checklist-handles-skus-prices-and-images",
@@ -454,15 +454,15 @@
           "cooked": "<p>On the variant image question, since it stays unresolved in the summary: the CSV never matches images to variants by position, it matches by string. Variant Image has to be the exact same URL as one of the Image Src values on a row that shares that Handle, character for character.</p>\n<p>Three things break it in practice:</p>\n<ol>\n<li>\n<p>URLs that look identical but are not. http vs https, a cache or tracking parameter your host adds, %20 versus a space, or a different filename case. Copy the Image Src value out of the row you mean instead of retyping it.</p>\n</li>\n<li>\n<p>Image Src sitting under a different Handle. The variant then has nothing to point at and Shopify quietly falls back to the first image on the product.</p>\n</li>\n<li>\n<p>Re-importing with new image URLs. A changed Image Src creates a new image record, so the old Variant Image value points at an image that no longer exists and the assignment reverts without an error.</p>\n</li>\n</ol>\n<p>What actually catches it: after the import, open one product in admin and check each variant’s thumbnail, then use the variant selector on the storefront and confirm the image swaps with the variant. The import summary reports success in all three cases above, so it will not tell you.</p>\n<p>For a large catalogue, export the products again straight after the import and compare the Variant Image column against Image Src row by row. Anything that does not match exactly is the bug.</p>\n<p>Gosu</p>",
           "post_number": 7,
           "post_type": 1,
-          "posts_count": 9,
+          "posts_count": 11,
           "updated_at": "2026-12-21T04:14:53.568Z",
           "reply_count": 0,
           "reply_to_post_number": 2,
           "quote_count": 0,
-          "incoming_link_count": 0,
-          "reads": 4,
-          "readers_count": 3,
-          "score": 15.8,
+          "incoming_link_count": 1,
+          "reads": 9,
+          "readers_count": 8,
+          "score": 21.6,
           "yours": false,
           "topic_id": 743032,
           "topic_slug": "product-csv-import-checklist-handles-skus-prices-and-images",
@@ -532,15 +532,15 @@
           "cooked": "<p>Thank you all — these additions make the checklist much stronger. I’ll fold in the exact Variant Image / Image Src match (including query strings), per-location inventory headers, price and compare-at-price sanity checks, Status vs. Published, duplicate-SKU checks, batch tags with a draft-first import, and a storefront spot-check after importing.</p>",
           "post_number": 8,
           "post_type": 1,
-          "posts_count": 9,
+          "posts_count": 11,
           "updated_at": "2026-12-21T05:41:15.702Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
-          "incoming_link_count": 0,
-          "reads": 3,
-          "readers_count": 2,
-          "score": 0.6,
+          "incoming_link_count": 1,
+          "reads": 7,
+          "readers_count": 6,
+          "score": 6.4,
           "yours": false,
           "topic_id": 743032,
           "topic_slug": "product-csv-import-checklist-handles-skus-prices-and-images",
@@ -566,7 +566,7 @@
           "staff": false,
           "user_id": 1658026,
           "hidden": false,
-          "trust_level": 0,
+          "trust_level": 1,
           "deleted_at": null,
           "user_deleted": false,
           "edit_reason": null,
@@ -594,15 +594,15 @@
           "cooked": "<p><a class=\"mention\" href=\"/u/ryosworld\">@ryosworld</a> one for the update-import part of your list: a blank cell and a missing column do opposite things.</p>\n<ul>\n<li>Column in the file, cell blank: Shopify overwrites the existing value with blank. An empty Vendor cell clears the vendor.</li>\n<li>Column not in the file at all: the existing value stays as it is.</li>\n</ul>\n<p>So for an update, the safest file is a narrow one:</p>\n<ol>\n<li>Start from a fresh export and delete every column you aren’t changing.</li>\n<li>Always keep the handle and title.</li>\n<li>If you’re changing anything on variants (price, SKU, barcode), keep all the option name and value columns too, exactly as exported. Leave them out and Shopify can replace the existing variants with a single default one.</li>\n<li>Filter each remaining column for blanks. Every blank is either deliberate or about to erase something.</li>\n</ol>\n<p>Collection is an exception: a blank there leaves collections alone, but a filled cell replaces the ones the product was manually added to.</p>\n<p>This matters most with supplier files. They often carry your column headings with half the cells empty, and the import still reports success.</p>\n<p>After the test import, export the same few products again and compare them with the backup. Only the columns you meant to change should differ.</p>\n<p>Disclosure: I work on DataEase, a bulk import and export app for Shopify. Everything above is about Shopify’s native product CSV.</p>",
           "post_number": 9,
           "post_type": 1,
-          "posts_count": 9,
+          "posts_count": 11,
           "updated_at": "2026-12-21T08:18:50.031Z",
           "reply_count": 0,
           "reply_to_post_number": null,
           "quote_count": 0,
-          "incoming_link_count": 0,
-          "reads": 2,
-          "readers_count": 1,
-          "score": 0.4,
+          "incoming_link_count": 2,
+          "reads": 6,
+          "readers_count": 5,
+          "score": 21.2,
           "yours": false,
           "topic_id": 743032,
           "topic_slug": "product-csv-import-checklist-handles-skus-prices-and-images",
@@ -623,7 +623,12 @@
           "user_title": "Shopify Partner",
           "title_is_group": true,
           "bookmarked": false,
-          "actions_summary": [],
+          "actions_summary": [
+            {
+              "id": 2,
+              "count": 1
+            }
+          ],
           "moderator": false,
           "admin": false,
           "staff": false,
@@ -636,6 +641,136 @@
           "can_view_edit_history": true,
           "wiki": false,
           "post_url": "/t/product-csv-import-checklist-handles-skus-prices-and-images/743032/9",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [
+            {
+              "id": "heart",
+              "type": "emoji",
+              "count": 1
+            }
+          ],
+          "current_user_reaction": null,
+          "reaction_users_count": 1,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1984717,
+          "username": "ryosworld",
+          "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/r/96bed5/{size}.png",
+          "created_at": "2026-12-21T11:22:51.879Z",
+          "cooked": "<p>That’s the distinction I was missing — blank cell overwrites, omitted column preserves. I’m adding a narrow-file rule to the checklist: start from a fresh export, keep handle/title and the exact option name/value columns, delete every column I’m not changing, then filter what remains for blanks before importing. The Collection exception is exactly the kind of thing that would have caught me. Thanks.</p>",
+          "post_number": 10,
+          "post_type": 1,
+          "posts_count": 11,
+          "updated_at": "2026-12-21T11:22:51.879Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 3,
+          "reads": 4,
+          "readers_count": 3,
+          "score": 5.6,
+          "yours": false,
+          "topic_id": 743032,
+          "topic_slug": "product-csv-import-checklist-handles-skus-prices-and-images",
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1658026,
+          "hidden": false,
+          "trust_level": 1,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/product-csv-import-checklist-handles-skus-prices-and-images/743032/10",
+          "category_expert_approved_group": null,
+          "needs_category_expert_approval": null,
+          "can_manage_category_expert_posts": false,
+          "event": null,
+          "reactions": [],
+          "current_user_reaction": null,
+          "reaction_users_count": 0,
+          "current_user_used_main_reaction": false,
+          "can_accept_answer": false,
+          "can_unaccept_answer": false,
+          "accepted_answer": false,
+          "topic_accepted_answer": null
+        },
+        {
+          "id": 1988212,
+          "username": "Lauren_Scott",
+          "avatar_template": "/user_avatar/community.shopify.com/lauren_scott/{size}/417640_2.png",
+          "created_at": "2026-12-23T08:42:35.685Z",
+          "cooked": "<p>Check the Status column on every row before you run anything. A blank or leftover value can push half-finished products live, or leave new ones sitting as drafts you forget about. Then look at the Handle column for new products. If a Handle is blank, Shopify builds one from the title, and a repeated title gets a number added to its handle, so you can end up with near-duplicate products. Set Handles yourself for anything new.</p>",
+          "post_number": 11,
+          "post_type": 1,
+          "posts_count": 11,
+          "updated_at": "2026-12-23T08:42:35.685Z",
+          "reply_count": 0,
+          "reply_to_post_number": null,
+          "quote_count": 0,
+          "incoming_link_count": 0,
+          "reads": 1,
+          "readers_count": 0,
+          "score": 0,
+          "yours": false,
+          "topic_id": 743032,
+          "topic_slug": "product-csv-import-checklist-handles-skus-prices-and-images",
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_bg_color": null,
+          "flair_color": null,
+          "flair_group_id": null,
+          "badges_granted": [],
+          "version": 1,
+          "can_edit": false,
+          "can_delete": false,
+          "can_recover": false,
+          "can_see_hidden_post": false,
+          "can_wiki": false,
+          "read": true,
+          "user_title": null,
+          "bookmarked": false,
+          "actions_summary": [],
+          "moderator": false,
+          "admin": false,
+          "staff": false,
+          "user_id": 1646717,
+          "hidden": false,
+          "trust_level": 2,
+          "deleted_at": null,
+          "user_deleted": false,
+          "edit_reason": null,
+          "can_view_edit_history": true,
+          "wiki": false,
+          "post_url": "/t/product-csv-import-checklist-handles-skus-prices-and-images/743032/11",
           "category_expert_approved_group": null,
           "needs_category_expert_approval": null,
           "can_manage_category_expert_posts": false,
@@ -659,16 +794,22 @@
         1984320,
         1984354,
         1984414,
-        1984573
+        1984573,
+        1984717,
+        1988212
       ]
     },
     "timeline_lookup": [
       [
         1,
-        1
+        3
       ],
       [
         2,
+        2
+      ],
+      [
+        11,
         0
       ]
     ],
@@ -677,7 +818,8 @@
         "1420608": {
           "id": 1420608,
           "badge_ids": [
-            111,
+            32,
+            112,
             119
           ]
         },
@@ -688,10 +830,39 @@
             117
           ]
         },
+        "1646717": {
+          "id": 1646717,
+          "badge_ids": [
+            111,
+            119
+          ]
+        },
         "1655059": {
           "id": 1655059,
           "badge_ids": [
-            108
+            108,
+            116
+          ]
+        },
+        "1655560": {
+          "id": 1655560,
+          "badge_ids": [
+            108,
+            116
+          ]
+        },
+        "1657612": {
+          "id": 1657612,
+          "badge_ids": [
+            108,
+            116
+          ]
+        },
+        "1658026": {
+          "id": 1658026,
+          "badge_ids": [
+            108,
+            116
           ]
         }
       },
@@ -706,16 +877,6 @@
           "badge_grouping_id": 9,
           "badge_type_id": 1
         },
-        "19": {
-          "id": 19,
-          "name": "Good Topic",
-          "slug": "good-topic",
-          "description": "Received 25 likes on a topic",
-          "icon": "file-signature",
-          "image_url": null,
-          "badge_grouping_id": 3,
-          "badge_type_id": 2
-        },
         "109": {
           "id": 109,
           "name": "25 Posts",
@@ -726,6 +887,16 @@
           "badge_grouping_id": 7,
           "badge_type_id": 3
         },
+        "19": {
+          "id": 19,
+          "name": "Good Topic",
+          "slug": "good-topic",
+          "description": "Received 25 likes on a topic",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 3,
+          "badge_type_id": 2
+        },
         "7": {
           "id": 7,
           "name": "Good Post",
@@ -734,6 +905,16 @@
           "icon": "reply",
           "image_url": null,
           "badge_grouping_id": 3,
+          "badge_type_id": 2
+        },
+        "112": {
+          "id": 112,
+          "name": "250 Posts",
+          "slug": "250-posts",
+          "description": "250 posts! Thanks for being an engaged member of the Shopify Community",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
           "badge_type_id": 2
         },
         "111": {
@@ -756,16 +937,6 @@
           "badge_grouping_id": 7,
           "badge_type_id": 3
         },
-        "114": {
-          "id": 114,
-          "name": "1000 Posts",
-          "slug": "1000-posts",
-          "description": "You're a member of the 1000 posts club!",
-          "icon": "file-signature",
-          "image_url": null,
-          "badge_grouping_id": 7,
-          "badge_type_id": 1
-        },
         "113": {
           "id": 113,
           "name": "500 Posts",
@@ -786,6 +957,16 @@
           "badge_grouping_id": 2,
           "badge_type_id": 2
         },
+        "114": {
+          "id": 114,
+          "name": "1000 Posts",
+          "slug": "1000-posts",
+          "description": "You're a member of the 1000 posts club!",
+          "icon": "file-signature",
+          "image_url": null,
+          "badge_grouping_id": 7,
+          "badge_type_id": 1
+        },
         "32": {
           "id": 32,
           "name": "Gives Back",
@@ -794,16 +975,6 @@
           "icon": "heart",
           "image_url": null,
           "badge_grouping_id": 2,
-          "badge_type_id": 2
-        },
-        "112": {
-          "id": 112,
-          "name": "250 Posts",
-          "slug": "250-posts",
-          "description": "250 posts! Thanks for being an engaged member of the Shopify Community",
-          "icon": "file-signature",
-          "image_url": null,
-          "badge_grouping_id": 7,
           "badge_type_id": 2
         },
         "122": {
@@ -846,11 +1017,11 @@
           "badge_grouping_id": 8,
           "badge_type_id": 1
         },
-        "119": {
-          "id": 119,
-          "name": "100 Likes",
-          "slug": "100-likes",
-          "description": "Your contributions have earned you 100 likes",
+        "120": {
+          "id": 120,
+          "name": "250 Likes",
+          "slug": "250-likes",
+          "description": "Your expertise has earned you 250 likes!",
           "icon": "thumbs-up",
           "image_url": null,
           "badge_grouping_id": 8,
@@ -876,16 +1047,6 @@
           "badge_grouping_id": 9,
           "badge_type_id": 2
         },
-        "120": {
-          "id": 120,
-          "name": "250 Likes",
-          "slug": "250-likes",
-          "description": "Your expertise has earned you 250 likes!",
-          "icon": "thumbs-up",
-          "image_url": null,
-          "badge_grouping_id": 8,
-          "badge_type_id": 2
-        },
         "3": {
           "id": 3,
           "name": "Regular",
@@ -894,6 +1055,16 @@
           "icon": "user",
           "image_url": null,
           "badge_grouping_id": 4,
+          "badge_type_id": 2
+        },
+        "119": {
+          "id": 119,
+          "name": "100 Likes",
+          "slug": "100-likes",
+          "description": "Your contributions have earned you 100 likes",
+          "icon": "thumbs-up",
+          "image_url": null,
+          "badge_grouping_id": 8,
           "badge_type_id": 2
         },
         "127": {
@@ -916,16 +1087,6 @@
           "badge_grouping_id": 9,
           "badge_type_id": 1
         },
-        "118": {
-          "id": 118,
-          "name": "50 Likes",
-          "slug": "50-likes",
-          "description": "Your contributions have earned you 50 likes",
-          "icon": "thumbs-up",
-          "image_url": null,
-          "badge_grouping_id": 8,
-          "badge_type_id": 3
-        },
         "116": {
           "id": 116,
           "name": "10 Likes",
@@ -936,14 +1097,14 @@
           "badge_grouping_id": 8,
           "badge_type_id": 3
         },
-        "124": {
-          "id": 124,
-          "name": "10 Accepted Solutions",
-          "slug": "10-accepted-solutions",
-          "description": "10 of your replies have been accepted as solutions",
-          "icon": "check",
+        "118": {
+          "id": 118,
+          "name": "50 Likes",
+          "slug": "50-likes",
+          "description": "Your contributions have earned you 50 likes",
+          "icon": "thumbs-up",
           "image_url": null,
-          "badge_grouping_id": 9,
+          "badge_grouping_id": 8,
           "badge_type_id": 3
         },
         "117": {
@@ -964,6 +1125,16 @@
           "icon": "file-signature",
           "image_url": null,
           "badge_grouping_id": 7,
+          "badge_type_id": 3
+        },
+        "124": {
+          "id": 124,
+          "name": "10 Accepted Solutions",
+          "slug": "10-accepted-solutions",
+          "description": "10 of your replies have been accepted as solutions",
+          "icon": "check",
+          "image_url": null,
+          "badge_grouping_id": 9,
           "badge_type_id": 3
         },
         "128": {
@@ -990,12 +1161,12 @@
     "fancy_title": "Product CSV import checklist: handles, SKUs, prices and images",
     "id": 743032,
     "title": "Product CSV import checklist: handles, SKUs, prices and images",
-    "posts_count": 9,
+    "posts_count": 11,
     "created_at": "2026-12-20T19:25:39.643Z",
-    "views": 87,
+    "views": 167,
     "reply_count": 1,
-    "like_count": 21,
-    "last_posted_at": "2026-12-21T08:18:50.031Z",
+    "like_count": 24,
+    "last_posted_at": "2026-12-23T08:42:35.685Z",
     "visible": true,
     "closed": false,
     "archived": false,
@@ -1003,7 +1174,7 @@
     "archetype": "regular",
     "slug": "product-csv-import-checklist-handles-skus-prices-and-images",
     "category_id": 211,
-    "word_count": 1684,
+    "word_count": 1830,
     "deleted_at": null,
     "user_id": 1658026,
     "featured_link": null,
@@ -1018,7 +1189,7 @@
     "unpinned": null,
     "pinned": false,
     "current_post_number": 1,
-    "highest_post_number": 9,
+    "highest_post_number": 11,
     "deleted_by": null,
     "actions_summary": [
       {
@@ -1062,14 +1233,14 @@
     "bookmarked": false,
     "topic_timer": {
       "id": 4404,
-      "execute_at": "2027-06-19T08:18:50.031Z",
+      "execute_at": "2027-06-21T08:42:35.685Z",
       "duration_minutes": 259200,
       "based_on_last_post": true,
       "status_type": "close",
       "category_id": null
     },
-    "message_bus_last_id": 113,
-    "participant_count": 8,
+    "message_bus_last_id": 128,
+    "participant_count": 9,
     "show_read_indicator": false,
     "thumbnails": null,
     "slow_mode_enabled_until": null,
@@ -1112,7 +1283,7 @@
         ],
         "tags_descriptions": {},
         "like_count": 3,
-        "views": 260,
+        "views": 264,
         "category_id": 95,
         "featured_link": null,
         "op_like_count": 1,
@@ -1156,6 +1327,101 @@
         ]
       },
       {
+        "fancy_title": "Checking variant image assignments before a Shopify CSV import",
+        "id": 743763,
+        "title": "Checking variant image assignments before a Shopify CSV import",
+        "slug": "checking-variant-image-assignments-before-a-shopify-csv-import",
+        "posts_count": 28,
+        "reply_count": 15,
+        "highest_post_number": 28,
+        "image_url": null,
+        "created_at": "2026-12-21T20:37:57.637Z",
+        "last_posted_at": "2026-12-23T08:19:14.524Z",
+        "bumped": true,
+        "bumped_at": "2026-12-23T08:19:14.524Z",
+        "archetype": "regular",
+        "unseen": false,
+        "pinned": false,
+        "unpinned": null,
+        "excerpt": "We recently ran a few simulated CSV import tests and came across an interesting issue. \nWe used a product with two variants: \n\n500 Wh battery\n700 Wh battery\n\nBoth variants had the correct SKUs, and both image URLs were p&hellip;",
+        "visible": true,
+        "closed": false,
+        "archived": false,
+        "bookmarked": null,
+        "liked": null,
+        "tags": [
+          {
+            "id": 4021,
+            "name": "troubleshooting",
+            "slug": "troubleshooting"
+          }
+        ],
+        "tags_descriptions": {},
+        "like_count": 46,
+        "views": 176,
+        "category_id": 211,
+        "featured_link": null,
+        "op_like_count": 8,
+        "has_accepted_answer": false,
+        "can_have_answer": false,
+        "posters": [
+          {
+            "extras": null,
+            "description": "Original Poster",
+            "user": {
+              "id": 1655560,
+              "username": "Verikord",
+              "avatar_template": "/user_avatar/community.shopify.com/verikord/{size}/422048_2.png",
+              "flair_name": "shopifypartner",
+              "flair_group_id": 50,
+              "primary_group_name": "shopifypartner",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 1657639,
+              "username": "Nanscape",
+              "avatar_template": "/user_avatar/community.shopify.com/nanscape/{size}/423822_2.png",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": null,
+            "description": "Frequent Poster",
+            "user": {
+              "id": 477695,
+              "username": "MiracleWebsoft",
+              "avatar_template": "/user_avatar/community.shopify.com/miraclewebsoft/{size}/7724_2.png",
+              "primary_group_name": "shopifypartner",
+              "trust_level": 2
+            }
+          },
+          {
+            "extras": null,
+            "description": "Recent Poster",
+            "user": {
+              "id": 1650879,
+              "username": "danielcollins",
+              "avatar_template": "/user_avatar/community.shopify.com/danielcollins/{size}/419672_2.png",
+              "trust_level": 1
+            }
+          },
+          {
+            "extras": "latest",
+            "description": "Most Recent Poster",
+            "user": {
+              "id": 1643977,
+              "username": "Eywora",
+              "avatar_template": "/user_avatar/community.shopify.com/eywora/{size}/415848_2.png",
+              "trust_level": 1
+            }
+          }
+        ]
+      },
+      {
         "fancy_title": "Variant image column ignored in CSV import",
         "id": 285604,
         "title": "Variant image column ignored in CSV import",
@@ -1187,7 +1453,7 @@
         ],
         "tags_descriptions": {},
         "like_count": 4,
-        "views": 1282,
+        "views": 1299,
         "category_id": 95,
         "featured_link": null,
         "op_like_count": 2,
@@ -1276,7 +1542,7 @@
         "tags": [],
         "tags_descriptions": {},
         "like_count": 3,
-        "views": 272,
+        "views": 273,
         "category_id": 211,
         "featured_link": null,
         "op_like_count": 0,
@@ -1406,111 +1672,10 @@
             }
           }
         ]
-      },
-      {
-        "fancy_title": "CSV Import seems to provide incorrect number of products",
-        "id": 380528,
-        "title": "CSV Import seems to provide incorrect number of products",
-        "slug": "csv-import-seems-to-provide-incorrect-number-of-products",
-        "posts_count": 11,
-        "reply_count": 5,
-        "highest_post_number": 11,
-        "image_url": "https://canada1.discourse-cdn.com/shopifyforum/optimized/3X/f/1/f1a0135405bcf1199ca676284546e177c3304f19_2_1024x425.png",
-        "created_at": "2024-12-12T15:04:30.000Z",
-        "last_posted_at": "2026-09-08T19:35:46.273Z",
-        "bumped": true,
-        "bumped_at": "2026-09-08T19:35:46.273Z",
-        "archetype": "regular",
-        "unseen": false,
-        "pinned": false,
-        "unpinned": null,
-        "excerpt": "Title: Shopify Showing Incorrect Product Count on Import \nPost: \nHi everyone, \nI’m encountering an issue with product imports in Shopify. I currently have 27 products in my store. \n  \nHere’s what happened: \n\n\nI exported &hellip;",
-        "visible": true,
-        "closed": false,
-        "archived": false,
-        "bookmarked": null,
-        "liked": null,
-        "tags": [
-          {
-            "id": 4021,
-            "name": "troubleshooting",
-            "slug": "troubleshooting"
-          }
-        ],
-        "tags_descriptions": {},
-        "like_count": 1,
-        "views": 302,
-        "category_id": 95,
-        "featured_link": null,
-        "op_like_count": 1,
-        "has_accepted_answer": false,
-        "can_have_answer": false,
-        "posters": [
-          {
-            "extras": null,
-            "description": "Original Poster",
-            "user": {
-              "id": 1457087,
-              "username": "PixelPioneer42",
-              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/p/74df32/{size}.png",
-              "primary_group_name": "merchant",
-              "trust_level": 1
-            }
-          },
-          {
-            "extras": null,
-            "description": "Frequent Poster",
-            "user": {
-              "id": 6353,
-              "username": "PaulNewton",
-              "avatar_template": "/user_avatar/community.shopify.com/paulnewton/{size}/81148_2.png",
-              "primary_group_name": "shopifypartner",
-              "trust_level": 2
-            }
-          },
-          {
-            "extras": null,
-            "description": "Frequent Poster",
-            "user": {
-              "id": 1634282,
-              "username": "VariantSafe",
-              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/v/d6d6ee/{size}.png",
-              "trust_level": 0
-            }
-          },
-          {
-            "extras": null,
-            "description": "Recent Poster",
-            "user": {
-              "id": 1638021,
-              "username": "CheneyCHAN",
-              "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/c/c37758/{size}.png",
-              "trust_level": 1
-            }
-          },
-          {
-            "extras": "latest",
-            "description": "Most Recent Poster",
-            "user": {
-              "id": 1639827,
-              "username": "vincentbohman",
-              "avatar_template": "/user_avatar/community.shopify.com/vincentbohman/{size}/413604_2.png",
-              "trust_level": 0
-            }
-          }
-        ]
       }
     ],
-    "summarizable": true,
+    "summarizable": false,
     "has_cached_summary": true,
-    "ai_summary": {
-      "id": 1978370,
-      "summarized_text": "The Shopify product CSV checklist expanded from formatting and backups into safer updates, image validation, and rollback planning.\n\n- **Latest update:** A contributor warns that blank cells in included columns generally clear existing values, while omitted columns preserve them. They recommend starting with a fresh export, retaining only needed columns plus handle/title, preserving exact option names and values for variant updates, and reviewing every blank. Collection is described as an exception. Re-exporting test products and comparing against the backup should reveal unintended changes.\n- **Images and variants:** Contributors emphasize that Variant Image URLs must exactly match an Image Src URL under the same product handle, including query strings. Check variant thumbnails in admin and image switching on the storefront; successful import reports may miss assignment problems.\n- **Other safeguards:** Check duplicate handles/SKUs, inventory-location headers, prices, compare-at prices, and publication settings. Use batch tags, import drafts first, and avoid stale inventory updates. Backup re-imports do not automatically remove newly created products or variants.\n\nThe checklist author agreed to incorporate earlier additions. The final advice about blank cells and omitted columns has not yet received a response.",
-      "algorithm": "gpt-6.1-sol",
-      "outdated": false,
-      "created_at": "2026-12-20T19:29:51.984Z",
-      "updated_at": "2026-12-21T08:22:32.316Z"
-    },
     "is_category_expert_question": null,
     "has_livestream": null,
     "livestream_chat_active": false,
@@ -1536,14 +1701,14 @@
           "id": 1658026,
           "username": "ryosworld",
           "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/r/96bed5/{size}.png",
-          "post_count": 2,
+          "post_count": 3,
           "primary_group_name": null,
           "flair_name": null,
           "flair_url": null,
           "flair_color": null,
           "flair_bg_color": null,
           "flair_group_id": null,
-          "trust_level": 0
+          "trust_level": 1
         },
         {
           "id": 1655560,
@@ -1611,6 +1776,19 @@
           "trust_level": 1
         },
         {
+          "id": 1646717,
+          "username": "Lauren_Scott",
+          "avatar_template": "/user_avatar/community.shopify.com/lauren_scott/{size}/417640_2.png",
+          "post_count": 1,
+          "primary_group_name": null,
+          "flair_name": null,
+          "flair_url": null,
+          "flair_color": null,
+          "flair_bg_color": null,
+          "flair_group_id": null,
+          "trust_level": 2
+        },
+        {
           "id": 1420608,
           "username": "Samita-Danny",
           "avatar_template": "/user_avatar/community.shopify.com/samita-danny/{size}/374400_2.png",
@@ -1643,9 +1821,9 @@
         "avatar_template": "https://avatars.discourse-cdn.com/v4/letter/r/96bed5/{size}.png"
       },
       "last_poster": {
-        "id": 1532484,
-        "username": "dataease",
-        "avatar_template": "/user_avatar/community.shopify.com/dataease/{size}/356096_2.png"
+        "id": 1646717,
+        "username": "Lauren_Scott",
+        "avatar_template": "/user_avatar/community.shopify.com/lauren_scott/{size}/417640_2.png"
       }
     },
     "bookmarks": []

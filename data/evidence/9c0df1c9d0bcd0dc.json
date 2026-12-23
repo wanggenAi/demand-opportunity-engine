@@ -1,0 +1,134 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48443",
+  "collected_at": "2026-12-23T08:44:08.570924+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48443",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48443/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48443/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48443/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48443",
+    "id": 7179701015,
+    "node_id": "I_kwDOC4Q8Qs8AAAABq_GLFw",
+    "number": 48443,
+    "title": "Source control pull stores `\"\"` for credential fields left at their default; editor shows the default and the test passes, but executions fail",
+    "user": {
+      "login": "manurobledo",
+      "id": 2411485,
+      "node_id": "MDQ6VXNlcjI0MTE0ODU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2411485?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/manurobledo",
+      "html_url": "https://github.com/manurobledo",
+      "followers_url": "https://api.github.com/users/manurobledo/followers",
+      "following_url": "https://api.github.com/users/manurobledo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/manurobledo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/manurobledo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/manurobledo/subscriptions",
+      "organizations_url": "https://api.github.com/users/manurobledo/orgs",
+      "repos_url": "https://api.github.com/users/manurobledo/repos",
+      "events_url": "https://api.github.com/users/manurobledo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/manurobledo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542227923,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLX0w",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:team-assigned",
+        "name": "status:team-assigned",
+        "color": "d93f0b",
+        "default": false,
+        "description": "A team has been assigned the issue or PR",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 10081993897,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACWO8EqQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/team:lifecycle",
+        "name": "team:lifecycle",
+        "color": "7A36AC",
+        "default": false,
+        "description": "Issue is with the Lifecycle & Governance team",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-22T08:59:00Z",
+    "updated_at": "2026-12-22T11:07:04Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nA source control pull can write an empty string into a credential field that was left at its default value. At runtime the empty string wins over the default, so executions fail. The credential editor hides this: it shows the default value, and the credential test passes.\n \nWe hit this with the **GitHub App API** credential, whose `server` field defaults to `https://api.github.com`. On the pulling instance every execution failed with `Invalid base URL`, while the editor showed `https://api.github.com` and the test was green. Entering `https://api.github.com/` (trailing slash, so no longer equal to the default) fixed it.\n \nIt can affect any string or options field with a non-empty default.\n \n**What happens in the code** (read in 3.4.5; the same code is on `master` at `03d8a1e`, 3.8.0):\n \n1. **Save:** the editor stores only non-default values (`persistCredential` in `CredentialEdit.vue`), so a field at its default is missing from the stored data.\n2. **Export:** `sanitizeCredentialData` turns every plain string into `\"\"`. If the field is stored on the pushing instance, the stub contains `\"server\": \"\"`. This happens when:\n   - the value there differs from the default, or\n   - `CredentialsHelper.preAuthentication` has written the fully resolved credential, defaults included, back to the database after fetching a token.\n3. **Pull:** `mergeValue` in `credential-data-merge.ts` returns `''` when the incoming string is blank and there is no local value. \"Left at the default\" is treated as \"no value\". A newly imported credential gets the blank values too.\n4. **Execution:** `NodeHelpers.getNodeParameters` applies defaults only to `undefined`/`null`, so `\"\"` is kept. The `credentials.server ?? 'https://api.github.com'` fallback in `GithubAppApi.credentials.ts` does not catch it either.\n5. **Editor:** `removePropertiesWithEmptyStrings` in `useCredentialForm.ts` drops the empty strings on load, then the defaults are filled in. The user sees, and tests, a value that is not stored.\n\n### To Reproduce\n\nTwo instances, A and B, connected to the same source control branch.\n \n1. On A, create a **GitHub App API** credential and leave **GitHub Server** at its default.\n2. On A, run an HTTP Request node with this credential once, so that a token is fetched. Push the credential. The stub contains `\"server\": \"\"`.\n3. On B, pull. Fill in App ID, Installation ID and Private Key, leave **GitHub Server** as shown, and save.\n4. On B, before running anything, pull again, including the credential.\n5. On B, open the credential: **GitHub Server** shows `https://api.github.com` and the test passes.\n6. On B, run a workflow that uses the credential. It fails with `Invalid base URL`.\n \nNote: we observed the stub, the error and the misleading editor on real instances. The exact step order above is derived from the source code. We confirmed steps 3, 4 and 6 at function level (`getNodeParameters`, the merge logic, `requestUrl`), not as a full run on two clean instances.\n\n### Expected behavior\n\n- A pull does not turn a field left at its default into an empty string. The default still applies at runtime.\n- The editor and the credential test use what is stored, so a blank field is visible as blank.\n \nPossible fix: in the merge, and when importing a new credential, leave out blank incoming strings that have no local value, at least for fields with a non-empty default.\n \n**Workaround:** set the field to an expression, e.g. `{{ 'https://api.github.com' }}`. Expressions are exported and overwrite the blank value on pull.\n \n**Related:** #27160 (closed as resolved) covers fields missing from the stub that were reset on pull. This is the opposite case: the field is in the stub, but not stored locally. #25201 (closed as stale) looks related.\n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 3.4.5\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.13.0\n- nodeEnv: production\n- database: postgres\n- executionMode: scaling (single-main)\n- concurrency: -1\n- license: enterprise (production)\n- consumerId: 98a6ce51-ab98-4c1a-a1d1-be977c28b9a1\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: database\n\n## pruning\n\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 100000 executions\n\n## client\n\n- userAgent: mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/158.0.0.0 safari/537.36\n- isTouchDevice: true\n\n## cluster\n\n- instanceCount: 5\n- versions: 3.4.5\n- instances:\n  - instanceKey: 546a9ae1-e2ed-49ce-8b0c-5fca50822e09, hostId: worker-n8n-worker-74c68bcb45-xgw8f, instanceType: worker, instanceRole: unset, version: 3.4.5\n  - instanceKey: c40e0374-e89f-4620-901f-6b60ff5a8e21, hostId: webhook-n8n-webhook-processor-7d8bd7d-56vvz, instanceType: webhook, instanceRole: unset, version: 3.4.5\n  - instanceKey: 8c2f02e6-3aa9-468c-8dd5-f335ef5d3a28, hostId: main-n8n-main-68b46f99c5-r6hdn, instanceType: main, instanceRole: leader, version: 3.4.5\n  - instanceKey: f85531de-9f0d-4a16-bb6f-697c2544af1b, hostId: worker-n8n-worker-74c68bcb45-s8nkr, instanceType: worker, instanceRole: unset, version: 3.4.5\n  - instanceKey: 0ade5e10-81d5-4429-aa82-f5d5a31c9f21, hostId: webhook-n8n-webhook-processor-7d8bd7d-mqkjr, instanceType: webhook, instanceRole: unset, version: 3.4.5\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2026-12-22T08:55:03.449Z\n\n### Operating System\n\nAlpine Linux 3.24 (official n8n Docker image, on Kubernetes)\n\n### n8n Version\n\n3.4.5\n\n### Node.js Version\n\n26.13.0\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nqueue\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48443/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48443/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @manurobledo,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10015\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10015](https://linear.app/n8n/issue/GHC-10015)",
+      "at": "2026-12-22T08:59:10Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48443#issuecomment-7944394894"
+    },
+    {
+      "author": "Phoenix-91",
+      "text": "Hi maintainers! I'd like to work on this issue and submit a fix with appropriate regression tests.\n\nSince this involves the credentials system, could you please confirm whether external contributions are welcome for this issue and assign it to me if possible?\n\nThank you!",
+      "at": "2026-12-22T11:07:03Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48443#issuecomment-7948333910"
+    }
+  ],
+  "comments_complete": true
+}

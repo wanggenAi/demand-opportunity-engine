@@ -1,0 +1,121 @@
+{
+  "source_api_url": "https://api.github.com/repos/sebrandon1/go-skylight/issues/631",
+  "collected_at": "2026-12-23T08:44:08.570924+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/sebrandon1/go-skylight/issues/631",
+    "repository_url": "https://api.github.com/repos/sebrandon1/go-skylight",
+    "labels_url": "https://api.github.com/repos/sebrandon1/go-skylight/issues/631/labels{/name}",
+    "comments_url": "https://api.github.com/repos/sebrandon1/go-skylight/issues/631/comments",
+    "events_url": "https://api.github.com/repos/sebrandon1/go-skylight/issues/631/events",
+    "html_url": "https://github.com/sebrandon1/go-skylight/issues/631",
+    "id": 7189650334,
+    "node_id": "I_kwDORgaHN88AAAABrIlbng",
+    "number": 631,
+    "title": "Refer to profiles by name wherever a profile or category ID is accepted",
+    "user": {
+      "login": "sebrandon1",
+      "id": 4563082,
+      "node_id": "MDQ6VXNlcjQ1NjMwODI=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/4563082?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sebrandon1",
+      "html_url": "https://github.com/sebrandon1",
+      "followers_url": "https://api.github.com/users/sebrandon1/followers",
+      "following_url": "https://api.github.com/users/sebrandon1/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sebrandon1/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sebrandon1/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sebrandon1/subscriptions",
+      "organizations_url": "https://api.github.com/users/sebrandon1/orgs",
+      "repos_url": "https://api.github.com/users/sebrandon1/repos",
+      "events_url": "https://api.github.com/users/sebrandon1/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sebrandon1/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 10363976897,
+        "node_id": "LA_kwDORgaHN88AAAACab28wQ",
+        "url": "https://api.github.com/repos/sebrandon1/go-skylight/labels/enhancement",
+        "name": "enhancement",
+        "color": "a2eeef",
+        "default": true,
+        "description": "New feature or request",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 11253429464,
+        "node_id": "LA_kwDORgaHN88AAAACnsG02A",
+        "url": "https://api.github.com/repos/sebrandon1/go-skylight/labels/ux",
+        "name": "ux",
+        "color": "fbca04",
+        "default": false,
+        "description": "User experience improvement",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13584548224,
+        "node_id": "LA_kwDORgaHN88AAAADKbPBgA",
+        "url": "https://api.github.com/repos/sebrandon1/go-skylight/labels/12-days-of-claudemas",
+        "name": "12-days-of-claudemas",
+        "color": "c5221f",
+        "default": false,
+        "description": "Improvement ideas from the 12 Days of Claudemas review (Dec 2026)",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-22T15:50:12Z",
+    "updated_at": "2026-12-22T15:59:41Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Problem\n\nEvery flag that refers to a person takes a numeric profile/category ID: `--assignee-id`, `--assignee-ids`, `--category-id`, `--category-ids` and friends, 35 flag registrations across `cmd/`. Nobody remembers that the kid who does the dishes is `6750001`.\n\nHow users cope today:\n\n- **Hardcoded lookup tables in scripts.** Household automation scripts built on this CLI repeat the same `case \"$name\" in Sam) echo 6750001 ;; …` block in each script. When a profile is recreated, every script silently assigns chores to a dead ID.\n- **An extra call per agent turn.** The in-repo Claude skill tells agents: \"Always resolve family member names to category IDs dynamically — never hardcode them: `skylight category list -o json`\" (`.claude/skills/skylight.md`). Every \"give Sam a chore\" costs a `category list` round trip plus jq matching in the model's head.\n- **One direction only.** The CLI already maps ID → name for table output (`resolveCatName`, `buildCatNames` in [`cmd/helpers.go:212-228`](https://github.com/sebrandon1/go-skylight/blob/1feecaee7fcd79c316d6393b67b5111feb017f32/cmd/helpers.go#L212-L228)), but never name → ID for input.\n\n## Proposal\n\nWherever a profile ID is accepted, a profile name is accepted too. Matching is case-insensitive on `label`. All-digit values are treated as IDs, exactly as today.\n\n```console\n$ skylight chore create --title \"Unload dishwasher\" --assignee-id sam --points 2 --date today\n$ skylight chore list --assignee-id Sam --status pending -o table\n$ skylight calendar create --title \"Swim\" --category-id sam,alex --start-at …\n$ skylight reward create --title \"Movie night\" --points 20 --category-ids alex\n```\n\nAmbiguity and typos fail fast, with candidates:\n\n```console\n$ skylight chore create --title X --assignee-id sa\nError: no profile named \"sa\". Profiles: Sam (6750001), Alex (6750002), Parents (6750003)\n$ skylight chore create --title X --assignee-id \"Sam\"     # two profiles labelled \"Sam\"\nError: \"Sam\" matches 2 profiles: 6750001, 6750009 — use the ID\n```\n\nA shorter alias flag (`--assignee sam` for `--assignee-id`, `--profile` for `--category-id`) is an open question, not part of this proposal.\n\n## Implementation notes\n\n- Add `resolveProfileIDs(ctx, client, values []string) ([]string, error)` in `cmd/helpers.go`:\n  - It passes through values that are already numeric.\n  - Otherwise it calls `ListCategories` once per process (memoized, reusing `activeCatNames`) and matches `strings.EqualFold(c.Name, v)` after trimming.\n  - Call it from each `RunE` after `getClient()`, before building the request. Commands that take one ID use a one-element wrapper.\n- Find every call site with `grep -n 'assignee-id\\|assignee-ids\\|category-id\\|category-ids\\|flagCategoryID' cmd/*.go`. Include `buddy`, `reward remove-stars`, `bounty`, `rotation` (`--assignee-ids`), `template apply`, and the profile filters on `chore list`/`reward list`.\n- Don't resolve names inside `lib`. Name lookup is a CLI convenience, and library callers have IDs.\n- Help text: change `Assignee ID` to `Assignee profile ID or name (see \"skylight profile list\")`.\n- Optional, additive: include `assignee_name` next to `assignee_id` in `chore list` JSON. It costs one extra `ListCategories` call, so it might sit behind a flag (open question).\n\n## Alternatives considered\n\n- **Fuzzy or prefix matching (`sa` → Sam).** It's convenient, but a prefix that becomes ambiguous when a new profile is added would start failing a cron job that used to work. Exact case-insensitive matching is predictable.\n- **A local alias file (`~/.skylight/aliases`).** It's the hardcoded table again, just moved, and it goes stale the same way.\n\n## Acceptance criteria\n\n- [ ] Every flag that takes a profile/category ID also accepts a name, and a test covers each command group.\n- [ ] Numeric values make no extra API call.\n- [ ] At most one `ListCategories` call per invocation, however many name flags are used.\n- [ ] Unknown and ambiguous names fail before any write, and the error lists the candidates with their IDs.\n- [ ] `--dry-run` output shows the resolved ID (`would assign to Sam (6750001)`).\n- [ ] `.claude/skills/skylight.md` drops the \"always resolve IDs first\" instruction, and `docs/examples/*` use names.\n\n## Compatibility and risks\n\nAdditive for numeric input. A profile whose label is purely digits would be treated as an ID. That's unlikely, but it should be documented, and an `id:`/`name:` prefix could force either reading (open question).\n\n## Out of scope\n\n- Resolving chore, reward or list names to IDs (`--chore \"dishes\"`). That's a separate design, with harder ambiguity because titles repeat across recurring instances.\n- Tab completion of names, which is in #633.\n\n## Effort\n\nM. No dependencies.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/sebrandon1/go-skylight/issues/631/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/sebrandon1/go-skylight/issues/631/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

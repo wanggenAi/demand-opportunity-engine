@@ -1,0 +1,94 @@
+{
+  "source_api_url": "https://api.github.com/repos/JobHunter07/design.jobhunter07.com/issues/9",
+  "collected_at": "2026-12-23T08:44:08.570924+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/JobHunter07/design.jobhunter07.com/issues/9",
+    "repository_url": "https://api.github.com/repos/JobHunter07/design.jobhunter07.com",
+    "labels_url": "https://api.github.com/repos/JobHunter07/design.jobhunter07.com/issues/9/labels{/name}",
+    "comments_url": "https://api.github.com/repos/JobHunter07/design.jobhunter07.com/issues/9/comments",
+    "events_url": "https://api.github.com/repos/JobHunter07/design.jobhunter07.com/issues/9/events",
+    "html_url": "https://github.com/JobHunter07/design.jobhunter07.com/issues/9",
+    "id": 7201517719,
+    "node_id": "I_kwDORKdCmM8AAAABrT5wlw",
+    "number": 9,
+    "title": "Clarity signal: Storybook iframes counted as 193 live users — remove tracking from design",
+    "user": {
+      "login": "Kbdavis007",
+      "id": 164131076,
+      "node_id": "U_kgDOCchxBA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/164131076?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Kbdavis007",
+      "html_url": "https://github.com/Kbdavis007",
+      "followers_url": "https://api.github.com/users/Kbdavis007/followers",
+      "following_url": "https://api.github.com/users/Kbdavis007/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Kbdavis007/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Kbdavis007/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Kbdavis007/subscriptions",
+      "organizations_url": "https://api.github.com/users/Kbdavis007/orgs",
+      "repos_url": "https://api.github.com/users/Kbdavis007/repos",
+      "events_url": "https://api.github.com/users/Kbdavis007/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Kbdavis007/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-23T00:28:05Z",
+    "updated_at": "2026-12-23T00:39:12Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "COLLABORATOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Finding (Brian, Dec 22 2026 7:25 PM ET)\nClarity Recordings showed **193 LIVE USERS** / 90 results (3 days). Top entries were all `.../iframe.html?id=v2-blog-pages...` at 6:54 PM Dec 22, 0 clicks, 7-25s, Chrome/PC/US: design.jobhunter07.com Storybook story iframes + Playwright/QA automation counted as visitors in shared Clarity project `zuqmo5l6h9`.\n\n## Root cause\nDec 21 L4 tracking ship put Clarity + GA4 in `.storybook/manager-head.html` AND `.storybook/preview-head.html`. Every story iframe load is a Clarity session; every Playwright/visual-test run multiplies them. Storybook is an internal surface with no real visitors, so this is pure signal pollution (GA4 polluted the same way).\n\n## Decision\nRemove Clarity + GA4 from design entirely (cleaner than tagging `traffic_type=internal` and relying on a dashboard segment forever). Real sites (blog/hunt/bounty/root) keep Clarity; they gain an automation guard (suppress init on `navigator.webdriver`, Playwright/headless UA, localhost/preview hosts) in their own repos.\n\n## Loop\nNote/OpenSpec (plans) -> TDD harness check (design build must contain no Clarity/GA4 init) -> build -> PR (Refs this issue) -> auto-merge on green -> deploy -> confirm live bundle has no tracking. This issue stays OPEN for Brian's review.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/JobHunter07/design.jobhunter07.com/issues/9/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/JobHunter07/design.jobhunter07.com/issues/9/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "Kbdavis007",
+      "text": "**Shipped Dec 22, 2026 (fast-track).** PR #10 auto-merged `6cdc498` on green (config + Tests/Storybook/visual success); Deploy Storybook success. Clarity+GA4 removed from manager-head/preview-head; `scripts/check_no_tracking.py` red->green wired into check:harness; AGENTS.md no-analytics rule updated. Live confirm: design.jobhunter07.com/iframe.html contains 0 clarity/gtag refs. Expected: Storybook/Playwright sessions stop appearing in Clarity live users + GA4 realtime; historical data remains. This issue stays OPEN for Brian review.",
+      "at": "2026-12-23T00:35:01Z",
+      "url": "https://github.com/JobHunter07/design.jobhunter07.com/issues/9#issuecomment-7973589674"
+    }
+  ],
+  "comments_complete": true
+}

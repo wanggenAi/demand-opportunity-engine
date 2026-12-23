@@ -7,7 +7,7 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 
 ## workflow_reliability — UNVALIDATED CLUSTER
 
-- independent_demand_count: 227
+- independent_demand_count: 231
 - payment_evidence_count: 2
 - platforms: ['GitHub', 'Hacker News', 'Shopify Community', 'n8n Community']
 - communities: ['Agenta-AI/agenta', "Ask HN: What's your current AI agentic setup?", 'Ask/Show HN', 'BuidlGuidl/ethevals', 'Codeberg.org Not Reachable', 'Commerce operator forum', 'Nasdaq erases all 2026 gains as AI sell-off dampens Anthropic’s second day', 'Should governments slow frontier AI? Jacob Coxon and Robin Hanson debate [video]', "Show HN: Glassbrain – Read your agent's brain, know what your agent knows", '[dead]', 'bad-antics/lateralus-lang', 'kouweizhu/agents-radar', 'n8n Jobs', 'n8n-io/n8n', 'open-pencil/open-pencil', 'useagenthq/useagent']
@@ -20,12 +20,12 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
-  - https://github.com/n8n-io/n8n/issues/48431
-  - https://news.ycombinator.com/item?id=50995779
-  - https://news.ycombinator.com/item?id=50978406
-  - https://github.com/n8n-io/n8n/issues/48284
-  - https://github.com/n8n-io/n8n/issues/48277
-  - https://github.com/kouweizhu/agents-radar/issues/1452
+  - https://github.com/n8n-io/n8n/issues/48577
+  - https://news.ycombinator.com/item?id=51018530
+  - https://news.ycombinator.com/item?id=51016505
+  - https://github.com/n8n-io/n8n/issues/48546
+  - https://github.com/n8n-io/n8n/issues/48498
+  - https://github.com/n8n-io/n8n/issues/48443
 
 ## supplier_sourcing — UNVALIDATED CLUSTER
 
@@ -43,11 +43,11 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
   - https://github.com/gchen19/SilkRoute-public/issues/588
+  - https://community.shopify.com/t/checking-variant-image-assignments-before-a-shopify-csv-import/743763
   - https://community.shopify.com/t/how-does-one-go-about-buying-stocks-from-various-suppliers/743002
   - https://community.shopify.com/t/how-do-your-suppliers-send-you-invoices/736674
   - https://github.com/Mobioos/hrmsmob/issues/1395
   - https://community.shopify.com/t/how-are-you-getting-supplier-deliveries-into-shopify-stock/735274
-  - https://github.com/lakesidegamedev/AHDGame/issues/8850
 
 ## browser_automation — UNVALIDATED CLUSTER
 
@@ -64,12 +64,12 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://github.com/n8n-io/n8n/issues/48500
   - https://community.shopify.com/t/product-csv-import-checklist-handles-skus-prices-and-images/743032
   - https://github.com/n8n-io/n8n/issues/47923
   - https://github.com/n8n-io/n8n/issues/47696
   - https://github.com/wxt040218-source/agents-radar/issues/58
   - https://news.ycombinator.com/item?id=50869595
-  - https://github.com/n8n-io/n8n/issues/46797
 
 ## voice_agent_qa — UNVALIDATED CLUSTER
 

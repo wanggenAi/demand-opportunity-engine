@@ -1,0 +1,128 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/51016505",
+  "collected_at": "2026-12-23T08:44:08.570924+00:00",
+  "source": {
+    "author": "nthypes",
+    "children": [
+      {
+        "author": "jpease",
+        "children": [],
+        "created_at": "2026-12-23T01:06:23.000Z",
+        "created_at_i": 1797987983,
+        "id": 51016793,
+        "options": [],
+        "parent_id": 51016505,
+        "points": null,
+        "story_id": 51016505,
+        "text": "I’ve been running some tests against mine and removed several this week due to not making any (positive) difference.<p><a href=\"https:&#x2F;&#x2F;github.com&#x2F;jpease&#x2F;raven\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;jpease&#x2F;raven</a><p>Edit: Reader beware, much AI-generated content at the linked repo.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "quietcricket",
+        "children": [],
+        "created_at": "2026-12-23T01:11:08.000Z",
+        "created_at_i": 1797988268,
+        "id": 51016837,
+        "options": [],
+        "parent_id": 51016505,
+        "points": null,
+        "story_id": 51016505,
+        "text": "I will create a skill if I think the problem is easy but the agent struggles a bit to get it right. This is especially true when it involves auth. Somehow the agents&#x27; first attempt is always in the wrong direction.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "Farmadupe2",
+        "children": [],
+        "created_at": "2026-12-23T01:22:46.000Z",
+        "created_at_i": 1797988966,
+        "id": 51016935,
+        "options": [],
+        "parent_id": 51016505,
+        "points": null,
+        "story_id": 51016505,
+        "text": "My gut feeling is that release checklists might conflict with really strong priors for software development processes that the labs reinforcement learn into models. Once a model has been bopped on the head too many times for tagging a release in GitHub wrongly, the mental scarring might be too strong and start to override your particular way of doing a release. Just guessing.<p>I think I sometimes see something similar where recent models really struggle to follow an instruction to &quot;if X happens, stop and ask me but if Y happens then fix it and tell me&quot; with models going &quot;I fixed X, then committed and pushed&quot;...<p>I&#x27;m guessing it&#x27;s because long horizon training pressurises models to &quot;always make forward progress&quot; and stopping to ask a question is a good way to get no reward in training.<p>I think I sometimes see the other side of that, where some of my skills are shrinking to a single line of &quot;run these tests and if all pass then install it on the prototype device and run the on-device tests&quot;.<p>Ok the other hand I do have some longer skills for agentic flows that are much more bespoke and indonneed to specify every step one by one",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "lost-theory",
+        "children": [],
+        "created_at": "2026-12-23T02:13:54.000Z",
+        "created_at_i": 1797992034,
+        "id": 51017354,
+        "options": [],
+        "parent_id": 51016505,
+        "points": null,
+        "story_id": 51016505,
+        "text": "I don&#x27;t use skills. Move your &quot;skills&quot; prose into code and tooling. &quot;Code review norms&quot; can be pre-commit automation. &quot;Release checklists&quot; can be driven by automation. If off-the-shelf tools (linters, static analysis, test libraries, deployment tools, etc.) don&#x27;t do what you need them to do, spend the time writing your own tooling that does. If output from an existing tool is too verbose or confusing to the LLM, wrap it with your own code that returns just the info the LLM needs. Use hooks (e.g. if the agent consistently uses your tooling the wrong way, block it with a hook and provide instructions on what to do instead). Write your own CLI layer, ~1 unified CLI that wraps everything in your project, even third party binaries, with good `--help` messages. LLMs will use any CLI you give them quite effectively. If something &quot;skill-like&quot; can&#x27;t be turned into code, store it as documentation in your repo and @-tag it in to the conversation as needed. Write an AGENTS.md that is high-level and covers all of the above.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "verdverm",
+        "children": [],
+        "created_at": "2026-12-23T04:53:28.000Z",
+        "created_at_i": 1798001608,
+        "id": 51018526,
+        "options": [],
+        "parent_id": 51016505,
+        "points": null,
+        "story_id": 51016505,
+        "text": "yes and no<p>It help to have documents they can refer to, does not have to be a skill, there are more ways to discover or set up knowledge bases.<p>The one I use most is for commit message format&#x2F;content. Code review norms are encoded in docs and agents (&quot;skill&quot; content + permission restrictions) that run in a pipeline.<p>&gt; expose a clean CLI script.<p>This is the real McCoy. Instead of telling bots how to do it, give it a script that is consistent and comes with guardrails and feedback.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-23T00:36:39.000Z",
+    "created_at_i": 1797986199,
+    "id": 51016505,
+    "options": [],
+    "parent_id": null,
+    "points": 7,
+    "story_id": 51016505,
+    "text": "Six months ago I was writing SKILL.md files for everything: release checklists, code review norms etc etc. Lately I&#x27;ve noticed I barely maintain them, and half the time the agent either ignores half the file or does fine without it if I just expose a clean CLI script.<p>Are SKILL.md files still pulling their weight in your workflow? If so, what&#x27;s the one kind of task where they genuinely beat plain scripts or ad-hoc prompting?",
+    "title": "Ask HN: Are SKILL.md files still worth it?",
+    "type": "story",
+    "url": null
+  },
+  "comments": [
+    {
+      "author": "jpease",
+      "text": "I’ve been running some tests against mine and removed several this week due to not making any (positive) difference.  https://github.com/jpease/raven  Edit: Reader beware, much AI-generated content at the linked repo.",
+      "at": "2026-12-23T01:06:23.000Z",
+      "url": "https://news.ycombinator.com/item?id=51016793"
+    },
+    {
+      "author": "quietcricket",
+      "text": "I will create a skill if I think the problem is easy but the agent struggles a bit to get it right. This is especially true when it involves auth. Somehow the agents' first attempt is always in the wrong direction.",
+      "at": "2026-12-23T01:11:08.000Z",
+      "url": "https://news.ycombinator.com/item?id=51016837"
+    },
+    {
+      "author": "Farmadupe2",
+      "text": "My gut feeling is that release checklists might conflict with really strong priors for software development processes that the labs reinforcement learn into models. Once a model has been bopped on the head too many times for tagging a release in GitHub wrongly, the mental scarring might be too strong and start to override your particular way of doing a release. Just guessing. I think I sometimes see something similar where recent models really struggle to follow an instruction to \"if X happens, stop and ask me but if Y happens then fix it and tell me\" with models going \"I fixed X, then committed and pushed\"... I'm guessing it's because long horizon training pressurises models to \"always make forward progress\" and stopping to ask a question is a good way to get no reward in training. I think I sometimes see the other side of that, where some of my skills are shrinking to a single line of \"run these tests and if all pass then install it on the prototype device and run the on-device tests\". Ok the other hand I do have some longer skills for agentic flows that are much more bespoke and indonneed to specify every step one by one",
+      "at": "2026-12-23T01:22:46.000Z",
+      "url": "https://news.ycombinator.com/item?id=51016935"
+    },
+    {
+      "author": "lost-theory",
+      "text": "I don't use skills. Move your \"skills\" prose into code and tooling. \"Code review norms\" can be pre-commit automation. \"Release checklists\" can be driven by automation. If off-the-shelf tools (linters, static analysis, test libraries, deployment tools, etc.) don't do what you need them to do, spend the time writing your own tooling that does. If output from an existing tool is too verbose or confusing to the LLM, wrap it with your own code that returns just the info the LLM needs. Use hooks (e.g. if the agent consistently uses your tooling the wrong way, block it with a hook and provide instructions on what to do instead). Write your own CLI layer, ~1 unified CLI that wraps everything in your project, even third party binaries, with good `--help` messages. LLMs will use any CLI you give them quite effectively. If something \"skill-like\" can't be turned into code, store it as documentation in your repo and @-tag it in to the conversation as needed. Write an AGENTS.md that is high-level and covers all of the above.",
+      "at": "2026-12-23T02:13:54.000Z",
+      "url": "https://news.ycombinator.com/item?id=51017354"
+    },
+    {
+      "author": "verdverm",
+      "text": "yes and no It help to have documents they can refer to, does not have to be a skill, there are more ways to discover or set up knowledge bases. The one I use most is for commit message format/content. Code review norms are encoded in docs and agents (\"skill\" content + permission restrictions) that run in a pipeline. > expose a clean CLI script. This is the real McCoy. Instead of telling bots how to do it, give it a script that is consistent and comes with guardrails and feedback.",
+      "at": "2026-12-23T04:53:28.000Z",
+      "url": "https://news.ycombinator.com/item?id=51018526"
+    }
+  ],
+  "comments_complete": true
+}

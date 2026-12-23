@@ -1,0 +1,187 @@
+{
+  "source_api_url": "https://api.github.com/repos/T-BOT-tech/sellify/issues/446",
+  "collected_at": "2026-12-23T08:44:08.570924+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/T-BOT-tech/sellify/issues/446",
+    "repository_url": "https://api.github.com/repos/T-BOT-tech/sellify",
+    "labels_url": "https://api.github.com/repos/T-BOT-tech/sellify/issues/446/labels{/name}",
+    "comments_url": "https://api.github.com/repos/T-BOT-tech/sellify/issues/446/comments",
+    "events_url": "https://api.github.com/repos/T-BOT-tech/sellify/issues/446/events",
+    "html_url": "https://github.com/T-BOT-tech/sellify/issues/446",
+    "id": 7194327532,
+    "node_id": "I_kwDOUnhnzc8AAAABrNC57A",
+    "number": 446,
+    "title": "Implement Marketplace Seller Participation and Listing publication foundation",
+    "user": {
+      "login": "T-BOT-tech",
+      "id": 276399168,
+      "node_id": "U_kgDOEHmEQA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/276399168?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/T-BOT-tech",
+      "html_url": "https://github.com/T-BOT-tech",
+      "followers_url": "https://api.github.com/users/T-BOT-tech/followers",
+      "following_url": "https://api.github.com/users/T-BOT-tech/following{/other_user}",
+      "gists_url": "https://api.github.com/users/T-BOT-tech/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/T-BOT-tech/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/T-BOT-tech/subscriptions",
+      "organizations_url": "https://api.github.com/users/T-BOT-tech/orgs",
+      "repos_url": "https://api.github.com/users/T-BOT-tech/repos",
+      "events_url": "https://api.github.com/users/T-BOT-tech/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/T-BOT-tech/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 7,
+    "created_at": "2026-12-22T18:58:43Z",
+    "updated_at": "2026-12-22T19:38:13Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Objective\n\nAdvance the Public Marketplace from the verified current-state audit into a source-verified implementation plan and then an end-to-end runtime foundation for Marketplace-owned Seller Participation and Listing publication.\n\nThis work must preserve Sellify's full Commerce OS / open hybrid commerce-network scope. Do not reduce the intended commercial model to the current Catalog-only checkout, Telegram storefront, or whatever the repository already happens to support.\n\n## Architecture baseline\n\nUse PR #440's Marketplace Offering publication boundary and Seller Participation / Listing contract as the target architecture, while independently re-verifying every implementation assumption against the current repository and the accepted base before coding.\n\nCore boundaries:\n- Seller Participation is a Marketplace-governed relationship, not a tenant membership, Supplier Network identity, Telegram channel configuration, or Catalog record.\n- A Listing is Marketplace-owned publication and discovery state, not a Product, Offering, Offer, availability record, Quote, Order, payment, or fulfillment commitment.\n- Support the target kinds: connected Catalog Product/Service, immutable versioned Offering, and governed external seller offer. Adapters may phase delivery, but the canonical model and contracts must not foreclose any target kind.\n- Connected sellers link to canonical Organizations through explicit verified mappings; independent sellers must be able to participate without migrating into a Sellify Workspace.\n- Reuse canonical Catalog, Offering Composition, shared Pricing evaluator, Commerce Quote/Order, Inventory/Booking/capacity, Payment Core, Fulfillment and Logistics authorities. Do not create competing engines or duplicate records.\n- Public browsing may remain anonymous; seller commands require server-side seller participation authorization and scoped permissions.\n- Listing publication never implies availability or commercial acceptance. Unknown/stale prerequisites must remain explicit.\n- Version pinning, provenance, idempotency, optimistic concurrency, audit, moderation, policy, withdrawal/suspension, stale target handling and historical snapshot preservation are required.\n\n## Required sequence\n\n### Wave 0 — source verification\n1. Re-check current main, PR #440 and any intervening merged work.\n2. Map existing Marketplace, Catalog, Offering, seller/channel, Supplier Network, authorization, pricing, search/index, moderation and API structures.\n3. Identify existing reusable migrations, tables, handlers, UI surfaces, test harnesses and domain authorities.\n4. Record confirmed facts, gaps, conflicts and decisions; do not infer implementation from target docs alone.\n\n### Wave 1 — contracts and implementation design\n1. Define Seller Participation and Listing state machines and authorized transitions.\n2. Define connected and independent seller identity mappings and onboarding/verification boundaries.\n3. Define polymorphic Listing target references for all three target kinds, including tenant scope and immutable version/provenance.\n4. Define publication eligibility and revalidation behavior without reserving stock/capacity or creating commitments.\n5. Define API commands/queries, error semantics, idempotency, optimistic concurrency, audit and projection/index invalidation.\n6. Define seller and operator UI journeys and public discovery integration.\n7. Define migration, rollback, privacy, abuse, moderation and recovery strategy.\n\n### Wave 2 — end-to-end implementation\nImplement the canonical backend/data/API and usable Seller Center / operator / public Marketplace experiences together. Do not ship schema-only scaffolding or inert UI. Include connected and independent seller paths, all Listing target kinds, review/publication lifecycle, buyer discovery, and safe downstream hand-off to existing Commerce authorities. If an external target adapter is not yet operational, expose an explicit governed pending/unavailable state rather than fabricating Catalog records or claiming purchase readiness.\n\n### Wave 3 — verification\nAdd focused regressions for cross-tenant isolation, seller participation authorization, target ownership and version freshness, external seller boundaries, lifecycle transitions, stale publication, moderation, idempotency/replay, concurrency, availability separation, pricing reuse, Quote/Order separation, payment/fulfillment authority, audit and historical preservation. Run exact-head CI and relevant HTTP/UI/integration suites. Report what was actually verified.\n\n## Non-goals / safety\n- No merge, production deployment, production migration or destructive data operation without explicit approval.\n- No second Catalog, Pricing, Quote, Order, Payment, Inventory or organization-membership authority.\n- No forced seller Workspace migration.\n- No Telegram-first architecture.\n- No claim that a documentation proposal is implemented.\n- Keep PRs reviewable and separately scoped; do not hide unrelated work in one large PR.\n\n## Related work\n- PR #440 — Marketplace Listing / Seller Participation / Offering publication boundary.\n- PR #441 — channel-neutral buyer principals.\n- PR #443 — cross-tab buyer-session coordination.\n- PR #445 — buyer identity linking and recovery design.\n\n## Acceptance\nA source-backed design and a complete, testable Seller Participation → Listing submission/review/publication → public discovery journey, with clear target adapters and no domain-authority duplication.",
+    "reactions": {
+      "url": "https://api.github.com/repos/T-BOT-tech/sellify/issues/446/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/T-BOT-tech/sellify/issues/446/timeline",
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "T-BOT-tech",
+      "text": "## Initial Wave 0 source verification (current main)\n\nVerified current main at `a50af24f057047a0fdc3a9e5e507fd708d39b7da` (2026-12-22), not relying solely on the older Marketplace audit snapshot.\n\n### Confirmed reusable foundations\n- Catalog Product/Service, Offering Composition with immutable versions and component semantics, shared server-side Pricing evaluator, B2B Quote snapshots, accepted Quote → canonical Commerce Order conversion, Payment Core, Inventory, Service Booking and Fulfillment/Logistics authorities are present. The current-main commercial-core audit documents the exact boundary and CI evidence: `docs/architecture/SELLIFY_COMMERCIAL_CORE_CURRENT_MAIN_WAVE0_EVIDENCE_AUDIT.md`.\n- Marketplace quantity handling and checkout integrity are already implemented; preserve their precision, idempotency, order, inventory and Payment Core behavior.\n- Contextual Marketplace seller roles exist, but the current authorization comments scope them to seller-side Marketplace order operations, not a complete seller participation/listing lifecycle.\n\n### Important distinction confirmed\n- Supplier Network already has its own supplier participation/profile and supplier Catalog Listing capabilities (for example, `setProcurementSupplierParticipation` and `upsertSupplierNetworkCatalogListing`, covered by Phase 18/19 regressions). These are supplier-discovery/procurement authorities and must not be silently repurposed as Public Marketplace seller participation or Marketplace Listing authority.\n- Current public Marketplace discovery is still based on Catalog publication state (`catalog_products.marketplace_listed`) and tenant/catalog joins; this is not a separate Marketplace-owned Listing lifecycle.\n- The current commercial-core audit explicitly identifies Public Marketplace Offering selection as not established in the checkout path and recommends building it over canonical Offering APIs. This must be included in the Marketplace buyer experience, not implemented as a second composition or pricing engine.\n\n### Implementation implications\n1. Keep Catalog, Offering, Pricing, Commerce, Payment, Inventory, Booking and Fulfillment as canonical authorities.\n2. Build Marketplace-owned Seller Participation and Listing publication independently from Supplier Network supplier participation/listings and tenant membership.\n3. Keep all three target kinds in the model: connected Catalog Product/Service, immutable versioned Offering, and governed external seller offer. External seller participation must not require a Sellify Workspace.\n4. Add explicit eligibility/freshness evaluation and listing projection/index lifecycle; never infer availability from publication.\n5. Integrate buyer discovery and Offering selection through the same canonical Offering/Pricing/Commerce contracts.\n\nThis is an initial bounded audit, not yet the complete route/store/UI/migration map. Next I am tracing the current Marketplace search/checkout handlers, supplier participation boundaries, authorization, and UI callers before proposing the runtime schema and API. No code, migration, merge or deployment has been made in this step.",
+      "at": "2026-12-22T18:59:14Z",
+      "url": "https://github.com/T-BOT-tech/sellify/issues/446#issuecomment-7963736988"
+    },
+    {
+      "author": "T-BOT-tech",
+      "text": "## Wave 0 — exact Marketplace runtime path traced\n\nAt current main `a50af24f057047a0fdc3a9e5e507fd708d39b7da`:\n\n- `backend/server.js` exposes public `GET /api/marketplace/search` through `handleMarketplaceSearch()` and delegates to `searchMarketplaceListings()`.\n- `backend/lib/store-sqlite.js::searchMarketplaceListings()` currently selects `catalog_products` joined to `tenants` where `marketplace_listed = 1`. Its public projection uses Catalog item identity (`seller_id`, `item_id`) and explicitly returns `availability_state: 'UNASSESSED'`. This correctly avoids claiming that publication means stock availability, but it is not a first-class Listing entity or independent seller/Offering target model.\n- `backend/server.js::handleMarketplaceCheckout()` resolves an optional tenant session or verified Telegram buyer context and delegates to `createMarketplaceOrder()`. The current-main handler still includes legacy body-derived buyer identity fallback; PR #441 proposes the channel-neutral guest principal contract and must remain a separate dependency until merged/rebased and reviewed.\n- `createMarketplaceOrder()` re-resolves Catalog rows server-side, validates quantity precision, groups seller-specific lines, uses idempotency, and proceeds through existing canonical order/inventory/payment linkage behavior. This is valuable integrity logic to preserve—not replace with a new Marketplace transaction engine.\n- `app/src/marketplace/listings.js` and `checkout.js` are the current buyer-facing UI callers. They consume Catalog-shaped listing cards and Catalog-based cart/checkout intent; they do not yet provide a versioned Offering selection flow or independent external-seller offer adapter.\n- `backend/lib/authorization.js` explicitly says `marketplace_seller_admin` and `marketplace_seller_staff` expose existing Marketplace order operations only; they do not grant Catalog, Payment, Inventory, Fulfillment or Logistics authority. New listing commands therefore need explicit Marketplace-specific authorization and must not widen these roles implicitly.\n\n### Confirmed design consequence\nBuild the Marketplace Listing and Seller Participation boundaries around existing authorities and preserve the checkout integrity path. Do not simply rename `marketplace_listed`, reuse Supplier Network Listing tables, or expand seller order roles into unrestricted Catalog access. The first implementation plan must also specify how Listing targets resolve into canonical Catalog, Offering Composition and governed external-offer adapters, with explicit pending/eligibility states and no invented product identity.\n\nNext: finish the exact store/schema/migration and UI integration map, then write the implementation design and regression matrix before runtime changes.",
+      "at": "2026-12-22T18:59:38Z",
+      "url": "https://github.com/T-BOT-tech/sellify/issues/446#issuecomment-7963748549"
+    },
+    {
+      "author": "T-BOT-tech",
+      "text": "## Additional source verification — Offering Composition already exists on current main\n\nImportant correction to the initial gap map: current main already contains a substantive, versioned Offering Composition capability. It is not a greenfield capability and must be reused.\n\nConfirmed at `a50af24f057047a0fdc3a9e5e507fd708d39b7da`:\n- `backend/lib/store-sqlite.js` migration 86 creates `offerings`, `offering_versions`, `offering_component_groups`, `offering_components`, and `offering_commands`.\n- `backend/lib/offerings-store.js` implements tenant/organization-scoped create, draft update, draft-version creation, publish, suspend and retire commands. Commands use idempotency fingerprints and `BEGIN IMMEDIATE`; mutable drafts use expected record versions; published composition is protected by immutability triggers.\n- Components reference canonical `catalog_products` rows and snapshot name, product/service type, unit and quantity precision. Publication checks that referenced Catalog items still exist and that type/unit/precision remain fresh.\n- Composition already supports required/optional/alternative selection, fixed/selectable quantity, dependencies, CHARGEABLE/INCLUDED/DISPLAY_ONLY treatment, COMPONENT_SUM and FIXED_BUNDLE modes.\n- `backend/server.js` exposes tenant-authenticated Offering routes under `/tenants/:chatId/offerings`, including version operations.\n\nConsequences for Marketplace implementation:\n1. Marketplace Listings should pin `offering_id + published version_number` and resolve the existing immutable Offering version; do not create a new composition schema or copy its components.\n2. The current freshness contract only checks existence/type/unit/quantity precision; Marketplace publication must additionally decide how to respond to a suspended/retired Offering, target organization/tenant mismatch, component status changes and channel/public eligibility.\n3. Existing Offering fixed-bundle/component-sum semantics are not permission to add a second Marketplace pricing engine. Marketplace purchase integration must be proven against the shared Pricing evaluator and canonical Commerce Quote/Order flow.\n4. Catalog Product/Service and Offering target support are technically feasible through existing canonical identities; external seller offers still need a separate governed reference/snapshot adapter without fabricating Catalog identities.\n\nNext step is to implement Marketplace-owned participation and publication over these verified foundations, beginning with a source-backed contract and narrowly scoped runtime increments.",
+      "at": "2026-12-22T19:03:37Z",
+      "url": "https://github.com/T-BOT-tech/sellify/issues/446#issuecomment-7963872725"
+    },
+    {
+      "author": "T-BOT-tech",
+      "text": "## Design deliverable opened\n\nCreated draft PR #447: https://github.com/T-BOT-tech/sellify/pull/447\n\nBranch: `architecture/marketplace-seller-participation-listing`  \nBase: `main` at `a50af24f057047a0fdc3a9e5e507fd708d39b7da`  \nHead: `e9d8861771293d779881f25712e24503a24ccc40`\n\nThe design explicitly corrects the initial gap map: Offering Composition is already implemented on main (migration 86 and `backend/lib/offerings-store.js`). Marketplace Listings must pin immutable Offering versions rather than duplicate composition.\n\nIt also incorporates the superseding Part 2 product-family scope: broad Marketplace discovery and requirement-first sourcing, Seller Center, independent Supplier/Partner experiences, Network Operations, independent Workspace and embedded/distributed commerce. The new Listing track is foundational—not a narrowing of the Sellify destination.\n\nPR #447 changes one documentation file only. No runtime/schema/migration/production behavior changed. Next implementation increment is to build the connected-seller participation and Catalog Product/Service Listing lifecycle end-to-end, while designing the data contracts so Offering-version and external-seller targets remain first-class. External sellers will not be forced into Workspaces or fake Catalog rows.",
+      "at": "2026-12-22T19:04:42Z",
+      "url": "https://github.com/T-BOT-tech/sellify/issues/446#issuecomment-7963906745"
+    },
+    {
+      "author": "T-BOT-tech",
+      "text": "## Implementation leverage discovered on current `main`\n\nBefore adding Marketplace runtime, reuse these existing authorities rather than creating parallel systems:\n\n1. **Discovery engine (Phases 19.2–19.12):** provider registry, Marketplace/Product provider, seller-organization discovery, Supplier Network federation, market context, deterministic matching/ranking, opportunity model, unified discovery API, and explainable evidence already exist. Listing publication should become a new source/projection consumed by this engine; do not create a second search/index/ranking stack.\n2. **Catalog + Offering Composition:** Catalog Product/Service identity and migration-86 Offering/version/component model already exist. Listing should reference these typed targets and snapshots; no duplicate Catalog, bundle, or SKU authority.\n3. **Shared Pricing evaluator:** reuse the existing evaluator for eligible commercial paths. A listing's displayed price is not a quote or acceptance snapshot.\n4. **Commerce / Payment / operational authorities:** preserve the existing Marketplace checkout → seller Orders → Inventory movement → Payment Core path for supported Catalog Product/Service lines. Do not infer reservation, booking, fulfillment, or availability from publication.\n5. **Supplier Network:** use its capability, capacity, qualification, service-area and federation signals as *discovery evidence* where permitted, but keep Supplier Network participation distinct from Marketplace Seller Participation.\n6. **Audit/idempotency/concurrency patterns:** reuse the repository's command replay, expected-version, `BEGIN IMMEDIATE`, audit hash-chain and regression harness patterns.\n\n### Wave 1 runtime acceptance\n\n- Marketplace-owned connected-seller participation linked to canonical Organization, with explicit request/review/active/suspended states.\n- Listing records for Catalog Product/Service with target provenance, immutable publication snapshot, channel scope, lifecycle/version, and explicit availability state `UNASSESSED`.\n- Seller can manage drafts and submit for review; only a separately authorized Network Operations reviewer can approve publication.\n- Public Marketplace and Phase 19 discovery consume only eligible published Listing projections while legacy `marketplace_listed` listings remain compatible during a controlled transition.\n- Checkout continues to re-resolve canonical Catalog data and use existing Commerce/Inventory/Payment paths; stale or withdrawn listings fail safely.\n- Tests cover tenant isolation, unauthorized review, idempotent replay/conflict, stale versions, publication/suspension visibility, legacy compatibility, service-vs-product behavior, and no availability/commitment inference.\n\n### Explicit opportunity sequencing\n\nAfter this foundation, extend the same Listing target contract to immutable Offering versions, then governed external seller offers with RFQ/handoff modes. This unlocks composed propositions and independent sellers without forcing every seller into Workspace or fabricating Catalog/tenant records. Requirement-first sourcing and supplier capability evidence should be surfaced through the existing discovery engine. No new AI runtime dependency is introduced.\n\nThis comment is a source-informed implementation contract, not a claim that these runtime behaviors already exist.",
+      "at": "2026-12-22T19:12:07Z",
+      "url": "https://github.com/T-BOT-tech/sellify/issues/446#issuecomment-7964143100"
+    },
+    {
+      "author": "T-BOT-tech",
+      "text": "## Next implementation gate: Network Operations reviewer authority\n\nSource inspection at the current PR #451 head confirms that the seller-side Listing draft/submission slice is correctly tenant-bound, but the repository does not yet expose a safe platform-scoped reviewer principal:\n\n- `sessions` are issued through a device attached to a tenant membership; `createSession()` requires an active membership for the supplied tenant.\n- `membership_roles` rows are attached to `memberships`, so they cannot by themselves represent a global Network Operations operator without borrowing a seller/tenant membership.\n- `authenticateSessionToken()` resolves tenant organization context from that membership, and the central `authorize()` policy denies when an organization-scoped actor lacks matching organization context.\n- The current Marketplace seller routes require a tenant session and seller permissions. They must not be extended to approve/reject across sellers.\n- No existing `market_admin` / `platform_operator` authority was found in the current source search.\n\nTherefore, do not add approval endpoints by granting seller roles review permissions, by trusting a client-supplied reviewer ID, or by introducing an unverified environment-variable identity shortcut.\n\nBefore review/publication runtime, define and test a platform-scoped Network Operations operator identity and grant authority that:\n1. Reuses the existing canonical user identity and central authorization policy where possible; does not create a parallel user, session, role, or permission engine.\n2. Can authenticate without inventing membership in a seller tenant and is explicitly scoped to platform operations, not a tenant.\n3. Is server-resolved and auditable; request bodies cannot assert reviewer identity or role.\n4. Separates seller participation review from Listing review/moderation permissions, with least privilege and revocation.\n5. Enforces separation of duties: a seller-side actor cannot approve their own participation or Listing, including through another membership in the same organization.\n6. Supports review queue/read, approve, reject with reason, suspend, retire, expected-version concurrency, idempotency, append-only audit, and immutable review provenance.\n7. Publishes only after an authorized review decision; public discovery continues to use the existing `commerce.marketplace` provider. Publication does not imply availability, capacity, inventory reservation, or commercial commitment.\n\nThis is a prerequisite, not a scope reduction. Keep PR #451's current boundary intact; the next slice should establish the platform reviewer authority first, then implement the review lifecycle and existing discovery projection.",
+      "at": "2026-12-22T19:32:19Z",
+      "url": "https://github.com/T-BOT-tech/sellify/issues/446#issuecomment-7964788871"
+    },
+    {
+      "author": "T-BOT-tech",
+      "text": "Follow-on prerequisite tracked explicitly in [Issue #452 — Design platform-scoped Network Operations identity and authorization](https://github.com/T-BOT-tech/sellify/issues/452). This separates the platform reviewer identity/grant design from the seller-side Listing runtime in PR #451; review endpoints remain blocked until that authority is established and tested.",
+      "at": "2026-12-22T19:38:13Z",
+      "url": "https://github.com/T-BOT-tech/sellify/issues/446#issuecomment-7964977853"
+    }
+  ],
+  "comments_complete": true
+}

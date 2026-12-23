@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48498",
+  "collected_at": "2026-12-23T08:44:08.570924+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48498",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48498/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48498/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48498/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48498",
+    "id": 7184951644,
+    "node_id": "I_kwDOC4Q8Qs8AAAABrEGpXA",
+    "number": 48498,
+    "title": "Editor: Open resource link tooltip in the workflow selector is hardcoded English",
+    "user": {
+      "login": "Pushkal-Gupta",
+      "id": 161060351,
+      "node_id": "U_kgDOCZmV_w",
+      "avatar_url": "https://avatars.githubusercontent.com/u/161060351?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Pushkal-Gupta",
+      "html_url": "https://github.com/Pushkal-Gupta",
+      "followers_url": "https://api.github.com/users/Pushkal-Gupta/followers",
+      "following_url": "https://api.github.com/users/Pushkal-Gupta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Pushkal-Gupta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Pushkal-Gupta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Pushkal-Gupta/subscriptions",
+      "organizations_url": "https://api.github.com/users/Pushkal-Gupta/orgs",
+      "repos_url": "https://api.github.com/users/Pushkal-Gupta/repos",
+      "events_url": "https://api.github.com/users/Pushkal-Gupta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Pushkal-Gupta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-22T12:47:31Z",
+    "updated_at": "2026-12-22T12:47:41Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nIn the Execute Workflow node, when you pick a workflow from the list, an icon shows next to it to open that workflow. Its tooltip says \"Open resource link\", which is written in English straight into the code, so it does not get translated.\n\nhttps://github.com/n8n-io/n8n/blob/5ca77758753c9f98077b8482e8094b3d61d37343/packages/frontend/editor-ui/src/features/ndv/parameters/components/WorkflowSelectorParameterInput/WorkflowSelectorParameterInput.vue#L464\n\nThe rest of this field already uses `resourceLocator.*` keys.\n\n### To Reproduce\n\n1. Set the UI to a language other than English.\n2. Add an Execute Workflow node and pick a workflow from the list.\n3. Hover the open link icon next to the workflow.\n4. The tooltip says \"Open resource link\" in English.\n\n### Expected behavior\n\nThe tooltip shows in the selected language.\n\n### Debug Info\n\nI found this while reading the code on `master` (3.8.0). The text is written into the code, so it is in English on every setup.\n\n### Environment\n\n- Operating System: macOS (platform independent)\n- n8n Version: 3.8.0 (`master`)\n- Node.js Version: 24.x\n- Database: n/a\n- Execution mode: n/a\n\n### Note\n\nI have a fix ready and will open a PR.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48498/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48498/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @Pushkal-Gupta,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10023\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10023](https://linear.app/n8n/issue/GHC-10023)",
+      "at": "2026-12-22T12:47:40Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48498#issuecomment-7951448877"
+    }
+  ],
+  "comments_complete": true
+}

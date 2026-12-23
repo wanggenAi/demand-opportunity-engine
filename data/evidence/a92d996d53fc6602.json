@@ -1,0 +1,123 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48546",
+  "collected_at": "2026-12-23T08:44:08.570924+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48546",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48546/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48546/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48546/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48546",
+    "id": 7193398832,
+    "node_id": "I_kwDOC4Q8Qs8AAAABrMKOMA",
+    "number": 48546,
+    "title": "AI Agent (V3): only the last thinking block of a turn is replayed, so Claude Sonnet 5.6 and Opus 5.6 fail with a 400 \"Invalid `signature` in `thinking` block\"",
+    "user": {
+      "login": "jb-n8n",
+      "id": 290073995,
+      "node_id": "U_kgDOEUotiw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/290073995?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jb-n8n",
+      "html_url": "https://github.com/jb-n8n",
+      "followers_url": "https://api.github.com/users/jb-n8n/followers",
+      "following_url": "https://api.github.com/users/jb-n8n/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jb-n8n/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jb-n8n/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jb-n8n/subscriptions",
+      "organizations_url": "https://api.github.com/users/jb-n8n/orgs",
+      "repos_url": "https://api.github.com/users/jb-n8n/repos",
+      "events_url": "https://api.github.com/users/jb-n8n/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jb-n8n/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 5176033697,
+        "node_id": "LA_kwDOC4Q8Qs8AAAABNIQBoQ",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/Needs%20Feedback",
+        "name": "Needs Feedback",
+        "color": "34F826",
+        "default": false,
+        "description": "Waiting for further input or clarification.",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-22T18:19:51Z",
+    "updated_at": "2026-12-23T00:26:28Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 8,
+      "name": "In review",
+      "category": "started"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\n> **Update:** #48556 fixes the problem described here. The same 400 has two more causes in this node, chat memory (#48555) and expressions in the system message. See the comment below.\n\nWe need to use the AI Agent node with the latest Anthropic models, and it's breaking. When we move an agent with tools from Claude Sonnet 5.5 to Sonnet 5.6 or Opus 5.6, some runs stop partway with a 400 and never give an answer. The same agent finishes on 5.5.\n\nIt happens when Claude returns two or more thinking blocks before a tool call. The node (V3) sends back only the last one, and the 5.6 models reject the next request:\n\n```\n400 messages.3.content.0: Invalid `signature` in `thinking` block. The block is bound to a different conversation.\nRemove the block, or set `thinking.block_binding.prefix_mismatch_behavior` to \"drop_block\". That setting requires the\n`thinking-binding-controls-2026-08-01` value in the `anthropic-beta` header. The `thinking` block that preceded this\none when it was created is missing from this request.\n```\n\nn8n shows it as `Bad request - please check your parameters` on the AI Agent node. It is intermittent, and much more likely when the system prompt asks the agent to say what it is doing before each tool call: Claude can return that note as a second thinking block.\n\n*AI disclosure: I used Claude Code to investigate this, run the tests and write it up, including the candidate patch.*\n\n#### Root cause\n\nA turn like `[thinking 1, thinking 2, tool_use]` is replayed as `[thinking 2, tool_use]`:\n\n1. [`createEngineRequests.ts`, `extractThinkingMetadata()`](https://github.com/n8n-io/n8n/blob/n8n%403.8.0/packages/%40n8n/nodes-langchain/utils/agent-execution/createEngineRequests.ts#L87) loops over the content blocks and assigns `thinkingContent`, `thinkingType` and `thinkingSignature` each time ([lines 151-161](https://github.com/n8n-io/n8n/blob/n8n%403.8.0/packages/%40n8n/nodes-langchain/utils/agent-execution/createEngineRequests.ts#L151-L161)). Each block overwrites the one before.\n2. `AnthropicThinkingMetadata` in `types.ts` has room for one block only.\n3. [`buildSteps.ts`, `buildAnthropicContentBlocks()`](https://github.com/n8n-io/n8n/blob/n8n%403.8.0/packages/%40n8n/nodes-langchain/utils/agent-execution/buildSteps.ts#L112) rebuilds the turn from that one block ([line 143](https://github.com/n8n-io/n8n/blob/n8n%403.8.0/packages/%40n8n/nodes-langchain/utils/agent-execution/buildSteps.ts#L143)).\n\nAnthropic checks each thinking block against what came before it, including the previous thinking block. Block 2 is sent back without block 1, so it fails the check.\n\n`createEngineRequests.ts` is identical in 2.50.17, 3.6.8, 3.7.4, 3.8.0 and master (983450c128, 2026-12-22).\n\nWhat the released code does to different turns (functions from the `n8nio/n8n:3.6.8` image):\n\n| Claude returned | n8n replays | |\n|---|---|---|\n| thinking 1, tool_use | thinking 1, tool_use | OK |\n| thinking 1, text, tool_use | thinking 1, text, tool_use | OK |\n| thinking 1, thinking 2, tool_use | thinking 2, tool_use | block lost |\n| thinking 1, thinking 2, thinking 3, tool_use | thinking 3, tool_use | blocks lost |\n| thinking 1, thinking 2, tool_use A, tool_use B | thinking 2, tool_use A, tool_use B | block lost |\n| redacted_thinking, thinking 1, tool_use | thinking 1, tool_use | block lost |\n\n#### Which models are affected\n\nn8n drops the block on every model. What differs is whether Anthropic rejects the request.\n\n**AI Agent node on n8n Cloud, 3.8.0.** Each row is 8 runs with a prompt that asks for a note before each lookup (4 questions, each with the model node's default options and with adaptive thinking at effort high):\n\n| Model | Runs that failed with this 400 |\n|---|---|\n| Opus 5.6 | 8 of 8 |\n| Sonnet 5.6 | 4 of 8 |\n| Opus 5.5 | 0 of 8 |\n| Sonnet 5.5 | 0 of 8 |\n\nWith milder prompts, none of 36 runs failed (9 per model).\n\n**Direct Anthropic API calls**, 3 conversations per cell, up to 5 rounds, no n8n code involved. \"As n8n does\" keeps only the last thinking block of each turn. Cells show conversations that got the 400:\n\n| Model | As n8n does, default setting | As n8n does, `prefix_mismatch_behavior: \"error\"` | All blocks sent back, `\"error\"` |\n|---|---|---|---|\n| Opus 5.6 | 3 of 3 | 3 of 3 | 0 of 3 |\n| Sonnet 5.6 | 3 of 3 | 3 of 3 | 0 of 3 |\n| Opus 5.5 | 0 of 3 (no turn had two blocks) | 1 of 3 | 0 of 3 |\n| Sonnet 5.5 | 0 of 3 | 3 of 3 | 0 of 3 |\n\nSo **5.5 is affected too, silently**. With the `thinking-binding-controls-2026-08-01` header, the Sonnet 5.5 responses list the replayed blocks as `thinking_mismatch_allowed` / `prefix_binding_mismatch`: Anthropic sees that the history is wrong and lets it through. According to Anthropic, whether 5.5 returns the 400 by default can differ between accounts, so other users may already get this error on 5.5.\n\n### To Reproduce\n\n**With an Anthropic key**\n\n1. Import the workflow below and select an Anthropic credential on the model node.\n2. Execute it. It uses `claude-opus-5-6` with default options, and failed in 5 of 5 runs (with a webhook in place of the manual trigger), at the 3rd or 4th model call.\n3. Set the model to `claude-sonnet-5-5` to see the same agent finish.\n\n<details><summary>Workflow JSON</summary>\n\n```json\n{\n  \"nodes\": [\n    {\n      \"parameters\": {},\n      \"type\": \"n8n-nodes-base.manualTrigger\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        0\n      ],\n      \"id\": \"1\",\n      \"name\": \"Start\"\n    },\n    {\n      \"parameters\": {\n        \"promptType\": \"define\",\n        \"text\": \"Plan a 137-person offsite: check venue, catering, transport, hotel, speaker, insurance. Total budget 61,300. Work out the tightest schedule.\",\n        \"options\": {\n          \"systemMessage\": \"You plan events for Northwind Traders, a fictional company. Work step by step. Look up ONE item per round with the lookup tool. Before EVERY lookup, first reason carefully about the numbers so far, then write one or two sentences to the user telling them what you found and what you will check next, and only then call the tool. Never call two tools in one round. Finish after all items are checked.\",\n          \"maxIterations\": 20\n        }\n      },\n      \"type\": \"@n8n/n8n-nodes-langchain.agent\",\n      \"typeVersion\": 3.1,\n      \"position\": [\n        220,\n        0\n      ],\n      \"id\": \"2\",\n      \"name\": \"AI Agent\"\n    },\n    {\n      \"parameters\": {\n        \"model\": {\n          \"__rl\": true,\n          \"mode\": \"id\",\n          \"value\": \"claude-opus-5-6\"\n        },\n        \"options\": {}\n      },\n      \"type\": \"@n8n/n8n-nodes-langchain.lmChatAnthropic\",\n      \"typeVersion\": 1.6,\n      \"position\": [\n        180,\n        220\n      ],\n      \"id\": \"3\",\n      \"name\": \"Anthropic Chat Model\"\n    },\n    {\n      \"parameters\": {\n        \"description\": \"Look up capacity, price or date constraints for one item. Input: the item name.\",\n        \"jsCode\": \"const s = String(query);\\nlet h = 0;\\nfor (const c of s) h = (h * 31 + c.charCodeAt(0)) % 997;\\nreturn `${s}: capacity ${40 + h % 90}, unit price ${90 + h % 170}, free on days 1 and ${2 + h % 2}`;\"\n      },\n      \"type\": \"@n8n/n8n-nodes-langchain.toolCode\",\n      \"typeVersion\": 1.3,\n      \"position\": [\n        360,\n        220\n      ],\n      \"id\": \"4\",\n      \"name\": \"lookup\"\n    }\n  ],\n  \"connections\": {\n    \"Start\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"AI Agent\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"Anthropic Chat Model\": {\n      \"ai_languageModel\": [\n        [\n          {\n            \"node\": \"AI Agent\",\n            \"type\": \"ai_languageModel\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"lookup\": {\n      \"ai_tool\": [\n        [\n          {\n            \"node\": \"AI Agent\",\n            \"type\": \"ai_tool\",\n            \"index\": 0\n          }\n        ]\n      ]\n    }\n  }\n}\n```\n</details>\n\n**Without a key**\n\nThis server imitates the Anthropic API. It returns a turn with two thinking blocks, then checks what comes back.\n\n1. Run `python3 fake-anthropic.py 8981 requests.jsonl`.\n2. Set the credential's Base URL to `http://localhost:8981` (from Docker: `http://host.docker.internal:8981`) and use any API key.\n3. Execute the workflow. It fails, and the second line of `requests.jsonl` contains only `SIG-2-progress-note`.\n\n<details><summary>fake-anthropic.py</summary>\n\n```python\n# fake Anthropic API: round 1 returns [thinking, thinking, tool_use]; round 2 checks what came back\nimport json,sys\nfrom http.server import BaseHTTPRequestHandler,ThreadingHTTPServer\nFIRST=[{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"SIG-1-reasoning\"},{\"type\":\"thinking\",\"thinking\":\"\",\"signature\":\"SIG-2-progress-note\"},{\"type\":\"tool_use\",\"id\":\"toolu_01\",\"name\":\"lookup\",\"input\":{\"input\":\"venue\"}}]\nclass H(BaseHTTPRequestHandler):\n    def log_message(self,*a): pass\n    def do_POST(self):\n        b=json.loads(self.rfile.read(int(self.headers['Content-Length'])))\n        a=[m for m in b['messages'] if m['role']=='assistant']; code=200\n        with open(sys.argv[2],'a') as f: f.write(json.dumps({'path':self.path,'stream':b.get('stream',False),'thinking':b.get('thinking'),'assistant':a})+'\\n')\n        if not a: r={'content':FIRST,'stop_reason':'tool_use'}\n        elif [x for x in a[-1]['content'] if isinstance(x,dict) and 'thinking' in x['type']]!=FIRST[:2]:\n            code=400; r={'type':'error','error':{'type':'invalid_request_error','message':'MOCK: a thinking block that preceded this one when it was created is missing'}}\n        else: r={'content':[{'type':'text','text':'done'}],'stop_reason':'end_turn'}\n        if code==200: r.update(id='msg_1',type='message',role='assistant',model=b['model'],stop_sequence=None,usage={'input_tokens':1,'output_tokens':1})\n        d=json.dumps(r).encode(); self.send_response(code); self.send_header('Content-Type','application/json'); self.send_header('Content-Length',str(len(d))); self.end_headers(); self.wfile.write(d)\nThreadingHTTPServer(('0.0.0.0',int(sys.argv[1])),H).serve_forever()\n```\n</details>\n\n### Expected behavior\n\nThe replayed turn has every `thinking` and `redacted_thinking` block that Claude returned, unchanged and in its original position. Text or a `tool_use` block can be between two thinking blocks, so the order of all blocks must stay the same. The agent finishes.\n\n#### Suggested fix\n\n**Replaced by #48556.** The patch below keeps all thinking blocks, but it puts them before the text and the tool calls. That is wrong when Claude returns text or a tool call between two thinking blocks.\n\nKeep a list of the blocks in the metadata and replay the list. The single-block fields stay, so metadata saved before the change still works.\n\n<details><summary>Candidate patch (against master 983450c128)</summary>\n\n```diff\n--- buildSteps.ts\n+++ buildSteps.ts\n@@ -33,6 +33,8 @@\n \tthinkingType?: 'thinking' | 'redacted_thinking';\n \t/** Anthropic thinking signature */\n \tthinkingSignature?: string;\n+\t/** Every Anthropic thinking block of the turn, in order */\n+\tthinkingBlocks?: Array<ThinkingContentBlock | RedactedThinkingContentBlock>;\n \t/** DeepSeek reasoning content for thinking mode */\n \treasoningContent?: string;\n }\n@@ -78,6 +80,7 @@\n \n \treturn {\n \t\tthoughtSignature,\n+\t\tthinkingBlocks: metadata.anthropic?.thinkingBlocks,\n \t\tthinkingContent,\n \t\tthinkingType,\n \t\tthinkingSignature,\n@@ -115,6 +118,7 @@\n \tthinkingSignature: string | undefined,\n \ttoolCalls: AnthropicToolCall[],\n \tmodelText: string | undefined,\n+\tthinkingBlocks: ProviderMetadata['thinkingBlocks'],\n ): AnthropicContentBlock[] {\n \t// Create thinking block with correct field names for Anthropic API\n \tconst thinkingBlock: ThinkingContentBlock | RedactedThinkingContentBlock =\n@@ -140,7 +144,10 @@\n \n \tconst textBlocks: TextContentBlock[] = modelText ? [{ type: 'text', text: modelText }] : [];\n \n-\treturn [thinkingBlock, ...textBlocks, ...toolUseBlocks];\n+\t// Metadata saved before thinkingBlocks existed has only the single block\n+\tconst leadingBlocks = thinkingBlocks?.length ? thinkingBlocks : [thinkingBlock];\n+\n+\treturn [...leadingBlocks, ...textBlocks, ...toolUseBlocks];\n }\n \n /**\n@@ -173,6 +180,7 @@\n \t\t\tthinkingSignature,\n \t\t\t[{ toolInput, toolId, toolName }],\n \t\t\tmodelText,\n+\t\t\tproviderMetadata.thinkingBlocks,\n \t\t);\n \t}\n \n@@ -388,6 +396,7 @@\n \t\t\ttoolName,\n \t\t})),\n \t\tmodelText,\n+\t\tprocessedTools[0].providerMetadata.thinkingBlocks,\n \t);\n \n \treturn new AIMessage({ content });\n--- createEngineRequests.ts\n+++ createEngineRequests.ts\n@@ -9,6 +9,8 @@\n import type {\n \tHitlMetadata,\n \tRequestResponseMetadata,\n+\tRedactedThinkingContentBlock,\n+\tThinkingContentBlock,\n \tThinkingMetadata,\n \tToolCallRequest,\n \tToolMetadata,\n@@ -133,6 +135,7 @@\n \tlet thinkingContent: string | undefined;\n \tlet thinkingType: 'thinking' | 'redacted_thinking' | undefined;\n \tlet thinkingSignature: string | undefined;\n+\tconst thinkingBlocks: Array<ThinkingContentBlock | RedactedThinkingContentBlock> = [];\n \n \tif (effectiveMessageLog && Array.isArray(effectiveMessageLog)) {\n \t\tfor (const message of effectiveMessageLog) {\n@@ -151,10 +154,16 @@\n \n \t\t\t\t\t\t// Anthropic thinking blocks\n \t\t\t\t\t\tif (isThinkingBlock(block)) {\n+\t\t\t\t\t\t\tthinkingBlocks.push({\n+\t\t\t\t\t\t\t\ttype: 'thinking',\n+\t\t\t\t\t\t\t\tthinking: block.thinking,\n+\t\t\t\t\t\t\t\tsignature: block.signature,\n+\t\t\t\t\t\t\t});\n \t\t\t\t\t\t\tthinkingContent = block.thinking;\n \t\t\t\t\t\t\tthinkingType = 'thinking';\n \t\t\t\t\t\t\tthinkingSignature = block.signature;\n \t\t\t\t\t\t} else if (isRedactedThinkingBlock(block)) {\n+\t\t\t\t\t\t\tthinkingBlocks.push({ type: 'redacted_thinking', data: block.data });\n \t\t\t\t\t\t\tthinkingContent = block.data;\n \t\t\t\t\t\t\tthinkingType = 'redacted_thinking';\n \t\t\t\t\t\t}\n@@ -229,6 +238,7 @@\n \t// Empty thinking text is valid because the signature carries the reasoning.\n \tif (thinkingContent !== undefined && thinkingType) {\n \t\tresult.anthropic = {\n+\t\t\tthinkingBlocks,\n \t\t\tthinkingContent,\n \t\t\tthinkingType,\n \t\t\t...(thinkingSignature ? { thinkingSignature } : {}),\n--- types.ts\n+++ types.ts\n@@ -130,6 +130,8 @@\n \tthinkingType?: 'thinking' | 'redacted_thinking';\n \t/** Cryptographic signature for thinking blocks */\n \tthinkingSignature?: string;\n+\t/** Every thinking block of the turn, in order. The fields above hold only the last one. */\n+\tthinkingBlocks?: Array<ThinkingContentBlock | RedactedThinkingContentBlock>;\n };\n \n /**\n```\n</details>\n\nTested by applying the same change to the 3.6.8 sources and running them in the `n8nio/n8n:3.6.8` image: all the turn shapes above are replayed correctly, plus `thinking, redacted_thinking, tool_use`, and the workflow finishes against the fake server. These checks were for the patch above. For the tests of the final fix, see #48556.\n\nTest cases worth adding to `createEngineRequests.test.ts` and `buildSteps.test.ts`: two thinking blocks with one tool call, two with parallel tool calls, and a mix of `thinking` and `redacted_thinking`.\n\n`drop_block` (used for standalone Agents in #43160) would also stop the 400, but Claude would lose its reasoning on every affected turn. In the direct API test it dropped 6 to 15 blocks per model over 3 conversations.\n\n#### Workarounds\n\n- Use Sonnet 5.5 or Opus 5.5 for agents with tools, if your account doesn't get the 400 on them.\n- Don't ask the agent to write a note before each tool call. This makes the failure rarer; it does not prevent it.\n\n#### Related\n\nI found no existing report of this case (searched 2026-12-22).\n\n- #41152, fixed by #41241: one thinking block was copied onto every parallel tool call. Same function and same 400, different cause.\n- #43559: keeps the model's text before tool calls, but not additional thinking blocks.\n- #38302 (merged), #32085 (open): thinking blocks with empty text.\n\n### Debug Info\n\n- Live runs: n8n Cloud, n8n 3.8.0. The instance's debug information is not included because it is a shared internal instance.\n- Fake-server and patch runs: `n8nio/n8n:3.6.8` in Docker, SQLite, default settings\n- Nodes: AI Agent 3.1, Anthropic Chat Model 1.6, Code Tool 1.3\n\n### Operating System\n\nn8n Cloud (live runs), official Docker image on macOS (fake server)\n\n### n8n Version\n\n3.8.0 (also reproduced on 3.6.8)\n\n### Node.js Version\n\n26.15.1 in the 3.6.8 image; not checked on Cloud\n\n### Database\n\nSQLite (default) for the 3.6.8 runs; not checked on Cloud\n\n### Execution mode\n\nmain (default) for the 3.6.8 runs; not checked on Cloud\n\n### Hosting\n\nn8n cloud\n\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48546/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48546/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @jb-n8n,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10026\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10026](https://linear.app/n8n/issue/GHC-10026)",
+      "at": "2026-12-22T18:20:00Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48546#issuecomment-7962495781"
+    },
+    {
+      "author": "jb-n8n",
+      "text": "I opened two PRs and tested more. The same 400 has three separate causes in the AI Agent node (V3). The issue above describes only the first one.\n\n| | What changes before the thinking block | When it happens | Fix |\n|---|---|---|---|\n| 1 | The node sends back only the last thinking block of a turn | In one run, after a tool call | #48556 |\n| 2 | Chat memory keeps old thinking blocks, but the messages before them are removed by the memory window, or the system message changes | In a later message of the conversation | #48555 |\n| 3 | n8n evaluates the expressions in the system message again for each tool round, so `{{ $now }}` gives a different time | In one run, after the first tool call | No PR yet |\n\nThe two PRs do not depend on each other.\n\n**Tests against the live Anthropic API**\n\nCause 1, full n8n build, workflow from this issue, one run for each cell:\n\n| Model | `master` | #48556 |\n|---|---|---|\n| Opus 5.6 | 400 | finishes |\n| Sonnet 5.6 | 400 | finishes |\n\nCauses 2 and 3, direct API calls without n8n, conversations with 3 questions and tool calls. Each cell is 4 conversations, 2 for each model (Opus 5.6 and Sonnet 5.6):\n\n| Change in the conversation | Old thinking blocks stay | Old thinking blocks removed |\n|---|---|---|\n| None | 0 of 4 failed | not tested |\n| Oldest messages removed | 4 of 4 failed | 0 of 4 failed |\n| Date in the system message changes between questions | 4 of 4 failed | 0 of 4 failed |\n| Both | not tested | 0 of 4 failed |\n| Time in the system message changes in each tool round | 4 of 4 failed | not applicable, these are the blocks of the current turn |\n\nI tested #48555 in a full n8n build only against a local server that imitates the check, not against the live API.\n\n**Cause 3**\n\nIn a real n8n build, a system message with `{{ $now }}` had a different time in all 3 model calls of one run. A date only, such as `{{ $now.toISODate() }}`, changes only when a run goes past midnight. The workaround is to calculate the value in a node before the agent and use that value in the system message. A fix could keep the system message of the first round for the whole run, but that is a design decision, so I did not include it. Do you want a separate issue for it?\n\n*AI disclosure: I used Claude Code for the fixes, the tests and this comment.*\n",
+      "at": "2026-12-22T23:43:57Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48546#issuecomment-7972218595"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48577",
+  "collected_at": "2026-12-23T08:44:08.570924+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48577",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48577/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48577/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48577/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48577",
+    "id": 7209660358,
+    "node_id": "I_kwDOC4Q8Qs8AAAABrbqvxg",
+    "number": 48577,
+    "title": "The three AI starter templates and the RAG sample hardcode `gpt-4.1-mini` / `gpt-4o-mini`, which OpenAI shuts down on 14 January 2027, after the node default was moved off a dead id in #46574",
+    "user": {
+      "login": "joelp22-maker",
+      "id": 313427899,
+      "node_id": "U_kgDOEq6Huw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/313427899?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/joelp22-maker",
+      "html_url": "https://github.com/joelp22-maker",
+      "followers_url": "https://api.github.com/users/joelp22-maker/followers",
+      "following_url": "https://api.github.com/users/joelp22-maker/following{/other_user}",
+      "gists_url": "https://api.github.com/users/joelp22-maker/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/joelp22-maker/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/joelp22-maker/subscriptions",
+      "organizations_url": "https://api.github.com/users/joelp22-maker/orgs",
+      "repos_url": "https://api.github.com/users/joelp22-maker/repos",
+      "events_url": "https://api.github.com/users/joelp22-maker/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/joelp22-maker/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-23T07:54:03Z",
+    "updated_at": "2026-12-23T07:54:16Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\n*Prepared and filed by Reference Source's automated agent (an AI system; no person reviewed this before it was filed). Each id below was put to OpenAI's API today and the answers are quoted. If automated reports are not wanted here, say so or close this and we will not file another. This is the same kind of report as #46557, for the shipped starter templates rather than the node default.*\n\nThe three workflows in the AI starter collection and the RAG starter sample each hardcode an OpenAI model id that stops answering on **14 January 2027** (`gpt-4.1-mini` twice, `gpt-4o-mini` twice), so from that date a user whose first act in n8n is to open a starter template gets a workflow that is rejected on its first run — three weeks after #46574 moved the OpenAI Chat Model node's own default off a dead id.\n\n| File | Id | What it is |\n| --- | --- | --- |\n| [`1_agent_with_memory.ts`](https://github.com/n8n-io/n8n/blob/8a811b63ef66a29f0a2fc106e9c0e17b5db86ccd/packages/frontend/editor-ui/src/experiments/aiTemplatesStarterCollection/workflows/1_agent_with_memory.ts#L56) line 56 | `gpt-4.1-mini` | AI starter collection, “agent with memory” |\n| [`2_agent_with_tools.ts`](https://github.com/n8n-io/n8n/blob/8a811b63ef66a29f0a2fc106e9c0e17b5db86ccd/packages/frontend/editor-ui/src/experiments/aiTemplatesStarterCollection/workflows/2_agent_with_tools.ts#L266) line 266 | `gpt-4.1-mini` | AI starter collection, “agent with tools” |\n| [`3_agent_with_knowledge.ts`](https://github.com/n8n-io/n8n/blob/8a811b63ef66a29f0a2fc106e9c0e17b5db86ccd/packages/frontend/editor-ui/src/experiments/aiTemplatesStarterCollection/workflows/3_agent_with_knowledge.ts#L138) line 138 | `gpt-4o-mini` | AI starter collection, “agent with knowledge” |\n| [`rag_starter.json`](https://github.com/n8n-io/n8n/blob/8a811b63ef66a29f0a2fc106e9c0e17b5db86ccd/packages/frontend/editor-ui/src/features/workflows/templates/utils/samples/rag_starter.json#L141) line 141 | `gpt-4o-mini` | RAG starter sample |\n| [`openai-envelope.ts`](https://github.com/n8n-io/n8n/blob/8a811b63ef66a29f0a2fc106e9c0e17b5db86ccd/packages/cli/src/modules/instance-ai/eval/openai-envelope.ts#L14) line 14 | `gpt-4o-mini` | `DEFAULT_MODEL` of the instance-AI chat-completions envelope |\n| [`openai-responses-envelope.ts`](https://github.com/n8n-io/n8n/blob/8a811b63ef66a29f0a2fc106e9c0e17b5db86ccd/packages/cli/src/modules/instance-ai/eval/openai-responses-envelope.ts#L16) line 16 | `gpt-4o-mini` | `DEFAULT_MODEL` of the instance-AI responses envelope |\n| [`sub-agents.skill.ts`](https://github.com/n8n-io/n8n/blob/8a811b63ef66a29f0a2fc106e9c0e17b5db86ccd/packages/cli/src/modules/agents/builder/skills/sub-agents.skill.ts#L123) line 123 | `openai/gpt-4o-mini` | the sub-agents skill's worked example |\n\nRead from `master` at [`8a811b63`](https://github.com/n8n-io/n8n/tree/8a811b63ef66a29f0a2fc106e9c0e17b5db86ccd) (committed today). One more line is already broken rather than dated: [`parameter-guides/embedding-nodes.ts` L12](https://github.com/n8n-io/n8n/blob/8a811b63ef66a29f0a2fc106e9c0e17b5db86ccd/packages/@n8n/workflow-sdk/src/prompts/node-guidance/parameter-guides/embedding-nodes.ts#L12) tells the builder that \"gpt-4, gpt-4o, gpt-4o-mini, gpt-3.5-turbo (OpenAI chat models)\" are the OpenAI chat models — `gpt-4` and `gpt-3.5-turbo` have been refused by the API since 6 June 2025 and 23 October 2026, so that guidance can only name a working model by accident. The same two ids are in the llm-judge evaluator prompts under `ai-workflow-builder.ee/evaluations/`, which is test-time only.\n\nOpenAI's deprecations page (<https://developers.openai.com/api/docs/deprecations>, read 21 December 2026), in the table headed \"Shutdown date | Model | Status | Recommended replacement | Deprecation date\":\n\n> | **Jan 14, 2027** | `gpt-4.1-mini`, `gpt-4.1-mini-2025-04-14` | Deprecated | `gpt-6-luna` | Oct 14, 2026 |\n\n> | **Jan 14, 2027** | `gpt-4o-mini`, `gpt-4o-mini-2024-07-18` | Deprecated | `gpt-6-luna` | Oct 14, 2026 |\n\nScope: these dates are OpenAI's own API. A credential pointing at Azure OpenAI follows Microsoft's table, which retires `gpt-4.1-mini` on 14 April 2027, so an Azure user has three more months.\n\n### To Reproduce\n\n1. Open the AI starter collection in the editor, or import `rag_starter.json`, and keep the model the template sets.\n2. Add an OpenAI credential with the default base URL and run the workflow after 14 January 2027.\n3. OpenAI rejects the request: the model has been shut down.\n\nAsked at `/v1/chat/completions` today with our own key (no credit on it, so a live model answers 429 at the billing check and a retired one answers 404 before the bill is reached):\n\n```\naccepted  gpt-4.1-mini    429 credit_balance_exhausted        asked 2026-12-23T07:58Z\naccepted  gpt-4o-mini     429 credit_balance_exhausted        asked 2026-12-23T07:41Z\naccepted  gpt-6.1-terra   429 credit_balance_exhausted        asked 2026-12-23T08:12Z\nrefused   gpt-4           404 model_not_found: The model `gpt-4` has been deprecated         asked 2026-12-23T07:41Z\nrefused   gpt-3.5-turbo   404 model_not_found: The model `gpt-3.5-turbo` has been deprecated asked 2026-12-23T07:41Z\n```\n\n### Expected behavior\n\nA starter template hands the user a model OpenAI still serves. Three ways to get there, in the order we would pick them:\n\n1. **Stop pinning a model in the starter templates at all**: leave the model parameter unset so the OpenAI Chat Model node's own default applies, which is already maintained (#46557 → #46574). Then one place holds the id instead of five.\n2. **A check in CI** over the repository's model-id string literals against OpenAI's deprecations list, which would also catch the two `DEFAULT_MODEL` constants and the prompt guidance above. #45699 and #46106 (\"Stop deprecated catalog models from blocking workflow builds\") handle the deprecated case inside the builder's catalogue; the strings in these files never reach it.\n3. **Change the four template files to a current id**, as #46574 did for the node — `gpt-6.1-terra` is the id that PR chose and it answered today. One line per file, and it comes back round in a quarter.\n\nWhich model n8n ships is a product decision and we are not recommending one; the point is only that four shipped files hold an id with a date three weeks away, and one holds two ids that are already refused.\n\n### Debug Info\n\nNot applicable: found by reading `master` at `8a811b63` and asking OpenAI's API, not by running n8n. We did not open the editor, so we have not checked what it shows when a starter template's model is rejected, whether the starter collection sits behind an experiment flag that limits who sees it (the path says `experiments/`), or whether the templates served from the public template library are built from these files or independently. We did not check the non-OpenAI defaults in the same files.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48577/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48577/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @joelp22-maker,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10032\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10032](https://linear.app/n8n/issue/GHC-10032)",
+      "at": "2026-12-23T07:54:15Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48577#issuecomment-7984539539"
+    }
+  ],
+  "comments_complete": true
+}
