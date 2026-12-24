@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48671",
+  "collected_at": "2026-12-24T08:47:35.426004+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48671",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48671/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48671/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48671/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48671",
+    "id": 7236696965,
+    "node_id": "I_kwDOC4Q8Qs8AAAABr1c7hQ",
+    "number": 48671,
+    "title": "Summarize slows down when many items have the same split value",
+    "user": {
+      "login": "nono-easy",
+      "id": 90310196,
+      "node_id": "MDQ6VXNlcjkwMzEwMTk2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/90310196?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/nono-easy",
+      "html_url": "https://github.com/nono-easy",
+      "followers_url": "https://api.github.com/users/nono-easy/followers",
+      "following_url": "https://api.github.com/users/nono-easy/following{/other_user}",
+      "gists_url": "https://api.github.com/users/nono-easy/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/nono-easy/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/nono-easy/subscriptions",
+      "organizations_url": "https://api.github.com/users/nono-easy/orgs",
+      "repos_url": "https://api.github.com/users/nono-easy/repos",
+      "events_url": "https://api.github.com/users/nono-easy/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/nono-easy/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-24T04:32:50Z",
+    "updated_at": "2026-12-24T04:33:02Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nWhen I double the number of items in one group, the time to sum them more than triples. The result is correct. The delay occurs when Summarize builds the group. Each call to `group.concat([item])` copies all previous entries. For 20,000 items in one group this copies 199,990,000 previous entries.\n\n### To Reproduce\n\n1. Connect Manual Trigger to Code and then to Summarize (v1.1).\n2. Set Code to **Run Once for All Items** and use this JavaScript.\n\n   ```js\n   return Array.from({ length: 20000 }, () => ({ json: { country: 0, qty: 1 } }));\n   ```\n\n3. In Summarize, set **Aggregation** to **Sum**, **Field** to `qty`, and **Fields to Split By** to `country`. Keep the default output format.\n4. Run the workflow with 5,000, 10,000 and 20,000 items. Change `length` in Code for each run. Compare the execution time of Summarize alone.\n\n### Expected behavior\n\nFor a single group and a sum, the time should grow roughly in proportion to the item count. The output should contain one item with `sum_qty` equal to the item count.\n\n### Debug Info\n\nI measured `Summarize.execute()` in Vitest on commit `80e3a7fb`. I used two warm-up runs and took the median of ten runs per size. These times exclude input generation and workflow overhead.\n\n| Items in one group | Median time |\n| ---: | ---: |\n| 5,000 | 33.5 ms |\n| 10,000 | 126.7 ms |\n| 20,000 | 589.6 ms |\n\nWith 20,000 items in 100 equal groups, the same sum took 46.5 ms. I can submit a small change to append items to each group's local array.\n\n### Environment\n\n- Operating system — Windows, build 26200\n- n8n version — 3.8.0 (source checkout, Summarize v1.1)\n- Node.js version — 26.0.0\n- Database, execution mode and hosting — not applicable for this local node test",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48671/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48671/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @nono-easy,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10038\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10038](https://linear.app/n8n/issue/GHC-10038)",
+      "at": "2026-12-24T04:33:00Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48671#issuecomment-8020595835"
+    }
+  ],
+  "comments_complete": true
+}

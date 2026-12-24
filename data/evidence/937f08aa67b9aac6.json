@@ -1,0 +1,94 @@
+{
+  "source_api_url": "https://api.github.com/repos/ZecHub/zechub-wiki/issues/1555",
+  "collected_at": "2026-12-24T08:47:35.426004+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/ZecHub/zechub-wiki/issues/1555",
+    "repository_url": "https://api.github.com/repos/ZecHub/zechub-wiki",
+    "labels_url": "https://api.github.com/repos/ZecHub/zechub-wiki/issues/1555/labels{/name}",
+    "comments_url": "https://api.github.com/repos/ZecHub/zechub-wiki/issues/1555/comments",
+    "events_url": "https://api.github.com/repos/ZecHub/zechub-wiki/issues/1555/events",
+    "html_url": "https://github.com/ZecHub/zechub-wiki/issues/1555",
+    "id": 7211674234,
+    "node_id": "I_kwDOKcD7Q88AAAABrdlqeg",
+    "number": 1555,
+    "title": "Content pages reference /content-images/*.webp files that must be vendored into public/content-images — no automation or CI check covers this",
+    "user": {
+      "login": "bloxster",
+      "id": 40316187,
+      "node_id": "MDQ6VXNlcjQwMzE2MTg3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/40316187?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/bloxster",
+      "html_url": "https://github.com/bloxster",
+      "followers_url": "https://api.github.com/users/bloxster/followers",
+      "following_url": "https://api.github.com/users/bloxster/following{/other_user}",
+      "gists_url": "https://api.github.com/users/bloxster/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/bloxster/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/bloxster/subscriptions",
+      "organizations_url": "https://api.github.com/users/bloxster/orgs",
+      "repos_url": "https://api.github.com/users/bloxster/repos",
+      "events_url": "https://api.github.com/users/bloxster/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/bloxster/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-23T09:27:37Z",
+    "updated_at": "2026-12-23T11:20:08Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "COLLABORATOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Summary\n\nContent pages embed images with **site-absolute paths** (`/content-images/<name>.webp`) that must be vendored into `public/content-images/` in this repo — but nothing automates or verifies that step, so images referenced this way can **404 silently on zechub.wiki** when the vendoring step is missed.\n\nThe automated mirror (`scripts/mirror-content-images.mjs`) only covers images referenced as `https://raw.githubusercontent.com/ZecHub/zechub/main/site/**` URLs. Pages authored with `/content-images/...` paths fall completely outside it.\n\n### Example that surfaced this\n\n[/zcash-tech/road-to-quantum-safe-zec](https://zechub.wiki/zcash-tech/road-to-quantum-safe-zec) (content repo, added 2026-12-20, ZecHub/zechub@483c5d9e) embedded `![…](/content-images/quantum-safe-roadmap.webp)` — never vendored, so the infographic 404ed on the live page. The source PNG existed all along in the content repo at `site/Zcash_Tech/assets/quantum-safe-roadmap.png`; fixed by #1554 (merged 2026-12-23, verified serving 200).\n\n### Scope check (2026-12-23)\n\nAudited all 135 content pages referencing `/content-images/` paths against the tracked contents of `public/content-images/` on main: **no other file is missing** — every reference now resolves.\n\nNo open breakage remains; the concern is the *pattern*, which has recurred before — commit 660ffb6f7 (\"vendor 55 content images\", Sept 2026) was a manual catch-up of files that had drifted the same way, and #1554 was another spot fix.\n\n### Suggested fixes (maintainer's choice)\n\n1. **CI guard (smallest, highest value):** a check that walks all served markdown, collects `/content-images/*` and page-relative image refs, and **fails when the target is missing from `public/content-images/`**. That converts every future recurrence from \"a reader notices weeks later\" into a red check on the PR that introduced it.\n2. **Extend the mirror script:** teach `mirror-content-images.mjs` to also resolve site-absolute `/content-images/` refs against the content repo (`site/**/assets/`), so `--write` can heal such gaps automatically.\n3. **Contributor guidance:** one line in the content repo's CONTRIBUTING — prefer referencing new images by their `raw.githubusercontent.com` URL (which the mirror handles) over hand-written `/content-images/` paths, or commit the asset to this repo in the same PR.\n\n### Environment\n\n- Observed on the live site, 2026-12-23\n- zechub-wiki main @ 047dbb688 (+#1554); content repo main @ post-483c5d9e\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/ZecHub/zechub-wiki/issues/1555/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/ZecHub/zechub-wiki/issues/1555/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "mrbuho-O",
+      "text": "I [tested a check](https://github.com/mrbuho-O/zechub-wiki/commit/20c1f8f5f3ffbc4c35a0396e39f250c0d488b61a) against all 262 Markdown files under `site/`. All 506 distinct local paths matched the Wiki tree at 262357a. In a separate test with the roadmap image missing, it named the page and file and exited 1.\n\nRun `node scripts/mirror-content-images.mjs --check-local` on the patched Wiki. It also fails if the script can't read a page. I ran the script tests. Full site CI is still pending.\n\nWould the maintainers consider 0.02 ZEC through ZEC Bounties for this check and its tests?",
+      "at": "2026-12-23T11:20:08Z",
+      "url": "https://github.com/ZecHub/zechub-wiki/issues/1555#issuecomment-7990561038"
+    }
+  ],
+  "comments_complete": true
+}

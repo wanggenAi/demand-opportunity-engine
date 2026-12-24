@@ -1,0 +1,136 @@
+{
+  "source_api_url": "https://api.github.com/repos/Solizardking/crust-svm/issues/5",
+  "collected_at": "2026-12-24T08:47:35.426004+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/Solizardking/crust-svm/issues/5",
+    "repository_url": "https://api.github.com/repos/Solizardking/crust-svm",
+    "labels_url": "https://api.github.com/repos/Solizardking/crust-svm/issues/5/labels{/name}",
+    "comments_url": "https://api.github.com/repos/Solizardking/crust-svm/issues/5/comments",
+    "events_url": "https://api.github.com/repos/Solizardking/crust-svm/issues/5/events",
+    "html_url": "https://github.com/Solizardking/crust-svm/issues/5",
+    "id": 7235225655,
+    "node_id": "I_kwDOWfJ2Ns8AAAABr0DINw",
+    "number": 5,
+    "title": "[Bounty][Round 2] New real-world .crust program with proved ensures & LiteSVM replay (0.25 SOL)",
+    "user": {
+      "login": "Solizardking",
+      "id": 108096810,
+      "node_id": "U_kgDOBnFtKg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/108096810?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Solizardking",
+      "html_url": "https://github.com/Solizardking",
+      "followers_url": "https://api.github.com/users/Solizardking/followers",
+      "following_url": "https://api.github.com/users/Solizardking/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Solizardking/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Solizardking/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Solizardking/subscriptions",
+      "organizations_url": "https://api.github.com/users/Solizardking/orgs",
+      "repos_url": "https://api.github.com/users/Solizardking/repos",
+      "events_url": "https://api.github.com/users/Solizardking/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Solizardking/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13606794658,
+        "node_id": "LA_kwDOWfJ2Ns8AAAADKwc1og",
+        "url": "https://api.github.com/repos/Solizardking/crust-svm/labels/bounty",
+        "name": "bounty",
+        "color": "7057ff",
+        "default": false,
+        "description": "Crust bounty slot",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 6,
+    "created_at": "2026-12-24T03:06:43Z",
+    "updated_at": "2026-12-24T07:22:44Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## New real-world .crust program with proved ensures & LiteSVM replay\n\n**Round 2 (`crust-svm`).** Proposed reward: **0.25 SOL (or USDC equivalent)** for one qualifying submission, subject to maintainer activation before work counts toward payment. No escrow or automatic payout is in place.\n\nBaseline: [`Solizardking/crust-svm` PR #2](https://github.com/Solizardking/crust-svm/pull/2), merged to `main` at [`227bdf9`](https://github.com/Solizardking/crust-svm/commit/227bdf925efd327585ab422a1485e68c552bdb52). Reproduction steps: [`docs/REPRODUCE.md`](https://github.com/Solizardking/crust-svm/blob/227bdf925efd327585ab422a1485e68c552bdb52/docs/REPRODUCE.md). Toolchain: Lean 4.36.0 (`lean-toolchain`), LiteSVM 0.18.2 (`harness/Cargo.toml`).\n\n### Goal\n\nShow that `crust-svm` can express and verify a nontrivial program beyond the four existing examples (`counter`, `vault`, `ledger`, `pool`).\n\n### Scope\n\n1. Write a new `.crust` example program with a real use case, such as a bonding-curve or fee-split program, or an escrow. It must fit the currently supported language (see \"Not supported yet\" in the README: no CPI, PDAs, `u128`, duplicate accounts or stack spills).\n2. Prove every `ensures` clause, using a `<file>.proof.lean` file if automation needs help. **0 `sorry`**, and only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`); paste `#print axioms` output.\n3. `crust-svm build` the program and show `crust-svm verify <file>.crust build/<name>.so` passes on the emitted `.so`.\n4. Generate **at least 500 vectors** and replay them against the real ELF in LiteSVM 0.18.2 with **0 mismatches**.\n5. Integrate the example into `scripts/check.sh` so it is checked with the others.\n\n### Acceptance\n\n- The specification is meaningful for the use case (explain which properties the `ensures` clauses capture and which they leave out).\n- Full `scripts/check.sh` passes, including the new example.\n\n### How to claim\n\n1. **Ask for activation before starting.** Comment on this issue with your plan and a link to your fork of [`Solizardking/crust-svm`](https://github.com/Solizardking/crust-svm) before you start, so work is not duplicated. A slot counts as claimed only after a maintainer activates you here.\n2. **Star & fork gate.** To claim a bounty and receive payout via `bounty.crust.trade/claim`, you must **star and fork** [`Solizardking/Crust`](https://github.com/Solizardking/Crust) (and link your fork in your claim comment).\n3. **Submit your work** as a pull request from your fork of `Solizardking/crust-svm` against `main`, and link the PR here.\n   - Contributions are licensed under **Apache-2.0**, the license of this repository.\n   - Every commit needs a `Signed-off-by` line (`git commit -s`).\n   - Disclose any use of AI tools in the PR description, and say what you checked yourself.\n   - Include exact pins (commit, Lean, Rust, LiteSVM versions), commands, hashes and honest scope limits.\n4. **Review.** A maintainer reviews the submission and posts acceptance on this issue.\n5. **Get paid.** After acceptance, submit your payout address at [bounty.crust.trade/claim](https://bounty.crust.trade/claim) (or DM @crustlanguage on X). Never post wallet addresses, keys or seed phrases in a public thread.\n\nDeadline for this slot: **2027-01-06**.\n\nLive board: [bounty.crust.trade](https://bounty.crust.trade) (Round 2, slot `crust-svm-3`).",
+    "reactions": {
+      "url": "https://api.github.com/repos/Solizardking/crust-svm/issues/5/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/Solizardking/crust-svm/issues/5/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "rumangsanya",
+      "text": "Claiming this bounty (plan below, waiting for maintainer activation before work counts toward payment).\n\nFork: https://github.com/rumangsanya/crust-svm\n\nPlan:\n1. Study the four existing examples (counter, vault, ledger, pool) and docs/REPRODUCE.md at baseline 227bdf9.\n2. Design a nontrivial real-world .crust program beyond those examples, with proved ensures clauses.\n3. Replay it in LiteSVM and include reproduction steps, toolchain versions (Lean 4.36.0, LiteSVM 0.18.2) and hashes/outputs.\n4. AI-assisted work, disclosed here; build and tests verified locally before opening a PR.\n\nPlease confirm activation and that this scope qualifies for the proposed 0.25 SOL reward before I start.",
+      "at": "2026-12-24T03:15:01Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8018760663"
+    },
+    {
+      "author": "1032311094",
+      "text": "Requesting activation for `crust-svm-3` (waiting for maintainer activation before starting work expecting payment; note I also offered native macOS arm64 coverage on #3 and am happy to take whichever single slot is most useful to you).\n\n**Forks (both starred & forked):**\n- https://github.com/1032311094/crust-svm\n- https://github.com/1032311094/Crust\n\n**Concrete plan (pinned to `227bdf925efd327585ab422a1485e68c552bdb52`):**\n1. Implement `examples/escrow.crust` — a nontrivial **Time-Locked Milestone Escrow with Basis-Point Fee Split** strictly within the supported language subset (no CPI, PDAs, `u128`, duplicate accounts, or stack spills; checked `u64` bounds matching `pool.crust` & `vault.crust` conventions):\n   - Instructions: `open` (buyer, seller, fee_recipient, deadline bounded via `Clock`, `fee_bps <= MAX_FEE_BPS`), `record_deposit` (rent-exempt `RESERVE` lamport backing check), `release` (buyer-signed payout splitting principal & fee with overflow-safe `amount * fee_bps / 10000`), `refund` (buyer-signed after deadline), and `withdraw_fee` (fee-recipient-signed).\n   - State invariants & `ensures` clauses covering lamport/book conservation, fee-split exactness & bounds (`payout + fee == amount`, `fee <= amount`), strict signer authorization, deadline enforcement, and backing against `RESERVE`.\n2. Prove every `ensures` clause cleanly (with `examples/escrow.proof.lean` for nonlinear fee-split arithmetic): **0 `sorry`**, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), pasting `#print axioms` output.\n3. Verify `crust-svm check --deny-warnings`, `crust-svm build`, and `crust-svm verify examples/escrow.crust build/escrow.so` pass byte-for-byte.\n4. Generate **500+ test vectors** and replay them against `build/escrow.so` in LiteSVM 0.18.2 with **0 mismatches**, wired into `scripts/check.sh`.\n5. Submit a signed-off (`-s`, Apache-2.0) PR with full commands, hashes, AI-assistance disclosure, and honest notes on what the `ensures` clauses cover vs. omit.",
+      "at": "2026-12-24T03:28:38Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8019093466"
+    },
+    {
+      "author": "TANGJIE-0212",
+      "text": "Could you activate me for **crust-svm-3** if available? [crust-svm fork](https://github.com/TANGJIE-0212/crust-svm) · [Crust fork](https://github.com/TANGJIE-0212/Crust) · [my accepted LiteSVM harness on Crust #253](https://github.com/Solizardking/Crust/issues/253#issuecomment-8014824249). I'll wait for activation before starting.\n\nI'd propose an order-fulfilment example with stock reservations and partial shipment. Start with 12 units available, reserve 7, ship 3, then cancel the remainder. The final state should be 9 available, 0 held and 3 shipped. Refunding the original 7 would silently create 3 units.\n\nAt 227bdf9 I'd use a fixed-size stock record and linked reservation, with checked u64 quantities. I'd prove the exact deltas, stock/hold accounting and operator and SKU binding for successful calls, and distinguish these local properties from any global claim over all outstanding orders. I'll cover both cancellation after partial shipment and fully depleted reservations, plus exact-capacity and out-of-stock cases.\n\nDelivery would include the example in scripts/check.sh, proofs without sorry, axiom output, build and verify results, and at least 500 generated vectors replayed against the emitted ELF with LiteSVM 0.18.2. Lean 4.36.0 is available locally on arm64 macOS. AI-assisted, with exact tool versions, hashes, commands and checked results in the PR.\n",
+      "at": "2026-12-24T05:19:50Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8021760324"
+    },
+    {
+      "author": "chenyiheng162-byte",
+      "text": "Requesting activation for `crust-svm-3`. The example is already written and its proofs go through; no payment is expected unless you activate me here. Others asked before me, so treat this as ready to review if the slot is still open.\n\n- Branch: https://github.com/chenyiheng162-byte/Crust/tree/crust-svm-3-royalty (one signed-off commit on `crust-svm` `227bdf9`; it sits in my `Crust` fork for now, and I will open the PR from a `crust-svm` fork)\n- `Solizardking/Crust` is starred\n\n**Program.** `examples/royalty.crust` is a three-way royalty splitter. Revenue arrives as plain lamport transfers and anyone can record it. An artist, a producer and a platform each pull a fixed basis-point share, in any order and as often as they like. It overlaps with neither the existing examples nor the escrow and order-fulfilment examples proposed above.\n\n**Proved** (57 of 57 obligations, 0 `sorry`; 17 by hand in `examples/royalty.proof.lean`, the rest by the automation):\n\n- after a claim, that payee's running total is exactly `gross * bps / 10000`, so it does not depend on when or how often anyone claimed\n- only the recorded payee can claim, and a claim changes neither the other balances nor the terms\n- no payee is ever paid more than their share, and the three totals never exceed the recorded revenue\n- newly recorded revenue is backed by lamports above the reserve, and claims keep it backed\n- once all three have claimed, rounding strands at most 2 lamports\n\n`'royalty.verified' depends on axioms: [propext, Classical.choice, Quot.sound]`\n\n**What has run so far, all on macOS arm64:**\n\n- The proofs, on Lean 4.36.0, with this repository's frontend, `Wp.lean` and `Command.lean`. I trimmed the imports and left out the end-to-end theorem `verified_on_chain`, so that the full lean-svm proof tree was not needed.\n- The ELF: 4,312 bytes, 479 instructions, 0 spills, sha256 `59f8fa8ebb55f92aba4acc021077cf59d26bfd38d2d3890e1182239af8d10739`. The checks behind `core-wellformed`, `target-wellformed`, `optimizer-certificate`, `spill-free` and `machine-refinement` accept it. I ran those from their definitions extracted from lean-svm without their soundness proofs, not through the `crust-svm` binary, and did not run the separate ELF readback.\n- 682 vectors from the repository's generator (700 inputs per instruction, seed 1) against that ELF: 0 mismatches. This used the LiteSVM 0.15.2 bundled in `solders` 0.29.0 and my own replay script, not your harness.\n\n**Not finished yet:** `crust-svm build` and `verify` themselves, the 0.18.2 harness, and the full `scripts/check.sh`. They are running on Linux [here](https://github.com/chenyiheng162-byte/Crust/actions/runs/51520899430), and I will post the logs before opening the PR. The script loops over `examples/*.crust`, so it covers the new file without an edit:\n\n```sh\ngit clone -b crust-svm-3-royalty https://github.com/chenyiheng162-byte/Crust crust-svm && cd crust-svm && scripts/check.sh\n```\n\nThe code and proofs were written with an AI assistant (Claude).\n",
+      "at": "2026-12-24T05:50:16Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8022558525"
+    },
+    {
+      "author": "chenyiheng162-byte",
+      "text": "The Linux run finished and passed: the full `scripts/check.sh` with the new example included ([log](https://github.com/chenyiheng162-byte/Crust/actions/runs/51520899430)).\n\n- 57 of 57 obligations, and the axioms are still only `propext`, `Classical.choice`, `Quot.sound`\n- the ELF has the same sha256 as on macOS, `59f8fa8e…`\n- 720 vectors replayed on LiteSVM 0.18.2: 200 accepted, 520 rejected as expected, 0 mismatched\n\nI added one row to the README's example table on the branch. The PR text is ready, so I can open it as soon as you activate the slot.\n",
+      "at": "2026-12-24T06:05:19Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8022931203"
+    },
+    {
+      "author": "rjrajput-web3",
+      "text": "Hi, I would like to be considered for this slot if it is still available. I will wait for maintainer activation before starting work expecting payment.\n\nForks: https://github.com/rjrajput-web3/crust-svm and https://github.com/rjrajput-web3/Crust\n\nPlan: write a fee-split .crust example that fits the supported language, prove every ensures clause with 0 sorry and #print axioms output, build and verify the emitted .so, replay at least 500 generated vectors in LiteSVM with 0 mismatches, and wire it into scripts/check.sh. I recently submitted the LiteSVM differential harness for Crust #296 and the Lean lint proof for #297, so the toolchain setup is already in place on Linux.",
+      "at": "2026-12-24T07:22:44Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8024854839"
+    }
+  ],
+  "comments_complete": true
+}

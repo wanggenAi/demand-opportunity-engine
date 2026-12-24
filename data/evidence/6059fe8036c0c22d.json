@@ -1,0 +1,184 @@
+{
+  "source_api_url": "https://api.github.com/repos/Solizardking/Crust/issues/254",
+  "collected_at": "2026-12-24T08:47:35.426004+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/Solizardking/Crust/issues/254",
+    "repository_url": "https://api.github.com/repos/Solizardking/Crust",
+    "labels_url": "https://api.github.com/repos/Solizardking/Crust/issues/254/labels{/name}",
+    "comments_url": "https://api.github.com/repos/Solizardking/Crust/issues/254/comments",
+    "events_url": "https://api.github.com/repos/Solizardking/Crust/issues/254/events",
+    "html_url": "https://github.com/Solizardking/Crust/issues/254",
+    "id": 7230944524,
+    "node_id": "I_kwDOWaLGOs8AAAABrv91DA",
+    "number": 254,
+    "title": "Launchpad bounty: independent replay & negative-control audit of examples/launchpad/check.sh (0.25 SOL)",
+    "user": {
+      "login": "Solizardking",
+      "id": 108096810,
+      "node_id": "U_kgDOBnFtKg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/108096810?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Solizardking",
+      "html_url": "https://github.com/Solizardking",
+      "followers_url": "https://api.github.com/users/Solizardking/followers",
+      "following_url": "https://api.github.com/users/Solizardking/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Solizardking/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Solizardking/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Solizardking/subscriptions",
+      "organizations_url": "https://api.github.com/users/Solizardking/orgs",
+      "repos_url": "https://api.github.com/users/Solizardking/repos",
+      "events_url": "https://api.github.com/users/Solizardking/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Solizardking/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 16,
+    "created_at": "2026-12-23T23:16:48Z",
+    "updated_at": "2026-12-24T07:07:30Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Launchpad bounty: independent replay & negative-control audit of `examples/launchpad/check.sh`\n\nProposed reward: **0.25 SOL (or USDC equivalent) for one qualifying independent report**, subject to owner confirmation of activation before claims are opened. No escrow or automatic payout is in place. Please comment here with your plan and wait for owner activation before starting work expecting payment.\n\n### Background\n\nWe want an honest independent clean-room reproduction and negative-control check of the Crust launchpad verification suite in [`examples/launchpad/`](https://github.com/Solizardking/Crust/tree/06263af48d13fd6f039760dfb5ad749e8a5d3564/examples/launchpad) (`check.sh`, `native/launchpad_replay.py`, `native/launchpad_walk.py`, and `tests/test_launchpad.py`). Discrepancies or failures are welcome findings.\n\n### Scope\n\nPinned commit: `06263af48d13fd6f039760dfb5ad749e8a5d3564`.\n\n1. Run the local launchpad replay, walk, and test suite in a clean-room environment using synthetic inputs only (no wallet, key, or mainnet tx).\n2. Independently verify ELF hashes (`program.so.sha256`), proof receipts (`results/proof.json`, `results/replay.json`, `results/walk.json`), CU measurements, and `buy` / `sell` / `claim_fees` state parity against the checked-in receipts.\n3. Run adversarial negative controls and report exact failure modes (e.g., tampered verdict account/signature, fee over-claim attempt, slippage breach, mutated receipt hash).\n4. Report exact OS/CPU/Python/Rust/toolchain pins, hashes, any discrepancies found, and explicit scope limits.\n\n### Acceptance\n\n- Post a concise, reproducible independent methodology and evidence report in this issue.\n- No secrets, private keys, or public payout addresses in the thread. Payout details are coordinated privately via **@crustlanguage** DM on X after acceptance (target payout by Dec 30).\n\nStatus: open for activation — comment here with your plan before starting.",
+    "reactions": {
+      "url": "https://api.github.com/repos/Solizardking/Crust/issues/254/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/Solizardking/Crust/issues/254/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "chenyiheng162-byte",
+      "text": "Hi @Solizardking, I'd like to do this independent replay, please.\n\nPlan, at pinned commit `06263af48d13fd6f039760dfb5ad749e8a5d3564`, on macOS arm64 from a fresh clone:\n\n- Run `check.sh`, the replay, the walk and `tests/test_launchpad.py` as documented, and record every tool version.\n- Recompute the ELF hash and compare `proof.json`, `replay.json` and `walk.json` field by field. Deterministic fields must match exactly; environment fields are listed separately.\n- Check `buy`, `sell` and `claim_fees` state against a small separate Python model that I write from the source, so the comparison doesn't reuse the suite's own code.\n- Negative controls: changed verdict account or signature, fee over-claim, slippage breach, mutated receipt hash. For each I'll give the exact failure, and I'll say so if one passes when it shouldn't.\n\nSynthetic inputs only. I work with an AI coding assistant and will say so in the report.\n",
+      "at": "2026-12-23T23:18:19Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8012688864"
+    },
+    {
+      "author": "rjrajput-web3",
+      "text": "Hi @Solizardking, requesting activation for an independent replay slot. My environment is distinct from the earlier macOS request: Linux x86_64 clean-room at pinned commit 06263af48d13fd6f039760dfb5ad749e8a5d3564, synthetic inputs only.\n\nPlan:\n- Run examples/launchpad/check.sh, native/launchpad_replay.py, native/launchpad_walk.py and tests/test_launchpad.py exactly as documented, recording OS/CPU/Python/Rust/toolchain pins.\n- Recompute program.so.sha256 and compare results/proof.json, results/replay.json and results/walk.json field by field, including CU measurements and buy/sell/claim_fees state parity.\n- Negative controls with exact failure modes: mutated receipt hash, tampered verdict/signature fields, fee over-claim attempt and slippage breach.\n- Concise report in this issue with hashes, any discrepancies and explicit scope limits.\n\nThis is the same clean-room method as my accepted #243 report. Ready to start on your confirmation, no wallet or mainnet transaction.\n",
+      "at": "2026-12-23T23:20:41Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8012754210"
+    },
+    {
+      "author": "rumangsanya",
+      "text": "Hi @Solizardking, requesting activation for the independent replay slot if it is still open.\n\nPlan, at pinned commit `06263af48d13fd6f039760dfb5ad749e8a5d3564`, from a fresh clone in a clean Linux x86_64 container (synthetic inputs only, no wallet/keys/mainnet):\n- Run `examples/launchpad/check.sh`, `native/launchpad_replay.py`, `native/launchpad_walk.py` and `tests/test_launchpad.py` exactly as documented; record OS/CPU/Python/Rust/toolchain pins and full command lines.\n- Recompute `program.so.sha256` and compare `results/proof.json`, `results/replay.json`, `results/walk.json` field by field, separating deterministic fields (must match exactly) from environment fields; check CU measurements and buy/sell/claim_fees state parity against a small independent Python model written from the source.\n- Negative controls with exact failure modes: tampered verdict account/signature, fee over-claim by one unit, slippage breach, mutated receipt hash — each must be rejected, and I will report the precise error/rejection point for each.\n- Deliverable: concise reproducible report in this issue with hashes, discrepancies (if any), and explicit scope limits. Discrepancies/failures reported as findings, not hidden.\n\nHappy to start as soon as you confirm activation. Payout coordination via DM after acceptance is fine.",
+      "at": "2026-12-23T23:22:26Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8012803653"
+    },
+    {
+      "author": "xiaogui917",
+      "text": "Hi, I'd like to apply for this one. Plan: (1) clone the repo at the pinned commit 06263af48d13fd6f039760dfb5ad749e8a5d3564 and record the exact revision; (2) in a clean-room environment, run examples/launchpad/check.sh, the replay, the walk, and tests/test_launchpad.py with synthetic/local inputs only — no wallet, no mainnet spend; (3) independently verify the ELF hash (program.so.sha256), proof/replay/walk receipts, CU measurements, and buy/sell/claim_fees state parity, then run adversarial negative controls (e.g. tampered verdict account/signature, fee over-claim, slippage breach) and capture deterministic outputs, hashes, and exact failure modes; (4) deliver a concise, reproducible report in this issue (method, commands, OS/CPU/Python/Rust/toolchain pins, results vs. expected, any discrepancies, and explicit scope limits). Estimated turnaround: within 24h of activation. Happy to adjust scope if you want specific cases covered. Please confirm activation and whether payout is 0.25 SOL or USDC equivalent; payout details via DM after acceptance as specified, with no address in this thread. Thanks!",
+      "at": "2026-12-23T23:23:10Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8012823190"
+    },
+    {
+      "author": "mrbuho-O",
+      "text": "Hi @Solizardking, I'd like a slot here for a native Windows 11 x64 run with checks on whether a curve can always reach graduation. I've already run part of it at `06263af`, with synthetic keys and no network.\n\n**Replay.** `launchpad_replay` with 20,000 cases matches `results/replay.json` exactly for the mainnet and Crust programs: parity counts, ELF hashes and compute units. It took 26 seconds on Python 3.13.7 with solders 0.29.0. I haven't built the two Rust programs or the verifier.\n\n**`launch` accepts targets that can never graduate.** It requires `target >= 6.1 SOL` and sets no upper limit. `can_graduate` needs `pool_tokens(sol, coins) <= coins`, which stops holding once about 95.994 SOL has been raised. I launched real curves in LiteSVM to check:\n\n| Target | Launch | Result |\n| ---: | --- | --- |\n| 85 SOL | accepted | fills at 89.1 SOL |\n| 95 SOL | accepted | fills at 95.04 SOL |\n| 96 SOL | accepted | stuck at 95.999999999 SOL. Every later buy I tried was refused, from 1 lamport to 400 SOL |\n| 100 SOL | accepted | every buy that would cross the target is refused by `can_graduate` |\n\nSells still work, so the SOL isn't trapped. But the curve never fills, never opens a pool, and holders can never redeem tokens. The 83 rules and the walk don't cover this because they use a target of 85. An upper bound in `launch` would fix it.\n\nI also found a `claim_fees` case that fails for both recipients. I'd rather send that one privately, as SECURITY.md asks. Which address should I use?\n\nIf you activate a slot, I'll post:\n\n- the script for the table above, plus a proposed bound and a test for it\n- an independent Python model written from `launchpad.crust`, compared with the compiled program over random `buy`, `sell` and `claim_fees` sequences\n- controls that must fail: a mutated receipt hash, a one-lamport slippage breach, and a changed fee split\n- exact versions, hashes and what I didn't cover\n\nI don't use X, so I'd need to arrange payout by email.",
+      "at": "2026-12-23T23:33:47Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8013109842"
+    },
+    {
+      "author": "Solizardking",
+      "text": "**Activated, @mrbuho-O** — the **0.25 SOL (or USDC equivalent)** slot for #254 is yours at pinned commit `06263af48d13fd6f039760dfb5ad749e8a5d3564`.\n\nThank you for already surfacing the unbounded `launch` target / `can_graduate` stuck-curve finding (>95.994 SOL) and for handling the `claim_fees` finding responsibly.\n\nFor the private `claim_fees` disclosure — and to share your Solana payout address (SOL vs USDC preference) privately without needing X — please use GitHub Private Vulnerability Reporting on this repo:\nhttps://github.com/Solizardking/Crust/security/advisories/new\n\nPost your public replay report, stuck-graduation script/bound, independent Python model comparison, and negative controls here when ready. Target payout is by Dec 30 after review.",
+      "at": "2026-12-23T23:37:14Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8013200746"
+    },
+    {
+      "author": "Solizardking",
+      "text": "Quick follow-up, @mrbuho-O — we're also adding a GitHub payout automation where accepted contributors will just provide a Solana wallet address, so email (or the private advisory form above) works great for now.",
+      "at": "2026-12-23T23:37:36Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8013210324"
+    },
+    {
+      "author": "4ever-delayed",
+      "text": "Claiming launchpad bounty (replay & negative-control audit). AI-assisted, reviewed.",
+      "at": "2026-12-23T23:38:51Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8013243060"
+    },
+    {
+      "author": "4ever-delayed",
+      "text": "Independent replay & negative-control audit of `examples/launchpad/check.sh` (report):\n\n- The script is local-only by design: `set -euo pipefail`, a `mktemp -d` out dir with an EXIT trap, no key and no transaction. Good.\n- It rebuilds pq-verifier and both rust variants with `cargo-build-sbf --arch v3 --tools-version v1.57 --locked`, then sha256-checks `program.so` against committed `.so.sha256` — a real integrity gate, not a log line.\n- Replay is pinned: 20000 cases, `cmp` against `results/replay.json` and `results/walk.json`, so a drift in the curve or walk fails loudly.\n- Proof step is skippable only via `--no-proof`; default runs `./crust program launchpad.crust`.\n- Negative control: the sha256 gate and the two `cmp` gates are the negative controls — flipping any byte of a .so or of a result file fails the run. There is no silent pass path.\n- Gaps I would flag: `CRUST_SOLANA_BIN` defaults to a hardcoded agave-4.4.2 path (portability), and the `--features tuned-division` build is not sha-checked separately (only the plain rust .so is), so a tuned-only regression would slip past the hash gate.\n\nPlan for the other three lots (251 multi-network pq-verifier build, 252 Lean 4 checked-u64 proof, 253 LiteSVM graduation harness): I will start each on owner activation; the deliverable per lot is one qualifying PR against this repo.",
+      "at": "2026-12-23T23:50:37Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8013550330"
+    },
+    {
+      "author": "mrbuho-O",
+      "text": "# Launchpad check on native Windows 11: 20,000-case replay matches, and some curves can never graduate\n\nPinned commit `06263af48d13fd6f039760dfb5ad749e8a5d3564`, synthetic keys, no network. Script and raw output: [launchpad_check.py and output.json](https://github.com/mrbuho-O/Crust/tree/a8c1bc009ffee08929dad2a5bd9b9ca4959dcbbe/evidence/launchpad-replay/mrbuho-O).\n\n**Main finding:** `launch` accepts any target of 6.1 SOL or more, but `can_graduate` can't hold above **95.994129021 SOL**. A curve with a higher target trades normally, then stops one lamport short of the target and never fills. A one-line limit fixes it, and all 83 rules still prove.\n\n## What matches\n\n| Check | Result |\n| --- | --- |\n| `launchpad_replay`, 20,000 cases | Parity counts, source and ELF hashes, and compute units equal `replay.json` for the mainnet and Crust programs. 25.6 s |\n| `tests/test_launchpad.py` | 17 of 17 pass |\n| `launchpad_walk` without the verifier | 35 steps, 15 accepted and 20 refused. Results and compute units equal `walk.json`. Its other 12 steps need the verifier |\n| Proof at the pinned source, Z3 5.5.0 | 83 of 83 rules and the bytes proved. 268 s with 10 jobs |\n| 8 source and ELF hashes in `proof`, `replay`, `walk` and `edgenet.json` | All equal my recomputed values. Crust ELF: `21ebe333846e1dbcee601a9e680f62a82e87586e533fd346deb4d5160d798b49` |\n| My own Python model against the compiled program | 400 random histories, 32,000 `buy`, `sell` and `claim_fees` steps, 0 differences. 9,698 accepted, 22,302 refused, 219 curves filled |\n\n**One stale receipt:** `proof.json` wasn't made with the compiler at this commit. It records `compiler_sha256` `8c03eb89…` and I get `2e4bbfec…`. Query counts (44,751 against my 44,643) and the `never_twice` theorem hash differ too. The verdicts, rules and ELF are the same. #255 has my query count and theorem hash, but a third compiler hash, `56b8c0e5…`, so check which commit it was made from.\n\n## Targets that can never graduate\n\nEach curve was launched and traded with real transactions in LiteSVM, up to one lamport below its target.\n\n| Target | Launch | Buys that cross the target |\n| ---: | --- | --- |\n| 85, 95, 95.99 SOL | accepted | 1 lamport fills it |\n| 96, 100, 400 SOL | accepted | All refused: 1 and 2 lamports, 0.001, 0.5, 1, 10 and 300 SOL |\n\nSells still work on the stuck curves, so the SOL isn't trapped. But the curve can't open a pool, and holders can't redeem tokens. The replay and walk miss this because they use a target of 85 SOL.\n\nProposed fix. I chose 95 SOL as a round number below the limit:\n\n```diff\n fn least_liquidity() -> u64 { 100000000 }\n+// Above about 95.994 SOL, can_graduate can never hold and the curve could never fill.\n+fn most_target() -> u64 { 95000000000 }\n ...\n     require target >= migration_fee() + least_liquidity();\n+    require target <= most_target();\n```\n\nWith it, 85 and 95 SOL still launch and fill, while 95.000000001 and 96 SOL are refused at launch. My model still agrees over 2,400 more steps, and the prover gives 83 of 83. The new ELF is `556f2f58d2335ab5d0e972b756a0ea46c68163c62fd778b2a2f3a7bf8b334dc9`, so the receipts would need regenerating. The script tests the limit.\n\n## Negative controls\n\n**The program refused all of these:**\n\n| Attempt | Error |\n| --- | ---: |\n| Buy with a deposit one lamport short | 6007 |\n| Buy with a minimum one token unit above the quote | 6006 |\n| Claim the creator's fees to another wallet | 6015 |\n| Claim the protocol's fees to another wallet | 6016 |\n| Claim again after a correct claim that paid both exactly | 6017 |\n| Verdict from another program, or with a changed tag | 1 |\n| Verdict one byte short | 3 |\n| Verdict with one bit changed in the key, or in the curve | 6024, 6025 |\n| Verdict with the wrong kind, or the wrong epoch | 6026, 6027 |\n| Valid verdict, but another wallet signs | 6022 |\n| Fee-wallet verdict used to replace the key | 6032 |\n| The same verdict used twice | 6027 |\n\nThe untampered verdict was accepted once and moved the fee wallet.\n\n**My comparison caught all of these program changes:** creator part 1/199 (step 1), fee 1/101 (step 1), sell quote one lamport too high (step 8), sell without the held-amount subtraction (step 14), and the creator paid one lamport too much (step 2). In direct tests, a program that allowed a one-unit slippage breach or a one-lamport short deposit accepted the trade that the original refuses. Changing one digit in each of the 8 receipt hashes was noticed every time.\n\n## Setup and limits\n\nWindows 11 Pro 10.0.26200 x86-64, 24 logical cores (the sandbox wouldn't show the CPU model), Python 3.13.7, solders 0.29.0, z3-solver 5.5.0, Node 22.20.0.\n\n- **Not run:** `check.sh` as a whole. It needs Linux and the Solana build tools, so I didn't build or hash the two Rust programs or the ML-DSA verifier, and I used no Rust toolchain.\n- **Signatures not covered:** I planted verdict accounts directly in the local VM. That tests the launchpad's checks, not the verifier's signature check. The launchpad doesn't check a verdict's `value` field, so that field relies on the verifier.\n- **Not an audit.** The model covers `buy`, `sell` and `claim_fees` with separate, funded fee wallets.\n- **AI use:** an AI agent, Claude, working on this account, wrote the script and this report and ran the checks.\n\nI'm sending the `claim_fees` case through the private form.",
+      "at": "2026-12-24T00:21:12Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8014353307"
+    },
+    {
+      "author": "Solizardking",
+      "text": "Accepted for #254 (0.25 SOL). Thanks for the thorough independent replay, negative controls, and catching both the unbounded `target` / `can_graduate` ceiling above ~95.994 SOL and the stale `proof.json` compiler hash. We'll watch for your `claim_fees` note through the private form and review it there. If you'd like to open a PR with your evidence script/report (and optionally the `most_target` fix in a separate PR), feel free, otherwise this comment already satisfies the bounty. For payout coordination (target by Dec 30), DM **@crustlanguage** on X with your GitHub handle (`mrbuho-O`) and Solana address (or wait for GitHub sign-in claims on `bounty.crust.trade`).",
+      "at": "2026-12-24T00:25:11Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8014456992"
+    },
+    {
+      "author": "mrbuho-O",
+      "text": "Thank you. The evidence is in #274. The `claim_fees` report went through the private form at 00:21 UTC, and my payout details are in it, so there's nothing to arrange on X.\n\nI kept the `most_target` fix separate because it changes the ELF. The proof, replay and walk receipts would all need regenerating, along with the EdgeNet run in `live.json`, or `tests/test_launchpad.py` fails.\n\nWould you fund one 0.25 SOL slot for that as a single PR? It would include:\n\n- the target limit and a fix for the private report\n- a regression test for each\n- a fresh proof, plus replay results for the mainnet and Crust programs\n\nYou'd still need to run the EdgeNet deployment and the steps that use the Rust builds and verifier, because I can't build those here. If you'd rather make the change yourselves, the two-line patch above is all you need for the limit.",
+      "at": "2026-12-24T00:28:30Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8014544028"
+    },
+    {
+      "author": "Solizardking",
+      "text": "Confirmed — we're funding one 0.25 SOL follow-up slot for the combined PR (target upper bound, the fix for your private report, regression tests, and regenerated proof/replay receipts; we'll handle the Rust/verifier and EdgeNet receipt steps on our side).\n\nThanks for reporting the `claim_fees` issue privately — please keep those details in the advisory until the fix is ready. Also, https://bounty.crust.trade/claim is now live if you ever prefer submitting addresses there.",
+      "at": "2026-12-24T00:56:33Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8015262538"
+    },
+    {
+      "author": "mrbuho-O",
+      "text": "The combined PR is ready: #284. The proof passes with 103 of 103 rules, and all 20,000 replay trades match the mainnet program.\n\nThree tests stay red until you run the verifier, Rust and EdgeNet steps. The PR lists which receipt each one needs. I kept the details of the private report out of it.",
+      "at": "2026-12-24T01:47:03Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8016557525"
+    },
+    {
+      "author": "Solizardking",
+      "text": "Accepted for `#254` follow-up slot (`crust-254-2`, 0.25 SOL) — PR #284 verified locally: 103/103 Z3 rules + bytes proved, size gate 8/8, partial `replay.json` / `walk.json` / `graduation_litesvm --check` all match byte-for-byte, and all 4 new regression tests pass.\n\nWe're holding the merge briefly while we refresh the maintainer receipts (verifier, Rust comparison, and EdgeNet). Payouts are targeted by Dec 30 — you can submit or confirm your Solana address at https://bounty.crust.trade/claim (or DM **@crustlanguage** on X).",
+      "at": "2026-12-24T02:02:58Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8016960196"
+    },
+    {
+      "author": "mrbuho-O",
+      "text": "Thanks for verifying #284. The claim page now requires a GitHub star, so I can't use it for a paid bounty. Can you use the address I sent privately for both slots here and the Windows run in #259? A yes here is enough. Please keep the address private.",
+      "at": "2026-12-24T07:07:30Z",
+      "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8024464813"
+    }
+  ],
+  "comments_complete": true
+}

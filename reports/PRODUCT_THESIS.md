@@ -7,7 +7,7 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 
 ## workflow_reliability — UNVALIDATED CLUSTER
 
-- independent_demand_count: 231
+- independent_demand_count: 234
 - payment_evidence_count: 2
 - platforms: ['GitHub', 'Hacker News', 'Shopify Community', 'n8n Community']
 - communities: ['Agenta-AI/agenta', "Ask HN: What's your current AI agentic setup?", 'Ask/Show HN', 'BuidlGuidl/ethevals', 'Codeberg.org Not Reachable', 'Commerce operator forum', 'Nasdaq erases all 2026 gains as AI sell-off dampens Anthropic’s second day', 'Should governments slow frontier AI? Jacob Coxon and Robin Hanson debate [video]', "Show HN: Glassbrain – Read your agent's brain, know what your agent knows", '[dead]', 'bad-antics/lateralus-lang', 'kouweizhu/agents-radar', 'n8n Jobs', 'n8n-io/n8n', 'open-pencil/open-pencil', 'useagenthq/useagent']
@@ -20,12 +20,12 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://github.com/n8n-io/n8n/issues/48671
+  - https://news.ycombinator.com/item?id=51029465
+  - https://community.shopify.com/t/how-is-ai-fitting-into-your-product-research-workflow-right-now/745404
   - https://github.com/n8n-io/n8n/issues/48577
   - https://news.ycombinator.com/item?id=51018530
   - https://news.ycombinator.com/item?id=51016505
-  - https://github.com/n8n-io/n8n/issues/48546
-  - https://github.com/n8n-io/n8n/issues/48498
-  - https://github.com/n8n-io/n8n/issues/48443
 
 ## supplier_sourcing — UNVALIDATED CLUSTER
 
