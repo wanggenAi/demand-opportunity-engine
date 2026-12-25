@@ -1,0 +1,112 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48709",
+  "collected_at": "2026-12-25T08:57:27.924854+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48709",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48709/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48709/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48709/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48709",
+    "id": 7265025184,
+    "node_id": "I_kwDOC4Q8Qs8AAAABsQd8oA",
+    "number": 48709,
+    "title": "Production checklists show 'time saved' recommendations for unsupported workflow types",
+    "user": {
+      "login": "Sarulean",
+      "id": 104269607,
+      "node_id": "U_kgDOBjcHJw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/104269607?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Sarulean",
+      "html_url": "https://github.com/Sarulean",
+      "followers_url": "https://api.github.com/users/Sarulean/followers",
+      "following_url": "https://api.github.com/users/Sarulean/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Sarulean/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Sarulean/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Sarulean/subscriptions",
+      "organizations_url": "https://api.github.com/users/Sarulean/orgs",
+      "repos_url": "https://api.github.com/users/Sarulean/repos",
+      "events_url": "https://api.github.com/users/Sarulean/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Sarulean/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-25T06:30:40Z",
+    "updated_at": "2026-12-25T07:33:26Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nProduction checklists always show the 'Track time saved' recommendation, even for sub-workflows and error workflows which don't support them (https://docs.n8n.io/insights/#dynamic-time-saved). They also still have the 'Estimated time saved' option.  \n\n### To Reproduce\n\n1. Create a sub-workflow or error workflow.\n2. Publish the workflow.\n3. Observe the 'Track time saved' message.\n4. Open the workflow settings and observe 'Estimated time saved'. \n\n### Expected behavior\n\nThis option should be hidden until support is added for sub-workflows (or error workflows, though the docs (https://docs.n8n.io/insights/#dynamic-time-saved) only mention adding support for sub-workflows).\n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 3.7.5\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.15.1\n- nodeEnv: production\n- database: sqlite\n- executionMode: regular\n- concurrency: -1\n- license: enterprise (production)\n- consumerId: 0013b46e-4516-4144-a14f-27c7961f8af6\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n## pruning\n\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\n## client\n\n- userAgent: mozilla/5.0 (x11; linux x86_64; rv:162.0) gecko/20100101 firefox/162.0\n- isTouchDevice: false\n\n## cluster\n\n- instanceCount: 1\n- versions: 3.7.5\n- instances:\n  - instanceKey: 70a9578f-ea8d-40c8-ae19-ebabf4c053c4, hostId: main-41b871112c4d, instanceType: main, instanceRole: leader, version: 3.7.5\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2026-12-25T06:27:41.131Z\n\n### Operating System\n\nUbuntu Server 26.04.1 LTS host, Alpine Linux 3.25 in Docker\n\n### n8n Version\n\n3.7.5 (Docker)\n\n### Node.js Version\n\n26.15.1 (in Docker)\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48709/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48709/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @Sarulean,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10040\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10040](https://linear.app/n8n/issue/GHC-10040)",
+      "at": "2026-12-25T06:30:48Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48709#issuecomment-8058470927"
+    },
+    {
+      "author": "PRINCE-TIWARI07",
+      "text": "Hi @Sarulean,! I’d like to work on this issue.\n\nI plan to hide the time-saved recommendation and the related workflow setting for unsupported workflow types, and add tests to cover both supported and unsupported workflows.\n\nIs this approach aligned with the expected fix? I’d be happy to submit a PR if the issue is available for contribution.\n",
+      "at": "2026-12-25T07:22:05Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48709#issuecomment-8059580543"
+    }
+  ],
+  "comments_complete": true
+}

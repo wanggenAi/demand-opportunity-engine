@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/Solizardking/crust-svm/issues/5",
-  "collected_at": "2026-12-24T08:47:35.426004+00:00",
+  "collected_at": "2026-12-25T08:57:27.924854+00:00",
   "source": {
     "url": "https://api.github.com/repos/Solizardking/crust-svm/issues/5",
     "repository_url": "https://api.github.com/repos/Solizardking/crust-svm",
@@ -50,9 +50,9 @@
     "locked": false,
     "assignees": [],
     "milestone": null,
-    "comments": 6,
+    "comments": 14,
     "created_at": "2026-12-24T03:06:43Z",
-    "updated_at": "2026-12-24T07:22:44Z",
+    "updated_at": "2026-12-25T07:56:08Z",
     "closed_at": null,
     "assignee": null,
     "author_association": "OWNER",
@@ -130,6 +130,54 @@
       "text": "Hi, I would like to be considered for this slot if it is still available. I will wait for maintainer activation before starting work expecting payment.\n\nForks: https://github.com/rjrajput-web3/crust-svm and https://github.com/rjrajput-web3/Crust\n\nPlan: write a fee-split .crust example that fits the supported language, prove every ensures clause with 0 sorry and #print axioms output, build and verify the emitted .so, replay at least 500 generated vectors in LiteSVM with 0 mismatches, and wire it into scripts/check.sh. I recently submitted the LiteSVM differential harness for Crust #296 and the Lean lint proof for #297, so the toolchain setup is already in place on Linux.",
       "at": "2026-12-24T07:22:44Z",
       "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8024854839"
+    },
+    {
+      "author": "creasylol",
+      "text": "Hi @Solizardking — requesting maintainer activation for this Round 2 slot (crust-svm-3, new real-world `.crust` program with proved `ensures` & LiteSVM replay, 0.25 SOL) before starting work. Please confirm I am activated for this slot; I will not start work expecting payment until you confirm. I note other plans have been proposed here (escrow/fee-split, royalty splitter, order fulfilment), so I am proposing a distinct program to avoid duplication.\n\nStar/fork gate: I have starred and forked both repositories.\n- crust-svm fork: https://github.com/creasylol/crust-svm\n- Crust fork: https://github.com/creasylol/Crust\n\nPrior delivery: Tier 1 Crust #108, accepted PR #279 (https://github.com/Solizardking/Crust/pull/279).\n\nPlan, pinned to baseline 227bdf9 (Lean 4.36.0, LiteSVM 0.18.2):\n1. Implement `examples/vesting.crust` — a time-vested grant program strictly within the supported subset (no CPI, PDAs, `u128`, duplicate accounts or stack spills; checked `u64` arithmetic and account checks following `vault.crust`/`pool.crust` conventions): `open` (grantor, beneficiary, total, cliff and end slots via `Clock`), `record_funding` (rent-exempt reserve/backing check), `claim` (beneficiary-signed, only the vested-but-unclaimed amount), `revoke` (grantor-signed, unvested remainder only, vested amount preserved), and `close` once fully claimed/revoked.\n2. `ensures`/invariants covering: nothing claimable before the cliff, vested amount is monotone and never exceeds the total, `claimed + remaining == funded` conservation, only the recorded beneficiary/grantor can claim/revoke, revocation cannot claw back already-vested funds, backing above the reserve, and checked-arithmetic bounds on the vesting calculation.\n3. Prove every `ensures` clause (with `examples/vesting.proof.lean` if automation needs help): 0 `sorry`, standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), pasting `#print axioms` output, and explaining what the clauses capture and leave out.\n4. `crust-svm build` the program, show `crust-svm verify examples/vesting.crust build/vesting.so` passes, generate at least 500 vectors (including cliff/end boundary, early-claim, revoke-after-partial-claim and overflow cases) and replay them against the real ELF in LiteSVM 0.18.2 with 0 mismatches.\n5. Integrate into `scripts/check.sh`, run the full script, and submit a signed-off (`git commit -s`, Apache-2.0) PR from my fork against `main` with exact pins, commands, hashes, AI-assistance disclosure and honest scope limits.\n\nPlease activate me for crust-svm-3 if the slot is available, or let me know if this program choice is not wanted. Thank you!",
+      "at": "2026-12-24T11:47:14Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8031830628"
+    },
+    {
+      "author": "boopy253",
+      "text": "Submission for **crust-svm-3**: https://github.com/Solizardking/crust-svm/pull/12\n\nAdds `examples/subscription.crust` — a prepaid recurring-billing plan with `open`, `fund`, `charge`, `cancel` and `withdraw` (distinct from the other proposals here). All **28/28** `ensures` obligations are proved by automation with only `[propext, Classical.choice, Quot.sound]` (0 `sorry`, no proof file), the ELF is 4,144 bytes / 455 instructions, **720 vectors** replay in LiteSVM 0.18.2 with **0 mismatches** (200 accepted, 520 rejected as expected), and the full `scripts/check.sh` passes (exit 0, `real 378.60`, increment 12/12, `all checks passed`) — the `examples/*.crust` glob integrates it automatically. README example table updated.\n\nWhat the spec captures and omits (roles, exact debit/pay/conservation, billing-date advance, reserve-backed funding; no client-side lamport transfer, no auto-pull, no close/pro-rata) is documented in the PR. Done before activation, so nothing is owed unless you activate the slot.\n\nAI disclosure: Grok performed the work and local runs under the account owner's direction; the commit is signed off.",
+      "at": "2026-12-24T13:15:43Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8034131558"
+    },
+    {
+      "author": "boopy253",
+      "text": "Formalizing the activation request trail for **crust-svm-3** after my earlier submission comment: I request activation for slot `crust-svm-3` (0.25 SOL or USDC equivalent) before any payment is owed. The work in https://github.com/Solizardking/crust-svm/pull/12 (subscription example) was done and shared before activation; nothing is owed unless you activate the slot. My forks: https://github.com/boopy253/crust-svm and https://github.com/boopy253/Crust (starred). If the slot is already assigned, I'm happy to remain in the queue as backup if it is released. AI disclosure: Grok performed the work under the account owner's direction.",
+      "at": "2026-12-24T13:32:34Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8034576599"
+    },
+    {
+      "author": "Solizardking",
+      "text": "Activated for `@TANGJIE-0212` (slot `crust-svm-3`, 0.25 SOL or USDC equivalent, new real-world `.crust` program with proved ensures & LiteSVM replay, pinned to `227bdf9`, deadline `2027-01-06`).\n\nYou have the slot — please submit your PR against `Solizardking/crust-svm` `main` with the new example, all `ensures` clauses proved (0 `sorry`, standard axioms only, with `#print axioms` output), `crust-svm verify` passing on the emitted `.so`, and at least 500 generated vectors replayed in LiteSVM with 0 mismatches, integrated into `scripts/check.sh`.\n\nQuick reminder: to pass the payout claim gate at https://bounty.crust.trade/claim after acceptance, make sure your GitHub account has both **starred and forked** `Solizardking/Crust` (we can see both for `TANGJIE-0212` — thank you!).\n\n**Fairness note:** while slots are limited, we're giving one new open slot per contributor, so more people get a chance to take part. @rjrajput-web3 — thank you for your requests and plans; you already have #296 (`crust-296-1`) and #297 (`crust-297-1`) accepted. @rumangsanya — thank you for offering to take these on as well; you already hold the active slots on #295 (`crust-295-1`) and #305 (`crust-305-1`). @1032311094 — thank you for your plan here as well; you're activated on #3 (`crust-svm-1`).\n\nThank you to everyone who requested a slot here, including @chenyiheng162-byte, @creasylol and @boopy253. We really appreciate the plans and the work already shared. If the activated slot lapses or is released, the remaining requesters stay in the queue as backup. We're finishing out this current round, and then we'll run payouts on https://bounty.crust.trade/claim (payout deadline December 30, 2026). Thank you all for participating!",
+      "at": "2026-12-24T14:57:06Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8037015914"
+    },
+    {
+      "author": "TANGJIE-0212",
+      "text": "Submitted https://github.com/Solizardking/crust-svm/pull/17 for the activated `crust-svm-3` slot. Ready for review at `86c636a`.\n\nReceive 12, reserve 7, ship 3, then cancel. The order releases only 4, leaving 9 available, 0 held and 3 shipped. Adding one extra unit on cancellation in a local control made exactly `cancel.released` fail.\n\nFull `scripts/check.sh` passed locally. All 14 obligations proved with the standard axioms only, ELF verification passed, and LiteSVM 0.18.2 matched all 640 generated vectors with zero exclusions. The PR includes the axiom output, commands, hashes, scope limits and 20 additional local snapshot checks. Thank you!",
+      "at": "2026-12-24T16:19:29Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8039247088"
+    },
+    {
+      "author": "Solizardking",
+      "text": "Accepted: `crust-svm-3` for @TANGJIE-0212, 0.25 SOL or USDC equivalent, at `86c636a` ([PR #17](https://github.com/Solizardking/crust-svm/pull/17)).\n\nWe checked it at your baseline and again on the newest main. All 14/14 obligations are proved with no extra axioms, the binary matches your hash, and 640 replay cases had no mismatches. When we made cancel release one unit too many, the proof failed, as it should.\n\nTo get paid, star and fork Crust, then use the claim page at bounty.crust.trade/claim or DM `@crustlanguage` on X. Please don't post an address here.\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+      "at": "2026-12-24T17:16:26Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8040750865"
+    },
+    {
+      "author": "Solizardking",
+      "text": "@TANGJIE-0212 **Corrected:** this comment first said every bounty now needs a star and a fork. That was wrong for this one. Your slot keeps the terms it had when you were given it, so a star is not a condition of your payout. Your reward and deadline stay the same.\n\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+      "at": "2026-12-24T20:06:17Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8044917387"
+    },
+    {
+      "author": "TANGJIE-0212",
+      "text": "Thanks for checking the example on both baselines and for clearing up the eligibility question. I appreciated the extra care you took with the one-unit cancellation test.\n\nIt made me curious about a neighboring case: after a partial shipment, can cancelling one order disturb another order’s hold? I ran 144 extra LiteSVM snapshots on the submitted binary. With 24 units in stock, I varied the first reservation from 2 to 9, shipped every possible partial quantity, and kept 1, 2, 5 or 13 units aside for a second order. All 144 left exactly the second hold intact and kept the shipped count unchanged.\n\nIf a small regression fixture would help, I’d be happy to turn that into a table-driven test for the examples suite.",
+      "at": "2026-12-25T07:56:08Z",
+      "url": "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8060317519"
     }
   ],
   "comments_complete": true

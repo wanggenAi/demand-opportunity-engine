@@ -7,7 +7,7 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 
 ## workflow_reliability — UNVALIDATED CLUSTER
 
-- independent_demand_count: 234
+- independent_demand_count: 237
 - payment_evidence_count: 2
 - platforms: ['GitHub', 'Hacker News', 'Shopify Community', 'n8n Community']
 - communities: ['Agenta-AI/agenta', "Ask HN: What's your current AI agentic setup?", 'Ask/Show HN', 'BuidlGuidl/ethevals', 'Codeberg.org Not Reachable', 'Commerce operator forum', 'Nasdaq erases all 2026 gains as AI sell-off dampens Anthropic’s second day', 'Should governments slow frontier AI? Jacob Coxon and Robin Hanson debate [video]', "Show HN: Glassbrain – Read your agent's brain, know what your agent knows", '[dead]', 'bad-antics/lateralus-lang', 'kouweizhu/agents-radar', 'n8n Jobs', 'n8n-io/n8n', 'open-pencil/open-pencil', 'useagenthq/useagent']
@@ -20,16 +20,16 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://github.com/n8n-io/n8n/issues/48709
+  - https://github.com/n8n-io/n8n/issues/48706
   - https://github.com/n8n-io/n8n/issues/48671
   - https://news.ycombinator.com/item?id=51029465
   - https://community.shopify.com/t/how-is-ai-fitting-into-your-product-research-workflow-right-now/745404
   - https://github.com/n8n-io/n8n/issues/48577
-  - https://news.ycombinator.com/item?id=51018530
-  - https://news.ycombinator.com/item?id=51016505
 
 ## supplier_sourcing — UNVALIDATED CLUSTER
 
-- independent_demand_count: 31
+- independent_demand_count: 32
 - payment_evidence_count: 2
 - platforms: ['GitHub', 'Hacker News', 'Shopify Community']
 - communities: ['AddisonJPratt/CAD-ADE', 'Anita-1908/ANITA-KUMARI', 'Ask/Show HN', 'Commerce operator forum', 'Luminous-Dynamics/symtropy', 'Mobioos/hrmsmob', 'gary23w/f-ck_data_brokers', 'gchen19/SilkRoute-public', 'lakesidegamedev/AHDGame', 'n8n-io/n8n', 'zack-hum/coffee-intelligence-v1.1']
@@ -44,17 +44,17 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Representative evidence:
   - https://github.com/gchen19/SilkRoute-public/issues/588
   - https://community.shopify.com/t/checking-variant-image-assignments-before-a-shopify-csv-import/743763
+  - https://community.shopify.com/t/how-do-you-update-prices-when-your-suppliers-costs-change/743207
   - https://community.shopify.com/t/how-does-one-go-about-buying-stocks-from-various-suppliers/743002
   - https://community.shopify.com/t/how-do-your-suppliers-send-you-invoices/736674
   - https://github.com/Mobioos/hrmsmob/issues/1395
-  - https://community.shopify.com/t/how-are-you-getting-supplier-deliveries-into-shopify-stock/735274
 
 ## browser_automation — UNVALIDATED CLUSTER
 
-- independent_demand_count: 23
+- independent_demand_count: 24
 - payment_evidence_count: 1
 - platforms: ['GitHub', 'Hacker News', 'Shopify Community']
-- communities: ['After a year of tinkering, my factory is finally running smoothly', 'Ask/Show HN', 'Commerce operator forum', 'Understanding Email Encryption (2025)', 'datnguyenquy94/news-radar', 'n8n-io/n8n', 'useagenthq/useagent', 'wxt040218-source/agents-radar']
+- communities: ['After a year of tinkering, my factory is finally running smoothly', 'Ask/Show HN', 'Commerce operator forum', 'Firecracker vs. GVisor for AI Agent Sandboxes', 'Understanding Email Encryption (2025)', 'datnguyenquy94/news-radar', 'n8n-io/n8n', 'useagenthq/useagent', 'wxt040218-source/agents-radar']
 - repeated_pain: Repeated manual browser work is costly or brittle.
 - current_alternatives: Playwright, Selenium, vendor APIs and open-source browser agents.
 - productization_potential: Needs one repeated workflow and paying buyers before standardization.
@@ -64,12 +64,12 @@ Small desk/interview validations run in parallel in DAILY_MONEY_PORTFOLIO.md, ev
 - Action: WATCH (no standardized product build authorized by evidence)
 - Pre-build validation: Ask consenting operators to purchase one scoped diagnostic/verification pilot; record quotes and outcomes before building any product.
 - Representative evidence:
+  - https://news.ycombinator.com/item?id=51045468
   - https://github.com/n8n-io/n8n/issues/48500
   - https://community.shopify.com/t/product-csv-import-checklist-handles-skus-prices-and-images/743032
   - https://github.com/n8n-io/n8n/issues/47923
   - https://github.com/n8n-io/n8n/issues/47696
   - https://github.com/wxt040218-source/agents-radar/issues/58
-  - https://news.ycombinator.com/item?id=50869595
 
 ## voice_agent_qa — UNVALIDATED CLUSTER
 

@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://hn.algolia.com/api/v1/items/50953543",
-  "collected_at": "2026-12-21T08:49:42.614233+00:00",
+  "collected_at": "2026-12-25T08:57:27.924854+00:00",
   "source": {
     "author": "CaffeineDuck",
     "children": [
@@ -25,7 +25,7 @@
     "id": 50953543,
     "options": [],
     "parent_id": null,
-    "points": 6,
+    "points": 7,
     "story_id": 50953543,
     "text": "Hi HN, I’m Samrid from CrowdVolt. We fully embrace agentic development, which primarily gets done through headless agents running on linux boxes essentially non-stop.<p>The issue we found is they could write changes to our RN&#x2F;expo app, but without a Mac in the loop there was no way for the agent to validate changes. We gave our agents access to cloud Mac runners but this quickly became infeasible due to exorbitant cost.<p>We targeted arm64 Linux specifically so we could run simulator binaries built for Apple Silicon without CPU emulation. The hard part was everything around the CPU. We use Darling for Darwin syscall compatibility and Mach IPC. For graphics, Indium translates Metal to Vulkan, and Mesa’s lavapipe renders everything on the CPU.<p>In addition to our sped-up development flow, our 40 UI flows now take about 7.5 minutes on a pre-warmed 8-vCPU arm64 VM, compared to about 12 minutes on a 12-vCPU M4 Mac runner (Blacksmith). At GitHub&#x27;s per-minute pricing, that works out to roughly 10x cheaper.<p>Today, we’re open sourcing frostline under GPL-3.0. We’re still pretty early and working to improve parity and density. Would love to hear what breaks when you throw your apps at it. Happy to answer any questions.<p><a href=\"https:&#x2F;&#x2F;frostline.sh\" rel=\"nofollow\">https:&#x2F;&#x2F;frostline.sh</a>",
     "title": "Show HN: Frostline – Run iOS Simulator Apps on ARM64 Linux",
