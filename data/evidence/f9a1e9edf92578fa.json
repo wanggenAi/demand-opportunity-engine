@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/Mikepeerawit-com/awardley/issues/226",
+  "collected_at": "2026-12-26T08:36:34.286753+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/Mikepeerawit-com/awardley/issues/226",
+    "repository_url": "https://api.github.com/repos/Mikepeerawit-com/awardley",
+    "labels_url": "https://api.github.com/repos/Mikepeerawit-com/awardley/issues/226/labels{/name}",
+    "comments_url": "https://api.github.com/repos/Mikepeerawit-com/awardley/issues/226/comments",
+    "events_url": "https://api.github.com/repos/Mikepeerawit-com/awardley/issues/226/events",
+    "html_url": "https://github.com/Mikepeerawit-com/awardley/issues/226",
+    "id": 7276169403,
+    "node_id": "I_kwDOT1c4WM8AAAABsbGIuw",
+    "number": 226,
+    "title": "Child rows are not tied to their parent's Org",
+    "user": {
+      "login": "mikepeerawit",
+      "id": 63909566,
+      "node_id": "MDQ6VXNlcjYzOTA5NTY2",
+      "avatar_url": "https://avatars.githubusercontent.com/u/63909566?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mikepeerawit",
+      "html_url": "https://github.com/mikepeerawit",
+      "followers_url": "https://api.github.com/users/mikepeerawit/followers",
+      "following_url": "https://api.github.com/users/mikepeerawit/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mikepeerawit/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mikepeerawit/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mikepeerawit/subscriptions",
+      "organizations_url": "https://api.github.com/users/mikepeerawit/orgs",
+      "repos_url": "https://api.github.com/users/mikepeerawit/repos",
+      "events_url": "https://api.github.com/users/mikepeerawit/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mikepeerawit/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 11811716825,
+        "node_id": "LA_kwDOT1c4WM8AAAACwAh-2Q",
+        "url": "https://api.github.com/repos/Mikepeerawit-com/awardley/labels/ready-for-agent",
+        "name": "ready-for-agent",
+        "color": "ededed",
+        "default": false,
+        "description": "Fully specified, ready for an AFK agent",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-25T18:34:28Z",
+    "updated_at": "2026-12-25T18:36:09Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "COLLABORATOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "Foreign keys on the child tables (`tender_items`, `quotes`, `tender_item_assignees`, `no_supplier_found`, `quote_photos`, `reference_images`, `reminders`, `notifications`, and the user columns) reference the parent's `id` alone. RLS checks the row's own `org_id` but nothing checks that it matches the parent's, so a row can carry one Org's id while pointing at another Org's Tender, Item or user.\n\nNothing can be read across Orgs this way. The effect is on integrity: the nightly reminder run reads Items and sourcing rows by Tender through the service role (`src/lib/reminders/send.ts`) without an Org filter on those reads, so a mismatched row would be counted with the parent's Org. It needs the parent's id, which is random.\n\nSource: Claude security review, 26 Dec 2026 (confirmed on the local test database). Fix: composite foreign keys, `(org_id, parent_id) references parent(org_id, id)`, on every child table; and add the Org filter to the embedded Item and sourcing reads in `send.ts`.\n\nTo queue this, add the `ready-for-agent` label.",
+    "reactions": {
+      "url": "https://api.github.com/repos/Mikepeerawit-com/awardley/issues/226/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/Mikepeerawit-com/awardley/issues/226/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

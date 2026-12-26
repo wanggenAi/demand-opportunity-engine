@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48716",
+  "collected_at": "2026-12-26T08:36:34.286753+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48716",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48716/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48716/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48716/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48716",
+    "id": 7271965780,
+    "node_id": "I_kwDOC4Q8Qs8AAAABsXFkVA",
+    "number": 48716,
+    "title": "Date & Time node shifts or truncates dates with negative and half-hour UTC offsets",
+    "user": {
+      "login": "995114879",
+      "id": 37178607,
+      "node_id": "MDQ6VXNlcjM3MTc4NjA3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/37178607?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/995114879",
+      "html_url": "https://github.com/995114879",
+      "followers_url": "https://api.github.com/users/995114879/followers",
+      "following_url": "https://api.github.com/users/995114879/following{/other_user}",
+      "gists_url": "https://api.github.com/users/995114879/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/995114879/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/995114879/subscriptions",
+      "organizations_url": "https://api.github.com/users/995114879/orgs",
+      "repos_url": "https://api.github.com/users/995114879/repos",
+      "events_url": "https://api.github.com/users/995114879/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/995114879/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-25T13:52:37Z",
+    "updated_at": "2026-12-25T13:52:50Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## 背景\nThe Date & Time node (v2) parses every date input through `parseDate` in `packages/nodes-base/nodes/DateTime/V2/GenericFunctions.ts`. When no timezone is supplied (the default \"Format a Date\" behavior, which should keep the input's own timezone), the helper tries to recover the offset from the string before converting with `moment(date).toISOString()` and then forcing `Etc/UTC`. That recovery only checks for a literal `+` and takes the first two offset digits, so negative offsets and offsets with minutes are not preserved. Many real-world ISO 8601 timestamps (North/South America, India, Nepal, Australia) hit this path.\n\n## 当前行为\nFor `Format a Date` with format `yyyy-MM-dd HH:mm` and \"Use Workflow Timezone\" disabled: `2024-01-01T10:00:00-05:00` outputs `2024-01-01 15:00` (shifted to UTC) instead of `2024-01-01 10:00`, while `2024-01-01T10:00:00+05:00` correctly outputs `2024-01-01 10:00`. An offset with minutes such as `2024-01-01T10:00:00+05:30` outputs `2024-01-01 09:30` because only `05` is read and `:30` is dropped.\n\n## 期望行为\n`parseDate` preserves the input's own UTC offset when no explicit timezone option is given, and converts to the supplied timezone when one is given. `Format a Date` with \"Use Workflow Timezone\" disabled returns `2024-01-01 10:00` for both `2024-01-01T10:00:00-05:00` and `2024-01-01T10:00:00+05:30`, matching the existing behavior for `+05:00`.\n\n## 验收标准\n- A unit test calling `parseDate` with `2024-01-01T10:00:00-05:00` yields a Luxon DateTime whose `toFormat('yyyy-MM-dd HH:mm')` is `2024-01-01 10:00` and whose `offset` is `-300`, without passing a timezone option.\n- A unit test calling `parseDate` with `2024-01-01T10:00:00+05:30` yields `2024-01-01 10:00` with `offset` `330`, without passing a timezone option.\n- Existing DateTime node workflow tests under `packages/nodes-base/nodes/DateTime/test/node` continue to pass under `TZ=UTC`.\n- No files outside `packages/nodes-base/nodes/DateTime/` are modified.\n\n## 验证命令\n- TZ=UTC pnpm --filter n8n-nodes-base test nodes/DateTime/test/GenericFunctions.test.ts\n- TZ=UTC pnpm --filter n8n-nodes-base test nodes/DateTime/test/node/DateTime.test.ts\n- pnpm --filter n8n-nodes-base typecheck\n\n## 范围\n- packages/nodes-base/nodes/DateTime/V2/GenericFunctions.ts\n- packages/nodes-base/nodes/DateTime/test/GenericFunctions.test.ts\n\n## 非目标\n- Changing the UI descriptions or options of the Date & Time node\n- Reworking timezone handling in the legacy v1 Date & Time node\n- Changing the public signatures of `parseDate` or other exported helpers\n- Modifying CI workflow files\n\n> Agent 依据：Maintainers of n8n regularly merge small node bug fixes that come with focused unit tests (recent examples include `fix(Yourls Node)` and `fix(Splunk Node)`). The \"Use Workflow Timezone\" option explicitly promises to fall back to the input's timezone when disabled, and the current `+`/two-digit offset heuristic visibly breaks that promise for negative and half-hour offsets. A fix inside `parseDate` is a single-file change, keeps the public API intact, is fully covered by a new unit test, and carries low regression risk, so it is easy to review and merge.\n\n<!-- software-factory-agent: n8n -->\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48716/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48716/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @995114879,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10041\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10041](https://linear.app/n8n/issue/GHC-10041)",
+      "at": "2026-12-25T13:52:48Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48716#issuecomment-8067974876"
+    }
+  ],
+  "comments_complete": true
+}

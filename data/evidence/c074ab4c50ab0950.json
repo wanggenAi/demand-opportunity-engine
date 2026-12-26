@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/jwincek/producerkit/issues/118",
+  "collected_at": "2026-12-26T08:36:34.286753+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/jwincek/producerkit/issues/118",
+    "repository_url": "https://api.github.com/repos/jwincek/producerkit",
+    "labels_url": "https://api.github.com/repos/jwincek/producerkit/issues/118/labels{/name}",
+    "comments_url": "https://api.github.com/repos/jwincek/producerkit/issues/118/comments",
+    "events_url": "https://api.github.com/repos/jwincek/producerkit/issues/118/events",
+    "html_url": "https://github.com/jwincek/producerkit/issues/118",
+    "id": 7284654841,
+    "node_id": "I_kwDOSDqCRM8AAAABsjMC-Q",
+    "number": 118,
+    "title": "Formulas: percent-of-base recipes linked to Sources, pre-orders and costs",
+    "user": {
+      "login": "jwincek",
+      "id": 47877812,
+      "node_id": "MDQ6VXNlcjQ3ODc3ODEy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/47877812?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/jwincek",
+      "html_url": "https://github.com/jwincek",
+      "followers_url": "https://api.github.com/users/jwincek/followers",
+      "following_url": "https://api.github.com/users/jwincek/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jwincek/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jwincek/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jwincek/subscriptions",
+      "organizations_url": "https://api.github.com/users/jwincek/orgs",
+      "repos_url": "https://api.github.com/users/jwincek/repos",
+      "events_url": "https://api.github.com/users/jwincek/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jwincek/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 12056917148,
+        "node_id": "LA_kwDOSDqCRM8AAAACzqX0nA",
+        "url": "https://api.github.com/repos/jwincek/producerkit/labels/wishlist",
+        "name": "wishlist",
+        "color": "C5DEF5",
+        "default": false,
+        "description": "An idea worth keeping. Not planned, not owed.",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-26T05:17:48Z",
+    "updated_at": "2026-12-26T05:17:48Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "A bakery's recipe is a list of ingredients, each a percentage of the total flour (baker's percentages). The same shape turns up in two other profiles: a pottery glaze, where the base materials total 100 and colourants are added on top, and a farm ferment, where the salt is about 2% of the vegetable weight. ProducerKit already holds what such a recipe connects to — Sources, products, pre-orders — so a formula stored here could do things a spreadsheet cannot.\n\nThis was prototyped as a spreadsheet first. The figures and layout below are the ones that held up in review.\n\n## What it would do\n\n- **A bake list from pre-orders.** `producerkit/get-harvest-list` already totals active pre-orders by pickup date and product (\"the sheet a farmer takes to the field\"). Multiplied by each product's formula and portion, it becomes a production sheet: each stage to build and when to start it, the final-mix weights, and how much to pull from each Source.\n- **Sourcing figures worked out, not typed.** \"92% regional grain\" on a product page, computed from the formula lines and their Sources, and updated when a supplier changes.\n- **Cost per unit** from Source prices.\n- **Rename a mill once**, and every formula and product page that links to it follows.\n\n## Data model\n\n```\npkit_formula   new post type, private (public: false, show_ui: true; REST and abilities staff-only)\n  post_title                 \"Country sourdough\"\n  _pkit_formula_lines        array<object>   (REST schema needs `items`)\n      id         string      stable, so stages can refer to it\n      name       string      \"Whole rye flour\"\n      role       base | liquid | other\n      percent    number      share of the base total (78 = 78%)\n      source_id  int         pkit_source; 0 = none\n  _pkit_formula_stages       array<object>   (a levain, a poolish, a soaker)\n      id, name, lead_hours\n      portions   { line_id: percent }        how much of each line goes into the stage\n  _pkit_formula_loss         number          bake or drying loss %, for net-weight labels\n  _pkit_formula_notes        string          method\n\npkit_product   gains\n  _pkit_formula_id           int\n  _pkit_formula_portion      number          grams of formula per unit sold\n\npkit_source    gains\n  _pkit_source_regional      boolean\n  _pkit_source_price_per_kg  number          (see \"Decide before building\")\n```\n\nNames stay trade-neutral, and profiles supply the words, the way `pkit_material` reads \"Flour\" to a baker. A label filter reaches the screen but not storage, a REST response or a CSV header (#63), so \"levain\", \"flour\" and \"hydration\" never appear in a key.\n\nWhy a post type and not product meta:\n\n- **One formula serves several products** — a 900 g boule, a 450 g batard and 100 g rolls from one dough; one glaze on many pots.\n- **Formulas are trade secrets.** A private type keeps them off the front end, and products show only derived facts. Per-line percentages are never public: they give the formula away.\n- **History for free.** Registering the fields with `revisions_enabled` records every change to a formula.\n\n## Nothing derived is stored\n\nOne pure, unit-tested calculator, called by everything else. The editor's preview fetches from REST rather than reimplementing the math in JavaScript.\n\n- base weight = portion × units ÷ total percent; each line = base weight × its percent\n- stage weights; final mix = line total − its stage portions\n- column totals: total percent, total weight, stage total percent, stage weight, final-mix weight\n- the ratios a profile declares. For the Bakery profile: hydration (liquid ÷ base), prefermented base (stage base ÷ base), stage hydration, and the stage both as a % of total base and as a % of final-mix base. Bakers quote the levain both ways, so show both.\n- regional share = base percent whose Source is regional ÷ base total\n- cost = Σ line weight × Source price; per unit = cost ÷ units\n\nThe prototype's numbers make a ready test fixture. 48 units × 0.85 kg; bread flour 59%, whole wheat 25%, rye 16%; water 78%; salt 2%; levain = whole wheat 5% + rye 10% + water 15%. Expect: 40.8 kg dough, 22.667 kg flour, 180% total, 34.0 kg final mix, and 6.8 kg of levain, which is 30.0% of total flour and 35.3% of final-mix flour.\n\n## Display\n\nWhat held up in review of the prototype:\n\n- **Weights in kg**, to three decimals, so salt still reads to the gram (0.453). A display-unit setting, with kg as the default.\n- **A totals row** under the lines table: 180% · 40.8 kg · 30% · 6.8 kg · 34.0 kg · cost.\n- **Batch and per unit as two columns of one table** (dough, flour, levain, final mix, flour cost, ingredient cost), not as paired labels.\n- **Ratios beside the lines**, where they are watched while percentages change. Batch amounts and costs go in a separate planning view.\n- **Costs show \"—\" until every base line has a price**, so a half-priced formula cannot show a misleadingly low cost.\n\n## Decide before building\n\n- **Two homes for a product's sources.** `Sources\\for_product()` reads `_pkit_source_ids`. Once formulas exist, a product's sources also live in its formula lines: the same fact under two keys. Proposal: a product with a formula takes its sources from the lines, and `_pkit_source_ids` stays for products without one, such as vegetables. `for_product()` answers both, and every caller goes through it.\n- **Where prices live.** On the Source is simplest, but one mill may sell several flours at different prices. Per-line prices instead, or one Source per product a supplier sells?\n- **Walk-in stock.** A bake list wants pre-orders plus what goes on the shelf, but `quantity_note` in the availability table is free text and cannot be summed.\n- **The seed starter in a levain:** its own line, or ignored?\n- **Add-ons.** `get_registered_modules()` is not filterable, so no add-on can register a module. That is fine while this lives in ProducerKit. It matters if bakery process features — fermentation scheduling, dough temperature, starter logs, oven loading — ever become an add-on, which is where the line between this module and a separate bakery plugin falls.\n\n## Per-profile switches\n\nA `'formula' => [ … ]` key in a profile. Bakery turns on stages, loss and its ratios; Pottery turns on lines only; Farm might turn it on for ferments. The module stays off unless an active profile declares it, and is toggleable like Pre-Orders.\n\n## Prior art\n\nOpen-source baker's-percentage calculators exist, but none that I found link a formula to its sourcing or to orders, and there is no WordPress plugin for it in the directory. Bready (self-hosted, closed source, PolyForm Noncommercial) has orders and production sheets but no sourcing.\n\n## Not before listing\n\nEvery key above freezes the day it ships. Build it after the WordPress.org listing, and only once a bakery using ProducerKit wants it. The spreadsheet prototype covers the need until then, and will show which fields actually get used.\n\nNot planned. Filed because the shape generalises across three existing profiles, and the groundwork — Sources, profiles, the harvest list — is already in place.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/jwincek/producerkit/issues/118/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/jwincek/producerkit/issues/118/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}
