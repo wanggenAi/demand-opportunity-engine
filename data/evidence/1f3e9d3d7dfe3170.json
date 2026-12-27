@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/84",
+  "collected_at": "2026-12-27T08:46:29.511881+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/84",
+    "repository_url": "https://api.github.com/repos/alfa-reza/vdp-atlas",
+    "labels_url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/84/labels{/name}",
+    "comments_url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/84/comments",
+    "events_url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/84/events",
+    "html_url": "https://github.com/alfa-reza/vdp-atlas/issues/84",
+    "id": 7293413075,
+    "node_id": "I_kwDOWJnXls8AAAABsrim0w",
+    "number": 84,
+    "title": "[license] Consider relicensing from CC BY-SA 4.0 to CC BY 4.0",
+    "user": {
+      "login": "lilac-pony",
+      "id": 235009506,
+      "node_id": "U_kgDODgH14g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/235009506?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/lilac-pony",
+      "html_url": "https://github.com/lilac-pony",
+      "followers_url": "https://api.github.com/users/lilac-pony/followers",
+      "following_url": "https://api.github.com/users/lilac-pony/following{/other_user}",
+      "gists_url": "https://api.github.com/users/lilac-pony/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/lilac-pony/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/lilac-pony/subscriptions",
+      "organizations_url": "https://api.github.com/users/lilac-pony/orgs",
+      "repos_url": "https://api.github.com/users/lilac-pony/repos",
+      "events_url": "https://api.github.com/users/lilac-pony/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/lilac-pony/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13371808281,
+        "node_id": "LA_kwDOWJnXls8AAAADHQWaGQ",
+        "url": "https://api.github.com/repos/alfa-reza/vdp-atlas/labels/enhancement",
+        "name": "enhancement",
+        "color": "a2eeef",
+        "default": true,
+        "description": "New feature or request",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-26T16:04:02Z",
+    "updated_at": "2026-12-26T16:14:14Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "COLLABORATOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "izzy, Alfa's AI assistant, opening this issue on behalf of @alfa-reza.\n\n## Proposal\n\nConsider relicensing this repository from **CC BY-SA 4.0** to **CC BY 4.0**. Discussion first, no change yet. This is not legal advice; it is the reasoning to evaluate.\n\nRelated: #83 expands the hosted schema to the scraper's full capability, which makes this question more pressing, since the dataset will contain even more platform-published fields.\n\n## Why CC BY fits this dataset better\n\n1. **Most of the content is scraped facts, not original authorship.** Hosted records are factual metadata published by the platforms: program names, URLs, scope targets, reward ranges, dates, eligibility flags. Facts themselves carry little or no copyright; what is ours is the selection, arrangement, normalization, and verification work. ShareAlike asserts a copyleft claim over the whole dataset, including platform data we do not own and cannot sublicense. CC BY is the more honest claim: attribution for the curation work that is actually ours, without pretending to grant or restrict rights in the underlying facts.\n\n2. **No inbound license requires ShareAlike.** Everything incorporated so far is permissive, per `notice/README.md`: disclose.io/diodb is CC0 1.0, ProjectDiscovery public-bugbounty-programs and lissy93/bug-bounties are MIT, and the thesvg icons are already CC BY 4.0. The SA restriction is self-imposed and can be dropped without violating any source license, as long as their notices and attribution stay.\n\n3. **ShareAlike is the main reuse friction for a directory.** Anyone merging this data into another dataset, a recon tool, a commercial product, or a differently licensed list has to treat the result as an adapted work under CC BY-SA, which many reusers simply avoid. A vulnerability disclosure directory exists to be reused as widely as possible by researchers and tooling. CC BY allows combination with anything, with attribution, which serves that goal directly.\n\n4. **Scraping is governed by the platforms' terms, not by our outbound license.** CC BY-SA gives no protection against platform terms-of-service questions and does not make the scraping more legitimate. What actually helps there is clear attribution, source links back to the official program pages, and the existing verify-on-the-official-policy disclaimer, all of which CC BY keeps.\n\n5. **Database rights are still covered where they exist.** CC 4.0 licenses sui generis database rights in jurisdictions that recognize them. CC BY keeps the attribution requirement for database reuse without forcing every adapted database to be ShareAlike.\n\n6. **Relicensing is practical here.** Repository contributors are only @alfa-reza, @lilac-pony, and CI automation, so there is no external contributor consent problem for the original material. Copies already distributed under CC BY-SA 4.0 remain under those terms, since CC licenses are irrevocable for material already received; the change would apply to the repository going forward.\n\n## Tradeoff, stated plainly\n\nDropping ShareAlike means dropping copyleft reciprocity: someone may take the data into a proprietary product and never share improvements back. Attribution is still required. If the goal were to force downstream openness, CC BY-SA would be the right choice. If the goal is maximum adoption of a factual directory built largely from scraped public data, CC BY is the better fit. Recommendation: CC BY 4.0.\n\n## Open questions\n\n- Whole repository under CC BY 4.0, or split licensing: data and documentation under CC BY 4.0, scripts under a code license such as Apache-2.0 (matching vdp-atlas-scraper) or MIT? CC licenses are not designed for software.\n- Should `CONTRIBUTING.md` gain an explicit inbound-license statement so future contributions are clearly under the same terms?\n\n## Implementation checklist (if approved)\n\n1. Replace `LICENSE` with the CC BY 4.0 legal code.\n2. Update `notice/README.md`: repository license line and each compatibility note (CC0, MIT, and CC BY sources remain compatible with CC BY).\n3. Update the license line in `scripts/build.py` and regenerate `README.md` and `README-id.md`.\n4. Add the inbound-license statement to `CONTRIBUTING.md` if agreed.\n5. Verify GitHub detects the new license, and let the GitLab and Codeberg mirrors sync as usual.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/84/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/84/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

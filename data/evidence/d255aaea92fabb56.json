@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48745",
+  "collected_at": "2026-12-27T08:46:29.511881+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48745",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48745/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48745/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48745/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48745",
+    "id": 7292876189,
+    "node_id": "I_kwDOC4Q8Qs8AAAABsrB1nQ",
+    "number": 48745,
+    "title": "Schedule Trigger set to every 2 hours skips the 04:00 run on the day the clocks go forward",
+    "user": {
+      "login": "liywjl",
+      "id": 8831403,
+      "node_id": "MDQ6VXNlcjg4MzE0MDM=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/8831403?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/liywjl",
+      "html_url": "https://github.com/liywjl",
+      "followers_url": "https://api.github.com/users/liywjl/followers",
+      "following_url": "https://api.github.com/users/liywjl/following{/other_user}",
+      "gists_url": "https://api.github.com/users/liywjl/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/liywjl/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/liywjl/subscriptions",
+      "organizations_url": "https://api.github.com/users/liywjl/orgs",
+      "repos_url": "https://api.github.com/users/liywjl/repos",
+      "events_url": "https://api.github.com/users/liywjl/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/liywjl/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-26T15:29:11Z",
+    "updated_at": "2026-12-26T15:29:24Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nA Schedule Trigger with \"Hours Between Triggers\" set to 2 misses its 04:00 run on the day the clocks go forward. The workflow waits three hours instead of two.\n\nThe same workflow in the official 3.7.6 image, New York time, on a machine whose clock was set to these days:\n\n| Day | Executions |\n| --- | --- |\n| Saturday 13 March 2027 (ordinary) | 00:00, 02:00, 04:00, 06:00, 08:00 |\n| **Sunday 14 March 2027 (clocks go forward)** | 00:00, 03:00, 06:00, 08:00 |\n\n02:00 doesn't exist that Sunday, so that run moves to 03:00. n8n then asks for two clock hours since the last run, and [04:00 is only one after 03:00](https://github.com/n8n-io/n8n/blob/869534c3789dd5eae489ba00ddeef7612e8f0443/packages/%40n8n/scheduler/src/core/recurrence/periods.ts#L30-L33), so it is dropped. The run never comes, not even late.\n\nThe older in-memory scheduler does the same in [`recurrenceCheck`](https://github.com/n8n-io/n8n/blob/869534c3789dd5eae489ba00ddeef7612e8f0443/packages/nodes-base/nodes/Schedule/GenericFunctions.ts#L112-L117). Paris and Berlin are hit on 28 March 2027. Every 3, 6 or 12 hours is fine.\n\n#34628 is related, but about runs missed while n8n is down. Here it was running all the time.\n\n### To Reproduce\n\n1. Add a Schedule Trigger: interval \"Hours\", 2 hours between triggers, minute 0.\n2. Set the workflow's time zone to America/New_York and publish it.\n3. Look at the executions on 14 March 2027. There is none at 04:00.\n\nTo see it without changing a clock, add this to `packages/@n8n/scheduler/src/core/recurrence/__tests__/next-run.test.ts`:\n\n```ts\nit('keeps the 04:00 run of an every-2-hours schedule when the clocks go forward', () => {\n\tconst schedule: RecurringCronSchedule = {\n\t\tkind: 'recurring_cron',\n\t\tcronExpression: '0 0 */2 * * *' as CronExpression,\n\t\ttimezone: 'America/New_York',\n\t\trecurrenceUnit: 'hours',\n\t\trecurrenceSize: 2,\n\t};\n\tconst runs = occurrencesFrom(schedule, new Date('2027-03-14T05:00:00Z'));\n\tconst firstFour = Array.from({ length: 4 }, () => localOf(runs.next().value as Date, 'America/New_York')?.slice(11, 16));\n\n\texpect(firstFour).toEqual(['00:00', '03:00', '04:00', '06:00']);\n});\n```\n\nIt gets `00:00, 03:00, 06:00, 08:00`.\n\n### Expected behavior\n\nThe 04:00 run happens, as on any other day.\n\n### Debug Info\n\n```\n# Debug info\n\n## core\n\n- n8nVersion: 3.7.6\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.15.1\n- nodeEnv: production\n- database: sqlite\n- executionMode: regular\n- concurrency: -1\n- license: community\n- consumerId: unknown\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n## pruning\n\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\n## client\n\n- userAgent: mozilla/5.0 (x11; linux x86_64) applewebkit/537.36 (khtml, like gecko) headlesschrome/156.0.8078.4 safari/537.36\n- isTouchDevice: false\n\n## security\n\n- secureCookie: false\n\n## cluster\n\n- instanceCount: 1\n- versions: 3.7.6\n- instances:\n  - instanceKey: 20a6d3ba-20ed-491e-a765-b6ce70088775, hostId: main-38afb666c9e4, instanceType: main, instanceRole: leader, version: 3.7.6\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2027-03-14T12:06:58.174Z\n```\n\n### Operating System\n\nAlpine Linux (official Docker image)\n\n### n8n Version\n\n3.7.6\n\n### Node.js Version\n\n26.15.1 (as shipped in the image)\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted\n\n---\n\nAn AI agent (Claude Opus 5.6) found this for me and reproduced it in a local copy, as shown above.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48745/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48745/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @liywjl,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10047\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10047](https://linear.app/n8n/issue/GHC-10047)",
+      "at": "2026-12-26T15:29:22Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48745#issuecomment-8096593790"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48760",
+  "collected_at": "2026-12-27T08:46:29.511881+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48760",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48760/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48760/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48760/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48760",
+    "id": 7305529153,
+    "node_id": "I_kwDOC4Q8Qs8AAAABs3GHQQ",
+    "number": 48760,
+    "title": "Renaming a node to a name with spaces can break $node expressions",
+    "user": {
+      "login": "mohamadkheiry",
+      "id": 53149622,
+      "node_id": "MDQ6VXNlcjUzMTQ5NjIy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/53149622?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mohamadkheiry",
+      "html_url": "https://github.com/mohamadkheiry",
+      "followers_url": "https://api.github.com/users/mohamadkheiry/followers",
+      "following_url": "https://api.github.com/users/mohamadkheiry/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mohamadkheiry/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mohamadkheiry/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mohamadkheiry/subscriptions",
+      "organizations_url": "https://api.github.com/users/mohamadkheiry/orgs",
+      "repos_url": "https://api.github.com/users/mohamadkheiry/repos",
+      "events_url": "https://api.github.com/users/mohamadkheiry/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mohamadkheiry/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-27T07:05:11Z",
+    "updated_at": "2026-12-27T07:05:21Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nRenaming `Order` to `New Order` can leave an invalid expression in the next node. It can also change the text in a quoted message that already contains the new name.\n\n### To Reproduce\n\n1. Connect a Manual Trigger to an Edit Fields node called `Order` that sets `id` to 7.\n2. In a second Edit Fields node, add two expressions.\n\n```js\n{{ $node.Order[\"json\"].id }}\n{{ $node.Order.json.id + \"New Order processed\" }}\n```\n\n3. Rename the first Edit Fields node to `New Order` and inspect the expressions in the second node.\n\nThe rename helper produces these two invalid expressions.\n\n```js\n{{ $node.New Order[\"json\"].id }}\n{{ $node[\"New Order\"].json.id + [\"New Order\"] processed\" }}\n```\n\n### Expected behavior\n\nBoth expressions should use `$node[\"New Order\"]`. The `[\"json\"]` access and the quoted message should stay intact.\n\n### Debug Info\n\nBoth results come from calling `applyAccessPatterns` directly in the workflow package tests. Reproduced locally on [master at e6850bf](https://github.com/n8n-io/n8n/commit/e6850bf6a3625196c41cc3d57029926d280a8b18).\n\n### Operating System\n\nWindows x64\n\n### n8n Version\n\n3.8.0 (source checkout)\n\n### Node.js Version\n\n26.15.1\n\n### Database\n\nNot used\n\n### Execution mode\n\nLocal Vitest run\n\n### Hosting\n\nLocal source build\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48760/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48760/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @mohamadkheiry,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10052\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10052](https://linear.app/n8n/issue/GHC-10052)",
+      "at": "2026-12-27T07:05:20Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48760#issuecomment-8114465360"
+    }
+  ],
+  "comments_complete": true
+}

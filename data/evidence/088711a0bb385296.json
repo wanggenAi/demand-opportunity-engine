@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48764",
+  "collected_at": "2026-12-27T08:46:29.511881+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48764",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48764/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48764/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48764/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48764",
+    "id": 7305606569,
+    "node_id": "I_kwDOC4Q8Qs8AAAABs3K1qQ",
+    "number": 48764,
+    "title": "removeMarkdown() leaves backticks on fenced JSON with CRLF or no final newline",
+    "user": {
+      "login": "mohamadkheiry",
+      "id": 53149622,
+      "node_id": "MDQ6VXNlcjUzMTQ5NjIy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/53149622?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mohamadkheiry",
+      "html_url": "https://github.com/mohamadkheiry",
+      "followers_url": "https://api.github.com/users/mohamadkheiry/followers",
+      "following_url": "https://api.github.com/users/mohamadkheiry/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mohamadkheiry/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mohamadkheiry/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mohamadkheiry/subscriptions",
+      "organizations_url": "https://api.github.com/users/mohamadkheiry/orgs",
+      "repos_url": "https://api.github.com/users/mohamadkheiry/repos",
+      "events_url": "https://api.github.com/users/mohamadkheiry/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mohamadkheiry/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-27T07:11:47Z",
+    "updated_at": "2026-12-27T07:11:57Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nA workflow that receives JSON inside a Markdown code block can fail at `removeMarkdown().parseJson()`. A closing fence without a final newline leaves a backtick in the output. Windows line endings also leave fence characters behind.\n\n### To Reproduce\n\n1. Connect a Manual Trigger to an Edit Fields node. Set a String field named `text` to the following three lines. End the string immediately after the last backtick.\n\n````text\n```json\n{\"id\":7}\n```\n````\n\n2. In a second Edit Fields node, evaluate `{{ $json.text.removeMarkdown().parseJson() }}` as an Object field. The expression reports `Parsing failed`.\n3. Repeat with CRLF line breaks after each line, including the last one. Parsing fails again.\n\n### Expected behavior\n\nRemoving the fence should leave valid JSON in both cases. Parsing the result should return `{\"id\":7}`.\n\n### Debug Info\n\nThe two cases failed in the workflow expression tests on the legacy, VM and QuickJS engines. Reproduced locally on [master at e6850bf](https://github.com/n8n-io/n8n/commit/e6850bf6a3625196c41cc3d57029926d280a8b18).\n\n### Operating System\n\nWindows x64\n\n### n8n Version\n\n3.8.0 (source checkout)\n\n### Node.js Version\n\n26.15.1\n\n### Database\n\nNot used\n\n### Execution mode\n\nLocal Vitest run\n\n### Hosting\n\nLocal source build\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48764/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48764/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @mohamadkheiry,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10054\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10054](https://linear.app/n8n/issue/GHC-10054)",
+      "at": "2026-12-27T07:11:55Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48764#issuecomment-8114577075"
+    }
+  ],
+  "comments_complete": true
+}
