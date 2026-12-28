@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://hn.algolia.com/api/v1/items/51057430",
-  "collected_at": "2026-12-27T08:46:29.511881+00:00",
+  "collected_at": "2026-12-28T09:44:41.335381+00:00",
   "source": {
     "author": "frizzx",
     "children": [
@@ -9,7 +9,23 @@
         "children": [
           {
             "author": "frizzx",
-            "children": [],
+            "children": [
+              {
+                "author": "erdesigns",
+                "children": [],
+                "created_at": "2026-12-28T07:47:34.000Z",
+                "created_at_i": 1798444054,
+                "id": 51083428,
+                "options": [],
+                "parent_id": 51060718,
+                "points": null,
+                "story_id": 51057430,
+                "text": "Okay very cool, that makes a real difference! I&#x27;ll definitely try it out.",
+                "title": null,
+                "type": "comment",
+                "url": null
+              }
+            ],
             "created_at": "2026-12-26T13:17:02.000Z",
             "created_at_i": 1798291022,
             "id": 51060718,
@@ -31,6 +47,21 @@
         "points": null,
         "story_id": 51057430,
         "text": "Very interesting! Going to give it a try one of these days. Just wondering what makes this different from say a regular VM setup like VMWare or Virtual Box? What are the pro&#x27;s and con&#x27;s?",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "frizzx",
+        "children": [],
+        "created_at": "2026-12-27T23:53:19.000Z",
+        "created_at_i": 1798415599,
+        "id": 51079645,
+        "options": [],
+        "parent_id": 51057430,
+        "points": null,
+        "story_id": 51057430,
+        "text": "Scuro alpha 2 is published with experimental ARM support and many other fixes, enhancements, and optimizations to both the core engine and desktop!<p><a href=\"https:&#x2F;&#x2F;github.com&#x2F;frizzoot&#x2F;Scuro&#x2F;releases&#x2F;tag&#x2F;v0.1.0-alpha.2\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;frizzoot&#x2F;Scuro&#x2F;releases&#x2F;tag&#x2F;v0.1.0-alpha....</a><p><a href=\"https:&#x2F;&#x2F;github.com&#x2F;frizzoot&#x2F;Scuro-Desktop&#x2F;releases&#x2F;tag&#x2F;v0.1.0-alpha.2\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;frizzoot&#x2F;Scuro-Desktop&#x2F;releases&#x2F;tag&#x2F;v0.1....</a><p>Onto alpha 3 for enhanced network controls and visibility, improved desktop workflow parity, optional resource allocation budgets, and x64 ARM packages among others.",
         "title": null,
         "type": "comment",
         "url": null
@@ -60,6 +91,18 @@
       "text": "Thank you! Scuro runs a regular VM, but they're designed as hardened sandboxes, not a full desktop VM like you would use VMWare or Virualbox for. The default kernel and image have no NIC, USB, etc. All communicaiton happens through vSock and Scuro's router. It's a very minimal hardened kernel, and images are signed and checked on boot. On a Linux host you can hand it a full GPU and run CUDA workloads inside the VM with no measurable drop in performance (in my testing). VirtualBox and VMWare Workstation don't offer that. It also has built in secrets management that swaps credentials outside the guest, so things like API keys and credentials can be used without the guest ever having access to the real values. As far as cons, it's an early alpha so it's still needs broader testing and is lacking in broad platform support. It's Linux focused, so no Mac or native Windows support. The Windows app requires WSL2 and VMs are CPU only there for now. On Linux, the GPU can only be used by one VM at a time and the host loses their display if that's their only output. I'm beginning work ARM support and improving the desktop feature set to have better parity with the CLI. Thanks for you checking it out! Any and all feedback is appreciated.",
       "at": "2026-12-26T13:17:02.000Z",
       "url": "https://news.ycombinator.com/item?id=51060718"
+    },
+    {
+      "author": "erdesigns",
+      "text": "Okay very cool, that makes a real difference! I'll definitely try it out.",
+      "at": "2026-12-28T07:47:34.000Z",
+      "url": "https://news.ycombinator.com/item?id=51083428"
+    },
+    {
+      "author": "frizzx",
+      "text": "Scuro alpha 2 is published with experimental ARM support and many other fixes, enhancements, and optimizations to both the core engine and desktop!  https://github.com/frizzoot/Scuro/releases/tag/v0.1.0-alpha....   https://github.com/frizzoot/Scuro-Desktop/releases/tag/v0.1....  Onto alpha 3 for enhanced network controls and visibility, improved desktop workflow parity, optional resource allocation budgets, and x64 ARM packages among others.",
+      "at": "2026-12-27T23:53:19.000Z",
+      "url": "https://news.ycombinator.com/item?id=51079645"
     }
   ],
   "comments_complete": true

@@ -1,0 +1,118 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48809",
+  "collected_at": "2026-12-28T09:44:41.335381+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48809",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48809/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48809/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48809/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48809",
+    "id": 7323339693,
+    "node_id": "I_kwDOC4Q8Qs8AAAABtIFLrQ",
+    "number": 48809,
+    "title": "Compare Datasets node takes quadratic time on large inputs",
+    "user": {
+      "login": "manisharai01",
+      "id": 197709771,
+      "node_id": "U_kgDOC8jPyw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/197709771?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/manisharai01",
+      "html_url": "https://github.com/manisharai01",
+      "followers_url": "https://api.github.com/users/manisharai01/followers",
+      "following_url": "https://api.github.com/users/manisharai01/following{/other_user}",
+      "gists_url": "https://api.github.com/users/manisharai01/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/manisharai01/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/manisharai01/subscriptions",
+      "organizations_url": "https://api.github.com/users/manisharai01/orgs",
+      "repos_url": "https://api.github.com/users/manisharai01/repos",
+      "events_url": "https://api.github.com/users/manisharai01/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/manisharai01/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-28T04:09:40Z",
+    "updated_at": "2026-12-28T08:16:09Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nThe Compare Datasets node takes quadratic time on large inputs. Doubling the number of items makes it about four times slower:\n\n| items in each input | Compare Datasets node |\n|---|---|\n| 1,000 | 0.07 s |\n| 5,000 | 1.0 s |\n| 10,000 | 4.3 s |\n| 20,000 | 15.6 s |\n\nFor each item of input A, `findMatches()` in `packages/nodes-base/nodes/CompareDatasets/GenericFunctions.ts` scans the items of input B with `findFirstMatch()` or `findAllMatches()`, reading and comparing the match fields again each time.\n\nThis is the same kind of problem as #48802, which is about the Merge node. The two nodes do not share this code.\n\n### To Reproduce\n\n1. Paste this workflow. It creates two lists of 10,000 items with the same ids in a different order, and compares them by `id`.\n2. Execute it.\n3. Look at how long the Compare Datasets node took.\n\n```json\n{\n \"nodes\": [\n  {\n   \"id\": \"n1\",\n   \"name\": \"Start\",\n   \"type\": \"n8n-nodes-base.manualTrigger\",\n   \"typeVersion\": 1,\n   \"position\": [\n    0,\n    0\n   ],\n   \"parameters\": {}\n  },\n  {\n   \"id\": \"n2\",\n   \"name\": \"List A\",\n   \"type\": \"n8n-nodes-base.code\",\n   \"typeVersion\": 2,\n   \"position\": [\n    220,\n    -100\n   ],\n   \"parameters\": {\n    \"jsCode\": \"const n = 10000;\\nreturn Array.from({ length: n }, (_, i) => ({ json: { id: 'user-' + ((i * 7919 + 0) % n), a: i } }));\"\n   }\n  },\n  {\n   \"id\": \"n3\",\n   \"name\": \"List B\",\n   \"type\": \"n8n-nodes-base.code\",\n   \"typeVersion\": 2,\n   \"position\": [\n    220,\n    100\n   ],\n   \"parameters\": {\n    \"jsCode\": \"const n = 10000;\\nreturn Array.from({ length: n }, (_, i) => ({ json: { id: 'user-' + ((i * 7919 + 3) % n), a: i } }));\"\n   }\n  },\n  {\n   \"id\": \"n4\",\n   \"name\": \"Compare Datasets\",\n   \"type\": \"n8n-nodes-base.compareDatasets\",\n   \"typeVersion\": 2.3,\n   \"position\": [\n    440,\n    0\n   ],\n   \"parameters\": {\n    \"mergeByFields\": {\n     \"values\": [\n      {\n       \"field1\": \"id\",\n       \"field2\": \"id\"\n      }\n     ]\n    },\n    \"options\": {}\n   }\n  }\n ],\n \"connections\": {\n  \"Start\": {\n   \"main\": [\n    [\n     {\n      \"node\": \"List A\",\n      \"type\": \"main\",\n      \"index\": 0\n     },\n     {\n      \"node\": \"List B\",\n      \"type\": \"main\",\n      \"index\": 0\n     }\n    ]\n   ]\n  },\n  \"List A\": {\n   \"main\": [\n    [\n     {\n      \"node\": \"Compare Datasets\",\n      \"type\": \"main\",\n      \"index\": 0\n     }\n    ]\n   ]\n  },\n  \"List B\": {\n   \"main\": [\n    [\n     {\n      \"node\": \"Compare Datasets\",\n      \"type\": \"main\",\n      \"index\": 1\n     }\n    ]\n   ]\n  }\n }\n}\n```\n\n### Expected behavior\n\nThe time should grow roughly with the number of items.\n\nI have a fix ready: it groups the items of input B once by the value of the first match field, and then runs the existing comparison only on the items in that group. When Fuzzy Compare is on, or when the value is an object, it still compares one by one as before.\n\nWith that change in the same n8n installation, the workflow above and its variants gave exactly the same output:\n\n| items in each input | now | with the fix |\n|---|---|---|\n| 1,000 | 0.07 s | 0.02 s |\n| 5,000 | 1.0 s | 0.09 s |\n| 10,000 | 4.3 s | 0.18 s |\n| 20,000 | 15.6 s | 0.29 s |\n\nThe existing tests of the node pass, and I added a test that fails without the fix. Would you accept a pull request for this?\n\nI used an AI assistant (Claude) to find this, write the fix and draft this report.\n\n### Debug Info\n\nI ran the workflows from the command line with `n8n execute`, so this is not copied from the About page:\n\n- n8n version: 2.50.20, installed with npm (the code is the same on `master`)\n- platform: Windows 11, x64\n- Node.js version: 26.15.1\n- database: SQLite\n- execution mode: main\n\n### Operating System\n\nWindows 11\n\n### n8n Version\n\n2.50.20\n\n### Node.js Version\n\n26.15.1\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48809/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48809/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @manisharai01,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10071\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10071](https://linear.app/n8n/issue/GHC-10071)",
+      "at": "2026-12-28T04:09:51Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48809#issuecomment-8138726068"
+    },
+    {
+      "author": "AdityaPagare619",
+      "text": "I checked main: `findMatches` (packages/nodes-base/nodes/CompareDatasets/GenericFunctions.ts:243) calls findAllMatches/findFirstMatch (:181/:212) per input-1 item, each scanning all of input 2 — quadratic as reported. Indexing input 2 by the lookup fields once (Map keyed by field tuple, preserving duplicate/order semantics) should make it linear, similar to the Merge node approach. Is a PR in that direction welcome, and are there ordering guarantees for matched pairs I should preserve?",
+      "at": "2026-12-28T04:31:45Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48809#issuecomment-8139158953"
+    },
+    {
+      "author": "manisharai01",
+      "text": "@AdityaPagare619 Sorry for the late reply. I've opened #48811 for this, along the lines you describe: input B is indexed once by all the match fields. The order to preserve is the order of input B, for both \"first match\" and \"all matches\". A review there would be welcome.",
+      "at": "2026-12-28T08:16:09Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48809#issuecomment-8143979862"
+    }
+  ],
+  "comments_complete": true
+}

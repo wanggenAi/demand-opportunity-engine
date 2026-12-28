@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48817",
+  "collected_at": "2026-12-28T09:44:41.335381+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48817",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48817/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48817/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48817/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48817",
+    "id": 7326238132,
+    "node_id": "I_kwDOC4Q8Qs8AAAABtK2FtA",
+    "number": 48817,
+    "title": "Grist Node: Create, Update and Delete use the first item's document and table for every item",
+    "user": {
+      "login": "Innocent-Akim",
+      "id": 51681130,
+      "node_id": "MDQ6VXNlcjUxNjgxMTMw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/51681130?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Innocent-Akim",
+      "html_url": "https://github.com/Innocent-Akim",
+      "followers_url": "https://api.github.com/users/Innocent-Akim/followers",
+      "following_url": "https://api.github.com/users/Innocent-Akim/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Innocent-Akim/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Innocent-Akim/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Innocent-Akim/subscriptions",
+      "organizations_url": "https://api.github.com/users/Innocent-Akim/orgs",
+      "repos_url": "https://api.github.com/users/Innocent-Akim/repos",
+      "events_url": "https://api.github.com/users/Innocent-Akim/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Innocent-Akim/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-28T07:17:27Z",
+    "updated_at": "2026-12-28T07:17:40Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nIn the Grist node, Document ID and Table ID accept expressions, but the node reads them only from the first item. If the items are for different tables, the node creates, changes or deletes rows in the wrong table. There is no error.\n\nThe cause is `getNodeParameter('docId', 0)` and `getNodeParameter('tableId', 0)` inside the item loop in `packages/nodes-base/nodes/Grist/Grist.node.ts`. The row ID and the fields use the index of the current item, so a row ID that is for one table is used in another table.\n\nGet Many reads the two parameters in the same way. Create or Update reads them once too, because it sends all items in one request.\n\nRelated: #39553 changes this node.\n\n### To Reproduce\n\n1. Add a Manual Trigger and a Code node that returns two items for two different tables:\n   ```js\n   return [\n     { json: { doc: 'DocA', table: 'Clients', row: 1 } },\n     { json: { doc: 'DocB', table: 'Orders', row: 2 } },\n   ];\n   ```\n2. Add a Grist node with the operation Delete Row.\n3. Set Document ID to `{{ $json.doc }}`, Table ID to `{{ $json.table }}` and Row ID to `{{ $json.row }}`.\n4. Execute the workflow and look at the requests.\n\nThe node sends these requests:\n\n```\nPOST /docs/DocA/tables/Clients/data/delete [1]\nPOST /docs/DocA/tables/Clients/data/delete [2]\n```\n\nThe second request deletes row 2 of DocA/Clients. DocB/Orders does not change. Create and Update also send both items to DocA/Clients.\n\n### Expected behavior\n\nEach item uses its own document and table. The second request is `POST /docs/DocB/tables/Orders/data/delete [2]`.\n\n### Debug Info\n\nNot from a running instance. The requests above come from a unit test that runs the `execute` method of the node with two items and mocked API calls, on `master` at commit 13cc3b9eeb. It was not tested against a Grist server.\n\n### Operating System\n\nLinux (unit test)\n\n### n8n Version\n\n3.8.0 (master, commit 13cc3b9eeb)\n\n### Node.js Version\n\n26.15.1\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48817/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48817/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @Innocent-Akim,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10072\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10072](https://linear.app/n8n/issue/GHC-10072)",
+      "at": "2026-12-28T07:17:38Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48817#issuecomment-8142634467"
+    }
+  ],
+  "comments_complete": true
+}

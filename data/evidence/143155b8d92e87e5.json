@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48826",
+  "collected_at": "2026-12-28T09:44:41.335381+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48826",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48826/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48826/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48826/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48826",
+    "id": 7328623078,
+    "node_id": "I_kwDOC4Q8Qs8AAAABtNHp5g",
+    "number": 48826,
+    "title": "Extract From File node: Arabic, Persian and Hebrew text in PDFs comes out backwards or without spaces",
+    "user": {
+      "login": "Ifthiyaz",
+      "id": 89144915,
+      "node_id": "MDQ6VXNlcjg5MTQ0OTE1",
+      "avatar_url": "https://avatars.githubusercontent.com/u/89144915?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Ifthiyaz",
+      "html_url": "https://github.com/Ifthiyaz",
+      "followers_url": "https://api.github.com/users/Ifthiyaz/followers",
+      "following_url": "https://api.github.com/users/Ifthiyaz/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Ifthiyaz/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Ifthiyaz/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Ifthiyaz/subscriptions",
+      "organizations_url": "https://api.github.com/users/Ifthiyaz/orgs",
+      "repos_url": "https://api.github.com/users/Ifthiyaz/repos",
+      "events_url": "https://api.github.com/users/Ifthiyaz/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Ifthiyaz/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-28T09:30:40Z",
+    "updated_at": "2026-12-28T09:30:49Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\r\n\r\nThe Extract From File node (operation \"Extract From PDF\") returns Arabic, Persian and Hebrew text in the wrong order.\r\n\r\n- PDFs saved from Chrome or Edge: whole lines come out backwards, and the letters are Arabic presentation forms instead of normal letters. `مدة العقد` cannot be found in the output.\r\n- PDFs saved from Word: the order is right, but the spaces around numbers and English words are lost: `في15يناير2026وينتهي`.\r\n\r\nSo a search, an IF node or an AI model that gets this text does not find or understand the words. There is no error, the text just looks wrong.\r\n\r\n### To Reproduce\r\n\r\n1. Save this as an `.html` file, open it in Chrome or Edge, and print it to PDF:\r\n   ```html\r\n   <html dir=\"rtl\" lang=\"ar\"><meta charset=\"utf-8\">\r\n   <p>مدة العقد 12 سنة من 2026 حسب المادة 7.</p>\r\n   ```\r\n2. Read the PDF in a workflow (for example with Read/Write Files from Disk).\r\n3. Pass it to Extract From File with the operation \"Extract From PDF\".\r\n4. Look at `text` in the output: it is `.7 دةﺎﻤﻟا ﺐﺴﺣ 2026 ﻦﻣ ﺔﻨﺳ 12 ﺪﻘﻌﻟة اﺪﻣ`.\r\n\r\n### Expected behavior\r\n\r\n`text` has the line as a person reads it: `مدة العقد 12 سنة من 2026 حسب المادة 7.`\r\n\r\n### Cause\r\n\r\n`parseText` in `packages/nodes-base/utils/binary.ts` joins the pdf.js text items in the order they are stored in the file. Browsers store a right-to-left line from its left edge to its right edge, one item per letter. Word leaves the spaces out and only moves the next item.\r\n\r\n### Debug Info\r\n\r\nTested by calling the node's `extractDataFromPDF` function from `master` (7ae47e7) on real PDFs, not in the editor.\r\n\r\n### Operating System\r\n\r\nWindows 11\r\n\r\n### n8n Version\r\n\r\n3.8.0 (master)\r\n\r\n### Node.js Version\r\n\r\n24.24.0\r\n\r\n### Database\r\n\r\nNot used, I called the function directly\r\n\r\n### Execution mode\r\n\r\nNot used, I called the function directly\r\n\r\n### Hosting\r\n\r\nNot used, I called the function directly\r\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48826/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48826/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @Ifthiyaz,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10073\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10073](https://linear.app/n8n/issue/GHC-10073)",
+      "at": "2026-12-28T09:30:47Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48826#issuecomment-8145817918"
+    }
+  ],
+  "comments_complete": true
+}

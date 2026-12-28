@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/51083713",
+  "collected_at": "2026-12-28T09:44:41.335381+00:00",
+  "source": {
+    "author": "bad_username",
+    "children": [],
+    "created_at": "2026-12-28T08:14:12.000Z",
+    "created_at_i": 1798445652,
+    "id": 51083713,
+    "options": [],
+    "parent_id": 51080177,
+    "points": null,
+    "story_id": 51080177,
+    "text": "A simple program that allows local AI to discover, inspect, and interact with selected tabs in your browser. Web page inspection works via DOM (get DOM slice, find element by text, run custom JS against DOM, etc) and via screenshotting (full page, specific regions). Tabs are exposed via small browser extension. Access to exposed tabs is direct through a stateless globally available CLI command (no daemons or servers).<p>This lets me ask a local AI agent to help out with browser-based workflows inside logged in sessions, like filling out gnarly forms or booking hotels.<p>There are tools that allow this kind of thing, but my tool is totally drama free. User loads webpage, presses one button to expose it, and can do stuff to the webpage by calling a CLI. There is no daemon and no MCP server; CLI talks directly to tabs, tab discovery works through a plain file. The extension and the CLI proxy are the same package that has one installer. CLI tool&#x27;s help command describes the entire interface, so agents need nothing else but the CLI itself. It is plug and play basically. You can use any harness and any provider.<p>By contrast, applications like Codex Desktop install multiple gigabytes of unrelated crap, require intricate dance to connect to your browser (with signing into the provider), and barely work. Web automation tools like Playwright MCP are fine, but there is a server, and it is still very nontrivial to connect local agents to your browser. Nothing beats one button and one self-describing CLI that just works.<p>I do not intend to publish this of course. I am sure half of you made something ike this already for yourselves.",
+    "title": null,
+    "type": "comment",
+    "url": null
+  },
+  "comments": [],
+  "comments_complete": true
+}

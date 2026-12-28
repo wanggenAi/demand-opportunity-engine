@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48785",
+  "collected_at": "2026-12-28T09:44:41.335381+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48785",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48785/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48785/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48785/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48785",
+    "id": 7314011194,
+    "node_id": "I_kwDOC4Q8Qs8AAAABs_L0Og",
+    "number": 48785,
+    "title": "Editor: Instance AI credential setup arrows and gateway approval menu caret have hardcoded English labels",
+    "user": {
+      "login": "Mattenhaim",
+      "id": 279262900,
+      "node_id": "U_kgDOEKU2tA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/279262900?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Mattenhaim",
+      "html_url": "https://github.com/Mattenhaim",
+      "followers_url": "https://api.github.com/users/Mattenhaim/followers",
+      "following_url": "https://api.github.com/users/Mattenhaim/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Mattenhaim/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Mattenhaim/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Mattenhaim/subscriptions",
+      "organizations_url": "https://api.github.com/users/Mattenhaim/orgs",
+      "repos_url": "https://api.github.com/users/Mattenhaim/repos",
+      "events_url": "https://api.github.com/users/Mattenhaim/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Mattenhaim/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-27T17:23:55Z",
+    "updated_at": "2026-12-27T17:24:07Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nTwo Instance AI cards still write English straight into their templates, so screen readers announce English regardless of the selected UI language.\n\n**Credential setup card** — `packages/frontend/editor-ui/src/features/ai/instanceAi/components/InstanceAiCredentialSetup.vue`:\n\n- line 779: `aria-label=\"Previous step\"`\n- line 785: `{{ currentStepIndex + 1 }} of {{ totalSteps }}` (step counter)\n- line 794: `aria-label=\"Next step\"`\n\nThe rest of the card already reads its strings from the `instanceAi.credential.*` keys, and the sibling workflow setup footer (`WorkflowSetupWizardFooter.vue`) already uses `i18n.baseText` for the same arrows and counter. The AI builder's setup cards got the same fix in #44090; this card was missed.\n\n**Gateway resource decision card** — `packages/frontend/editor-ui/src/features/ai/instanceAi/components/GatewayResourceDecision.vue`:\n\n- line 136: `caret-aria-label=\"More approve options\"` on the approve split button (the dropdown caret that opens \"Allow for session\").\n\nEvery other string on that card comes from the `instanceAi.gatewayConfirmation.*` keys; only the caret label is hardcoded.\n\n### To Reproduce\n\n1. Set the UI to a language other than English.\n2. Open the n8n Assistant (Instance AI) and trigger a credential setup card with more than one credential; inspect the footer chevron buttons and the \"1 of 3\" counter.\n3. Trigger the gateway confirmation card (\"Allow n8n Assistant to access ... using Browser Use?\") with an \"Allow for session\" option; inspect the approve split button's dropdown caret.\n4. The accessible names are still \"Previous step\", \"Next step\" and \"More approve options\", and the counter reads \"1 of 3\" in English.\n\n### Expected behavior\n\nThe arrow labels, the step counter and the caret label show in the selected language, like the rest of each card.\n\n### Debug Info\n\nFound while reading the code on `master` (commit e6850bf6). The text is written into the templates, so it stays English on every setup.\n\n### Environment\n\n- Operating System: Windows (platform independent)\n- n8n Version: 3.8.0 (`master`)\n- Node.js Version: 24.x\n- Database: n/a\n- Execution mode: n/a\n- Hosting: n/a\n\n### Note\n\nI have a fix ready and will open a PR.",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48785/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48785/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @Mattenhaim,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10062\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10062](https://linear.app/n8n/issue/GHC-10062)",
+      "at": "2026-12-27T17:24:06Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48785#issuecomment-8126136407"
+    }
+  ],
+  "comments_complete": true
+}

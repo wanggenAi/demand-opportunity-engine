@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48795",
+  "collected_at": "2026-12-28T09:44:41.335381+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48795",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48795/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48795/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48795/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48795",
+    "id": 7318089150,
+    "node_id": "I_kwDOC4Q8Qs8AAAABtDEtvg",
+    "number": 48795,
+    "title": "Editor: Embedded NDV action buttons have hardcoded English screen reader labels",
+    "user": {
+      "login": "Mattenhaim",
+      "id": 279262900,
+      "node_id": "U_kgDOEKU2tA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/279262900?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Mattenhaim",
+      "html_url": "https://github.com/Mattenhaim",
+      "followers_url": "https://api.github.com/users/Mattenhaim/followers",
+      "following_url": "https://api.github.com/users/Mattenhaim/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Mattenhaim/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Mattenhaim/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Mattenhaim/subscriptions",
+      "organizations_url": "https://api.github.com/users/Mattenhaim/orgs",
+      "repos_url": "https://api.github.com/users/Mattenhaim/repos",
+      "events_url": "https://api.github.com/users/Mattenhaim/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Mattenhaim/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-27T21:59:47Z",
+    "updated_at": "2026-12-27T21:59:59Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nThe embedded NDV action buttons (`packages/frontend/editor-ui/src/features/workflows/canvas/experimental/components/ExperimentalEmbeddedNdvActions.vue`) write their screen reader labels as English literals:\n\n- The button that opens the full NDV has `aria-label=\"Open...\"`.\n- The expand/collapse button has `aria-label=\"Toggle expand\"`.\n\nEvery other string around these buttons comes from `@n8n/i18n`, but this component does not read the locale, so both buttons are announced in English whatever UI language is selected.\n\n### To Reproduce\n\n1. Set the UI to a language other than English.\n2. Enable the experimental embedded NDV and select a node on the canvas so its embedded details/actions overlay is shown.\n3. Inspect the two icon buttons' accessible names (or listen with a screen reader).\n4. They stay \"Open...\" and \"Toggle expand\" instead of following the selected language.\n\n### Expected behavior\n\nBoth labels follow the selected UI language. The English text stays exactly the same (\"Open...\", \"Toggle expand\").\n\n### Debug Info\n\nFound while reading `master` (commit e6850bf6). Related localization work: #48783 and #48785 (Instance AI cards), #48788 (SSO role mapping), #48792 (source control push modal), #48476 (source control pull modal), #44095.\n\n### Environment\n\n- Operating System: Windows (platform independent)\n- n8n Version: 3.8.0 (`master`)\n- Node.js Version: 24.x\n- Database: n/a\n- Execution mode: n/a\n- Hosting: n/a\n\n### Note\n\nI have a fix ready and will open a PR.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48795/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48795/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @Mattenhaim,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10065\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10065](https://linear.app/n8n/issue/GHC-10065)",
+      "at": "2026-12-27T21:59:57Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48795#issuecomment-8131499223"
+    }
+  ],
+  "comments_complete": true
+}

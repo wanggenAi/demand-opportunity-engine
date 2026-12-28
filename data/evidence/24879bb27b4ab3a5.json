@@ -1,0 +1,100 @@
+{
+  "source_api_url": "https://api.github.com/repos/qinyuanj/se-cannon100/issues/67",
+  "collected_at": "2026-12-28T09:44:41.335381+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/qinyuanj/se-cannon100/issues/67",
+    "repository_url": "https://api.github.com/repos/qinyuanj/se-cannon100",
+    "labels_url": "https://api.github.com/repos/qinyuanj/se-cannon100/issues/67/labels{/name}",
+    "comments_url": "https://api.github.com/repos/qinyuanj/se-cannon100/issues/67/comments",
+    "events_url": "https://api.github.com/repos/qinyuanj/se-cannon100/issues/67/events",
+    "html_url": "https://github.com/qinyuanj/se-cannon100/issues/67",
+    "id": 7327960574,
+    "node_id": "I_kwDOWbjQC88AAAABtMfN_g",
+    "number": 67,
+    "title": "M3-B1 同服实时五榜九列、六称号、红名与双广播纯规则",
+    "user": {
+      "login": "qinyuanj",
+      "id": 41232797,
+      "node_id": "MDQ6VXNlcjQxMjMyNzk3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/41232797?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/qinyuanj",
+      "html_url": "https://github.com/qinyuanj",
+      "followers_url": "https://api.github.com/users/qinyuanj/followers",
+      "following_url": "https://api.github.com/users/qinyuanj/following{/other_user}",
+      "gists_url": "https://api.github.com/users/qinyuanj/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/qinyuanj/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/qinyuanj/subscriptions",
+      "organizations_url": "https://api.github.com/users/qinyuanj/orgs",
+      "repos_url": "https://api.github.com/users/qinyuanj/repos",
+      "events_url": "https://api.github.com/users/qinyuanj/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/qinyuanj/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13623460360,
+        "node_id": "LA_kwDOWbjQC88AAAADLAWCCA",
+        "url": "https://api.github.com/repos/qinyuanj/se-cannon100/labels/ready-for-agent",
+        "name": "ready-for-agent",
+        "color": "0E8A16",
+        "default": false,
+        "description": "规格完整，可交给 AFK agent 实现",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-28T08:56:01Z",
+    "updated_at": "2026-12-28T09:02:14Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "parent_issue_url": "https://api.github.com/repos/qinyuanj/se-cannon100/issues/65",
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 1,
+      "total_blocking": 1
+    },
+    "body": "Part of #65 (M3 完整海域、实时历史榜单、全量商业化与实景压测)\n\n## 目标与范围\n\n实现服务端内存态实时五榜九列模型（绕开本图 RankService 1,000 键上限），覆盖赏格倍率分段公式、五榜排序与同分规则、六称号（五榜首 + 临时称号终结者）、5 杀红名与双广播队列排序（同击沉先终结广播后新连杀广播），以及阵亡待复活态和正式离场清理规则。\n\n## 执行边界与并行约束\n\n- **绑定 Skill**：`eggy-se-lua-coding`、`eggy-se-lua-test-automation`\n- **宿主资源锁**：无（纯离线/无宿主占用）\n- **试玩策略**：纯离线开发单，禁止启动游戏态 E2E 试玩；实机表现与贯通复验统一收口至 M3-E1。\n- **前置依赖**：无（`blocked_by == 0`，可立即与 M2 并行推进）\n- **隔离边界**：不修改 server/host/runtime.lua、server/host/kill_coordinator.lua 与任何 M2 热点文件；所有输入通过纯 Lua table 快照/事件 DTO 注入。\n\n## 输入真源\n\n- docs/game-spec.md#榜单称号连杀与界面规格\n- docs/architecture.md#实时统计与历史榜存储\n- docs/roadmap.md#m3-完整海域榜单与全量压测\n\n## 写文件域\n\n- `common/m3/bounty_rules.lua`\n- `server/rules/m3/live_leaderboard.lua`\n- `tests/unit/se_cannon100/m3_live_leaderboard_test.lua`\n\n## 可证伪验收标准\n\n- [ ] 内存名单通过超过 1,000 个测试身份轮换入场与离场腾位回归，离场后立即移出旧行无泄漏。\n- [ ] 五榜九列排序准确：同分先达优先、同刻按稳定账号键、最高值 <=0 只排位不授称号、阵亡保留行且赏格显「待复活」并暂退出赏格榜首、自损致死计死亡且净击杀减 1。\n- [ ] 完整跑通「32 级甲终结 11 连杀乙」贯穿算例离线回归（先播终结 11 杀再播 5 连杀 3 倍赏格、甲获 1 份称号终结者与 12,340 赏金/12,540 钱包/3,300 赏格、乙免惩罚复活净击杀 10 保留超神、甲离场清排名与终结者、重放原阵亡与回执零增量），并覆盖 1 杀榜首被沉与无榜首 5 杀被沉边界。\n- [ ] pwsh -NoProfile -File tools/check.ps1 全部通过（零 E2E 实机依赖）。",
+    "reactions": {
+      "url": "https://api.github.com/repos/qinyuanj/se-cannon100/issues/67/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/qinyuanj/se-cannon100/issues/67/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48802",
+  "collected_at": "2026-12-28T09:44:41.335381+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48802",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48802/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48802/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48802/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48802",
+    "id": 7320622684,
+    "node_id": "I_kwDOC4Q8Qs8AAAABtFfWXA",
+    "number": 48802,
+    "title": "Merge node: Combine by Matching Fields takes quadratic time on large lists",
+    "user": {
+      "login": "dberget",
+      "id": 3435711,
+      "node_id": "MDQ6VXNlcjM0MzU3MTE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/3435711?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dberget",
+      "html_url": "https://github.com/dberget",
+      "followers_url": "https://api.github.com/users/dberget/followers",
+      "following_url": "https://api.github.com/users/dberget/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dberget/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dberget/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dberget/subscriptions",
+      "organizations_url": "https://api.github.com/users/dberget/orgs",
+      "repos_url": "https://api.github.com/users/dberget/repos",
+      "events_url": "https://api.github.com/users/dberget/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dberget/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-28T00:58:06Z",
+    "updated_at": "2026-12-28T00:58:17Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nThe Merge node gets very slow on larger lists with Combine > Matching Fields. The time grows with the square of the number of items:\n\n| items in each input | Merge node |\n|---|---|\n| 1,000 | 0.06 s |\n| 5,000 | 1.1 s |\n| 10,000 | 3.7 s |\n| 20,000 | 17.0 s |\n\nFor each item of input 1, `findAllMatches()` in `packages/nodes-base/nodes/Merge/v3/helpers/utils.ts` goes through all items of input 2 and reads and compares the field again. `findFirstMatch()` does too, until it finds one.\n\n### To Reproduce\n\n1. Paste this workflow. It makes two lists of 10,000 items and merges them by `id`.\n2. Execute it.\n3. Look at how long the Merge node took.\n\n```json\n{\n \"nodes\": [\n  {\n   \"id\": \"n1\",\n   \"name\": \"Start\",\n   \"type\": \"n8n-nodes-base.manualTrigger\",\n   \"typeVersion\": 1,\n   \"position\": [\n    0,\n    0\n   ],\n   \"parameters\": {}\n  },\n  {\n   \"id\": \"n2\",\n   \"name\": \"List A\",\n   \"type\": \"n8n-nodes-base.code\",\n   \"typeVersion\": 2,\n   \"position\": [\n    220,\n    -100\n   ],\n   \"parameters\": {\n    \"jsCode\": \"const items = [];\\nfor (let i = 0; i < 10000; i++) items.push({ json: { id: 'user-' + ((i * 7919 + 0) % 10000), a: i } });\\nreturn items;\"\n   }\n  },\n  {\n   \"id\": \"n3\",\n   \"name\": \"List B\",\n   \"type\": \"n8n-nodes-base.code\",\n   \"typeVersion\": 2,\n   \"position\": [\n    220,\n    100\n   ],\n   \"parameters\": {\n    \"jsCode\": \"const items = [];\\nfor (let i = 0; i < 10000; i++) items.push({ json: { id: 'user-' + ((i * 7919 + 3) % 10000), b: i } });\\nreturn items;\"\n   }\n  },\n  {\n   \"id\": \"n4\",\n   \"name\": \"Merge\",\n   \"type\": \"n8n-nodes-base.merge\",\n   \"typeVersion\": 3.2,\n   \"position\": [\n    440,\n    0\n   ],\n   \"parameters\": {\n    \"mode\": \"combine\",\n    \"fieldsToMatchString\": \"id\",\n    \"options\": {}\n   }\n  }\n ],\n \"connections\": {\n  \"Start\": {\n   \"main\": [\n    [\n     {\n      \"node\": \"List A\",\n      \"type\": \"main\",\n      \"index\": 0\n     },\n     {\n      \"node\": \"List B\",\n      \"type\": \"main\",\n      \"index\": 0\n     }\n    ]\n   ]\n  },\n  \"List A\": {\n   \"main\": [\n    [\n     {\n      \"node\": \"Merge\",\n      \"type\": \"main\",\n      \"index\": 0\n     }\n    ]\n   ]\n  },\n  \"List B\": {\n   \"main\": [\n    [\n     {\n      \"node\": \"Merge\",\n      \"type\": \"main\",\n      \"index\": 1\n     }\n    ]\n   ]\n  }\n }\n}\n```\n\n### Expected behavior\n\nA lookup by the value of the field would make the time grow with the number of items. I tried that in the installed 2.50.20: a `Map` from the value of the first field to the items of input 2, built once, and then the same comparison as now on just those items. With fuzzy compare on, or when the value is an object, it goes through all items as before.\n\n| items in each input | now | with the lookup |\n|---|---|---|\n| 1,000 | 0.06 s | 0.02 s |\n| 5,000 | 1.1 s | 0.04 s |\n| 10,000 | 3.7 s | 0.07 s |\n| 20,000 | 17.0 s | 0.08 s |\n\nOn 60,000 small random joins (several fields, missing values, `null`, objects, dates, fuzzy compare on and off, all or first match) `findMatches()` returned the same as before. I have not run your test suite on it. I can open a pull request with tests if you want one.\n\n### Debug Info\n\nRun from the command line with `n8n execute`, so this is not from the About page:\n\n- n8n version: 2.50.20, installed with npm\n- platform: macOS 26.7.3, arm64\n- Node.js version: 26.12.1\n- database: SQLite\n- execution mode: main\n\n### Operating System\n\nmacOS 26.7.3\n\n### n8n Version\n\n2.50.20\n\n### Node.js Version\n\n26.12.1\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48802/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48802/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @dberget,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10068\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10068](https://linear.app/n8n/issue/GHC-10068)",
+      "at": "2026-12-28T00:58:15Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48802#issuecomment-8134939076"
+    }
+  ],
+  "comments_complete": true
+}

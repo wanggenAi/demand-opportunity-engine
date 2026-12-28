@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48803",
+  "collected_at": "2026-12-28T09:44:41.335381+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48803",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48803/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48803/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48803/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48803",
+    "id": 7321860758,
+    "node_id": "I_kwDOC4Q8Qs8AAAABtGq6lg",
+    "number": 48803,
+    "title": "Workflow breadcrumb inline rename placeholder is hardcoded in English",
+    "user": {
+      "login": "Mattenhaim",
+      "id": 279262900,
+      "node_id": "U_kgDOEKU2tA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/279262900?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Mattenhaim",
+      "html_url": "https://github.com/Mattenhaim",
+      "followers_url": "https://api.github.com/users/Mattenhaim/followers",
+      "following_url": "https://api.github.com/users/Mattenhaim/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Mattenhaim/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Mattenhaim/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Mattenhaim/subscriptions",
+      "organizations_url": "https://api.github.com/users/Mattenhaim/orgs",
+      "repos_url": "https://api.github.com/users/Mattenhaim/repos",
+      "events_url": "https://api.github.com/users/Mattenhaim/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Mattenhaim/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-28T02:24:40Z",
+    "updated_at": "2026-12-28T02:24:49Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nIn the workflow editor header, the inline workflow name editor in `packages/frontend/editor-ui/src/app/components/MainHeader/WorkflowDetails.vue` hardcodes its placeholder as the English literal `placeholder=\"Workflow name\"`. When a non-English UI language is selected, an empty workflow name field still shows the English placeholder.\n\n### To Reproduce\n\n1. Switch the UI language to a non-English locale (for example German).\n2. Open a workflow whose name is empty, or inspect the workflow name inline edit in the header.\n3. The placeholder stays `Workflow name`.\n\n### Expected Behavior\n\nThe placeholder should come from the i18n catalog, for example by reusing the existing `workflowSettings.name` key (English text `Workflow name`).\n\n### Actual Behavior\n\nThe raw English placeholder is rendered regardless of the selected UI language.",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48803/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48803/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @Mattenhaim,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10069\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10069](https://linear.app/n8n/issue/GHC-10069)",
+      "at": "2026-12-28T02:24:48Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48803#issuecomment-8136666011"
+    }
+  ],
+  "comments_complete": true
+}
