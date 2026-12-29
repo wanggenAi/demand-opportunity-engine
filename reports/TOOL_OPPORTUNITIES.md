@@ -1,6 +1,6 @@
 # TOOL / MICRO-SAAS OPPORTUNITIES (PRODUCT_SIGNAL)
 
-Evaluated: 2026-12-28T09:44:41.335381+00:00
+Evaluated: 2026-12-29T09:28:30.672343+00:00
 
 Keyword/demand phrases are hypotheses, not search-volume measurements. No fabricated CPC, traffic or Trends volume. Public SERPs discover alternatives; primary user posts prove pain separately. No paid SEO API required.
 

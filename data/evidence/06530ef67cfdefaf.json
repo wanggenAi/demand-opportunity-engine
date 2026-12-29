@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48880",
+  "collected_at": "2026-12-29T09:28:30.672343+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48880",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48880/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48880/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48880/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48880",
+    "id": 7341096246,
+    "node_id": "I_kwDOC4Q8Qs8AAAABtZA9Ng",
+    "number": 48880,
+    "title": "AI Assistant/Builder streams corrupt multi-byte characters split across chunks (streamRequest missing TextDecoder stream flag)",
+    "user": {
+      "login": "marden-melo",
+      "id": 52859201,
+      "node_id": "MDQ6VXNlcjUyODU5MjAx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/52859201?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/marden-melo",
+      "html_url": "https://github.com/marden-melo",
+      "followers_url": "https://api.github.com/users/marden-melo/followers",
+      "following_url": "https://api.github.com/users/marden-melo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/marden-melo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/marden-melo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/marden-melo/subscriptions",
+      "organizations_url": "https://api.github.com/users/marden-melo/orgs",
+      "repos_url": "https://api.github.com/users/marden-melo/repos",
+      "events_url": "https://api.github.com/users/marden-melo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/marden-melo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-28T19:40:37Z",
+    "updated_at": "2026-12-28T19:40:49Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\n`streamRequest` in `@n8n/rest-api-client` decodes each streamed chunk with `decoder.decode(value)` and no `{ stream: true }` flag (`packages/frontend/@n8n/rest-api-client/src/utils.ts`, around line 371). The `TextDecoder` is created once, but without the stream flag each chunk is decoded in isolation.\n\nWhen a multi-byte UTF-8 character is split across two network chunks (its bytes land partly in one chunk and partly in the next), each half is decoded on its own and the character becomes the replacement character `�`. This affects the AI Assistant chat and the AI workflow builder, which stream their responses through this function. In the builder the corrupted text can end up in the user's workflow (node names and parameters).\n\nn8n already does the correct thing elsewhere: `@n8n/ai-utilities/src/utils/sse.ts` decodes with the stream flag.\n\n### To Reproduce\n\nFound by code inspection and reproduced at the package level (not from a running instance):\n\n1. Using `@n8n/rest-api-client@3.7.4`'s `streamRequest`, feed a response body delivered in chunks where a multi-byte character's bytes straddle a chunk boundary (e.g. Japanese text, or accented Latin such as Portuguese).\n2. The assembled text contains `�` where the split character was.\n\nIn the product this triggers whenever an AI stream returns non-ASCII text and a chunk boundary happens to fall in the middle of a character. The larger the streamed payload, the more often a boundary lands mid-character.\n\n### Expected behavior\n\nMulti-byte characters that span chunk boundaries are decoded intact, with no `�`, as with `decoder.decode(value, { stream: true })`.\n\n### Debug Info\n\nFound by inspecting the published source and reproduced with a focused test against `@n8n/rest-api-client@3.7.4`'s `streamRequest` running on Node.js v24.21.0 (macOS). It was not captured from a running instance's *About n8n* dialog, because the defect is in frontend streaming code and is independent of the server deployment. The affected line is present on current `master`. A PR with a one-line fix and a regression test follows.",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48880/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48880/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @marden-melo,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10080\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10080](https://linear.app/n8n/issue/GHC-10080)",
+      "at": "2026-12-28T19:40:48Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48880#issuecomment-8162099937"
+    }
+  ],
+  "comments_complete": true
+}

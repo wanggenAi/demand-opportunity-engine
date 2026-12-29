@@ -1,0 +1,118 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48864",
+  "collected_at": "2026-12-29T09:28:30.672343+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48864",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48864/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48864/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48864/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48864",
+    "id": 7335223587,
+    "node_id": "I_kwDOC4Q8Qs8AAAABtTahIw",
+    "number": 48864,
+    "title": "Extract from File drops Japanese, Chinese and Korean text from some PDFs and still reports success",
+    "user": {
+      "login": "neconeco0306",
+      "id": 294632077,
+      "node_id": "U_kgDOEY-6jQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/294632077?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/neconeco0306",
+      "html_url": "https://github.com/neconeco0306",
+      "followers_url": "https://api.github.com/users/neconeco0306/followers",
+      "following_url": "https://api.github.com/users/neconeco0306/following{/other_user}",
+      "gists_url": "https://api.github.com/users/neconeco0306/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/neconeco0306/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/neconeco0306/subscriptions",
+      "organizations_url": "https://api.github.com/users/neconeco0306/orgs",
+      "repos_url": "https://api.github.com/users/neconeco0306/repos",
+      "events_url": "https://api.github.com/users/neconeco0306/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/neconeco0306/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-28T15:01:53Z",
+    "updated_at": "2026-12-28T19:49:40Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nI ran 17 test PDFs in Japanese, Chinese and Korean through \"Extract from File\". In every one, only that text disappeared, and `Total 12,800` was all that was left. n8n still shows the run as a success. I would like this to be fixed.\n\n### To Reproduce\n\n1. Download [ja-90ms-RKSJ-H.pdf](https://github.com/neconeco0306/cjk-pdf-survival/raw/main/pdfs/ja-90ms-RKSJ-H.pdf). It contains `請求書 合計金額 株式会社` and `Total 12,800`.\n2. Make a workflow: Manual Trigger → Read/Write Files from Disk → Extract from File (Extract From PDF).\n3. Run it. The `text` field is `Total 12,800`.\n\n[Workflow JSON](https://github.com/neconeco0306/cjk-pdf-survival/blob/main/other/n8n/workflow.json), and [a run with the official 3.7.6 image on all the files](https://github.com/neconeco0306/cjk-pdf-survival/actions/runs/52319341177). `control.pdf`, which has the same text stored another way, comes out complete.\n\nThe log has this for each of the 17 files:\n\n```\nWarning: loadFont - translateFont failed: \"UnknownErrorException: Ensure that the `cMapUrl` API parameter is provided.\".\n```\n\n### Expected behavior\n\n`text` contains `請求書 合計金額 株式会社` as well.\n\n### Likely cause\n\nThese PDFs name a standard character map instead of including one. pdf.js ships the maps in `pdfjs-dist/cmaps/`, but in Node.js it only loads them if it is told where they are. Two calls do not pass that:\n\n- `packages/nodes-base/utils/binary.ts`: `readPDF({ password, data })`\n- `packages/@n8n/ai-utilities/src/utils/loaders/n8n-pdf-loader.ts`: `new PDFParse({ data: raw })`\n\nWith `cMapUrl` (the path of that folder, ending in `/`) and `cMapPacked: true`, pdf.js returns the full text. I checked this with pdf.js itself, not with a patched n8n. #12844 proposed the same options for Chinese PDFs. It was closed for inactivity, not merged.\n\nIt also happens with real files: with the pdf.js version n8n uses and the same call, 76 of 651 public Japanese PDFs lost half or more of their Japanese ([data](https://github.com/neconeco0306/japanese-pdf-survey)).\n\n### Debug Info\n\nNot available, because I ran it from the command line (`n8n execute`) in Docker. The full log is in the run linked above.\n\n### Environment\n\n- Operating System: Ubuntu (GitHub Actions runner), image `n8nio/n8n:3.7.6`\n- n8n Version: 3.7.6\n- Node.js Version: 26.15.1\n- Database: SQLite (default)\n- Execution mode: main (default)\n- Hosting: self hosted\n\nI used an AI assistant (Claude) for the tests, the cause and the English. The bug description is translated from what I told it in Japanese.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48864/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48864/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @neconeco0306,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10078\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10078](https://linear.app/n8n/issue/GHC-10078)",
+      "at": "2026-12-28T15:02:05Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48864#issuecomment-8154431482"
+    },
+    {
+      "author": "Murad-khan-professional",
+      "text": "I'd like to work on this. Reproduced it with the linked PDF: passing pdfjs-dist's bundled `cmaps/` folder as `cMapUrl` brings the Japanese text back. Will open a PR for Extract from File shortly.\n",
+      "at": "2026-12-28T19:48:55Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48864#issuecomment-8162310382"
+    },
+    {
+      "author": "Murad-khan-professional",
+      "text": "I can reproduce this on master with the linked PDF, and passing the cmaps folder to pdf.js brings the text back. I'd like to work on this and will open a PR shortly.\n",
+      "at": "2026-12-28T19:49:40Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48864#issuecomment-8162329854"
+    }
+  ],
+  "comments_complete": true
+}

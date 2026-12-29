@@ -1,0 +1,193 @@
+{
+  "source_api_url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13246",
+  "collected_at": "2026-12-29T09:28:30.672343+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13246",
+    "repository_url": "https://api.github.com/repos/vllm-project/vllm-omni",
+    "labels_url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13246/labels{/name}",
+    "comments_url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13246/comments",
+    "events_url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13246/events",
+    "html_url": "https://github.com/vllm-project/vllm-omni/issues/13246",
+    "id": 7347530094,
+    "node_id": "I_kwDOPtqWvc8AAAABtfJpbg",
+    "number": 13246,
+    "title": "[Tracking] Production optimization for MAGI-2 in vLLM-Omni",
+    "user": {
+      "login": "david6666666",
+      "id": 40507679,
+      "node_id": "MDQ6VXNlcjQwNTA3Njc5",
+      "avatar_url": "https://avatars.githubusercontent.com/u/40507679?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/david6666666",
+      "html_url": "https://github.com/david6666666",
+      "followers_url": "https://api.github.com/users/david6666666/followers",
+      "following_url": "https://api.github.com/users/david6666666/following{/other_user}",
+      "gists_url": "https://api.github.com/users/david6666666/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/david6666666/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/david6666666/subscriptions",
+      "organizations_url": "https://api.github.com/users/david6666666/orgs",
+      "repos_url": "https://api.github.com/users/david6666666/repos",
+      "events_url": "https://api.github.com/users/david6666666/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/david6666666/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 10501175256,
+        "node_id": "LA_kwDOPtqWvc8AAAACces32A",
+        "url": "https://api.github.com/repos/vllm-project/vllm-omni/labels/diffusion",
+        "name": "diffusion",
+        "color": "d1541a",
+        "default": false,
+        "description": "codes related to diffusion models",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 6,
+    "created_at": "2026-12-29T01:43:00Z",
+    "updated_at": "2026-12-29T08:47:45Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "COLLABORATOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "This issue tracks follow-up work for [MAGI-2 #13235](https://github.com/vllm-project/vllm-omni/pull/13235), reviewed at [176b105](https://github.com/vllm-project/vllm-omni/tree/176b105ef41f4f2dce4bf6d235cc6a9286188189/vllm_omni/diffusion/models/magi2). Please link a child issue or PR to the item you pick up and name the target hardware.\n\n## 1. Lossless optimization\n\nFor lossless changes, compare conditioning, initial noise, final latents, raw RGB and stereo PCM byte for byte at fixed settings.\n\n- [ ] **Kernel fusion.** Reduce intermediate memory traffic in BF16 MoE and attention. Start with the FP32 buffer used to combine routed experts and preserve the reduction order. Track gaps separately on CUDA, ROCm, Ascend, Intel XPU and MUSA.\n- [ ] **Distributed layerwise offload (DLO).** Reduce exposed weight-transfer stalls under tight host and device memory budgets. Compare prefetch settings on short clips and long clips with multiple references. @specture724 @MuweiZ \n- [ ] **Host Weight Runtime (HWR).** Add and validate rank-local BF16 restore for MAGI-2. Compare cold loads and warm restarts against direct mmap and pinned staging. Verify expert ownership and FP32 buffers. Coordinate DLO and HWR work with @specture724. See [#6414](https://github.com/vllm-project/vllm-omni/issues/6414) and [#9536](https://github.com/vllm-project/vllm-omni/issues/9536).\n- [ ] **Activation memory.** Reduce peak per-device memory for long sequences and many references by reusing workspaces and bounding intermediate allocations.\n- [ ] **Conditioning reuse.** Reuse identical reference features across requests. Key entries by model revision, prompt, media content, preprocessing, reference order and audio bindings.\n\n## 2. Lossy optimization \n\n- [ ] **Quantized weights.** Extend loading of pre-quantized expert checkpoints to platforms that currently require online conversion from BF16.\n- [ ] **Quantized kernels.** Replace remaining reference dequantization paths with native kernels, starting with MUSA block-128 dense projections.\n- [ ] **Few-step inference.** Integrate distilled student checkpoints with their trained video and audio schedules. Validate against the 16-step teacher.\n- [ ] **Attention backends.** Extend sparse attention to uncovered hardware and optimize Sol-Attn and SageAttention for additional supported devices and input shapes.\n\n## 3. Reinforcement learning and distillation with verl-omni \n\n- [ ] Enable MAGI-2 rollouts for text, first-frame and mixed-reference requests. Verify trajectory capture, weight refresh and training–inference consistency.\n- [ ] Add joint rewards for prompt adherence, motion, subject consistency and audio-video synchronization.\n- [ ] Train and evaluate few-step students with [verl-omni](https://github.com/verl-project/verl-omni). Publish the checkpoint and scheduler configuration needed by the inference work above. Coordinate shared runtime changes with [#11123](https://github.com/vllm-project/vllm-omni/issues/11123).\n\n## 4. OpenDirector integration\n\n- [ ] **Long-video continuation.** Chain MAGI-2 requests beyond a single clip while preserving motion, identities and audio across cuts.\n- [ ] **Segmentation handoff.** Convert [OpenDirector selections and tracked masks](https://github.com/ThinkFlowLab/OpenDirector/pull/829) into [MAGI-2 edit masks](https://github.com/vllm-project/vllm-omni/blob/176b105ef41f4f2dce4bf6d235cc6a9286188189/docs/serving/videos_api.md#L483-L540). Align frame timestamps and crop coordinates automatically.\n- [ ] **Depth control.** Pass existing depth maps into a MAGI-2 workflow for structure-guided generation and reconstruction. Validate temporal alignment and geometry across frames.\n\n## 5. Benchmarking and regression testing\n\n- [ ] Establish a baseline with pinned release weights and companion models. Keep it separate from the development-weight recordings.\n- [ ] Automate regression checks for the [existing D01, D02 and D05 cases](https://github.com/vllm-project/vllm-omni/blob/176b105ef41f4f2dce4bf6d235cc6a9286188189/tests/e2e/accuracy/magi2/README.md). Keep the paired first frames for D01 and D02 and the structured text prompt for D05.\n- [ ] Add stress cases for 30-second output, 10 images plus 2 videos, multiple audio tracks and masked editing with preserved audio.\n- [ ] Run nightly accuracy and performance checks on each supported platform.",
+    "reactions": {
+      "url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13246/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13246/timeline",
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "vllm-omni-review-bot",
+      "text": "This issue appears to belong to: **docs/design/module/diffusion/diffusion_model_integration.md**.\n\nModule owners: @fhfuih @Bounty-hunter @wtomin @RuixiangMa @timzsu\n\nPlease help triage this issue when you have a chance.\n\n<!-- omni-reviewbot:issue-assignment:v1 repo=vllm-project/vllm-omni issue=13246 -->",
+      "at": "2026-12-29T01:54:58Z",
+      "url": "https://github.com/vllm-project/vllm-omni/issues/13246#issuecomment-8171034268"
+    },
+    {
+      "author": "maithilijoshi20",
+      "text": "Hi @david6666666 , I would like to work on these two MAGI-2 follow-ups if they are available.\n1. Conditioning reuse (1). Start with lossless reuse of first-frame image VAE latents across requests. Bound the cache by bytes and verify byte-exact parity between cache hits and fresh encodes.\n2. Regression automation (5). Automate D01 and D02 with their paired first frames, and D05 with its structured text prompt. Pin the release checkpoint and companion model revisions for reproducible comparisons.\nMy development GPU is a RTX 3050 OEM (8 GB). \nAre either or both items still available? ",
+      "at": "2026-12-29T01:58:43Z",
+      "url": "https://github.com/vllm-project/vllm-omni/issues/13246#issuecomment-8171110880"
+    },
+    {
+      "author": "BLANKETusers",
+      "text": "I’d like to take the **BF16 MoE kernel fusion** work in section 1 for the released MAGI-2 model on **NVIDIA GPUs (CUDA/Triton)**. I’ll start with the FP32 `routed` buffer and top-k reduction, keeping the reduction order and checking byte-for-byte parity. I’m tracking this in #13248. Attention and other backends remain open for others.\n\nAI assistance: Codex checked the code path and helped draft this comment.",
+      "at": "2026-12-29T02:00:29Z",
+      "url": "https://github.com/vllm-project/vllm-omni/issues/13246#issuecomment-8171147507"
+    },
+    {
+      "author": "nagisa-kunhah",
+      "text": "I’d like to pick up the video input projection in `Magi2PreAdapter` under **Activation memory**. I’ll try chunking the projection on NVIDIA GPUs (CUDA) to reduce peak memory and check that the output stays byte-identical.\n\nI’d also like to pick up SageAttention support for the released MAGI-2 on NVIDIA Ada GPUs (SM89) under **Attention backends**, and compare accuracy and latency against dense attention.",
+      "at": "2026-12-29T02:11:48Z",
+      "url": "https://github.com/vllm-project/vllm-omni/issues/13246#issuecomment-8171389448"
+    },
+    {
+      "author": "liangkw16",
+      "text": "I’d like to pick up two focused items from Section 1 (**Activation memory** and **Ascend kernel fusion**) and share verified single-card measurements from our implementations:\n\n### 1. CUDA — Activation memory in `layers/cuda/turbo_vae_norm.py` (L20 `sm_89` & RTX 5070 Ti `sm_120`)\n- **Current behavior**: `try_rmsnorm_activation` allocates a full-size FP32 `squares` tensor (`2.28 GiB` for `(1, 128, 17, 512, 512)`) before `squares.mean(1, keepdim=True)`.\n- **Approach**: Chunk along `T` for `BTCHW` (and along spatial-temporal pixels for `BCTHW` within ATen’s 32-bit reduction range `numel * 4 <= 2^31 - 1`), reusing a bounded FP32 `squares` workspace (`<= 64 MiB`) while keeping ATen’s channel `mean(1)` untouched.\n- **Verified single-card results** (all `test_magi2_turbo_cuda.py` checks including `24/24` bf16 rounding, `test_turbo_norm_split_reduction`, non-vec4 & small-tail edge shapes, and bounded-memory checks pass bit-exact `torch.equal(..., int16)`):\n  - `BTCHW (1, 128, 17, 512, 512)` SiLU: peak delta `2212.0 -> 1219.0 MiB` (**-993 MiB**), latency **-7.76%** on L20 (`11.88 -> 10.96 ms`) and **-4.72%** on RTX 5070 Ti (`10.45 -> 9.95 ms`), bit-identical.\n  - `BTCHW (1, 512, 17, 128, 224)` SiLU: peak delta `955.7 -> 532.3 MiB` (**-423 MiB**), latency **-33.90%** on L20 (`5.16 -> 3.41 ms`) and **-14.36%** on RTX 5070 Ti (`4.53 -> 3.88 ms`), bit-identical.\n  - `BCTHW (1, 256, 17, 256, 448)` SiLU: peak delta `1918.9 -> 1016.8 MiB` (**-902 MiB**), latency **-28.61%** on L20 (`10.32 -> 7.37 ms`) and **-11.42%** on RTX 5070 Ti (`9.08 -> 8.05 ms`), bit-identical.\n\n### 2. Ascend — `layers/npu/mhc_kernels.py` & `layers/npu/turbo_vae_norm.py` (Ascend 950PR `arch35`)\n- **`npu/mhc_kernels.py` (`> 65535` tokens)**: `_pre_mix_kernel` currently rejects `rows > 65535` due to the 16-bit grid limit and uses `int32` token offsets, falling back to eager for long sequences. Chunked launches with `token_offset` + `int64` offsets keep `rows <= 65535` unchanged while running `rows = 70000` at **`3.49 ms` vs `20.60 ms` eager (5.90x faster)** and `rows = 95000` at **`4.71 ms` vs `27.87 ms` eager (5.92x faster)** with exact bit parity (`max_diff = 0.0`).\n- **`npu/turbo_vae_norm.py` (Triton-Ascend fallback without MindIE-SD / for A2 & A3 after #13254)**: A UB-bounded Triton-Ascend `channel_rms_norm_act` (`C * block_p * 4 <= 32 KiB`, compiling cleanly for `C = 512`) measured on Ascend 950PR:\n  - `C=128, T=9, 128x224 BTCHW`: `2.128 -> 0.084 ms` (**25.2x**), peak delta `395.0 -> 64.0 MiB` (**-83.8%**)\n  - `C=512, T=9, 64x112 BTCHW`: `2.138 -> 0.334 ms` (**6.4x**), peak delta `394.2 -> 64.0 MiB` (**-83.8%**)\n\nI'm opening separate PRs for `cuda/turbo_vae_norm.py` and `npu/mhc_kernels.py` now, and holding `npu/turbo_vae_norm.py` until #13254 settles to avoid conflicts. Let me know if anyone is already working on these paths.\n",
+      "at": "2026-12-29T05:10:40Z",
+      "url": "https://github.com/vllm-project/vllm-omni/issues/13246#issuecomment-8175097238"
+    },
+    {
+      "author": "ZJLi2013",
+      "text": "I'd like to take **ROCm support for the released MAGI-2** (`sand-ai/MAGI-2`), covering the ROCm items under attention backends and kernel fusion.\r\n\r\n- **Hardware:** AMD Instinct MI325X.\r\n- **Starting point (from reading the code at `85bf73b`, not yet measured):** the optimized attention and MoE paths in `magi2/modeling.py` are gated on `is_cuda()`, so ROCm falls back to the reference implementations.\r\n- **Scope:** ROCm attention and routed-expert paths checked against the reference, a ROCm recipe, text and first-frame requests verified end to end, and before/after latency and peak GPU memory.\r\n\r\n#12964 does similar work for MAGI-2 Preview; its changes do not reach the released model's path. I'll link the PR here once it is open. Please say if someone is already on ROCm so we don't duplicate effort.\r\n\r\nAI assistance: Cursor (Claude) read the code path and drafted this comment.\r\n",
+      "at": "2026-12-29T07:26:54Z",
+      "url": "https://github.com/vllm-project/vllm-omni/issues/13246#issuecomment-8178039648"
+    }
+  ],
+  "comments_complete": true
+}

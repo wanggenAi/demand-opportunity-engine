@@ -1,0 +1,112 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48830",
+  "collected_at": "2026-12-29T09:28:30.672343+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48830",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48830/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48830/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48830/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48830",
+    "id": 7330073476,
+    "node_id": "I_kwDOC4Q8Qs8AAAABtOgLhA",
+    "number": 48830,
+    "title": "n8n Assistant can't set up its sandbox on npm installs without pnpm (`spawn pnpm ENOENT`)",
+    "user": {
+      "login": "sdeveer",
+      "id": 98903398,
+      "node_id": "U_kgDOBeUlZg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/98903398?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/sdeveer",
+      "html_url": "https://github.com/sdeveer",
+      "followers_url": "https://api.github.com/users/sdeveer/followers",
+      "following_url": "https://api.github.com/users/sdeveer/following{/other_user}",
+      "gists_url": "https://api.github.com/users/sdeveer/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/sdeveer/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/sdeveer/subscriptions",
+      "organizations_url": "https://api.github.com/users/sdeveer/orgs",
+      "repos_url": "https://api.github.com/users/sdeveer/repos",
+      "events_url": "https://api.github.com/users/sdeveer/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/sdeveer/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-28T10:47:43Z",
+    "updated_at": "2026-12-29T07:29:12Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nOn an n8n instance installed with npm, n8n Assistant cannot build workflows with the `n8n-sandbox` provider unless `pnpm` is installed on the n8n host. The Assistant says the sandbox is unavailable and all file operations fail, although the sandbox service is healthy.\n\nCause:\n\n- `loadWorkspaceSdkBundle()` reads `.n8n-packages/manifest.json` from `@n8n/instance-ai`.\n- The published npm package does not contain `.n8n-packages`, and it is not listed in `files` in `package.json`.\n- On `ENOENT`, it falls back to `packSnapshotWorkspacePackages()`, which runs `pnpm pack`.\n- Without pnpm this throws `spawn pnpm ENOENT`, before any file is written to the sandbox.\n\nI found no related error in the n8n log. The sandbox API log only shows a 404 for `.sandbox-initialized` on each attempt, followed by a successful execution and no writes.\n\nChecked in the npm packages for n8n 2.50.20 (`@n8n/instance-ai` 1.35.18) and 2.49.9 (1.34.9): the bundle is missing from both.\n\n### To Reproduce\n\n1. On a host without pnpm, run `npm install -g n8n@2.50.20`.\n2. Connect a healthy n8n sandbox service and enable n8n Assistant.\n3. Ask the Assistant to build a workflow.\n\nMinimal reproduction, without pnpm in `PATH`:\n\n    npm install @n8n/instance-ai@1.35.18 --ignore-scripts\n    node -e \"require('./node_modules/@n8n/instance-ai/dist/workspace/workspace-sdk-bundle.js').loadWorkspaceSdkBundle(console).catch(e => console.log(e.message))\"\n\nOutput: `spawn pnpm ENOENT`\n\nWorkaround: `npm install -g pnpm` on the n8n host. The Assistant then works in a new chat.\n\n### Expected behavior\n\nThe Assistant works on npm installs without pnpm, for example by shipping `.n8n-packages` in the npm package or falling back to `npm pack`. If setup fails, the underlying error is logged.\n\n### Debug Info\n\n- n8n 2.50.20, installed with npm, running as a systemd service in a Proxmox LXC container\n- n8n-sandbox-service 1.3.4 (api, runner-dind, sandbox) on a separate VM\n\nI used an AI assistant (Claude) to find the cause and draft this report.\n\n### Operating System\n\nLinux (Proxmox LXC)\n\n### n8n Version\n\n2.50.20\n\n### Node.js Version\n\nv24.24.0\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48830/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48830/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @sdeveer,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10074\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10074](https://linear.app/n8n/issue/GHC-10074)",
+      "at": "2026-12-28T10:47:54Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48830#issuecomment-8147733420"
+    },
+    {
+      "author": "ayushkli86",
+      "text": "I traced the npm/Docker packaging split: `addSdkBundle()` in `scripts/build-n8n.mjs` writes the bundle into the deployed app for Docker builds, but the npm publish path publishes `@n8n/instance-ai` directly; its `files` allowlist omits `.n8n-packages` and it has no prepack step. I am working on making the SDK bundle part of the published package artifact and adding a packaging regression check, so npm installs do not need `pnpm` on the host. AI assistance will be disclosed in the PR.",
+      "at": "2026-12-29T07:29:12Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48830#issuecomment-8178092514"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,0 +1,163 @@
+{
+  "source_api_url": "https://api.github.com/repos/velora-intelligence-org/velora-intelligence-site/issues/217",
+  "collected_at": "2026-12-29T09:28:30.672343+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/velora-intelligence-org/velora-intelligence-site/issues/217",
+    "repository_url": "https://api.github.com/repos/velora-intelligence-org/velora-intelligence-site",
+    "labels_url": "https://api.github.com/repos/velora-intelligence-org/velora-intelligence-site/issues/217/labels{/name}",
+    "comments_url": "https://api.github.com/repos/velora-intelligence-org/velora-intelligence-site/issues/217/comments",
+    "events_url": "https://api.github.com/repos/velora-intelligence-org/velora-intelligence-site/issues/217/events",
+    "html_url": "https://github.com/velora-intelligence-org/velora-intelligence-site/issues/217",
+    "id": 7351513568,
+    "node_id": "I_kwDOWTrrSs8AAAABti8x4A",
+    "number": 217,
+    "title": "Enforce supplier and tender document review authority in PostgreSQL",
+    "user": {
+      "login": "odorhenry002",
+      "id": 252349292,
+      "node_id": "U_kgDODwqLbA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/252349292?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/odorhenry002",
+      "html_url": "https://github.com/odorhenry002",
+      "followers_url": "https://api.github.com/users/odorhenry002/followers",
+      "following_url": "https://api.github.com/users/odorhenry002/following{/other_user}",
+      "gists_url": "https://api.github.com/users/odorhenry002/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/odorhenry002/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/odorhenry002/subscriptions",
+      "organizations_url": "https://api.github.com/users/odorhenry002/orgs",
+      "repos_url": "https://api.github.com/users/odorhenry002/repos",
+      "events_url": "https://api.github.com/users/odorhenry002/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/odorhenry002/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-29T06:06:31Z",
+    "updated_at": "2026-12-29T07:59:57Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "MEMBER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Security objective\nImplement database-enforced reviewer authority for supplier qualification and tender document decisions. The UI/readiness blocker in #189 is necessary but is not a write-boundary control.\n\n## Current observed gap\nThe read-only audit recorded organisation-member UPDATE access to verification/review fields on `supplier_directory` and `supplier_document_records`. #189 only changes a read-only evaluator and deliberately keeps readiness blocked. Do not remove that blocker until the database controls below are implemented and verified.\n\n## Required implementation\n- Inspect the current production schema/migration history and exact RLS policies before designing changes; do not blindly replay legacy migrations.\n- Revoke direct authenticated/member UPDATE access to reviewer-controlled fields while preserving legitimate supplier profile/document submission fields.\n- Add a narrowly scoped reviewer RPC/trigger boundary that derives the actor from trusted database auth context, verifies same-organisation membership and an explicit reviewer role/permission, and enforces allowed state transitions.\n- Persist append-only review evidence with reviewer identity, organisation, target record/document ID, decision, reason, timestamp, document content hash/version, and revocation/supersession linkage. Validate that evidence paths remain private and belong to the same organisation/record.\n- Define and enforce separation-of-duties/no-self-approval policy where required; prevent cross-org decisions, forged actor IDs, direct status updates, evidence replacement, stale/expired/revoked document approvals, and replay.\n- Ensure tender readiness consumes only trusted database review evidence, never caller-supplied booleans or mutable profile fields.\n- Keep submission authorization false; reviewer approval is not permission to submit a tender.\n\n## Tests / acceptance\n- SQL integration tests exercise real production-shaped tables, policies, roles, and RPCs.\n- Negative tests: ordinary member, forged JWT metadata/actor ID, unauthorized reviewer, cross-org reviewer, direct table UPDATE, evidence-path substitution, document hash/version mutation, stale/revoked/expired document, invalid transition, duplicate/replayed review, and self-approval if prohibited.\n- Positive tests: authorized reviewer in same org can record a valid decision against the exact immutable document version; append-only history remains intact.\n- Deno evaluator tests show only trusted persisted evidence can clear the blocker.\n- Exact-head CI must pass. Independent review by `velora-security-reviewers` is required before merge or deployment.\n\n## Safety\nNo production migration/deployment or live tender submission as part of this issue. Keep #189 fail-closed until all acceptance criteria and independent review are satisfied.",
+    "reactions": {
+      "url": "https://api.github.com/repos/velora-intelligence-org/velora-intelligence-site/issues/217/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/velora-intelligence-org/velora-intelligence-site/issues/217/timeline",
+    "performed_via_github_app": {
+      "id": 1144995,
+      "client_id": "Iv23liVemv8A9if9v0F2",
+      "slug": "chatgpt-codex-connector",
+      "node_id": "A_kwHOAOQ6Gs4AEXij",
+      "owner": {
+        "login": "openai",
+        "id": 14957082,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjE0OTU3MDgy",
+        "avatar_url": "https://avatars.githubusercontent.com/u/14957082?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/openai",
+        "html_url": "https://github.com/openai",
+        "followers_url": "https://api.github.com/users/openai/followers",
+        "following_url": "https://api.github.com/users/openai/following{/other_user}",
+        "gists_url": "https://api.github.com/users/openai/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/openai/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/openai/subscriptions",
+        "organizations_url": "https://api.github.com/users/openai/orgs",
+        "repos_url": "https://api.github.com/users/openai/repos",
+        "events_url": "https://api.github.com/users/openai/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/openai/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "ChatGPT Codex Connector",
+      "description": "Bring ChatGPT and Codex to your GitHub repositories.",
+      "external_url": "https://www.chatgpt.com",
+      "html_url": "https://github.com/apps/chatgpt-codex-connector",
+      "created_at": "2025-02-14T01:37:05Z",
+      "updated_at": "2026-09-23T18:52:59Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "read",
+        "contents": "write",
+        "emails": "read",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write",
+        "statuses": "read",
+        "workflows": "write"
+      },
+      "events": [
+        "check_run",
+        "check_suite",
+        "commit_comment",
+        "issues",
+        "issue_comment",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "pull_request_review_thread",
+        "repository",
+        "status",
+        "sub_issues"
+      ]
+    },
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "odorhenry002",
+      "text": "## Production schema reconnaissance (read-only, 2026-12-29)\n\nI inspected the connected production catalog and current RLS/storage metadata. This is schema evidence only; no rows, policies, grants, migrations, storage objects or functions were changed.\n\n### Confirmed current shape\n- `supplier_directory` reviewer-controlled field: `verification_status` (allowed values: `unverified`, `evidence_received`, `verified`, `rejected`). Its authenticated UPDATE policy is `supplier_directory_update_member`, with `private.is_org_member(organization_id)` in both USING and WITH CHECK. This permits ordinary organisation members to update the row, including the verification field.\n- `supplier_document_records` reviewer-controlled fields include `review_status`, `review_notes`, and `evidence_path`. Its authenticated UPDATE policy `supplier_docs_org_update` checks organisation membership and supplier/org association, not reviewer authority.\n- `organization_members.role` currently permits only `owner`, `admin`, and `member`; there is no reviewer role in its CHECK constraint. The catalog search found no existing public supplier-review/document-review/tender-readiness RPC.\n- The document table has one generic activity-audit trigger, not a reviewer-authority trigger.\n- The `supplier-evidence` bucket is private (10 MiB; PDF/JPEG/PNG). However, current authenticated storage policies allow any same-organisation member to SELECT, INSERT, UPDATE and DELETE objects under the organisation folder. The document path CHECK only enforces the `organization_id/supplier_id/` prefix; it does not make evidence immutable or bind a review to a content hash/version.\n- `supplier_document_records.supplier_id` has a simple FK to supplier ID, while the insert/update policies separately enforce supplier/org pairing. Any replacement design should retain that cross-organisation protection at the database boundary.\n\n### Design consequence / next implementation gate\nDo not simply promote `owner` or `admin` to reviewer implicitly, and do not rely on the current storage path prefix as evidence integrity. The implementation needs an explicit, auditable reviewer permission model (or a deliberately documented owner/admin reviewer policy with separation-of-duties rules), an append-only decision/evidence ledger bound to an immutable document version/hash, and storage controls that prevent silent replacement/deletion of evidence already used for a decision. Preserve legitimate member profile/document submission fields while denying direct member changes to verification/review fields. Add real-role tests against these production-shaped policies before removing #189's blocker.\n\nNo production mutation was performed.",
+      "at": "2026-12-29T06:15:16Z",
+      "url": "https://github.com/velora-intelligence-org/velora-intelligence-site/issues/217#issuecomment-8176457841"
+    },
+    {
+      "author": "odorhenry002",
+      "text": "## Additional implementation reconnaissance (read-only, 2026-12-29)\n\nFurther catalog and source inspection found these concrete compatibility and provenance requirements:\n\n1. `supplier_directory` has no reviewer identity/timestamp columns. Its current UPDATE policy is organisation-member scoped; there is no dedicated reviewer grant table or reviewer RPC. `organization_members.role` is constrained to only `owner`, `admin`, `member`.\n2. `supplier_document_records` has `review_status`, `review_notes`, and `evidence_path`, but no document version, byte size, MIME, content hash, reviewer ID or reviewed-at fields. Its member UPDATE policy allows review-state edits. The DELETE policy permits any org member to delete the document row.\n3. The supplier page `supplier-sourcing-quotes.html` writes `supplier_directory.verification_status` directly from the browser and writes `supplier_document_records.review_status` directly from the browser. A secure migration must include a compatible UI transition to a trusted RPC; simply revoking the UPDATE policy would leave those controls nonfunctional (which is safer than insecure fallback, but must be explicit).\n4. The private `supplier-evidence` bucket has organisation-folder INSERT/SELECT/UPDATE/DELETE policies. The UI uses unique upload paths and `upsert:false`, but the storage policy itself does not prevent later object update/delete. Reviewed evidence therefore needs immutable object/version binding, not only a unique filename.\n5. Current tracked `main` repository migration tree has only 33 SQL files and contains no creation migration for `supplier_directory`, `supplier_document_records`, or their storage policies. Production's migration catalog is materially ahead of the tracked SQL history. This is a migration-provenance gap: do not invent a forward migration from incomplete source history or replay the legacy SQL bundle.\n\n### Safe next implementation sequence\n- Reconstruct the canonical DDL and policy provenance from the production catalog / migration history first, including object ownership, all grants, trigger definitions and storage policies.\n- Introduce explicit reviewer authorization in a separate private authorization table (rather than silently treating all admins as reviewers); owner-managed grant/revoke must be auditable and must not be self-grantable by members.\n- Make review decisions append-only and bind them to a private immutable object version/content hash. Prevent mutation/deletion of objects already referenced by a decision; replacement must create a new evidence version and supersede/revoke prior decisions.\n- Revoke member direct writes to reviewer fields and route the supplier UI through a narrowly scoped RPC. Preserve legitimate profile/document submission operations.\n- Keep #189's unconditional tender readiness blocker until these controls, cross-org and replay negative tests, and independent review pass.\n\nNo production data or policy was changed.",
+      "at": "2026-12-29T07:44:12Z",
+      "url": "https://github.com/velora-intelligence-org/velora-intelligence-site/issues/217#issuecomment-8178434153"
+    },
+    {
+      "author": "odorhenry002",
+      "text": "## Additional read-only production catalog evidence — 29 Dec 2026\n\nI refreshed the live catalog and confirmed the reviewer-authority gap is broader than the two UPDATE policies:\n\n- Both `public.supplier_directory` and `public.supplier_document_records` are owned by `postgres`, have RLS enabled, and do not have FORCE ROW LEVEL SECURITY.\n- `supplier_directory` has no table trigger at all. Its authenticated UPDATE policy uses `private.is_org_member(organization_id)` for both USING and WITH CHECK, so any workspace member can change `verification_status`; the admin-only DELETE policy does not make UPDATE reviewer-scoped.\n- `supplier_document_records` has only the generic `capture_operations_activity()` AFTER INSERT/UPDATE/DELETE audit trigger. That records activity but does not establish reviewer authority or immutable review evidence.\n- Its UPDATE policy permits any org member to change `review_status`, `review_notes`, and `evidence_path`; its DELETE policy also permits any org member.\n- All four `supplier-evidence` storage object policies (SELECT/INSERT/UPDATE/DELETE) are org-member scoped. An org member can replace or delete an object after a document row refers to it. A path constraint alone does not bind the reviewed bytes to a stable object version/hash.\n- Production migration history identifies four relevant migrations: `20261216190727_supplier_quote_intelligence_foundation`, `20261216191009_supplier_sourcing_and_rfq_workflow`, `20261216192126_supplier_intelligence_and_sector_asset_workspaces`, and `20261217012407_supplier_document_evidence_tracking`. The tracked migration tree still needs provenance reconciliation against these catalog records before designing a forward migration.\n\n### Required implementation boundary\nDo not merely add reviewer columns and trust browser writes. Introduce explicit reviewer grants/identity independent of ordinary org membership; make verification/review decisions through a narrow database-authorized RPC; append an immutable decision record bound to supplier/document ID, organization, reviewer, decision timestamp, object version and cryptographic content hash; deny ordinary members UPDATE/DELETE of decision records and prevent replacing/deleting evidence referenced by a decision (or retain immutable versioned copies). Preserve ordinary supplier profile edits and document submission as separate capabilities. Add real PostgREST negative tests for member-forged verification, cross-org IDs, document status mutation/deletion, and storage object replacement/deletion after review.\n\nThis is catalog evidence only. No production grants, policies, tables, functions, objects, or data were changed.",
+      "at": "2026-12-29T07:59:57Z",
+      "url": "https://github.com/velora-intelligence-org/velora-intelligence-site/issues/217#issuecomment-8178787268"
+    }
+  ],
+  "comments_complete": true
+}

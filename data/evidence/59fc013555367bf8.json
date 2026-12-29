@@ -1,0 +1,112 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48887",
+  "collected_at": "2026-12-29T09:28:30.672343+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48887",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48887/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48887/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48887/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48887",
+    "id": 7350233079,
+    "node_id": "I_kwDOC4Q8Qs8AAAABthun9w",
+    "number": 48887,
+    "title": "Split Out node stores dot-notation Fields To Include values as literal keys instead of nested objects",
+    "user": {
+      "login": "995114879",
+      "id": 37178607,
+      "node_id": "MDQ6VXNlcjM3MTc4NjA3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/37178607?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/995114879",
+      "html_url": "https://github.com/995114879",
+      "followers_url": "https://api.github.com/users/995114879/followers",
+      "following_url": "https://api.github.com/users/995114879/following{/other_user}",
+      "gists_url": "https://api.github.com/users/995114879/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/995114879/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/995114879/subscriptions",
+      "organizations_url": "https://api.github.com/users/995114879/orgs",
+      "repos_url": "https://api.github.com/users/995114879/repos",
+      "events_url": "https://api.github.com/users/995114879/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/995114879/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-29T04:41:40Z",
+    "updated_at": "2026-12-29T05:36:42Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## 背景\nThe Split Out node (packages/nodes-base/nodes/Transform/SplitOut/SplitOut.node.ts) can copy extra fields from the input item into every split output item via Include > Selected Other Fields. With the default dot-notation option enabled, the node already reads the value using get(item, field) (for example, 'user.name' returns the nested value), so dot notation is accepted for the field name, but the value is written back with splitEntry.json[field] = ..., which stores it under the literal key 'user.name'. The sibling mode Include > All Other Fields uses deepCopy plus unset(..., field) and keeps nested objects, and the destinationFieldName option explicitly uses path-aware set(), so the behavior differs between the two include modes.\n\n## 当前行为\nInput item { \"items\": [1, 2], \"user\": { \"name\": \"ada\" } } with Fields To Split Out = 'items', Include = 'Selected Other Fields', Fields To Include = 'user.name' and default options (disableDotNotation not set) produces items with json { \"user.name\": \"ada\" } for both split elements. In the same setup, Include = 'All Other Fields' produces { \"user\": { \"name\": \"ada\" } }. Selecting several comma-separated fields such as 'user.name, email' writes the nested one as a literal flat key while 'email' is written normally. Downstream expressions like {{ $json.user.name }} therefore resolve to undefined even though the field was explicitly selected.\n\n## 期望行为\nWhen dot notation is enabled (the default, options.disableDotNotation is false/undefined), each entry in Fields To Include is resolved as a path and written as a nested object on every split output item using the same safe path-write helper already used for destinationFieldName, so 'user.name' yields { \"user\": { \"name\": \"ada\" } } on each output item, matching Include = 'All Other Fields'. When options.disableDotNotation is true, the field name is used literally and behavior stays unchanged. Multiple comma-separated nested and top-level field names all resolve in a single run.\n\n## 验收标准\n- A unit test in packages/nodes-base/nodes/Transform/SplitOut/test/SplitOut.test.ts with input { items: [1, 2], user: { name: 'ada' } }, fieldToSplitOut 'items', include 'selectedOtherFields' and fieldsToInclude 'user.name' asserts each output item json equals { user: { name: 'ada' }, items: 1 } / { user: { name: 'ada' }, items: 2 } (nested user.name, no literal 'user.name' key).\n- A unit test with fieldsToInclude 'user.name, email' asserts both the nested path and the top-level field are present on each output item.\n- A unit test with options.disableDotNotation = true and fieldsToInclude 'user.name' asserts the output keeps the literal key { 'user.name': 'ada' }, proving the existing literal-key behavior is preserved.\n- The full SplitOut test suite passes without changes to any other node's tests.\n\n## 验证命令\n- pnpm --filter n8n-nodes-base exec vitest run nodes/Transform/SplitOut/test/SplitOut.test.ts\n- pnpm --filter n8n-nodes-base typecheck\n\n## 范围\n- packages/nodes-base/nodes/Transform/SplitOut/SplitOut.node.ts: write fieldsToInclude entries with a path-aware safe set when dot notation is enabled, and keep the literal assignment when options.disableDotNotation is true.\n- packages/nodes-base/nodes/Transform/SplitOut/test/SplitOut.test.ts: add unit tests covering nested dot-notation include, mixed comma-separated fields, and disableDotNotation regression.\n\n## 非目标\n- Do not change the SplitOut node parameters, labels, hints, or the disableDotNotation option description.\n- Do not change the behavior of fieldToSplitOut, destinationFieldName, $binary splitting, or Include = 'All Other Fields'.\n- Do not touch other Transform nodes or shared utilities.\n\n> Agent 依据：Maintainers are likely to accept this because it is a small, self-contained inconsistency inside one node: the code already honors dot notation when reading the field (get(item, field)) but flattens the key when writing it, while the adjacent Include = 'All Other Fields' path and destinationFieldName option keep nested objects and use existing safe path-write helpers. The fix reuses helpers already imported in the same execute function, changes no UI schema or node version, and its expected result is defined by the existing dot-notation contract, so it is low-risk and verifiable with unit tests in the existing vitest suite. It also removes a user-visible bug where explicitly selected nested fields are unreachable via $json.user.name in later nodes. This proposal does not involve .github/workflows or CI changes and fits the single-PR, single-module constraint.\n\n<!-- software-factory-agent: n8n -->\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48887/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48887/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @995114879,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10081\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10081](https://linear.app/n8n/issue/GHC-10081)",
+      "at": "2026-12-29T04:42:03Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48887#issuecomment-8174511222"
+    },
+    {
+      "author": "sshnox",
+      "text": "Is anyone already working on this? I’d be happy to pick it up. I checked Split Out and it reads the nested value correctly, then writes it back under the literal field name. I’d cover both settings of Disable Dot Notation so workflows that use literal dots keep working.",
+      "at": "2026-12-29T05:36:42Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48887#issuecomment-8175647862"
+    }
+  ],
+  "comments_complete": true
+}

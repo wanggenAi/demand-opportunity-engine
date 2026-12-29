@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48848",
+  "collected_at": "2026-12-29T09:28:30.672343+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/48848",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/48848/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/48848/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/48848/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/48848",
+    "id": 7332212306,
+    "node_id": "I_kwDOC4Q8Qs8AAAABtQiuUg",
+    "number": 48848,
+    "title": "Merge drops an item in Append mode when branches reach the two inputs out of order",
+    "user": {
+      "login": "fiks9",
+      "id": 41693491,
+      "node_id": "MDQ6VXNlcjQxNjkzNDkx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/41693491?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/fiks9",
+      "html_url": "https://github.com/fiks9",
+      "followers_url": "https://api.github.com/users/fiks9/followers",
+      "following_url": "https://api.github.com/users/fiks9/following{/other_user}",
+      "gists_url": "https://api.github.com/users/fiks9/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/fiks9/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/fiks9/subscriptions",
+      "organizations_url": "https://api.github.com/users/fiks9/orgs",
+      "repos_url": "https://api.github.com/users/fiks9/repos",
+      "events_url": "https://api.github.com/users/fiks9/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/fiks9/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-28T12:39:26Z",
+    "updated_at": "2026-12-28T12:39:37Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nMoving one node changes the output of Merge from six items to five, even though the workflow finishes with `success`. I expect the order to change, but Append should still return all six items.\n\n### To Reproduce\n\n1. Import the workflow below. It uses a Manual Trigger, six No Operation nodes with pinned data, and one Merge in Append mode.\n2. Execute the full workflow. Check all three runs of Merge. A2 is missing.\n3. Move B1 up between A1 and A2, keeping the connections and data unchanged. Run again. All six items come through.\n\n| Branch order from top to bottom | Run 1 | Run 2 | Run 3 |\n| --- | --- | --- | --- |\n| A1, A2, B1, A3, B2, B3 | A1, B1 | A3, B2 | B3 |\n| A1, B1, A2, A3, B2, B3 | A1, B1 | A2, B2 | A3, B3 |\n\n<details>\n<summary>Workflow JSON</summary>\n\n```json\n{\n  \"name\": \"Merge - six items, two inputs\",\n  \"nodes\": [\n    {\n      \"parameters\": {},\n      \"id\": \"e674b587-f649-4f79-94a6-09309ace13b0\",\n      \"name\": \"Start\",\n      \"type\": \"n8n-nodes-base.manualTrigger\",\n      \"typeVersion\": 1,\n      \"position\": [\n        0,\n        640\n      ]\n    },\n    {\n      \"parameters\": {},\n      \"id\": \"e674b587-f649-4f79-94a6-09309ace13b1\",\n      \"name\": \"A1\",\n      \"type\": \"n8n-nodes-base.noOp\",\n      \"typeVersion\": 1,\n      \"position\": [\n        360,\n        0\n      ]\n    },\n    {\n      \"parameters\": {},\n      \"id\": \"e674b587-f649-4f79-94a6-09309ace13b2\",\n      \"name\": \"A2\",\n      \"type\": \"n8n-nodes-base.noOp\",\n      \"typeVersion\": 1,\n      \"position\": [\n        360,\n        320\n      ]\n    },\n    {\n      \"parameters\": {},\n      \"id\": \"e674b587-f649-4f79-94a6-09309ace13b3\",\n      \"name\": \"A3\",\n      \"type\": \"n8n-nodes-base.noOp\",\n      \"typeVersion\": 1,\n      \"position\": [\n        360,\n        640\n      ]\n    },\n    {\n      \"parameters\": {},\n      \"id\": \"e674b587-f649-4f79-94a6-09309ace13b4\",\n      \"name\": \"B1\",\n      \"type\": \"n8n-nodes-base.noOp\",\n      \"typeVersion\": 1,\n      \"position\": [\n        360,\n        480\n      ]\n    },\n    {\n      \"parameters\": {},\n      \"id\": \"e674b587-f649-4f79-94a6-09309ace13b5\",\n      \"name\": \"B2\",\n      \"type\": \"n8n-nodes-base.noOp\",\n      \"typeVersion\": 1,\n      \"position\": [\n        360,\n        960\n      ]\n    },\n    {\n      \"parameters\": {},\n      \"id\": \"e674b587-f649-4f79-94a6-09309ace13b6\",\n      \"name\": \"B3\",\n      \"type\": \"n8n-nodes-base.noOp\",\n      \"typeVersion\": 1,\n      \"position\": [\n        360,\n        1280\n      ]\n    },\n    {\n      \"parameters\": {\n        \"mode\": \"append\",\n        \"numberInputs\": 2\n      },\n      \"id\": \"e674b587-f649-4f79-94a6-09309ace13b7\",\n      \"name\": \"Merge\",\n      \"type\": \"n8n-nodes-base.merge\",\n      \"typeVersion\": 3.3,\n      \"position\": [\n        760,\n        640\n      ]\n    }\n  ],\n  \"connections\": {\n    \"Start\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"A1\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"A2\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"A3\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"B1\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"B2\",\n            \"type\": \"main\",\n            \"index\": 0\n          },\n          {\n            \"node\": \"B3\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"A1\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Merge\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"A2\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Merge\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"A3\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Merge\",\n            \"type\": \"main\",\n            \"index\": 0\n          }\n        ]\n      ]\n    },\n    \"B1\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Merge\",\n            \"type\": \"main\",\n            \"index\": 1\n          }\n        ]\n      ]\n    },\n    \"B2\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Merge\",\n            \"type\": \"main\",\n            \"index\": 1\n          }\n        ]\n      ]\n    },\n    \"B3\": {\n      \"main\": [\n        [\n          {\n            \"node\": \"Merge\",\n            \"type\": \"main\",\n            \"index\": 1\n          }\n        ]\n      ]\n    }\n  },\n  \"pinData\": {\n    \"A1\": [\n      {\n        \"json\": {\n          \"A\": \"A1\"\n        }\n      }\n    ],\n    \"A2\": [\n      {\n        \"json\": {\n          \"A\": \"A2\"\n        }\n      }\n    ],\n    \"A3\": [\n      {\n        \"json\": {\n          \"A\": \"A3\"\n        }\n      }\n    ],\n    \"B1\": [\n      {\n        \"json\": {\n          \"B\": \"B1\"\n        }\n      }\n    ],\n    \"B2\": [\n      {\n        \"json\": {\n          \"B\": \"B2\"\n        }\n      }\n    ],\n    \"B3\": [\n      {\n        \"json\": {\n          \"B\": \"B3\"\n        }\n      }\n    ]\n  },\n  \"active\": false,\n  \"settings\": {\n    \"executionOrder\": \"v1\"\n  }\n}\n```\n\n</details>\n\n### Expected behavior\n\nAppend should output each input item once across the three runs. With Combine by Position, the second pair should be A2 and B2, followed by A3 and B3.\n\n### Debug Info\n\nI checked all 20 interleavings that preserve the order within each input. Two lose an item, including the mirror case with the inputs reversed. The six-branch example also returns only five items without pinned data.\n\nThe first pair consumes slot 0. Slot 1 still holds A2. When A3 arrives, [the next slot is calculated from the number of waiting entries](https://github.com/n8n-io/n8n/blob/72c8549e149992441c0e2a62a07c1e389d9c0c0c/packages/core/src/execution-engine/workflow-execute.ts#L565-L579). That count is now 1, so A3 overwrites A2.\n\nWould you be open to a PR that preserves the pending entry and covers both failing orders with a regression test?\n\n### Environment\n\n- Local `WorkflowExecute.run` with the Merge 3.3 node from master (72c8549e). Reproduced with both the workflow executor from that revision and `n8n-core` 3.7.4, using `n8n-workflow` 3.7.3.\n- macOS 27.3.1 arm64, Node.js 26.15.1\n- Manual, execution order `v1`. In-process test, no database or hosted instance.",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/48848/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/48848/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @fiks9,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10076\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10076](https://linear.app/n8n/issue/GHC-10076)",
+      "at": "2026-12-28T12:39:36Z",
+      "url": "https://github.com/n8n-io/n8n/issues/48848#issuecomment-8150512866"
+    }
+  ],
+  "comments_complete": true
+}
