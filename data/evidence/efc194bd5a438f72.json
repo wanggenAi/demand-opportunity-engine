@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/3mrhussein/findeg/issues/631",
+  "collected_at": "2026-12-30T09:16:26.625221+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/3mrhussein/findeg/issues/631",
+    "repository_url": "https://api.github.com/repos/3mrhussein/findeg",
+    "labels_url": "https://api.github.com/repos/3mrhussein/findeg/issues/631/labels{/name}",
+    "comments_url": "https://api.github.com/repos/3mrhussein/findeg/issues/631/comments",
+    "events_url": "https://api.github.com/repos/3mrhussein/findeg/issues/631/events",
+    "html_url": "https://github.com/3mrhussein/findeg/issues/631",
+    "id": 7372511905,
+    "node_id": "I_kwDOQ7el4s8AAAABt2-aoQ",
+    "number": 631,
+    "title": "Map: FindEg architecture refactor",
+    "user": {
+      "login": "findeg-claude[bot]",
+      "id": 336345474,
+      "node_id": "BOT_kgDOFAw5gg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/34787413?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/findeg-claude%5Bbot%5D",
+      "html_url": "https://github.com/apps/findeg-claude",
+      "followers_url": "https://api.github.com/users/findeg-claude%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/findeg-claude%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/findeg-claude%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/findeg-claude%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/findeg-claude%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/findeg-claude%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/findeg-claude%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/findeg-claude%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/findeg-claude%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 11994228839,
+        "node_id": "LA_kwDOQ7el4s8AAAACyuloZw",
+        "url": "https://api.github.com/repos/3mrhussein/findeg/labels/wayfinder:map",
+        "name": "wayfinder:map",
+        "color": "5319e7",
+        "default": false,
+        "description": "Canonical Wayfinder decision map",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-29T23:54:09Z",
+    "updated_at": "2026-12-30T00:08:41Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 15,
+      "completed": 5,
+      "percent_completed": 33
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Destination\n\nAn accepted set of current-state architecture decisions that closes the decision register (every row decided or defaulted), plus one migration spec per phase P1–P8 (P2 has two specs, P2a and P2b), ready for spec writing. Planning only: no build, no code, no branches.\n\n## Notes\n\n**Domain.** FindEg is an Egyptian online stationery store: Arabic and English, right-to-left, cash on delivery at launch, transfers later. Schools are the first partner segment and an extension. Retail launches first; the school milestone does not block it.\n\n**Skills every session consults.** `grilling` and `domain-modeling` for grilling tickets. `codebase-design` for seams and module shape. `research` for research tickets. Before any Next.js-specific decision, read the bundled Next.js docs (AGENTS.md). Before any Turborepo config change, read the bundled Turborepo docs.\n\n**Standing preferences.**\n- Few questions. Each decision arrives as ready options with a recommendation, approved in batches of at most eight.\n- Unclear business areas get a default and go out of scope. No open-gap tickets.\n- Settled, not reopened: the map, wiki and refactor live in findeg (2026-12-26). There are no live customers or orders, so the fresh database baseline is unconditional: no data migration, no strangler, no dual-run. `backend`, `db` and `packages` stay framework-agnostic. Partner rewards and settlement are deferred. Schools are an extension; retail first.\n- No personal data in any external request.\n\n**Rules every phase follows.** Features not yet rebuilt keep running on their re-homed tables until their phase. Each phase deletes the old path it replaces. Each phase's exit criteria include a green build of both apps and a green agreed suite.\n\n**Owner approvals, 30 Dec 2026 (\"Accept all\").** Each approval is recorded in the ticket it shapes.\n1. Ask Egyptian counsel before hosting real customer data; staging uses synthetic data only. (Counsel on personal-data hosting)\n2. Reserve stock at staff confirmation, not at acceptance. (Acceptance and reservation transaction)\n3. Eight business contexts. (Context map, data ownership, migration baseline, features not yet rebuilt)\n4. Cash on delivery at launch; transfer methods later, behind a flag. (Payment methods and ledger)\n5. Per-city delivery fee, every city seeded at 50 EGP. (Delivery coverage and fee model)\n6. Each app's server code calls the contexts in-process; HTTP only for outside callers. (Application seam and error model)\n7. VAT-inclusive prices, VAT derived per line, rate from the accountant. (VAT rate and rounding rule)\n8. Every existing feature keeps working in every phase. (Context map, data ownership, migration baseline, features not yet rebuilt)\n\n**Plan and wiki.** Plan: https://github.com/3mrhussein/findeg/blob/docs/refactor-plan/docs/refactor/plan.md (on the docs PR branch, #630; re-point to `develop` after that PR merges). Wiki index: https://github.com/3mrhussein/findeg/blob/docs/refactor-plan/wiki/index.md\n\n**Related issues.**\n- [Backlog: give each FindEg bounded context its own tables](https://github.com/3mrhussein/findeg/issues/564): subsumed. Its four questions are answered by the context map ticket (questions 2 and 3), the acceptance ticket (question 1) and the boundary enforcement ticket (question 4). Closing it is a later owner decision.\n- [Production certification and controlled release](https://github.com/3mrhussein/findeg/issues/89): linked, not subsumed. It is the gate for the retail-launch phase.\n- [UI Design System 2 spec](https://github.com/3mrhussein/findeg/issues/493): out of scope (see below).\n- [TypeScript Standards](https://github.com/3mrhussein/findeg/issues/484): left alone. It is a reference, not a decision.\n\n## Decisions so far\n\n<!-- the index: one line per closed ticket, enough to judge relevance, then zoom the link for the detail the ticket holds -->\n\n- [Acceptance and reservation transaction](https://github.com/3mrhussein/findeg/issues/639): reserve stock at staff confirmation; acceptance writes orders only (owner-approved, 30 Dec 2026).\n- [Personal-data hosting facts](https://github.com/3mrhussein/findeg/issues/633): researched; findings in private notes; next step is counsel (#634).\n- [VAT and e-receipt facts](https://github.com/3mrhussein/findeg/issues/635): rates can differ by product category, so products need a tax category; the accountant confirms current rates.\n- [Boundary enforcement tooling](https://github.com/3mrhussein/findeg/issues/638): dependency-cruiser for context import rules; package exports maps stay the public surface.\n- [Arabic and English search](https://github.com/3mrhussein/findeg/issues/646): app-side Arabic normalisation with all-words matching at launch; no pg_trgm (changes the plan's search row).\n\n## Not yet specified\n\n- **Catalogue import and image details** (phase 4): matching images to variants; image size limits. Graduates when the catalogue ticket resolves.\n- **Notification and SMS providers** (phases 5–6): gated by the hosting answer. Email-first tracking is the default.\n- **Media malware scanner** (phase 6): which scanner, and where it runs.\n- **Observability backend and SLO dashboards** (phase 7): gated by hosting.\n- **School list authoring rules** (phase 8): slots and replacement, exact versus specification substitution, cart grouping. Phase 8 opens its own short batch.\n- **Partner membership and monthly report details** (phase 8).\n- **Multi-list checkout experience** (phase 8).\n- **Schema change tooling beyond CI lint** (phase 7 and after).\n- **Per-phase migration specs.** Each phase's spec graduates when that phase's decisions have closed. P2a's spec graduates first, after the context map ticket.\n- **Current-state ADR set** that replaces the historical ADRs. Graduates in P1, after batch decisions close.\n- **Solo-owner independence for the production certification gate.** The certification issue requires independent required reviewers, which a solo owner cannot satisfy as written. The owner decides, before P7, which gate is met and how any exception is recorded in an ADR.\n\n## Out of scope\n\n- **Digital payment gateways (card, wallet):** default: the payment-gateway hook only, no provider. Returns when the owner picks a provider.\n- **Partner money (rewards, settlement, payouts):** superseded by ADR-0013, and deferred by the owner. Returns when the owner signs a settlement model and counsel reviews it.\n- **Partner report balances and statements:** only monthly sales aggregates remain in scope (ADR-0013).\n- **Customer reviews:** out of launch scope. The write path does not exist. Returns if the owner brings reviews into scope.\n- **Returns policy and return shipping:** default: no self-service returns; the returns page says to contact FindEg; Operations decides case by case.\n- **Customer self-cancel:** default: customers contact FindEg, and Operations cancels.\n- **Cash refund handover with ID check:** default: handled manually outside the system at launch.\n- **Courier API integration:** default: manual shipment record, courier name as text.\n- **Automated supplier integration:** default: Operations-managed sourcing on agreed windows.\n- **Dedicated search engine:** default: PostgreSQL trigram behind a port. Returns on measured relevance failure.\n- **Design System 2 (the UI spec and its PR):** not on develop; evaluated on its own. The `@findeg/ui` wrapper keeps any swap cheap.\n- **Blog and content management system:** default: static content pages.\n- **Holiday calendar for call deadlines:** default: no holiday exclusions until the owner supplies a list.\n- **Write-off threshold:** default: Administrator only until the owner sets a figure.\n- **Account self-deletion:** default: a request to Operations; the privacy page says so.\n- **SMS or one-time-code login:** returns if fraud metrics justify it.\n- **Schools buying for their own use, invoices, student data:** out of program, per the partner-segment rules in `docs/business`.\n- **Multi-currency and multi-country delivery:** not in any source.\n- **Server-held cart:** default: client-held cart (ADR-0011). Returns when cross-device carts become a requirement.\n\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/3mrhussein/findeg/issues/631/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/3mrhussein/findeg/issues/631/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

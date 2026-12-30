@@ -1,0 +1,21 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/51106405",
+  "collected_at": "2026-12-30T09:16:26.625221+00:00",
+  "source": {
+    "author": "mtsgrd",
+    "children": [],
+    "created_at": "2026-12-29T16:55:25.000Z",
+    "created_at_i": 1798563325,
+    "id": 51106405,
+    "options": [],
+    "parent_id": null,
+    "points": 1,
+    "story_id": 51106405,
+    "text": "Hi HN, I&#x27;m Mattias from Finland. Substate is a CLI that helps your agents move faster with real-time reactive state. For example, an agent that makes an overlapping edit is immediately informed, and given the ability to coordinate who goes first with the other session.<p>I built it for myself. I run a lot of Claude Code and Codex sessions and I felt the more parallel agents I have the more my attention was strained by trivial check-ins.<p>My first idea was to build a chat app for agents, but after a month of building I realised agents rarely needed to talk to each other. What they often need is to know what files others are working on, where master is, if it was green, and what CI has to say about their branches.<p>I didn&#x27;t want a wrapper, just something to quietly follow along in the tools and workflow I already had. A daemon notices file changes in repos you watch, and each agent runs a substate “watch” in the background. When something needs its attention, the background process prints a result with hints about what to do next, and exits. In most harnesses this wakes up the agent, and some like Codex need a bit of special handling.<p>This thing is very early alpha but I’m very eager for feedback. The parts that run on your computer are open source, and the server side components for multiplayer collaboration are closed. Also, if you don’t want to create an account, you can totally try the local agent collaboration without creating one.<p>Before working on this project I worked in test infra at Meta, and more recently as CPO at GitButler.  I’m hoping to understand if this approach to coordinating agents resonates with anyone else?",
+    "title": "Show HN: Substate – Wake an agent whose edits overlap with others",
+    "type": "story",
+    "url": "https://substate.dev/"
+  },
+  "comments": [],
+  "comments_complete": true
+}

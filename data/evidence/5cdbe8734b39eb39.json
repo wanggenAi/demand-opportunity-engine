@@ -1,0 +1,123 @@
+{
+  "source_api_url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13386",
+  "collected_at": "2026-12-30T09:16:26.625221+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13386",
+    "repository_url": "https://api.github.com/repos/vllm-project/vllm-omni",
+    "labels_url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13386/labels{/name}",
+    "comments_url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13386/comments",
+    "events_url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13386/events",
+    "html_url": "https://github.com/vllm-project/vllm-omni/issues/13386",
+    "id": 7379583672,
+    "node_id": "I_kwDOPtqWvc8AAAABt9uCuA",
+    "number": 13386,
+    "title": "[RFC]: MAGI-2 RL Rollout Support: Conditioning Capture, Weight Refresh, and Distributed Parity",
+    "user": {
+      "login": "MarkGaox",
+      "id": 32374858,
+      "node_id": "MDQ6VXNlcjMyMzc0ODU4",
+      "avatar_url": "https://avatars.githubusercontent.com/u/32374858?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/MarkGaox",
+      "html_url": "https://github.com/MarkGaox",
+      "followers_url": "https://api.github.com/users/MarkGaox/followers",
+      "following_url": "https://api.github.com/users/MarkGaox/following{/other_user}",
+      "gists_url": "https://api.github.com/users/MarkGaox/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/MarkGaox/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/MarkGaox/subscriptions",
+      "organizations_url": "https://api.github.com/users/MarkGaox/orgs",
+      "repos_url": "https://api.github.com/users/MarkGaox/repos",
+      "events_url": "https://api.github.com/users/MarkGaox/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/MarkGaox/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9262077357,
+        "node_id": "LA_kwDOPtqWvc8AAAACKBAVrQ",
+        "url": "https://api.github.com/repos/vllm-project/vllm-omni/labels/enhancement",
+        "name": "enhancement",
+        "color": "a2eeef",
+        "default": true,
+        "description": "New feature or request",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 10501175256,
+        "node_id": "LA_kwDOPtqWvc8AAAACces32A",
+        "url": "https://api.github.com/repos/vllm-project/vllm-omni/labels/diffusion",
+        "name": "diffusion",
+        "color": "d1541a",
+        "default": false,
+        "description": "codes related to diffusion models",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-30T07:25:08Z",
+    "updated_at": "2026-12-30T08:18:01Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "# 1. Summary\n\nThis RFC prepares **MAGI-2 Base** (`Magi2VideoPipeline`, `sand-ai/MAGI-2`, 482B / ~27B active, `898.81 GiB` DiT) as an RL rollout engine for `verl-omni`, delivering the inference & rollout side of #13246 (§3 items 1–2) in three stacked PRs on `main` (`d98d582`):\n\n1. **PR 1 — Weight Refresh (`omni_lora_ipc`):** Enable weight-reload readiness, fail closed on post-init dense reloads, and verify canonical LoRA binding (`88/88` dense targets, `0` expert bytes).\n2. **PR 2 — RL Controls & Export:** Add text-encoder skip, precomputed `prompt_embeds`, injected noise, latent output, dual-shift trajectories, and rank-0 conditioning export with zero shared-formatter edits.\n3. **PR 3 — Distributed Parity & MoE Compaction:** Isolate the `TP1+Ulysses8` video gap (verl-project/verl-omni#1255 discussion), eliminate MoE padding leakage without CUDA sync stalls, and qualify reduced (`4× H100/B200`) + full 40L (`8× B200` burst) parity & calibration clips.\n\n> **Repo boundary (#11123 & #13246):** `vllm-omni` owns weight refresh, rollout controls, latent/conditioning export, parity, and calibration clip generation (`M4`). `verl-omni` owns OmniNFT training, `Magi2OmniNFTPipeline`, offline prompt caching, and all joint multimodal reward scorers (tracked in companion Stage 1b child RFC verl-project/verl-omni#1282 under verl-project/verl-omni#1238).\n\n---\n\n# 2. Motivation\n\n- **`omni_lora_ipc` fails at startup.** `Magi2VideoPipeline` omits `supports_weight_reload = True`, aborting `prepare_model_for_weight_reload`, and post-init dense `load_weights` fails missing-key checks.\n- **No RL hooks and mandatory `54 GiB` text encoder.** `__init__` always loads `Qwen3.5-27B` onto CPU RAM. `_generate` drops `conditions`/`edit` before decode, ignores `prompt_embeds`/`output_type=\"latent\"`, and `_shared_conditions` overwrites cached text features when `text_encoder_tp_size > 1`.\n- **Shared formatter limits.** `output_formatter.py` drops `custom_output` on the media path, and `trajectory_timesteps` accepts one tensor rather than a dual-shift dict.\n- **Unexplained `TP1+Ulysses8` video gap.** On verl-project/verl-omni#1255's 8-rank CPU Gloo test, `TP2+Ulysses4` hit `0.99960` video cosine (`0.99995` audio), while `TP1+Ulysses8` fell to `0.99608` (`0.99994` audio).\n\n---\n\n# 3. Background & Scope\n\n`vllm_omni/diffusion/models/magi2/` holds two models. This RFC touches **MAGI-2 Base** only:\n\n| Dimension | MAGI-2 Preview (*Untouched*) | Released MAGI-2 Base (**RFC Target**) |\n| --- | --- | --- |\n| **Pipeline** | `Magi2Pipeline` (`pipeline_magi2.py`) | `Magi2VideoPipeline` (`pipeline.py`), `Magi2Transformer`, `Magi2Sequence` |\n| **Model** | 100-step CFG | 40L, `H=6144`, `64Q/8KV` GQA, 4-stream mHC, 36 MoE (`16×256` top-8), 16-step Euler (`video_shift=7.0`, `audio_shift=3.0`) |\n| **LoRA** | Unsupported | 304 wrapped BF16 projections, 88 RL targets (`176` FP32 = `234.00 MiB` at `r=32`), zero expert LoRA |\n| **Hard-Blocks** | N/A | Resident BF16 only (`quantization=None`, `moe_backend=\"auto\"`, `use_hsdp=False`, `offload=False`, `cache_backend=\"none\"`) |\n\n**Non-goals:** Parallel #13246 tracks (MoE/attention kernel fusion, DLO/HWR, activation memory, cross-request VAE conditioning cache, FP8 loaders/kernels, ROCm/Ascend/MUSA backends, nightly regression automation), edits to `output_formatter.py` / `output_metadata.py` / `model_extras/magi2.py` / `moe_kernels.py` / CI / Preview files, reward scorers (owned by `verl-omni`), quantized-expert LoRA (Phase 2), and fractional `LatentEdit` RL (`0 < raw < 1`).\n\n---\n\n# 4. Proposed Design\n\n## 4.1 File Map\n\n```text\nvllm_omni/diffusion/models/magi2/\n├── pipeline.py              # [PR 1] supports_weight_reload, fail-closed post-init load_weights\n│                            # [PR 2] skip_text_encoder, prompt_embeds/noise/latent, rank-0 export\n├── sampler.py               # [PR 2] Rank-0 CPU FP32 trajectory capture (steps+1)\n├── data_proxy.py            # [PR 2] Magi2Sequence.conditioning_metadata() + slices\n└── modeling.py              # [PR 3] Precomputed int64 moe_valid_indices + MoE compaction\nvllm_omni/entrypoints/openai/serving_video.py  # [PR 2] Reject output_type=\"latent\" (HTTP 400)\ntests/diffusion/models/magi2/\n├── test_magi2_weights.py    # [PR 1] Reload prep, dense reject, omni_lora_ipc, L1 sleep\n├── test_magi2_pipeline.py   # [PR 2] prompt_embeds, skip_te, latent, conditioning, stepwise\n└── test_magi2_parallel.py   # [PR 3] 8-rank Gloo, padding/4096/copy_engine, 5-step harness\n```\n\n## 4.2 PR 1 — Weight Refresh & `omni_lora_ipc`\n\n- **Enable reload readiness:** Declare `supports_weight_reload: ClassVar[bool] = True` on `Magi2VideoPipeline` so `prepare_model_for_weight_reload` resolves `MergedLoRASpec(components=(\"transformer\",))`.\n- **Keep staged CPU modules on CPU:** Unit-test `prepare_model_for_weight_reload` to confirm `text_encoder`, `image_vae`, `video_decoder`, and `audio_vae` remain on CPU inside `_Magi2StagedComponent` and `cache_backend != \"none\"` is rejected.\n- **Fail closed on post-init dense reloads:** `omni_lora_ipc` updates via `lora_manager` and never invokes `load_weights`. After startup (`self._initial_weights_loaded = True`), raise `NotImplementedError` on dense `load_weights` instead of failing mid-chunk or staling `_base`.\n- **Lock canonical PEFT keys:** Bind `base_model.model.transformer.block.layers.{i}.{sub}.lora_{A,B}.weight` (`bound=88/88`, aligned with `verl-omni` PR 0a). Verify TP1/TP2 FP32-to-BF16 merge parity, two-nonzero-adapter (`default` vs. `old`) swap & exact rollback (supporting `verl-omni` `save_lora_only` resume), host-parked `_base` across L1 sleep/wake, and `0` expert bytes.\n\n## 4.3 PR 2 — RL Controls, Trajectories & Conditioning Export\n\n![MAGI-2 RL Rollout Boundary and Weight Sync](https://gist.githubusercontent.com/MarkGaox/d0fa0e5b8f4c28f0fc69a0eef7c8bc4c/raw/vllm_magi2_v2_fig1_boundary.png)\n\n![MAGI-2 Single-Stream Sequence Packing and Dual-Shift Schedule](https://gist.githubusercontent.com/MarkGaox/d0fa0e5b8f4c28f0fc69a0eef7c8bc4c/raw/vllm_magi2_v2_fig2_sequence.png)\n\n- **Optional text-encoder skip:** Add `magi2_skip_text_encoder: bool = False` to bind `text_encoder` to `nn.Identity()` (`-54 GiB` RAM) and raise `OmniClientError` if `prompt_embeds` is omitted.\n- **Precomputed `prompt_embeds` (aligned with verl-project/verl-omni#1262):** Route BF16 `[1, L, 5120]` + `[1, L]` bool `prompt_embeds_mask` (also accepting unbatched `[L, 5120]` / `[L]`, contiguous leading `1 <= active <= 16384`) into `_RequestMedia.text_features`, allow empty prompt text, and guard `_parallel_text` in `_shared_conditions` for `text_encoder_tp_size > 1`. Because `build_reference_groups` omits `first_frame` from `groups` while Mixed-Ref passes `groups` to `Qwen3.5-27B`, cached `prompt_embeds` pair cleanly with `magi2_skip_text_encoder=True` across T2VA, I2VA, and Mixed-Ref.\n- **Injected noise & latent output:** Accept FP32 `sampling.latents` and `sampling.audio_latents` (rank-0 broadcast) in `_prepare_denoise`. Skip VAE decode on `output_type=\"latent\"`, and reject it on `/v1/videos` (HTTP 400).\n- **Internal-only export:** Keep `extra_args[\"return_conditioning_metadata\"]` off `model_extras/magi2.py`. Emit rank-0 CPU FP32 states + dual-shift `timesteps` under `output[\"payload\"][\"trajectory\"]` (`DiffusionOutput.trajectory_* = None`) and the 18-key dict under `output[\"metadata\"][\"conditioning\"]`.\n- **Stepwise snapshot safety:** Snapshot conditioning before `del conditions, edit` in `_generate`, and **inside `prepare_encode`** onto `_Magi2Step.conditioning` so stepwise `post_decode` emits it after `conditions` is freed.\n- **Cross-repo handoff:** `Magi2VideoPipeline` stays text-first while `verl-omni`'s `Magi2OmniNFTPipeline` owns `supports_pre_tokenized_prompt_ids = True`, rank-0 gating, and binary-lock replay (`first_frame`, `ref_*`, `{0, 1}` edit masks). Reference videos/audios must be local/shared-FS files for `ffmpeg`.\n\n<details>\n<summary>Exact Wire Schema (Trajectory Payload &amp; 18-Key Conditioning Metadata)</summary>\n\n| Output Path (CPU, Rank 0) | Shape & Dtype |\n| --- | --- |\n| `payload[\"video\"]` / `[\"audio\"]` | `uint8 [T_out,H_out,W_out,3]` (`tail_frames=1` @ 25 fps) / `fp32 [S,2]` @ 44.1 kHz (omitted if `latent`) |\n| `payload[\"trajectory\"][\"latents\"]` / `[\"audio_latents\"]` | `fp32 [1,48,T,H,W]` / `[1,A,64]` (`[steps+1,1,...]` if `return_trajectory_latents=True`) |\n| `payload[\"trajectory\"][\"final_{video,audio}_latent\"]` | `fp32 [48,T,H,W]` / `fp32 [A,64]` |\n| `payload[\"trajectory\"][\"timesteps\"]` | `dict`: `video`/`audio` `[steps]`, `*_full` `[steps+1]` (`fp32`, `7.0`/`3.0`), `step_ids` `int64` (`16..1`) |\n\n```python\n# 18 keys under output[\"metadata\"][\"conditioning\"] (CPU, rank 0):\n{\n    \"prompt_embeds\": Tensor[L_text, 5120],           # bf16 (unsqueezed in verl-omni)\n    \"prompt_embeds_mask\": Tensor[L_text],            # bool (all True)\n    \"first_frame_latent\": Tensor[48, 1, H, W] | None,# fp32\n    \"ref_images\": list[Tensor[48, 1, h_i, w_i]],     # fp32 (before ref_videos)\n    \"ref_videos\": list[Tensor[48, t_v, h_v, w_v]],   # fp32\n    \"ref_audios\": list[Tensor[A_k, 64]],             # fp32\n    \"audio_parents\": list[int],\n    \"video_grid\": (T, H, W), \"audio_len\": A, \"text_len\": L_text, \"valid\": valid, \"fps\": float(cfg.fps),\n    \"slices\": {\"target_video\": (0, V), \"target_audio\": (V, V + A), \"text\": (V + A, V + A + L_text),\n               \"ref_audios\": [...], \"ref_images\": [...], \"ref_videos\": [...]},\n    \"coords\": Tensor[valid, 10], \"modality\": Tensor[valid],  # fp32 / int64 (0=V,1=A,2=T)\n    \"video_target_mask\": Tensor[T, H, W], \"audio_target_mask\": Tensor[A], \"sequence_target_mask\": Tensor[valid],\n}\n```\n\n</details>\n\n## 4.4 PR 3 — Distributed Parity & Zero-Sync MoE Compaction\n\n![Distributed Parity Root-Cause Isolation and Zero-Sync MoE Compaction](https://gist.githubusercontent.com/MarkGaox/d0fa0e5b8f4c28f0fc69a0eef7c8bc4c/raw/vllm_magi2_v2_fig3_moe_parity.png)\n\n- **Clean indexing & CI blind spot:** Head, sink, and RoPE slicing match 1:1. CPU CI uses identical `padding=7` at 44 tokens for 1 step, and CPU FP32 row-parallel moves `TP2` *away* from the BF16 oracle.\n- **H1 (small-`M` BF16 -> MoE `topk` flips):** Splitting video across 8 ranks shrinks GEMM `M` and causes CPU BF16 kernel/OpenMP differences that hard `topk` amplifies over 16 steps (`video_shift=7.0`, `delta_15=0.3182` vs. audio `0.1667`). Audio stays unsplit when `A + L_text + refs + pad <= total / sp`.\n- **H2 (unmasked padding leakage — fixed unconditionally):** Padding rows get `text_embedder.bias` and route to top-8 experts via `sigmoid(0) + expert_bias`. When `valid % 4 == 0` and `valid % 8 != 0`, `TP1+Ulysses8` adds 4 rows that perturb expert counts and can flip `_ROUTED_KERNEL_MIN_TOKENS = 4096`.\n- **Zero-sync `int64` MoE compaction:** Precompute `ctx.moe_valid_indices` (`[valid] int64`, or `None` if `total == valid`) once in `prepare_metadata` (zero collectives), avoiding `1,152` CUDA `nonzero()` stalls/clip. Apply `index_select`/`index_copy_` at **both** `copy_engine` (`modeling.py:1140`) and standard (`modeling.py:1153`) callsites (+ XPU/NPU guards), using `~443 MiB` transient HBM when `pad > 0` (`0 B` when `pad == 0`).\n- **5-step diagnostic harness (`test_magi2_parallel.py`):** Tests 1- vs. 16-step layer hooks, router-flip + oracle-routing checks, `valid % 4 == 0, valid % 8 != 0` + `4096` + mocked `copy_engine`, FP32 GEMM + `ep_dispatch` ordering, and CUDA parity on `4× H100/B200` & burst `8× B200` checking Blackwell SM100 FA4 `num_splits=0` vs. `1`.\n\n---\n\n# 5. Hardware & Per-Stage GPU Usage Plan\n\n- **DiT memory:** `864.00 GiB` experts (`216 GiB/GPU` on 4 GPUs, `108` on 8) + `34.81 GiB` dense = **`898.81 GiB`** (`~956 GiB` full ckpt).\n- **Dev (`4× H100 80 GiB` or `4× B200 180 GiB`):** Tier-2 runs a reduced-layer resident BF16 slice — **`8L` on `4× H100`** (`36.62 GiB/GPU` `TP1+U4`, `30.60` `TP2+U2`, `27.60` `TP4`, `< 60 GiB` peak) or **`20L` on `4× B200`** (`116.94 GiB/GPU`, `< 158 GiB` peak) — for `omni_lora_ipc`, L1 sleep, and parity (40L Online FP8 `143.44 GiB/GPU` also fits `4× B200` for non-LoRA parity/corpus; merged LoRA requires resident BF16).\n- **Burst validation (`8× B200 180 GiB`, few hours):** Full **40L 482B resident BF16** fits natively on a single node — `125.90 GiB/GPU` (`TP2+Ulysses4`), `142.81 GiB/GPU` (`TP1+Ulysses8`), `113.21 GiB/GPU` (`TP8`) — enabling full 40L parity, `< 2.0 s` `omni_lora_ipc`, L1 sleep, and calibration clip export with zero offload/quantization.\n- **Joint multi-node RL (`16× B200`, coordinated with `verl-omni` Stage 1 team):** Use **`TP2 + Ulysses4` + `skip_text_encoder=True`** (`park_on_device=True`, `8.4375 GiB/rank` `_base`, **`1,078.7 GiB/node`** rollout L1 sleep RAM while actor runs on GPU; stage phase-boundary transfers if host RAM `< 1.5 TiB/node` since un-staged overlap with `449.4 GiB/node` actor shards hits `1.49 TiB`, or `1.34 TiB` under `TP8`). `TP1 + Ulysses8` (`16.875 GiB/rank` `_base`) OOMs `1.32 TiB/node`.\n\n| Stage | GPU SKU & Count | Topology & Weight Mode | Peak HBM / RAM | Hardware Gate |\n| --- | --- | --- | --- | --- |\n| **M1 (PR 1/3)** | `0 (CPU)` + `4× H100 / B200` | `TP1`/`TP2` -> `U4`/`TP2+U2`, 8L/20L BF16 | `< 60` (H100), `< 158 GiB` (B200) | Reload prep, `88/88`, `< 2 s` merge, swap/rollback, L1 sleep |\n| **M2 (PR 2/3)** | `0 (CPU)` + `4× H100 / B200` | `te_tp in {1,2}` -> `U4`/`TP2+U2` + `skip_te` | `< 60 / 158 GiB`, `-54 GiB` RAM | `prompt_embeds` (`[1,L]`), latent, `max_abs=0` |\n| **M3 (PR 3/3)** | `8-rank Gloo` + `4× H100 / B200` | Gloo `SP1`/`TP2+U4`/`U8`, CUDA `U4`/`TP2+U2`/`TP4` | `< 60 / 158 GiB` (`+443 MiB` pad) | Gloo parity, `4096`/`ce`, Tier-2 FA4 `num_splits` |\n| **M4 (40L Burst)** | `8× B200` (burst, few hrs) | 40L resident BF16 `TP8`/`TP2+U4`/`TP1+U8` | `113.2–142.8 GiB/GPU` | Full 40L parity (`>= 0.9995`), `omni_lora_ipc`, `D01`/`D02`/`D05`, `A07`/`A08`/`A17`, `R01`/`R03`/`R04` |\n| **Joint RL** | `16× B200` (w/ Stage 1 team) | **`TP2 + Ulysses4`** (×2) + `skip_te`, BF16 | **`125.90`** HBM, **`1,078.7`** sleep RAM | E2E `verl-omni` OmniNFT + `omni_lora_ipc` (`234 MiB`, `0` expert B) |\n\n---\n\n# 6. Alternatives Considered\n\n| Decision | Alternative | Why Not Chosen |\n| --- | --- | --- |\n| **Output envelope** | `custom_output` / edit formatter | Dropped on media path. `payload[\"trajectory\"]` + `metadata[\"conditioning\"]` (`trajectory_*=None`) needs zero formatter edits. |\n| **Conditioning flag** | Public `MAGI2_VIDEO_EXTRA_BODY_PARAMS` | `/v1/videos` drops CPU tensors, exposing a 200–700 MiB/req SHM DoS vector. |\n| **Post-init dense** | Skip only `load_expert_weights` | Chunked WTE fails `missing` checks and stales `_base`. Fail closed (`NotImplementedError`). |\n| **MoE compaction** | Boolean `x[valid_mask]` or unmasked pad | Boolean indexing adds `1,152` `nonzero()` stalls/clip. Unmasked pad routes via `sigmoid(0)+expert_bias` and flips `4096`. |\n| **Conditioning** | Re-run Qwen3.5-27B + VAEs in `verl-omni` | Wastes `~58 GiB`/worker and risks FFmpeg/BPE/VAE drift. |\n\n---\n\n# 7. Milestones\n\n- [ ] **M1 — PR 1/3: Weight Refresh** @MarkGaox\n  - [ ] Enable `supports_weight_reload = True` and fail-closed post-init `load_weights` (`pipeline.py`).\n  - [ ] Add `test_magi2_weights.py` (CPU staged prep, `88/88` TP1/TP2 merge, two-adapter swap/rollback, L1 sleep).\n- [ ] **M2 — PR 2/3: RL Controls & Export** @MarkGaox\n  - [ ] Wire `magi2_skip_text_encoder`, `prompt_embeds` (`[1, L]`) + TP guard, noise, latent (+ HTTP 400), and conditioning flag.\n  - [ ] Add rank-0 trajectories (`sampler.py`), `conditioning_metadata` (`data_proxy.py`), stepwise `prepare_encode` snapshot, and `test_magi2_pipeline.py`.\n- [ ] **M3 — PR 3/3: MoE Compaction & Parity** @MarkGaox\n  - [ ] Add `int64` `ctx.moe_valid_indices` compaction at both callsites (+ XPU/NPU guards) and 5-step harness (`test_magi2_parallel.py`).\n- [ ] **M4 — Tier-2 (`4× H100/B200`) & 40L Burst (`8× B200`) Qualification** @MarkGaox\n  - [ ] Qualify Tier-2 (8L/20L) `omni_lora_ipc`/L1 sleep/FA4 parity on `4× H100/B200` and run full 40L resident BF16 parity + calibration corpus export on burst `8× B200` (§5).\n\n---\n\n# 8. Validation Bar\n\n| Gate | Pass Criterion |\n| --- | --- |\n| **Hygiene** | Clean `ruff`/`pre-commit`, zero edits outside §4.1, all modified & CPU `test_magi2_*.py` suites green. |\n| **PR 1** | Staged CPU modules stay on CPU, `cache_backend != \"none\"` and post-init `load_weights` rejected, `88/88` TP1/TP2 parity, `0` expert B, L1 sleep restore, rollback. |\n| **PR 2** | `skip_text_encoder` skips `Qwen3.5-27B` and requires `prompt_embeds`, cached matches live (`te_tp in {1,2}`), bad masks and `/v1/videos` latent fail closed, `trajectory_* is None`, binary-lock & stepwise replay `max_abs == 0.0`. |\n| **PR 3** | Single-step `valid % 4 == 0, valid % 8 != 0` matches `SP=1` (`max_abs <= 2e-5`, `0` padded flips, `0` `nonzero()`, `4096` on `valid`). 8-rank Gloo video `>= 0.999`, audio `>= 0.9995` (FP32 `>= 0.99999`). |\n| **M4 (GPU)** | Tier-2 (`4× H100/B200`, 8L/20L) parity `>= 0.9995` (det., FA4 `num_splits`) and `>= 0.999` (720p), `omni_lora_ipc < 2.0 s`, L1 sleep `> 90%` HBM freed. Burst `8× B200` 40L resident BF16 `>= 0.9995` (`D01`/`D02`/`D05`, `A07`/`A08`/`A17`/`R04`), zero NaN/inf across 4–30 s (25 & 12.5 fps). |\n\n---\n\n# 9. Feedback Period, CC List & References\n\n**Feedback Period:** 1 week before merging PR 1/3.\n\n**CC List:** @david6666666 @WEIXILIN0307 @SamitHuang @hsliuustc0106\n\n**References:** #13246 (§3 items 1–2), #11123, #10444; companion Stage 1b & Joint Rewards RFC verl-project/verl-omni#1282; verl-project/verl-omni#1238, verl-project/verl-omni#1244, verl-project/verl-omni#958, verl-project/verl-omni#1255, verl-project/verl-omni#1257, verl-project/verl-omni#1259, verl-project/verl-omni#1260, verl-project/verl-omni#1262.\n\n### Before submitting a new issue...\n\n- [x] Make sure you already searched for relevant issues, and asked the chatbot living at the bottom right corner of the [documentation page](https://vllm-omni.readthedocs.io), which can answer lots of frequently asked questions.\n\n<details>\n<summary>Verified Source Anchors (vllm-omni main @ d98d582)</summary>\n\n- **Reload & LoRA:** `diffusion/model_loader/weight_reload.py:26-48`, `lora/merged_weights.py:68-151,293-410`, `lora/weight_transfer.py:210-467`, `magi2/lora.py:37,62-95`, `magi2/weight_loading.py:140-147,184-194`.\n- **Pipeline & formatter:** `magi2/pipeline.py:362,653-697,1131-1176,1321-1390,1419-1477`, `magi2/data_proxy.py:206,229-245`, `magi2/sampler.py:121-145`, `diffusion/output_formatter.py:94-97,264-286,331-403`, `entrypoints/openai/serving_video.py`.\n- **MoE & parity:** `magi2/modeling.py:889-893,976-981,1058-1089,1140,1153,1567-1582,1746-1748`, `magi2/attention_parallel.py:114,151-155,254-256`, `magi2/layers/cuda/attention_ops.py:36-43`, `test_magi2_model.py:211-235`.\n\n</details>\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13386/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/vllm-project/vllm-omni/issues/13386/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "vllm-omni-review-bot",
+      "text": "This issue appears to belong to: **docs/design/module/diffusion/diffusion_model_integration.md**.\n\nModule owners: @fhfuih @Bounty-hunter @wtomin @RuixiangMa @timzsu\n\nPlease help triage this issue when you have a chance.\n\n<!-- omni-reviewbot:issue-assignment:v1 repo=vllm-project/vllm-omni issue=13386 -->",
+      "at": "2026-12-30T07:37:00Z",
+      "url": "https://github.com/vllm-project/vllm-omni/issues/13386#issuecomment-8213810940"
+    },
+    {
+      "author": "MarkGaox",
+      "text": "Hi @david6666666 and module owners — before opening PR 1/3, could you confirm three quick design calls?\n\n1. Keep `return_conditioning_metadata` internal-only (not exposed on public `/v1/videos`) and emit trajectories/conditioning via `output[\"payload\"][\"trajectory\"]` + `output[\"metadata\"][\"conditioning\"]` (`DiffusionOutput.trajectory_* = None`, zero `output_formatter.py` edits).\n2. Declare `supports_weight_reload = True` and fail closed (`NotImplementedError`) on post-init dense `load_weights` (`omni_lora_ipc` only).\n3. OK to start opening **PR 1/3** (`supports_weight_reload` + `test_magi2_weights.py`) while the rest of the RFC gathers feedback?",
+      "at": "2026-12-30T08:18:01Z",
+      "url": "https://github.com/vllm-project/vllm-omni/issues/13386#issuecomment-8214751427"
+    }
+  ],
+  "comments_complete": true
+}
