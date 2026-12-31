@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://hn.algolia.com/api/v1/items/51107192",
-  "collected_at": "2026-12-30T09:16:26.625221+00:00",
+  "collected_at": "2026-12-31T09:21:19.095754+00:00",
   "source": {
     "author": "matmanna",
     "children": [],
@@ -9,7 +9,7 @@
     "id": 51107192,
     "options": [],
     "parent_id": null,
-    "points": 2,
+    "points": 4,
     "story_id": 51107192,
     "text": "Hi HN, I&#x27;m 18 and have been writing software (manually) for most of my life. And while the last 6 months was my first time living in Herdr (rather than tmux and Neovim), I _have_ enjoyed being able to manage agents and projects minimally while keeping my workflow centered in a terminal.<p>However now that I&#x27;m adding more machines and seeing first hand how new tools like Rex approach multiplexing &amp; polished UX, I felt left out as an Arch (btw) user. So as a solution I built Dactyl on top of Herdr, as an open source terminal focused on bringing Rex&#x27;s conveniences to everyone while  prioritizing interoperability with both ecosystems where possible!<p>So far we have<p>- Terminals, agents, and processes that restart more reliably than in Herdr, with restarts taking &lt;100ms and configurable relaunches for things like dev servers in addition to Superlogical&#x27;s OSC 7577 spec.<p>- Browser panes as Rex blocks (headless Chromium through kitty graphics protocol), config for terminal link behavior, element&#x2F;screenshot picker<p>- It runs Rex&#x27;s CLI, Lua scripts and plugins with nearly all plugins I&#x27;ve tested working out of the box (in-app directory indicates verified ones)<p>- Compatibility with both Herdr&#x27;s and Rex&#x27;s desktop&#x2F;mobile clients (Rex&#x27;s use a bridge with its server protocol)<p>And some tmb benches\n- 50 terminals open in 200 ms and use 23 MB (Rex&#x27;s 1.34s and 83 MB)\n- 12× faster to screen attach than Herdr (1.6 vs 22.7ms)\n- 11× faster CLI calls than Rex (1.8 vs 20.2ms)<p>Still in beta and only tested on Linux and Windows + licensed under MIT<p>curl -fsSL <a href=\"https:&#x2F;&#x2F;get.dactyl.fly\" rel=\"nofollow\">https:&#x2F;&#x2F;get.dactyl.fly</a> | sh<p>I&#x27;m now working on testing for macOS, better plugin discoverability, and a more native experience with tiling window managers, but feel free to share anything you might look for in this type of project or anything that stands out as either good or bad :)",
     "title": "Show HN: Dactyl - the terminal made for you to fly",

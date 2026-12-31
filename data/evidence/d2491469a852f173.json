@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/49047",
+  "collected_at": "2026-12-31T09:21:19.095754+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/49047",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/49047/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/49047/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/49047/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/49047",
+    "id": 7396349787,
+    "node_id": "I_kwDOC4Q8Qs8AAAABuNtXWw",
+    "number": 49047,
+    "title": "Standalone Agents: Anthropic tool search returning itself breaks thinking block signatures (400 \"bound to a different conversation\")",
+    "user": {
+      "login": "vzert",
+      "id": 2635092,
+      "node_id": "MDQ6VXNlcjI2MzUwOTI=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2635092?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/vzert",
+      "html_url": "https://github.com/vzert",
+      "followers_url": "https://api.github.com/users/vzert/followers",
+      "following_url": "https://api.github.com/users/vzert/following{/other_user}",
+      "gists_url": "https://api.github.com/users/vzert/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/vzert/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/vzert/subscriptions",
+      "organizations_url": "https://api.github.com/users/vzert/orgs",
+      "repos_url": "https://api.github.com/users/vzert/repos",
+      "events_url": "https://api.github.com/users/vzert/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/vzert/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 5,
+    "created_at": "2026-12-30T21:48:08Z",
+    "updated_at": "2026-12-31T02:12:36Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nStandalone Agents that use Claude with reasoning enabled fail intermittently with a 400 from the Anthropic API when native tool deferral is active:\n\n```\nmessages.3.content.2: Invalid `signature` in `thinking` block. The block is bound to a different conversation. Remove the block, or set `thinking.block_binding.prefix_mismatch_behavior` to \"drop_block\". [...] Content before this block differs from when it was created, first at `messages.3.content.1`.\n```\n\n`messages.3.content.1` is the tool search result, and n8n changes it before sending it back.\n\n**What happens**\n\n1. With deferred tools, n8n adds Anthropic's BM25 tool search under the name `anthropic.tool_search`.\n2. The search sometimes returns a reference to the search tool itself, next to the real matches:\n\n   ```json\n   [\n     { \"type\": \"tool_reference\", \"toolName\": \"gaql\" },\n     { \"type\": \"tool_reference\", \"toolName\": \"posthog\" },\n     { \"type\": \"tool_reference\", \"toolName\": \"tool_search_tool_bm25\" },\n     { \"type\": \"tool_reference\", \"toolName\": \"fetch_input_data\" }\n   ]\n   ```\n3. On the next request, `filterToolReferences` in `packages/@n8n/agents/src/runtime/model/native-tool-deferral/anthropic.ts` drops every reference whose `toolName` is not a key of `tools`. The search tool is registered as `anthropic.tool_search`, so `tool_search_tool_bm25` is always dropped.\n4. If the model produced a thinking block after that search result in the same assistant message, the content before the signed block no longer matches, and Anthropic rejects the request.\n\nIn one agent, 7 of 12 runs failed this way. All 7 had the self-reference followed by a thinking block. The 5 successful runs had no thinking block right after the search. After instructing the agent to search with only the exact tool names, the self-reference did not appear and the next 4 runs succeeded.\n\nThe same filter is on `master` at a2b5f60265cca62375f4f12c0290e8941a91f804.\n\nRelated but different: #46718 and #48546 report the same API error with other causes.\n\n### To Reproduce\n\nIt is intermittent, because it depends on what the search returns and on whether the model thinks right after it.\n\n1. Create a standalone Agent with a Claude model that supports tool search (we used Claude Opus 5.5) and set reasoning to `medium`.\n2. Add workflow tools, so that they are deferred and `anthropic.tool_search` is added.\n3. Send a task that needs those tools. In our failing runs the model's search text included the word \"query\" (for example `gaql google ads query posthog hogql`). We suspect, but have not proven, that this word is what matches the search tool.\n4. When the search result contains `tool_search_tool_bm25` and a thinking block follows it, the next model call fails with the 400 above.\n\nA deterministic check: call `prepareMessages` with an assistant message that contains a tool search result including `{ \"type\": \"tool_reference\", \"toolName\": \"tool_search_tool_bm25\" }` followed by a reasoning part. The reference is removed while the signed reasoning part is kept.\n\n### Expected behavior\n\nThe history sent back to Anthropic should stay valid for the signed thinking blocks it contains. Some options:\n\n- Keep references to the provider's own search tool (`tool_search_tool_bm25` / `tool_search_tool_regex`). I have not tested whether the API accepts that reference when it is sent back.\n- When a reference is removed, also remove the thinking blocks that follow it in that message.\n- Send `prefix_mismatch_behavior: \"drop_block\"` when reasoning is set through the `reasoning` option too.\n\n### Debug Info\n\nNot attached: this comes from a private self-hosted instance. I can provide specific fields if needed.\n\n### Environment\n\n- Operating System: Linux (Docker)\n- n8n Version: 2.50.20\n- Node.js Version: 26.15.1\n- Database: PostgreSQL\n- Hosting: self hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/49047/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/49047/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}

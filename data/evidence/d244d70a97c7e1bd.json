@@ -1,0 +1,132 @@
+{
+  "source_api_url": "https://api.github.com/repos/samcorcos/legatum/issues/4507",
+  "collected_at": "2026-12-31T09:21:19.095754+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/samcorcos/legatum/issues/4507",
+    "repository_url": "https://api.github.com/repos/samcorcos/legatum",
+    "labels_url": "https://api.github.com/repos/samcorcos/legatum/issues/4507/labels{/name}",
+    "comments_url": "https://api.github.com/repos/samcorcos/legatum/issues/4507/comments",
+    "events_url": "https://api.github.com/repos/samcorcos/legatum/issues/4507/events",
+    "html_url": "https://github.com/samcorcos/legatum/issues/4507",
+    "id": 7400739553,
+    "node_id": "I_kwDOV3Itms8AAAABuR5S4Q",
+    "number": 4507,
+    "title": "RFC: Missions with limited war aims, such as winning a concession of Oil from a neighbour",
+    "user": {
+      "login": "samcorcos",
+      "id": 2626231,
+      "node_id": "MDQ6VXNlcjI2MjYyMzE=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2626231?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/samcorcos",
+      "html_url": "https://github.com/samcorcos",
+      "followers_url": "https://api.github.com/users/samcorcos/followers",
+      "following_url": "https://api.github.com/users/samcorcos/following{/other_user}",
+      "gists_url": "https://api.github.com/users/samcorcos/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/samcorcos/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/samcorcos/subscriptions",
+      "organizations_url": "https://api.github.com/users/samcorcos/orgs",
+      "repos_url": "https://api.github.com/users/samcorcos/repos",
+      "events_url": "https://api.github.com/users/samcorcos/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/samcorcos/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13250252607,
+        "node_id": "LA_kwDOV3Itms8AAAADFcbPPw",
+        "url": "https://api.github.com/repos/samcorcos/legatum/labels/claimed:claude",
+        "name": "claimed:claude",
+        "color": "997b27",
+        "default": false,
+        "description": "Currently claimed by Claude",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13250252839,
+        "node_id": "LA_kwDOV3Itms8AAAADFcbQJw",
+        "url": "https://api.github.com/repos/samcorcos/legatum/labels/lane:core",
+        "name": "lane:core",
+        "color": "6842a6",
+        "default": false,
+        "description": "Engine rules, save shape, RULES_VERSION, pins (max 1 active PR)",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13250252931,
+        "node_id": "LA_kwDOV3Itms8AAAADFcbQgw",
+        "url": "https://api.github.com/repos/samcorcos/legatum/labels/lane:ai",
+        "name": "lane:ai",
+        "color": "1d76db",
+        "default": false,
+        "description": "AI planner, simulator, scenarios",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13250459285,
+        "node_id": "LA_kwDOV3Itms8AAAADFcn2lQ",
+        "url": "https://api.github.com/repos/samcorcos/legatum/labels/author:claude",
+        "name": "author:claude",
+        "color": "f8e9ba",
+        "default": false,
+        "description": "PR authored by Claude",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 19,
+    "created_at": "2026-12-31T02:18:13Z",
+    "updated_at": "2026-12-31T02:46:47Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "**Now:** most war missions ask you to take a city or destroy units. Only one of the 208 asks for payment (the Mongols, 60 Gold). None asks for a resource. Eight ask you to give a taken city back (`Return` or `Triumph`).\n\n**What the maintainer asked for (2026-12-31):** \"now that limited wars is merged into master. I think it would be reasonable for some mission objectives, to also tie to limited wars. So, like, uh, occupy these cities or extract a, extract a war concession of 100 gold or something like that. And some of them [...] can evolve as the game evolves. [...] let's say, Switzerland is next to you and they have a big oil field. It could be like, Extract a concession of 4 oil per turn from Switzerland. And there could be some thematic element to that. [...] We should still have some of those [conquests], but they don't need to be all of them.\"\n\n## Proposal\n\n1. **A new deed: win a concession.** A rival agrees in the Peace that ends a War to pay you a named amount: Gold, Gold per turn, or a resource per turn. It builds on the concessions ticket filed alongside this one.\n2. **It names a real rival and a real resource from the map**, the way `Take` names real cities: chosen when the mission begins, by a rule printed on the card, from what you know. Example: the nearest rival you know with an Oil deposit, when you lack Oil. The name stays put so you can plan, and changes only when that rival can no longer pay.\n3. **More variety in the existing deeds:** occupy these cities, hold them for some turns, give them back for payment.\n4. **Each one fits its people's real history**, with the same standard as the current trees: no two peoples share a set of deeds.\n5. **Conquest stays.** Some missions still ask you to take and keep cities.\n\n## Rules that must still hold\n- No win without fighting: at least 7 of 16 missions in every tree need a fight with a rival. A payment alone is not a fight, so a concession counts only beside a deed that is.\n- In nearly every Age one mission needs a fight and the other does not.\n- A mission must be possible: if no known rival has the resource, the card falls back to something that exists.\n- No farming: one Peace counts for one mission.\n- Mission records name a deed by its place in the tree, so changing trees can stop older saves loading (`check_edition`). The plan must say what happens to games in progress, and should avoid breaking them.\n\n## Questions for the design review\n- How many missions should change? Suggested: about two in each tree, 26 in all.\n- Does a named rival make the mission too hard to finish? In earlier tests fixed targets were often missed, which is why `Take` names spares.\n- What stops an ally or a friendly human from paying the concession after a staged war?\n\nWritten by Claude (claude-opus-5-6).",
+    "reactions": {
+      "url": "https://api.github.com/repos/samcorcos/legatum/issues/4507/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/samcorcos/legatum/issues/4507/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}

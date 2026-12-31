@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://hn.algolia.com/api/v1/items/51094636",
-  "collected_at": "2026-12-30T09:16:26.625221+00:00",
+  "collected_at": "2026-12-31T09:21:19.095754+00:00",
   "source": {
     "author": "Reubend",
     "children": [
@@ -181,6 +181,37 @@
                 "title": null,
                 "type": "comment",
                 "url": null
+              },
+              {
+                "author": "Stitch4223",
+                "children": [
+                  {
+                    "author": "Reubend",
+                    "children": [],
+                    "created_at": "2026-12-30T22:28:27.000Z",
+                    "created_at_i": 1798669707,
+                    "id": 51125481,
+                    "options": [],
+                    "parent_id": 51118046,
+                    "points": null,
+                    "story_id": 51094636,
+                    "text": "Thanks, I&#x27;ll reply on the issue!",
+                    "title": null,
+                    "type": "comment",
+                    "url": null
+                  }
+                ],
+                "created_at": "2026-12-30T12:28:00.000Z",
+                "created_at_i": 1798633680,
+                "id": 51118046,
+                "options": [],
+                "parent_id": 51097820,
+                "points": null,
+                "story_id": 51094636,
+                "text": "I&#x27;ve taken some time to test the model with a bunch of songs. There are two very prominent issues with all of the results that make the model unusable for a lot of popular electronic music (with this version).<p>I&#x27;ve opened a pretty extensive issue on the GitHub repository with details: <a href=\"https:&#x2F;&#x2F;github.com&#x2F;facebookresearch&#x2F;stem-fission&#x2F;issues&#x2F;5\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;facebookresearch&#x2F;stem-fission&#x2F;issues&#x2F;5</a><p>When it does get it right, it is by far the best stem separation I&#x27;ve heard. So it is very promising and i wish i had better news.",
+                "title": null,
+                "type": "comment",
+                "url": null
               }
             ],
             "created_at": "2026-12-29T02:04:16.000Z",
@@ -309,6 +340,21 @@
                     "title": null,
                     "type": "comment",
                     "url": null
+                  },
+                  {
+                    "author": "Reubend",
+                    "children": [],
+                    "created_at": "2026-12-30T22:26:57.000Z",
+                    "created_at_i": 1798669617,
+                    "id": 51125452,
+                    "options": [],
+                    "parent_id": 51099435,
+                    "points": null,
+                    "story_id": 51094636,
+                    "text": "Such a fun UI, the animation in there is great touch!<p>I was previously working on a desktop app for this, but I think for the time being I&#x27;ll just refer people to your app instead since it seems to work well. I think for non-technical users it&#x27;s <i>so</i> much nicer to have a simple desktop app since they don&#x27;t want to mess around in the command line. Btw, please don&#x27;t be offended if we release some alternate desktop app in the future... partially just from inertia, partially because it would be nice to have a signed version.",
+                    "title": null,
+                    "type": "comment",
+                    "url": null
                   }
                 ],
                 "created_at": "2026-12-29T05:37:10.000Z",
@@ -388,7 +434,23 @@
               },
               {
                 "author": "igmn",
-                "children": [],
+                "children": [
+                  {
+                    "author": "Frederik2",
+                    "children": [],
+                    "created_at": "2026-12-30T16:59:53.000Z",
+                    "created_at_i": 1798649993,
+                    "id": 51121097,
+                    "options": [],
+                    "parent_id": 51106130,
+                    "points": null,
+                    "story_id": 51094636,
+                    "text": "So I tried Spillover after freeing C:<p>The Mute&#x2F;Solo button tooltip logic is mixed up when taking the &quot;other&quot; literally but I figured it out eventually<p>App does not allow to select a specific GPU, nor does it allow to distribute workload across two CUDA devices.<p>The waveforms of input and output don&#x27;t align. and having the graphic representation of currently processed segment inbetween those is not that helpful either. Neither is the graphic as exciting as watching a defragger<p>Even when some segments of the stems are visible during processing already, it will only proceed to play the input if the processing bracket is still spanning those segments.<p>But overall it does its job",
+                    "title": null,
+                    "type": "comment",
+                    "url": null
+                  }
+                ],
                 "created_at": "2026-12-29T16:38:28.000Z",
                 "created_at_i": 1798562308,
                 "id": 51106130,
@@ -718,6 +780,21 @@
         "title": null,
         "type": "comment",
         "url": null
+      },
+      {
+        "author": "etwigg",
+        "children": [],
+        "created_at": "2026-12-30T19:46:00.000Z",
+        "created_at_i": 1798659960,
+        "id": 51123297,
+        "options": [],
+        "parent_id": 51094636,
+        "points": null,
+        "story_id": 51094636,
+        "text": "Have you used the stem separator in Suno? It almost seems like the Suno separator \n&quot;reperforms&quot; the stems after they have been separated out.",
+        "title": null,
+        "type": "comment",
+        "url": null
       }
     ],
     "created_at": "2026-12-28T21:28:47.000Z",
@@ -725,7 +802,7 @@
     "id": 51094636,
     "options": [],
     "parent_id": null,
-    "points": 155,
+    "points": 158,
     "story_id": 51094636,
     "text": "Hello all! I’m Reuben, and I lead the team that made Stem Fission, a new music source separation model. It takes a song and separates out the vocals&#x2F;drums&#x2F;bass&#x2F;other instruments inside of it.<p>Some of you might remember Demucs, a previous separation model published by Meta (although that was made by a different team). The field has advanced a lot since that was published, and we worked hard to see how far we could push the quality boundary now.<p>Stem Fission achieves a new state-of-the-art result on the MUSDB18-HQ benchmark. But the result I&#x27;m personally most excited about is from our blind listening test. We collected hundreds of ratings from human listeners on the quality of vocal stems, and people rated the outputs of our model just as highly as the ground truth stems (and much higher than prior models).<p>We recently published a research paper on this, and now we’re extremely happy to be open sourcing the weights + inference code under the MIT license! I&#x27;d love to hear what you think, what you end up using it for, and if it falls short of other models for anything. Happy to answer questions!<p>Paper: <a href=\"https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2612.27694\" rel=\"nofollow\">https:&#x2F;&#x2F;arxiv.org&#x2F;abs&#x2F;2612.27694</a>\nGitHub: <a href=\"https:&#x2F;&#x2F;github.com&#x2F;facebookresearch&#x2F;stem-fission\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;facebookresearch&#x2F;stem-fission</a>\nHugging Face: <a href=\"https:&#x2F;&#x2F;huggingface.co&#x2F;facebook&#x2F;stem-fission\" rel=\"nofollow\">https:&#x2F;&#x2F;huggingface.co&#x2F;facebook&#x2F;stem-fission</a>",
     "title": "Show HN: Stem Fission, a new music source separation model",
@@ -812,6 +889,18 @@
       "url": "https://news.ycombinator.com/item?id=51106015"
     },
     {
+      "author": "Stitch4223",
+      "text": "I've taken some time to test the model with a bunch of songs. There are two very prominent issues with all of the results that make the model unusable for a lot of popular electronic music (with this version). I've opened a pretty extensive issue on the GitHub repository with details:  https://github.com/facebookresearch/stem-fission/issues/5  When it does get it right, it is by far the best stem separation I've heard. So it is very promising and i wish i had better news.",
+      "at": "2026-12-30T12:28:00.000Z",
+      "url": "https://news.ycombinator.com/item?id=51118046"
+    },
+    {
+      "author": "Reubend",
+      "text": "Thanks, I'll reply on the issue!",
+      "at": "2026-12-30T22:28:27.000Z",
+      "url": "https://news.ycombinator.com/item?id=51125481"
+    },
+    {
       "author": "dcsommer",
       "text": "Can it do any form of music or only \"pop\" instruments? Violin, piccolo, bassoon, brass, duduk, etc?",
       "at": "2026-12-29T00:20:23.000Z",
@@ -866,6 +955,12 @@
       "url": "https://news.ycombinator.com/item?id=51105290"
     },
     {
+      "author": "Reubend",
+      "text": "Such a fun UI, the animation in there is great touch! I was previously working on a desktop app for this, but I think for the time being I'll just refer people to your app instead since it seems to work well. I think for non-technical users it's  so  much nicer to have a simple desktop app since they don't want to mess around in the command line. Btw, please don't be offended if we release some alternate desktop app in the future... partially just from inertia, partially because it would be nice to have a signed version.",
+      "at": "2026-12-30T22:26:57.000Z",
+      "url": "https://news.ycombinator.com/item?id=51125452"
+    },
+    {
       "author": "Frederik2",
       "text": "Chaining models might help, for example using a center/wide splitter model first will probably deal with the issue you mentioned. Once the vocals are isolated, one may do further processing like dereverb or backing vocals separation. Will test Stemfission to see if it achieves the quality of models like FV10 or Deux, while also further separating the instruments. I posted a link to the Spillover app on that audio separation community server. Haven't tried it yet because it does not use custom directory for downloading models but rather C:/",
       "at": "2026-12-29T15:33:03.000Z",
@@ -894,6 +989,12 @@
       "text": "> Your Spillover app should put models in a subfolder of its own directory instead of C: I just pushed a build that lets you see where they are. They go to AppData\\Local\\Spillover\\models by default. Good point though, I'll look into adding a way to just set your own directory.",
       "at": "2026-12-29T16:38:28.000Z",
       "url": "https://news.ycombinator.com/item?id=51106130"
+    },
+    {
+      "author": "Frederik2",
+      "text": "So I tried Spillover after freeing C: The Mute/Solo button tooltip logic is mixed up when taking the \"other\" literally but I figured it out eventually App does not allow to select a specific GPU, nor does it allow to distribute workload across two CUDA devices. The waveforms of input and output don't align. and having the graphic representation of currently processed segment inbetween those is not that helpful either. Neither is the graphic as exciting as watching a defragger Even when some segments of the stems are visible during processing already, it will only proceed to play the input if the processing bracket is still spanning those segments. But overall it does its job",
+      "at": "2026-12-30T16:59:53.000Z",
+      "url": "https://news.ycombinator.com/item?id=51121097"
     },
     {
       "author": "kouteiheika",
@@ -1008,6 +1109,12 @@
       "text": "What are the odds this could run real-time enough for something like OnKey to use without getting into trouble?  https://github.com/dsmurrell/onkey",
       "at": "2026-12-29T13:56:43.000Z",
       "url": "https://news.ycombinator.com/item?id=51103788"
+    },
+    {
+      "author": "etwigg",
+      "text": "Have you used the stem separator in Suno? It almost seems like the Suno separator \n\"reperforms\" the stems after they have been separated out.",
+      "at": "2026-12-30T19:46:00.000Z",
+      "url": "https://news.ycombinator.com/item?id=51123297"
     }
   ],
   "comments_complete": true

@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48830",
-  "collected_at": "2026-12-30T09:16:26.625221+00:00",
+  "collected_at": "2026-12-31T09:21:19.095754+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/48830",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -94,19 +94,6 @@
     "pinned_comment": null,
     "score": 1.0
   },
-  "comments": [
-    {
-      "author": "n8n-assistant[bot]",
-      "text": "Hey @sdeveer,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10074\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10074](https://linear.app/n8n/issue/GHC-10074)",
-      "at": "2026-12-28T10:47:54Z",
-      "url": "https://github.com/n8n-io/n8n/issues/48830#issuecomment-8147733420"
-    },
-    {
-      "author": "ayushkli86",
-      "text": "I traced the npm/Docker packaging split: `addSdkBundle()` in `scripts/build-n8n.mjs` writes the bundle into the deployed app for Docker builds, but the npm publish path publishes `@n8n/instance-ai` directly; its `files` allowlist omits `.n8n-packages` and it has no prepack step. I am working on making the SDK bundle part of the published package artifact and adding a packaging regression check, so npm installs do not need `pnpm` on the host. AI assistance will be disclosed in the PR.",
-      "at": "2026-12-29T07:29:12Z",
-      "url": "https://github.com/n8n-io/n8n/issues/48830#issuecomment-8178092514"
-    }
-  ],
-  "comments_complete": true
+  "comments": [],
+  "comments_complete": false
 }

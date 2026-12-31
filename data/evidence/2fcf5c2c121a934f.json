@@ -1,0 +1,86 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/51116883",
+  "collected_at": "2026-12-31T09:21:19.095754+00:00",
+  "source": {
+    "author": "erlich",
+    "children": [
+      {
+        "author": "steammaho",
+        "children": [],
+        "created_at": "2026-12-30T13:55:00.000Z",
+        "created_at_i": 1798638900,
+        "id": 51118923,
+        "options": [],
+        "parent_id": 51116883,
+        "points": null,
+        "story_id": 51116883,
+        "text": "No",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "Allisonmahmood",
+        "children": [],
+        "created_at": "2026-12-30T20:24:05.000Z",
+        "created_at_i": 1798662245,
+        "id": 51123873,
+        "options": [],
+        "parent_id": 51116883,
+        "points": null,
+        "story_id": 51116883,
+        "text": "This might be a bit rambly because I&#x27;m gonna use Whisper. I think this depends, and it depends on what kind of agents.md you&#x27;re talking about. I&#x27;ll break it down into categories:\n1. A global agents.md.\n2. A project-specific agents.md.\n3. Agents.md style instructions for your users or other people&#x27;s agents.<p>Global agents.md instructions are useful for a little bit of context. As an example, there I like to explain how I think about problems. It makes my life simpler in how it then explains stuff back to me. It understands the references I like to make. I have a couple words in there for the context of things where I, for example, wanted to know that Patchy is our product, that Patchy Cloud is our cloud, Patchy Desktop is the desktop application, that Versie is my own version control system, etc.<p>That kind of context is useful. Detailed instructions on never putting any statement, etc., I have found not to be very useful.<p>When it comes to the project-specific agents.md, if it&#x27;s an open source project, it&#x27;s useful to have directions on, hey, look in this file for instructions on how to file a PR in the format I like. Hey, look at this before commit, what tests to run. Hey, here&#x27;s instructions on how to spin up a full local dev environment so you can locally test stuff as you work as an agent, etc. There it&#x27;s great. If it&#x27;s a project just for your team, that works as well. But if it&#x27;s a small project just for yourself where the agent can orient itself within 30 seconds, I don&#x27;t think it&#x27;s necessary.<p>Lastly are the agents and the style instructions for other people&#x27;s agents. This would be, for example, with Patchy, what we do there. We can create a project for users to then deploy things using our CLI. And so I found giving a little bit of context in that agents.md of like, hey, you probably have a patchy CLI, you probably have these other things, this is how you deploy, is useful because I never know what&#x27;s actually going to be in our users&#x27; agents.md on the global scale and what the agents are going to have in their memory. So giving that a little bit of a context hook on this is where you are right now, I have found to be helpful.<p>This is effectively the extent of what I do. I do keep a ClickHouse database of every back and forth with an agent, every output, all of its thinking, all of its steps, and stuff like that that I occasionally analyze. And if I notice that agents struggle to find something or struggle to work with something, I used to put this in the agents.md for the project. But nowadays I&#x27;ve realized that&#x27;s just a sign that part is laid out badly or it&#x27;s functioning weirdly and it&#x27;s not a good setup. And so nowadays I just go and modify that part until it works well with the agents. But a super complex setup and pages and pages of human instructions, I don&#x27;t think they&#x27;ve been useful since at least May of this year.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "andreapn",
+        "children": [],
+        "created_at": "2026-12-31T09:08:07.000Z",
+        "created_at_i": 1798708087,
+        "id": 51130280,
+        "options": [],
+        "parent_id": 51116883,
+        "points": null,
+        "story_id": 51116883,
+        "text": "I think it&#x27;s depend on the purpose of repo, if it&#x27;s an open source repo, it should have enough information for agent, including how to code feature, how to review, test...Bc most of people now vibecoding via agent, if the agents.md isn&#x27;t clear, they will spam the repo.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-30T10:03:46.000Z",
+    "created_at_i": 1798625026,
+    "id": 51116883,
+    "options": [],
+    "parent_id": null,
+    "points": 2,
+    "story_id": 51116883,
+    "text": "I&#x27;m a bit late to the game with vibe coding. I see a lot of people with these super complex setups and pages and pages of human instructions and I wonder if they are from a time before AI was good enough.<p>I use Astra 6.4 Ultra Persistent in Codex and I don&#x27;t need any of this. It creates full bug-free apps and never gets lost.<p>I have maybe 5 short bullet points telling it my preferred stack.",
+    "title": "Ask HN: Do we need all the complex AGENTS.md and skills workflows?",
+    "type": "story",
+    "url": null
+  },
+  "comments": [
+    {
+      "author": "steammaho",
+      "text": "No",
+      "at": "2026-12-30T13:55:00.000Z",
+      "url": "https://news.ycombinator.com/item?id=51118923"
+    },
+    {
+      "author": "Allisonmahmood",
+      "text": "This might be a bit rambly because I'm gonna use Whisper. I think this depends, and it depends on what kind of agents.md you're talking about. I'll break it down into categories:\n1. A global agents.md.\n2. A project-specific agents.md.\n3. Agents.md style instructions for your users or other people's agents. Global agents.md instructions are useful for a little bit of context. As an example, there I like to explain how I think about problems. It makes my life simpler in how it then explains stuff back to me. It understands the references I like to make. I have a couple words in there for the context of things where I, for example, wanted to know that Patchy is our product, that Patchy Cloud is our cloud, Patchy Desktop is the desktop application, that Versie is my own version control system, etc. That kind of context is useful. Detailed instructions on never putting any statement, etc., I have found not to be very useful. When it comes to the project-specific agents.md, if it's an open source project, it's useful to have directions on, hey, look in this file for instructions on how to file a PR in the format I like. Hey, look at this before commit, what tests to run. Hey, here's instructions on how to spin up a full local dev environment so you can locally test stuff as you work as an agent, etc. There it's great. If it's a project just for your team, that works as well. But if it's a small project just for yourself where the agent can orient itself within 30 seconds, I don't think it's necessary. Lastly are the agents and the style instructions for other people's agents. This would be, for example, with Patchy, what we do there. We can create a project for users to then deploy things using our CLI. And so I found giving a little bit of context in that agents.md of like, hey, you probably have a patchy CLI, you probably have these other things, this is how you deploy, is useful because I never know what's actually going to be in our users' agents.md on the global scale and what the agents are going to have in their memory. So giving that a little bit of a context hook on this is where you are right now, I have found to be helpful. This is effectively the extent of what I do. I do keep a ClickHouse database of every back and forth with an agent, every output, all of its thinking, all of its steps, and stuff like that that I occasionally analyze. And if I notice that agents struggle to find something or struggle to work with something, I used to put this in the agents.md for the project. But nowadays I've realized that's just a sign that part is laid out badly or it's functioning weirdly and it's not a good setup. And so nowadays I just go and modify that part until it works well with the agents. But a super complex setup and pages and pages of human instructions, I don't think they've been useful since at least May of this year.",
+      "at": "2026-12-30T20:24:05.000Z",
+      "url": "https://news.ycombinator.com/item?id=51123873"
+    },
+    {
+      "author": "andreapn",
+      "text": "I think it's depend on the purpose of repo, if it's an open source repo, it should have enough information for agent, including how to code feature, how to review, test...Bc most of people now vibecoding via agent, if the agents.md isn't clear, they will spam the repo.",
+      "at": "2026-12-31T09:08:07.000Z",
+      "url": "https://news.ycombinator.com/item?id=51130280"
+    }
+  ],
+  "comments_complete": true
+}

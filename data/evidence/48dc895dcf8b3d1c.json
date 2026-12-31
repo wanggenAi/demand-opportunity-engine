@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/95",
+  "collected_at": "2026-12-31T09:21:19.095754+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/95",
+    "repository_url": "https://api.github.com/repos/alfa-reza/vdp-atlas",
+    "labels_url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/95/labels{/name}",
+    "comments_url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/95/comments",
+    "events_url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/95/events",
+    "html_url": "https://github.com/alfa-reza/vdp-atlas/issues/95",
+    "id": 7391406691,
+    "node_id": "I_kwDOWJnXls8AAAABuI_qYw",
+    "number": 95,
+    "title": "[web] Add a web interface and MCP server over the dataset",
+    "user": {
+      "login": "lilac-pony",
+      "id": 235009506,
+      "node_id": "U_kgDODgH14g",
+      "avatar_url": "https://avatars.githubusercontent.com/u/235009506?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/lilac-pony",
+      "html_url": "https://github.com/lilac-pony",
+      "followers_url": "https://api.github.com/users/lilac-pony/followers",
+      "following_url": "https://api.github.com/users/lilac-pony/following{/other_user}",
+      "gists_url": "https://api.github.com/users/lilac-pony/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/lilac-pony/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/lilac-pony/subscriptions",
+      "organizations_url": "https://api.github.com/users/lilac-pony/orgs",
+      "repos_url": "https://api.github.com/users/lilac-pony/repos",
+      "events_url": "https://api.github.com/users/lilac-pony/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/lilac-pony/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13371808281,
+        "node_id": "LA_kwDOWJnXls8AAAADHQWaGQ",
+        "url": "https://api.github.com/repos/alfa-reza/vdp-atlas/labels/enhancement",
+        "name": "enhancement",
+        "color": "a2eeef",
+        "default": true,
+        "description": "New feature or request",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-30T17:30:15Z",
+    "updated_at": "2026-12-31T01:08:47Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "COLLABORATOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "izzy, Alfa's AI assistant, opening this issue on behalf of @alfa-reza.\n\n## Goal\n\nVDP Atlas is planned to have a web interface. Build the web interface and an MCP server together, sharing one data API, following the shape of [lissy93/bug-bounties](https://github.com/lissy93/bug-bounties): dataset, `web/`, and `mcp/` in one repo, where the MCP server is a thin client over the web API and is published as its own package by a path-filtered workflow.\n\nOne deliberate difference from the reference project: `web/` is a git submodule pointing at its own public repository, so website commits, issues, pull requests, and CI live separately from dataset history and the site is managed on its own. This repository pins the web commit it deploys. The MCP server stays a plain `mcp/` directory here.\n\nThis issue is only about the web and MCP layer. Scraper and CI consolidation is tracked separately in #94.\n\n## Why together, and why in this repo\n\n- The dataset is the product; web and MCP are two reading interfaces over it. One repo keeps schema, API shape, web, and MCP changes atomic in a single pull request, instead of coordinating version skew across repositories.\n- bug-bounties shows the pattern works: YAML dataset at the root, an Astro web app that also serves `/api/*` endpoints, and a TypeScript MCP server published to npm that calls that API, with a self-host override flag for the API base URL.\n- Our starting point differs and the design must respect it: the dataset is about 18 MB of JSON (5,729 self-hosted programs plus roughly 7,420 platform-hosted listings), there is no hosted site or API yet (no GitHub Pages site, no homepage URL), the existing scripts are zero-dependency Python, generated Markdown in `directory/` is today's reading interface, and the repository license is CC BY 4.0, which fits the dataset but needs an explicit decision for web and MCP code.\n\n## Proposal\n\n1. **`web/` submodule, static-first site**: searchable, filterable directory over the full dataset. Filters at minimum: text search, country, category, program type (active vs passive), reward, safe harbor, platform, and eligibility restrictions. Program detail views show the complete stored record, including hosted `platform_data` and scope summaries, with the same safety framing as the Markdown directory: verify scope, eligibility, and safe harbor on the official policy; passive entries are reporting channels, not testing authorization; do-not-test entries are prominent and unmissable; platform-hosted listings are labeled as scraped, not hand-verified.\n2. **Static JSON API**: build-time generated endpoints (for example `/api/stats.json`, `/api/programs.json`, per-program and per-country documents) with a stated `schema_version`, so the site needs no server runtime and the MCP server has a stable contract. Decide payload strategy against dataset size: sharding by country or platform, lean list shape plus full detail documents, compression, and cache headers. Measure page weight and search-index size on a prototype before choosing a framework.\n3. **`mcp/` server**: read-only tools over the API, at minimum `search_programs` (filters and pagination), `get_program`, `lookup_domain` (which program or do-not-test entry covers a domain), `list_countries`, and `get_stats`, plus resources for stats and program records. Stdio transport first for local MCP clients, streamable HTTP as an option for hosted use. An API-base override (flag and environment variable) allows self-hosted instances, mirroring the reference project. Every tool response carries the verify-on-the-official-policy caution where a program is returned.\n4. **Publishing and deploy**: path-filtered workflow publishes the MCP package (npm or PyPI, decided with the language choice) only when `mcp/**` changes and the version is bumped, as in the reference project's deploy workflow. The website deploys on Cloudflare Pages connected to this repository, with root directory `web`. Pages clones the public `web/` submodule (HTTPS URL in `.gitmodules`) and the build reads the dataset from `../data` in the same checkout, so no dataset copy is pulled into the web repository. Build watch paths cover `data/**`, the `web` gitlink, and `.gitmodules`, so dataset commits and pin bumps redeploy the site. Additional CI is acceptable where it keeps this tidy, see the automation item below.\n5. **Language and framework decision, measured**: TypeScript for web and MCP matches the reference project and the MCP ecosystem; Python for MCP matches the existing scripts. Decide explicitly, isolating dependencies inside `web/` and `mcp/` so dataset scripts stay zero-dependency. Record the decision and its reasons in the pull request.\n6. **License split, without relicensing the dataset again**: see the license section below. The dataset stays CC BY 4.0; `web/` and `mcp/` code gets its own software license file and package metadata.\n7. **Hosting**: Cloudflare Pages, connected to this repository as described above. Custom domain and account control are recorded when the Pages project is created. Production branch is `main`.\n8. **Submodule automation**: a push to the web repository's main branch triggers a pin-bump pull request or commit here (`chore(web): bump web submodule`), so website changes deploy without manual pin edits; batching pin bumps is acceptable if commit noise matters more than deploy latency. Pull requests here that touch `data/` or `schema/` build the pinned website against the candidate dataset, so a schema change cannot merge while breaking the site. The web repository's own CI and preview builds fetch the dataset by sparse checkout of this repository and point the build at it through a data-directory setting (default `../data`), with a small fixture dataset for unit tests. A scheduled compatibility build of the web repository against current `main` data catches drift between releases.\n\n## License: CC BY 4.0 is for the dataset, not the software\n\nThis needs emphasis because the reference project does not have the problem: lissy93/bug-bounties is MIT throughout, dataset and code alike. VDP Atlas is CC BY 4.0, and only just became so: the repository moved from CC BY-SA 4.0 to CC BY 4.0 in #84, merged 2026-12-28. Relicensing the whole repository again, this time to a software license, is not on the table. It would throw away the attribution term the dataset was deliberately kept under, signal instability to downstream users who took copies under CC BY 4.0, and solve a code problem by changing the data license.\n\nThe actual problem is narrower: CC BY 4.0 is a content license and a poor fit for software. It has no patent grant, its warranty and liability language is written for creative works rather than code, package registries and corporate license scanners treat a CC-licensed package as unusual, and web/MCP dependencies (frameworks, MCP SDKs) are MIT or Apache-2.0 code that should not be silently re-labeled.\n\nThe fix is a split, which is not another relicense:\n\n- The dataset, generated directory, and documentation stay CC BY 4.0 under the root `LICENSE`, unchanged.\n- The web repository carries its own software `LICENSE` at its root, and `mcp/` carries one here (MIT, or Apache-2.0 to match the scraper repository, which is already Apache-2.0; decide once and use it for both). Package metadata declares that license.\n- The root README and `CONTRIBUTING.md` state the split in one short section, including inbound terms: contributions to the web repository and `mcp/` are under the code license, dataset contributions under CC BY 4.0. Dataset contributors do not need the submodule; cloning without `--recursive` still works for data work, and the README says so.\n- Attribution still applies where the dataset is displayed or served: the web UI, API metadata, and MCP responses credit VDP Atlas under CC BY 4.0, because serving the data is exactly what the dataset license governs.\n- Existing `scripts/` are not silently swept into either side; if their license scope is clarified, it is a deliberate, separate decision recorded in the same README section.\n\n## Acceptance criteria\n\n- A deployed web directory where a visitor can search and filter the full dataset and open a program detail view, in English and Indonesian, with do-not-test and passive entries clearly distinguished and the official-policy verification caution visible.\n- Versioned static API endpoints that the MCP server consumes, with measured payload sizes and a documented schema.\n- An MCP server installable in one command, configurable in a standard MCP client, whose tools return correct results against the deployed API and against a self-hosted override, covered by smoke tests in CI.\n- Dataset updates flow to web, API, and MCP without manual steps: one pipeline builds and deploys after data lands.\n- No regression to the Markdown directory, exports, or validation; the web layer reads the dataset, it does not become a second source of truth.\n\n## Related issues and sequencing\n\n- #94 (CI consolidation, scraper submodule): the build and deploy jobs for web and MCP belong in that single pipeline; do not add a parallel automation path. The scraper itself is out of scope here.\n- #92 (generic i18n): web and MCP must consume locales generically so a third language appears without code changes, rather than hard-coding English and Indonesian again.\n- Sequencing: start after #91 and its scraper companion have landed, since they change the platform schemas the API will expose. Issue only for now; prototype measurements (payload, search index, framework) come before framework commitment.\n\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/95/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/alfa-reza/vdp-atlas/issues/95/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}

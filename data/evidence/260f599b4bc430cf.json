@@ -1,6 +1,6 @@
 {
   "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/48848",
-  "collected_at": "2026-12-30T09:16:26.625221+00:00",
+  "collected_at": "2026-12-31T09:21:19.095754+00:00",
   "source": {
     "url": "https://api.github.com/repos/n8n-io/n8n/issues/48848",
     "repository_url": "https://api.github.com/repos/n8n-io/n8n",
@@ -94,19 +94,6 @@
     "pinned_comment": null,
     "score": 1.0
   },
-  "comments": [
-    {
-      "author": "n8n-assistant[bot]",
-      "text": "Hey @fiks9,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10076\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10076](https://linear.app/n8n/issue/GHC-10076)",
-      "at": "2026-12-28T12:39:36Z",
-      "url": "https://github.com/n8n-io/n8n/issues/48848#issuecomment-8150512866"
-    },
-    {
-      "author": "0inp",
-      "text": "The cause is in the execution engine, not in the Merge node: any node with two or more main inputs can lose an item this way.\n\nIn `packages/core/src/execution-engine/workflow-execute.ts`, `addNodeToBeExecuted` gives a new waiting entry the index `Object.values(waitingExecution[node]).length`. When an entry has data on all inputs, it goes on the stack and is deleted. After that delete, the number of entries can be equal to an index that is still waiting, and the new data replaces it.\n\nWith the order from the issue (A1, A2, B1, A3, B2, B3):\n\n| arrives | waiting entries after it |\n| --- | --- |\n| A1 | `{0: [A1, -]}` |\n| A2 | input 0 of entry 0 is full, new index = count = 1: `{0: [A1, -], 1: [A2, -]}` |\n| B1 | fills entry 0, which runs (A1, B1) and is deleted: `{1: [A2, -]}` |\n| A3 | input 0 of entry 1 is full, new index = count = **1**: A3 replaces A2 |\n| B2, B3 | (A3, B2) runs, then B3 runs alone |\n\nThat is exactly the output in the issue.\n\nUsing the next index after the highest one fixes it. Integer keys iterate in ascending order, so the search for the first entry with a free input keeps the arrival order: A1+B1, A2+B2, A3+B3.\n\n```diff\n if (waitingNodeIndex === undefined) {\n-\twaitingNodeIndex = Object.values(\n+\tconst waitingIndexes = Object.keys(\n \t\tthis.runExecutionData.executionData!.waitingExecution[connectionData.node],\n-\t).length;\n+\t).map((index) => parseInt(index, 10));\n+\twaitingNodeIndex = waitingIndexes.length === 0 ? 0 : Math.max(...waitingIndexes) + 1;\n }\n```\n\nI had opened #48870 with this change and a unit test that calls `addNodeToBeExecuted` in the issue order. The test fails without the change and the `workflow-execute.test.ts` suite passes with it (157/157). The bot closed it because `packages/core` is maintained in-house, so the diff and the test are there for whoever picks this up. I checked it with the unit test only, not in the UI.\n\nI used Claude Code to find the cause and write the fix; I read and checked it.\n",
-      "at": "2026-12-29T15:23:10Z",
-      "url": "https://github.com/n8n-io/n8n/issues/48848#issuecomment-8190335634"
-    }
-  ],
-  "comments_complete": true
+  "comments": [],
+  "comments_complete": false
 }

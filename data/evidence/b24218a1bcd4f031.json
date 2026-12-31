@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/49052",
+  "collected_at": "2026-12-31T09:21:19.095754+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/49052",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/49052/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/49052/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/49052/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/49052",
+    "id": 7401363619,
+    "node_id": "I_kwDOC4Q8Qs8AAAABuSfYow",
+    "number": 49052,
+    "title": "Stackby Node: List uses the first item's Return All, Limit and View for every item",
+    "user": {
+      "login": "ydhtma",
+      "id": 152676728,
+      "node_id": "U_kgDOCRmpeA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/152676728?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ydhtma",
+      "html_url": "https://github.com/ydhtma",
+      "followers_url": "https://api.github.com/users/ydhtma/followers",
+      "following_url": "https://api.github.com/users/ydhtma/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ydhtma/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ydhtma/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ydhtma/subscriptions",
+      "organizations_url": "https://api.github.com/users/ydhtma/orgs",
+      "repos_url": "https://api.github.com/users/ydhtma/repos",
+      "events_url": "https://api.github.com/users/ydhtma/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ydhtma/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-31T03:00:34Z",
+    "updated_at": "2026-12-31T07:19:51Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nIn the Stackby node, the List operation loops over the input items and reads Stack ID, Table and Additional Fields for the current item, but it reads Return All and Limit from item 0 every time:\n\n- `packages/nodes-base/nodes/Stackby/Stackby.node.ts:312` reads `getNodeParameter('returnAll', 0)`\n- `packages/nodes-base/nodes/Stackby/Stackby.node.ts:329` reads `getNodeParameter('limit', 0)`\n\nReturn All and Limit accept expressions, so with more than one input item every item after the first is listed with the first item's Return All and Limit values. There is no error; the node just returns the wrong number of rows for the later items.\n\nThe query object has the same per-item isolation problem. It is created once before the loop (`Stackby.node.ts:182`), and the List branch only ever sets `qs.view` when the current item has a view (`Stackby.node.ts:317`). It never clears it. So if the View additional field is an expression that produces a view for the first item and an empty value for the second, the second request is still filtered by the first item's view.\n\n### To Reproduce\n\n1. Add a Manual Trigger and a Code node that returns two items:\n\n   ```js\n   return [\n     { json: { stack: 'A', table: 'T1', limit: 5, view: 'V1' } },\n     { json: { stack: 'B', table: 'T2', limit: 2, view: '' } },\n   ];\n   ```\n\n2. Add a Stackby node with the operation List and Return All turned off.\n3. Set Stack ID to `{{ $json.stack }}`, Table to `{{ $json.table }}`, Limit to `{{ $json.limit }}`, and the View additional field to `{{ $json.view }}`.\n4. Execute the workflow and look at the request for the second item.\n\nFor the second item the node sends:\n\n```\nGET /rowlist/B/T2?view=V1&maxrecord=5\n```\n\nThe limit is the first item's limit, and the view is the first item's view, left in the shared query object.\n\nReturn All has the same problem when it is an expression: if the first item evaluates to false and the second to true, the second item is still capped by the limit instead of returning all rows, and the other way round the second item is paginated with `maxrecord=100` even though it asked for a small limit.\n\n### Expected behavior\n\nEach item is listed with its own Return All, Limit and View values, and nothing carries over from the previous item. For the second item above that is:\n\n```\nGET /rowlist/B/T2?maxrecord=2\n```\n\nwith no `view` parameter.\n\n### Debug Info\n\nNot from a running instance. I found this by reading the List branch of the Stackby node on `master` at commit aab18d2b724f827e82c1c7cdd81e99d7145c2c38 and tracing the query object through two items. I did not test against the Stackby API.\n\n### Operating System\n\nLinux\n\n### n8n Version\n\n3.8.0 (master, commit aab18d2b724f827e82c1c7cdd81e99d7145c2c38)\n\n### Node.js Version\n\n22.21.0\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/49052/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/49052/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}

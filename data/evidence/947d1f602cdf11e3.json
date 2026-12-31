@@ -1,0 +1,121 @@
+{
+  "source_api_url": "https://api.github.com/repos/JoeWaukee/PlayGround/issues/2",
+  "collected_at": "2026-12-31T09:21:19.095754+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/JoeWaukee/PlayGround/issues/2",
+    "repository_url": "https://api.github.com/repos/JoeWaukee/PlayGround",
+    "labels_url": "https://api.github.com/repos/JoeWaukee/PlayGround/issues/2/labels{/name}",
+    "comments_url": "https://api.github.com/repos/JoeWaukee/PlayGround/issues/2/comments",
+    "events_url": "https://api.github.com/repos/JoeWaukee/PlayGround/issues/2/events",
+    "html_url": "https://github.com/JoeWaukee/PlayGround/issues/2",
+    "id": 7396940742,
+    "node_id": "I_kwDOWoTzd88AAAABuORbxg",
+    "number": 2,
+    "title": "Core Loop & Game Modes",
+    "user": {
+      "login": "JoeWaukee",
+      "id": 375768152,
+      "node_id": "U_kgDOFmXEWA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/375768152?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/JoeWaukee",
+      "html_url": "https://github.com/JoeWaukee",
+      "followers_url": "https://api.github.com/users/JoeWaukee/followers",
+      "following_url": "https://api.github.com/users/JoeWaukee/following{/other_user}",
+      "gists_url": "https://api.github.com/users/JoeWaukee/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/JoeWaukee/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/JoeWaukee/subscriptions",
+      "organizations_url": "https://api.github.com/users/JoeWaukee/orgs",
+      "repos_url": "https://api.github.com/users/JoeWaukee/repos",
+      "events_url": "https://api.github.com/users/JoeWaukee/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/JoeWaukee/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13699782575,
+        "node_id": "LA_kwDOWoTzd88AAAADMJIXrw",
+        "url": "https://api.github.com/repos/JoeWaukee/PlayGround/labels/OpenCode",
+        "name": "OpenCode",
+        "color": "1f6feb",
+        "default": false,
+        "description": "Issues that can be executed by OpenCode",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13699782606,
+        "node_id": "LA_kwDOWoTzd88AAAADMJIXzg",
+        "url": "https://api.github.com/repos/JoeWaukee/PlayGround/labels/warp",
+        "name": "warp",
+        "color": "F38020",
+        "default": false,
+        "description": "Route OpenCode model calls through Cloudflare WARP (IPv6)",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13700321153,
+        "node_id": "LA_kwDOWoTzd88AAAADMJpPgQ",
+        "url": "https://api.github.com/repos/JoeWaukee/PlayGround/labels/mobile",
+        "name": "mobile",
+        "color": "1D76DB",
+        "default": false,
+        "description": "Apply mobile game instructions",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-30T22:22:23Z",
+    "updated_at": "2026-12-30T22:32:26Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "OWNER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "Core Loop & Game Modes\n​Match Structure: Progresses through a standard campaign wave arc with build and send phases, wave-completion dividends, and match-end resolution.\n​2v2 Team & Ring Play: Uses a clockwise 4-seat Raider send ring (Team 1 Player → Team 2 Bot 2 → Team 1 Bot 3 → Team 2 Bot 4 → Team 1 Player) resolved by seat/slot ID rather than generic opponent-team matching.\n​Endless Mode: Solo mode with no bots and no teams that climbs the standard campaign waves, then loops the final wave encounter indefinitely while escalating difficulty each loop.\n​Core Collapse Sequence: When a Core is destroyed, inputs, auto-sends, and upkeep drains lock immediately, the camera slowly pans and zooms onto the Core, a staged explosion plays (telegraph sparks, secondary bursts, shockwave, debris/shake, wrecked state), and the end-of-match overlay fades in with a tap-to-skip option.\n​Economy, Harvesters & Automation\n​Dual-Resource Layer: Combines Gold (upfront costs, passive income, and upkeep drains) with Scrap (per-kill bounties and wave-completion dividends).\n​Harvester Progression: Standard Harvester purchases early in the match, shifting to double-unit Harvester x2 purchases in the late game with matching button labels.\n​Auto-Send Defaults & Guardrails: Starts ON by default at match start, can be toggled manually, and is hard-filtered to non-drain Raiders only to prevent accidental income soft-locks.\n​Bot Behavior: Bots prioritize non-drain / Scrap-dividend Raiders when sending along the 4-seat ring.\n​Raiders & Dual-Cost Economics\n​Alternating Roster:\n​Odd/Eco Raiders: Standard upfront Gold plus Scrap-dividend payouts and no ongoing upkeep drain.\n​Even/Drain Raiders: Upfront Gold plus ongoing Gold upkeep drain, no Scrap dividend, and a glass-cannon combat profile favoring offense over durability.\n​Upkeep Lifecycle: Starts when queued, follows spillover, stops on death or match end, and prevents net Gold income from dropping below zero.\n​Combat, Spillover & Global Rules\n​Defender Lane-Locks: Defenders are permanently locked to their lanes across all teams.\n​Spillover Routing: Fail-to-teammate spillover stays decoupled from the Raider send ring, using same-team coreSpawn routing with spillover guards, Raider inclusion, and zero-bounty decay rules.\n​Marksman / Rail-Sniper: Standardized to single-target attacks on a fixed cadence.\n​Performance Tiers: Respects FPS-tier caps, including particle limits during Core explosions, while preserving baseline UI framing.\n​UI, Codex & Match Settings Architecture\n​Codex (Raiders): Browseable alongside Sentinels, Enemies, Core states, and Matchups; refactored to avoid text clipping and condense descriptions into scannable rows with a single muted footnote for upkeep and floor rules.\n\n<!-- omgithub-request:v1 {\"branch\":\"main\",\"model_list\":[{\"id\":\"deepseek-direct\",\"label\":\"DeepSeek Direct\",\"provider\":\"opencode\",\"model\":\"opencode/deepseek-v4.1-flash-free\",\"route\":\"direct\",\"gate\":\"none\"},{\"id\":\"deepseek-warp\",\"label\":\"DeepSeek Warp\",\"provider\":\"opencode\",\"model\":\"opencode/deepseek-v4.1-flash-free\",\"route\":\"warp\",\"gate\":\"none\"},{\"id\":\"deepseek-omdev\",\"label\":\"DeepSeek our endpoint\",\"provider\":\"omdev\",\"model\":\"omdev/oc/deepseek-v4.1-flash-free\",\"route\":\"backup\",\"gate\":\"site-key\"},{\"id\":\"fusion-pool\",\"label\":\"Fusion Pool\",\"provider\":\"copilot-fusion-direct\",\"model\":\"copilot-fusion-direct/fusion\",\"route\":\"direct\",\"gate\":\"pool\"}]} -->",
+    "reactions": {
+      "url": "https://api.github.com/repos/JoeWaukee/PlayGround/issues/2/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/JoeWaukee/PlayGround/issues/2/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": true
+}
