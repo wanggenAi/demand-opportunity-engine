@@ -1,0 +1,87 @@
+{
+  "source_api_url": "https://hn.algolia.com/api/v1/items/51130642",
+  "collected_at": "2027-01-01T09:43:03.988654+00:00",
+  "source": {
+    "author": "fsloth",
+    "children": [
+      {
+        "author": "fsloth",
+        "children": [],
+        "created_at": "2026-12-31T09:57:40.000Z",
+        "created_at_i": 1798711060,
+        "id": 51130660,
+        "options": [],
+        "parent_id": 51130642,
+        "points": null,
+        "story_id": 51130642,
+        "text": "As a research project this originally tried to answer two linked but different questions:<p>1) Can you have an immutable project history that supports object identity, graph based dynamic computation and has realtime performance to be usable as the backend technology for UX driven modeling<p>2) Can you create an approachable design system that is as easy to pick up as Lego:s _while_ extending along with the user&#x27;s ambition to support complex modeling? I&#x27;m really bad myself at dealing with poor UX, so each time something has irritated me, I&#x27;ve tried to make it better. But I don&#x27;t have evidence of user testing to conclude either way. I _believe_ the fact I can have a straightforward visual instruction manual to guide the user along and use same repetetive patterns in shape editing helps here.<p>So why immutability? Well, this has two reasons. One is really bad reason for product development (hence this is a sideproject) - it&#x27;s a problem I&#x27;ve been deeply interested in and wanted to research. But turns out this is really, really good for friendly modeling UX experience as the user is free to modify anything they like, take snapshots, branch, etc. Anyone who has (or had) written desktop softare by hand knows undo is a really hard feature - but here - while not trivial - it&#x27;s natural part of the data model.<p>The UX requirement poses hard constraints on the performance of the graph solver and how the UI and user input is designed. So the UX elements are not only based on usability - they are also based on the requirement to hide the slow parts away. Which - I&#x27;m quite happy to say - I think I&#x27;ve been succesfull at. I managed to combine immutable data model with fairly good end user responsive editing. You can push, pull handles, rotate and move shapes etc in realtime, and the model updates in realtime. The data is streamed to disk database as you do so, so nothing is ever lost.<p>The third and fourth research problem manifested about 2 years ago when coding agents became good enough.<p>This posed resarch questions three and four:<p>3) How do you and can you maintain agent context to creat a coherent complex piece of engineering software with very little resources if you know what you are doing (the answer turned out to be - yes)<p>4) How do you combine strong UX with fluid agentic modeling? The positive discoveries so far are that this seems to be a really strong system for agentic modeling. The agents are really good, but they&#x27;ve never laid eyes on this system, and they are pretty proficient with it. The product model gives any LLM the &quot;world model&quot; context they need to reliably perform lightweight edits, and lets you point at something &quot;that - put hole there&quot; - &quot;make _this_ bit nicer&quot; directly in the probram. Obviously SOTA models can do pretty much anything in a structured familiar context - but the interesting bit here is that this is an unfamiliar structured context. The API surface is novel. However, the primitives are such that the agents are able to create models quite reliably out of a design drawing. So you don&#x27;t prompt the agent to model for you (unless it&#x27;s a familiar shape), you give the agent a design drawing (possible drawn by agent or not).<p>Question 4 obviously raises  the question - why would anyone model if LLM:s can do it? And the answer to that is because doing things is an expression of our humanity and creativity. Just because LLM &quot;can&quot; do it does not mean you should not enjoy it. What LLM:s do give is that they take take the drudgery away from the things we want to do and let us focus on the things we feel are most interesting or valuable to us personally in the system.<p>Regarding tech details this does not have constraint based solvers nor does it have a scripting interfaces apart from the CLI command surface. Non-technical users have really hard time with constraints, and as for models as programs LLM:s have solved that - just have your agent program your shape in OpenCascade wrapper like CadQuery and import the STEP.",
+        "title": null,
+        "type": "comment",
+        "url": null
+      },
+      {
+        "author": "Ingineer008",
+        "children": [
+          {
+            "author": "fsloth",
+            "children": [],
+            "created_at": "2026-12-31T21:59:58.000Z",
+            "created_at_i": 1798754398,
+            "id": 51139354,
+            "options": [],
+            "parent_id": 51138798,
+            "points": null,
+            "story_id": 51130642,
+            "text": "Thank you!<p>Based on your background I would expect you may find it too simple for some tasks. But I&#x27;m taking feature requests :)<p>My intent is that for casual CAD user the learning curve is so low that they can evaluate with very little time investment if this suits them or not.<p>(My previous answer was quite long so I shortened it for other readers benefit - happy to answer any specific questions).",
+            "title": null,
+            "type": "comment",
+            "url": null
+          }
+        ],
+        "created_at": "2026-12-31T21:08:36.000Z",
+        "created_at_i": 1798751316,
+        "id": 51138798,
+        "options": [],
+        "parent_id": 51130642,
+        "points": null,
+        "story_id": 51130642,
+        "text": "Looks fantastic how would you say the transition from fusion360&#x2F;autocad to AdaShape would be? Would I find it too simple? Or rather find it easier to use (I’m an engineer who uses cad occasionally)",
+        "title": null,
+        "type": "comment",
+        "url": null
+      }
+    ],
+    "created_at": "2026-12-31T09:55:17.000Z",
+    "created_at_i": 1798710917,
+    "id": 51130642,
+    "options": [],
+    "parent_id": null,
+    "points": 11,
+    "story_id": 51130642,
+    "text": "Hi HN,<p>I&#x27;ve released version 0.4.0 of my 3D modeler which I discussed last time in  <a href=\"https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=47638498\">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=47638498</a>.<p>There are two main desktop platforms supported - macOS and Windows, with tentative support for Ubuntu Linux (Ubuntu 26.04 LTS for x64).<p>If you&#x27;d skip the homepage the download can be found here:\n<a href=\"https:&#x2F;&#x2F;github.com&#x2F;AdaShape&#x2F;adashape-open-testing&#x2F;releases&#x2F;tag&#x2F;adashape-alpha-0.4.0\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;AdaShape&#x2F;adashape-open-testing&#x2F;releases&#x2F;t...</a><p>There is a manual:\n<a href=\"https:&#x2F;&#x2F;www.adashape.com&#x2F;manual&#x2F;adashape&#x2F;en&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;www.adashape.com&#x2F;manual&#x2F;adashape&#x2F;en&#x2F;</a><p>And Quickstart documents: <a href=\"https:&#x2F;&#x2F;www.adashape.com&#x2F;manual&#x2F;adashape&#x2F;en&#x2F;qst-overview&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;www.adashape.com&#x2F;manual&#x2F;adashape&#x2F;en&#x2F;qst-overview&#x2F;</a><p>With accompanying quickstart videos <a href=\"https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=zIBOhqt4ryE&amp;list=PLWLg2jqh3MR4\" rel=\"nofollow\">https:&#x2F;&#x2F;www.youtube.com&#x2F;watch?v=zIBOhqt4ryE&amp;list=PLWLg2jqh3M...</a><p>My initial ambition  was to create a 3D modeler that is easy to use. And now I&#x27;m not sure if you can ever design a complex tool that is easy without compromising critical affordances for full expression of the user&#x27;s intent. So, I followed Don Norman&#x27;s advice in &quot;Living with Complexity&quot; and at least attempted to make things least complicated as possible.<p>The features include:<p>- Drawings<p>- Extrusions, revolves and lofts<p>- SVG and 3D import including STEP<p>- Booleans<p>- Curves<p>- The model is parametric so you can always change things - for example move and resize a hole you made without undoing previous steps<p>- Preconfigured realtime and raytracing renderers for beauty shots<p>Basically everything you need to start a fun new hobby. If you&#x27;ve never 3D modeled anything, you would be in the target audience.<p>It&#x27;s easy to get started. As a casual user you can drag and drop an SVG file to the app, extrude it, and print it. The intent is to offer any user a platform and methodology so they can experience the pleasure of 3D design in a context that is not limited to specific product shape grammar.<p>In general, I feel drawing based approach is very intuitive, so I&#x27;ve included many profiles users can experiment with to start with.<p>If you are a Tinkercad user, and looking for a program with better scene management and higher ceiling for ambition, this would be for you. All the shapes the program presents are solid, which means they are theoretically printable. In practice printability requires stricter constraints which the program does not impose, so you do need to know how thick things need to be etc. But if that&#x27;s covered, what you model you can print!<p>As for intermediary models people collect (final, ..final-final etc) you can instead save model state to bookmark, continue your design iteration, and return to the bookmark at will. Each file supports several parallel models which means you can compartmentalize a complex design into several models and reference one in another. Professional cad users are familiar with this type of workflow but I tried to package and productize it for a &quot;normal consumer&quot;.<p>There is also an LLM interface bundled in via adashape-cli.<p>So - all of the above does not really result in an application that would be obviously easy to grok.<p>Don Norman makes a clear difference between a thing being _complex_ and it being _complicated_. Complexity is something inherent in a system and cannot really be reduced. But we can as designers try to make sure the system is the least _complicated_ as possible. And this has been my aim.<p>I hope the program is fun &#x2F; useful&#x2F; interesting for you. This has been years in the making and the solo, sideproject productization only became possible by starting LLM assisted development nearly 2 years ago. The most important open source project used is hands down the Manifold boolean kernel by Emmett Lalish - other libraries are far too numerous to mention but are attributed in the accompanying license file.<p>Note the project is not open source. It&#x27;s in open testing and you are free to keep the binaries you download. I may charge a modest sum for it (single payment for individuals with forever license) after the alpha if it seems this gains any traction.",
+    "title": "Show HN: AdaShape 0.4 – a 3D modeler that tries to be uncomplicated",
+    "type": "story",
+    "url": "https://www.adashape.com"
+  },
+  "comments": [
+    {
+      "author": "fsloth",
+      "text": "As a research project this originally tried to answer two linked but different questions: 1) Can you have an immutable project history that supports object identity, graph based dynamic computation and has realtime performance to be usable as the backend technology for UX driven modeling 2) Can you create an approachable design system that is as easy to pick up as Lego:s _while_ extending along with the user's ambition to support complex modeling? I'm really bad myself at dealing with poor UX, so each time something has irritated me, I've tried to make it better. But I don't have evidence of user testing to conclude either way. I _believe_ the fact I can have a straightforward visual instruction manual to guide the user along and use same repetetive patterns in shape editing helps here. So why immutability? Well, this has two reasons. One is really bad reason for product development (hence this is a sideproject) - it's a problem I've been deeply interested in and wanted to research. But turns out this is really, really good for friendly modeling UX experience as the user is free to modify anything they like, take snapshots, branch, etc. Anyone who has (or had) written desktop softare by hand knows undo is a really hard feature - but here - while not trivial - it's natural part of the data model. The UX requirement poses hard constraints on the performance of the graph solver and how the UI and user input is designed. So the UX elements are not only based on usability - they are also based on the requirement to hide the slow parts away. Which - I'm quite happy to say - I think I've been succesfull at. I managed to combine immutable data model with fairly good end user responsive editing. You can push, pull handles, rotate and move shapes etc in realtime, and the model updates in realtime. The data is streamed to disk database as you do so, so nothing is ever lost. The third and fourth research problem manifested about 2 years ago when coding agents became good enough. This posed resarch questions three and four: 3) How do you and can you maintain agent context to creat a coherent complex piece of engineering software with very little resources if you know what you are doing (the answer turned out to be - yes) 4) How do you combine strong UX with fluid agentic modeling? The positive discoveries so far are that this seems to be a really strong system for agentic modeling. The agents are really good, but they've never laid eyes on this system, and they are pretty proficient with it. The product model gives any LLM the \"world model\" context they need to reliably perform lightweight edits, and lets you point at something \"that - put hole there\" - \"make _this_ bit nicer\" directly in the probram. Obviously SOTA models can do pretty much anything in a structured familiar context - but the interesting bit here is that this is an unfamiliar structured context. The API surface is novel. However, the primitives are such that the agents are able to create models quite reliably out of a design drawing. So you don't prompt the agent to model for you (unless it's a familiar shape), you give the agent a design drawing (possible drawn by agent or not). Question 4 obviously raises  the question - why would anyone model if LLM:s can do it? And the answer to that is because doing things is an expression of our humanity and creativity. Just because LLM \"can\" do it does not mean you should not enjoy it. What LLM:s do give is that they take take the drudgery away from the things we want to do and let us focus on the things we feel are most interesting or valuable to us personally in the system. Regarding tech details this does not have constraint based solvers nor does it have a scripting interfaces apart from the CLI command surface. Non-technical users have really hard time with constraints, and as for models as programs LLM:s have solved that - just have your agent program your shape in OpenCascade wrapper like CadQuery and import the STEP.",
+      "at": "2026-12-31T09:57:40.000Z",
+      "url": "https://news.ycombinator.com/item?id=51130660"
+    },
+    {
+      "author": "Ingineer008",
+      "text": "Looks fantastic how would you say the transition from fusion360/autocad to AdaShape would be? Would I find it too simple? Or rather find it easier to use (I’m an engineer who uses cad occasionally)",
+      "at": "2026-12-31T21:08:36.000Z",
+      "url": "https://news.ycombinator.com/item?id=51138798"
+    },
+    {
+      "author": "fsloth",
+      "text": "Thank you! Based on your background I would expect you may find it too simple for some tasks. But I'm taking feature requests :) My intent is that for casual CAD user the learning curve is so low that they can evaluate with very little time investment if this suits them or not. (My previous answer was quite long so I shortened it for other readers benefit - happy to answer any specific questions).",
+      "at": "2026-12-31T21:59:58.000Z",
+      "url": "https://news.ycombinator.com/item?id=51139354"
+    }
+  ],
+  "comments_complete": true
+}

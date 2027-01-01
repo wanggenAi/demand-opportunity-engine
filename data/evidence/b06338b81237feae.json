@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3585",
+  "collected_at": "2027-01-01T09:43:03.988654+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3585",
+    "repository_url": "https://api.github.com/repos/bad-antics/lateralus-lang",
+    "labels_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3585/labels{/name}",
+    "comments_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3585/comments",
+    "events_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3585/events",
+    "html_url": "https://github.com/bad-antics/lateralus-lang/issues/3585",
+    "id": 7423985305,
+    "node_id": "I_kwDOR49Jes8AAAABuoEGmQ",
+    "number": 3585,
+    "title": "[bounty] Playground Format adds a false indent after a comment ending in a delimiter",
+    "user": {
+      "login": "mknvmbr",
+      "id": 267757645,
+      "node_id": "U_kgDOD_WoTQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/267757645?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mknvmbr",
+      "html_url": "https://github.com/mknvmbr",
+      "followers_url": "https://api.github.com/users/mknvmbr/followers",
+      "following_url": "https://api.github.com/users/mknvmbr/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mknvmbr/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mknvmbr/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mknvmbr/subscriptions",
+      "organizations_url": "https://api.github.com/users/mknvmbr/orgs",
+      "repos_url": "https://api.github.com/users/mknvmbr/repos",
+      "events_url": "https://api.github.com/users/mknvmbr/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mknvmbr/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 10600030893,
+        "node_id": "LA_kwDOR49Jes8AAAACd8-irQ",
+        "url": "https://api.github.com/repos/bad-antics/lateralus-lang/labels/bug",
+        "name": "bug",
+        "color": "d73a4a",
+        "default": true,
+        "description": "Something isn't working",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2027-01-01T04:42:23Z",
+    "updated_at": "2027-01-01T06:25:35Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Lateralus version\n\nWeb Playground, docs/website/playground/index.html (formatCode)\n\n### Python version\n\nNot applicable. Isolated JavaScript tested with Node.js 24.24.0.\n\n### Operating System\n\nWindows\n\n### Component\n\nOther\n\n### Bug description\n\nDoes this report qualify for the $10 recurring bug bounty, and is BTC payment available?\n\nIn the web playground, paste the example below and click Format. The formatter counts a full-line // comment ending in { as a real block opener.\n\n### Reproduction code\n\n```lateralus\nfn main() {\n    // Example of an opening delimiter: {\n    println(\"still in main\")\n}\n```\n\n### Expected behavior\n\nThe example stays unchanged. The println line has four leading spaces and the closing brace starts in column 1.\n\n### Actual behavior\n\n```shell\nThe indentation logic adds eight spaces before println and four before the closing brace.\n```\n\n### Additional context\n\nTested the isolated indentation logic in Node 24, outside the browser. The same issue occurs with [ and ( at the end of a full-line comment. Skipping full-line comments when increasing indentation fixed all three local cases. Unlike #1998 this involves no multiline strings.",
+    "reactions": {
+      "url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3585/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3585/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}

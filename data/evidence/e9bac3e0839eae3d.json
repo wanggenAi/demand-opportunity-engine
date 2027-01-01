@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/49083",
+  "collected_at": "2027-01-01T09:43:03.988654+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/49083",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/49083/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/49083/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/49083/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/49083",
+    "id": 7414212149,
+    "node_id": "I_kwDOC4Q8Qs8AAAABuevmNQ",
+    "number": 49083,
+    "title": "MCP Client Tool: Workflow executions fail to recover from invalidated Streamable HTTP sessions (HTTP 404)",
+    "user": {
+      "login": "stevedalal",
+      "id": 376071821,
+      "node_id": "U_kgDOFmpmjQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/376071821?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/stevedalal",
+      "html_url": "https://github.com/stevedalal",
+      "followers_url": "https://api.github.com/users/stevedalal/followers",
+      "following_url": "https://api.github.com/users/stevedalal/following{/other_user}",
+      "gists_url": "https://api.github.com/users/stevedalal/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/stevedalal/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/stevedalal/subscriptions",
+      "organizations_url": "https://api.github.com/users/stevedalal/orgs",
+      "repos_url": "https://api.github.com/users/stevedalal/repos",
+      "events_url": "https://api.github.com/users/stevedalal/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/stevedalal/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-31T16:37:10Z",
+    "updated_at": "2026-12-31T23:13:42Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nFive concurrent AI Agent workflow executions failed on n8n Cloud 2.50.19 during routine AWS Fargate task replacement of an external stateful MCP server. The workflows used MCP Client Tool v1.4 with Streamable HTTP.\n\n```text\nCould not connect to your MCP server\nStreamable HTTP error: Error POSTing to endpoint: {\"jsonrpc\":\"2.0\",\"id\":\"server-error\",\"error\":{\"code\":-32600,\"message\":\"Session not found\"}}\n```\n\nAnonymized production observations:\n- Application logs recorded 44 HTTP 404 responses during the replacement; load balancer access logs independently confirmed both target and load balancer HTTP status 404.\n- Five workflows failed within 49 seconds. At least one previously successful execution failed during MCP tool provisioning/connection, with stack frames `getInputConnectionData` → `getConnectedTools` → `getTools` → `prepareItemContext`, rather than a confirmed individual tool invocation.\n- We cannot establish from available logs whether n8n tried a fresh initialization before aborting. The observed issue is failure to recover, not a confirmed specific code defect.\n\nRelated: #46479 and PR #46487 address session recovery in the separate standalone Agents implementation. #44145 concerns missing HTTP status reporting in workflow MCP Client nodes; our independent logs confirm 404 even though it was omitted in the n8n error.\n\n### To Reproduce\n\nObserved in production during routine external MCP server replacement. Suggested minimal reproduction (not yet run in isolation):\n\n1. Run a stateful Streamable HTTP MCP server with a read-only echo tool and session IDs enabled.\n2. Build an n8n workflow with AI Agent (Tools Agent V3) and MCP Client Tool v1.4 using Streamable HTTP.\n3. Run the workflow and allow successful MCP tool calls.\n4. While execution is active, restart the MCP server, invalidating the session.\n5. Observe whether the client initiates a new session and continues or terminates with the above error.\n\nA deterministic regression fixture could reject the old session with HTTP 404 while accepting a new initialize request. Test both tool provisioning/discovery and tool invocation.\n\n### Expected behavior\n\nFor a session-bearing request rejected with HTTP 404 because the session is invalid, initialize a fresh session without the stale session ID, consistent with the session-based MCP Streamable HTTP specification: https://modelcontextprotocol.io/specification/2025-06-18/basic/transports#session-management\n\nWhere safe, resume the rejected operation once after successful reinitialization. Avoid blindly retrying ambiguous network failures or timeouts on mutating tools. Coordinate reconnects among concurrent calls sharing a session; cover discovery/setup as well as tool invocation. Preserve the HTTP status in diagnostics.\n\n### Debug Info\n\nn8n Cloud 2.50.19; MCP Client Tool `@n8n/n8n-nodes-langchain.mcpClientTool`, typeVersion 1.4, serverTransport `httpStreamable`; AI Agent Tools Agent V3. Cloud OS, Node.js version, database and execution mode are not verified. The required database and execution mode dropdowns have no Unknown option, so PostgreSQL and main are placeholders, not confirmed environment details. No internal identifiers or credentials are included.\n\n### Operating System\n\nn8n Cloud (not exposed)\n\n### n8n Version\n\n2.50.19\n\n### Node.js Version\n\nn8n Cloud (not verified)\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nn8n cloud",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/49083/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/49083/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}

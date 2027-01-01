@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/49085",
+  "collected_at": "2027-01-01T09:43:03.988654+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/49085",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/49085/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/49085/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/49085/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/49085",
+    "id": 7419746602,
+    "node_id": "I_kwDOC4Q8Qs8AAAABukBZKg",
+    "number": 49085,
+    "title": "Date & Time node fails on timestamps with microseconds, such as Slack `ts`",
+    "user": {
+      "login": "FounderByAI",
+      "id": 257325716,
+      "node_id": "U_kgDOD1Z6lA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/257325716?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/FounderByAI",
+      "html_url": "https://github.com/FounderByAI",
+      "followers_url": "https://api.github.com/users/FounderByAI/followers",
+      "following_url": "https://api.github.com/users/FounderByAI/following{/other_user}",
+      "gists_url": "https://api.github.com/users/FounderByAI/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/FounderByAI/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/FounderByAI/subscriptions",
+      "organizations_url": "https://api.github.com/users/FounderByAI/orgs",
+      "repos_url": "https://api.github.com/users/FounderByAI/repos",
+      "events_url": "https://api.github.com/users/FounderByAI/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/FounderByAI/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2026-12-31T22:41:41Z",
+    "updated_at": "2027-01-01T01:05:09Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nThe Date & Time node fails when it gets a time from Slack. Slack gives the time in seconds with a long fraction, for example `1705312800.123456`. With **Format a Date** and the default settings, the error is:\n\n`date.includes is not a function`\n\nWithout the fraction it works, and the result is `01/15/2024`. The same happens with a time from Python, which also has six digits after the point.\n\n### To Reproduce\n\n1. Add a Manual Trigger.\n2. Add an Edit Fields node with a string field `ts` = `1705312800.123456`.\n3. Add a Date & Time node, choose **Format a Date** and set Date to `{{ $json.ts }}`. Leave the other settings as they are.\n4. Run the workflow.\n\n### Expected behavior\n\nThe same date as without the fraction: `01/15/2024`.\n\n### Debug Info\n\nRun from the command line with `n8n execute`, so there is no debug information from the editor. The error comes from here:\n\n```\nTypeError: date.includes is not a function\n    at ExecuteContext.parseDate (n8n-nodes-base/nodes/DateTime/V2/GenericFunctions.ts:39:38)\n    at ExecuteContext.execute (n8n-nodes-base/nodes/DateTime/V2/DateTimeV2.node.ts:163:35)\n```\n\n### Operating System\n\nUbuntu 26.04.1\n\n### n8n Version\n\n2.50.23\n\n### Node.js Version\n\n26.15.1\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/49085/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/49085/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}

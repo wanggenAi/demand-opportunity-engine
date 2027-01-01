@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3584",
+  "collected_at": "2027-01-01T09:43:03.988654+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3584",
+    "repository_url": "https://api.github.com/repos/bad-antics/lateralus-lang",
+    "labels_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3584/labels{/name}",
+    "comments_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3584/comments",
+    "events_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3584/events",
+    "html_url": "https://github.com/bad-antics/lateralus-lang/issues/3584",
+    "id": 7423898614,
+    "node_id": "I_kwDOR49Jes8AAAABun-z9g",
+    "number": 3584,
+    "title": "[bounty] LSP document symbols select the declaration prefix instead of the identifier",
+    "user": {
+      "login": "wdbhha",
+      "id": 320928541,
+      "node_id": "U_kgDOEyD7HQ",
+      "avatar_url": "https://avatars.githubusercontent.com/u/320928541?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/wdbhha",
+      "html_url": "https://github.com/wdbhha",
+      "followers_url": "https://api.github.com/users/wdbhha/followers",
+      "following_url": "https://api.github.com/users/wdbhha/following{/other_user}",
+      "gists_url": "https://api.github.com/users/wdbhha/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/wdbhha/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/wdbhha/subscriptions",
+      "organizations_url": "https://api.github.com/users/wdbhha/orgs",
+      "repos_url": "https://api.github.com/users/wdbhha/repos",
+      "events_url": "https://api.github.com/users/wdbhha/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/wdbhha/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 10600030893,
+        "node_id": "LA_kwDOR49Jes8AAAACd8-irQ",
+        "url": "https://api.github.com/repos/bad-antics/lateralus-lang/labels/bug",
+        "name": "bug",
+        "color": "d73a4a",
+        "default": true,
+        "description": "Something isn't working",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2027-01-01T04:34:13Z",
+    "updated_at": "2027-01-01T06:26:37Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Lateralus version\n\nlateralus-lang 3.2.0 (68afa7d)\n\n### Python version\n\nPython 3.14.7\n\n### Operating System\n\nWindows\n\n### Component\n\nVS Code Extension / LSP\n\n### Bug description\n\nSelecting `hello` in the outline targets `pub f`. Selecting `PI` targets `co`. Both selectionRange values start at column zero. Run the Python reproducer below from the checkout root. I also reproduced this over LSP stdio.\n\n### Reproduction code\n\n```lateralus\nfrom lateralus_lang.lsp_server import LateralusLSP\nserver = LateralusLSP()\nuri = \"file:///outline.ltl\"\nsource = \"pub fn hello() {\\n}\\nconst PI = 3.14\\n\"\nserver.documents.open(uri, \"lateralus\", 1, source)\nsymbols = server.handle_message({\n    \"jsonrpc\": \"2.0\", \"id\": 1, \"method\": \"textDocument/documentSymbol\",\n    \"params\": {\"textDocument\": {\"uri\": uri}}\n})[\"result\"]\nassert [s[\"name\"] for s in symbols] == [\"hello\", \"PI\"]\nfor s in symbols:\n    r = s[\"selectionRange\"]\n    line = source.splitlines()[r[\"start\"][\"line\"]]\n    a, b = r[\"start\"][\"character\"], r[\"end\"][\"character\"]\n    print(s[\"name\"], (a, b), repr(line[a:b]))\n```\n\n### Expected behavior\n\nhello (7, 12) 'hello'\nPI (6, 8) 'PI'\n\n### Actual behavior\n\n```shell\nhello (0, 5) 'pub f'\nPI (0, 2) 'co'\n```\n\n### Additional context\n\nAt 68afa7d90e614d7f874b996aabe3377608a824e0, lateralus_lang/lsp_server.py already captures the identifier in group 2. Pass `m.span(2)` separately to `_make_symbol` for the selection, preserving the enclosing declaration range. With a local patch, three new regression tests failed before the fix and all 64 tests in tests/test_lsp_server.py passed afterward.\n\nSubmitted for the $10 reproducible report bounty in BOUNTIES.md. BTC/LN preferred if accepted. Codex reproduced and submitted this with the account owner’s permission.",
+    "reactions": {
+      "url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3584/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/bad-antics/lateralus-lang/issues/3584/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}

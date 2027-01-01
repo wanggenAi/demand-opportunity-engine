@@ -1,0 +1,99 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/49078",
+  "collected_at": "2027-01-01T09:43:03.988654+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/49078",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/49078/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/49078/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/49078/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/49078",
+    "id": 7409541749,
+    "node_id": "I_kwDOC4Q8Qs8AAAABuaSidQ",
+    "number": 49078,
+    "title": "Scheduler backlog (scheduled_task) still present on 3.7.8: constant writes make the editor very slow on HDD RAID 5",
+    "user": {
+      "login": "Almeti",
+      "id": 252906950,
+      "node_id": "U_kgDODxMNxg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/252906950?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/Almeti",
+      "html_url": "https://github.com/Almeti",
+      "followers_url": "https://api.github.com/users/Almeti/followers",
+      "following_url": "https://api.github.com/users/Almeti/following{/other_user}",
+      "gists_url": "https://api.github.com/users/Almeti/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/Almeti/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/Almeti/subscriptions",
+      "organizations_url": "https://api.github.com/users/Almeti/orgs",
+      "repos_url": "https://api.github.com/users/Almeti/repos",
+      "events_url": "https://api.github.com/users/Almeti/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/Almeti/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 4,
+    "created_at": "2026-12-31T12:07:12Z",
+    "updated_at": "2026-12-31T15:11:28Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nRelated to #47124. On 3.7.8 (where the fix listed for 3.7.3 should be included), I still get the log `Scheduler fired a task later than its scheduled time` about every 5 seconds, even when idle, plus `Could not embed settings in the editor page` on page loads. I'm not sure whether it is the same root cause or a remaining case.\n\n`scheduled_task` holds a large backlog: succeeded 37079, missed 8343, pending 35, running 3. Over ~6.8 days, `scheduled_task` has had 2,697,728 updates and `scheduled_job` (36 rows) 1,512,200.\n\nWhile the UI was slow, the only live queries were `UPDATE \"public\".\"scheduled_task\" SET \"status\"=…, \"finishedAt\"=…` and `UPDATE … SET \"startedAt\"=…, \"leaseExpiresAt\"=…`. Some took 0.3–1.0 s, while similar queries took 8–14 ms when the disks were quieter.\n\nImpact: the editor was very slow. Home page ~15 s, switching spaces 8–10 s, executions list ~29 s. In the browser, most `/rest/*` calls (`settings`, `users`, `status`, ...) took 1.2–4.5 s, while `/healthz` answered in ~15 ms. The PostgreSQL database is small (281 MB, WAL 80 MB) and `SELECT 1` takes 0.45 ms.\n\nDisk side: host load average ~6.3 on 4 cores, mostly I/O wait (`IO: 5.3`, `wa` ~28 %). The busiest volume averaged ~54 ms per write at ~85 % utilization. Other databases share that volume, so n8n may not be the only writer. One `postgres` process in the n8n-postgres container wrote ~365 MB in a 10 s sample (`/proc/<pid>/io`, `write_bytes`); I couldn't reproduce it, so it may have been a one-off checkpoint.\n\nWorkaround that helped:\n\n```sql\nALTER SYSTEM SET synchronous_commit = off;\nSELECT pg_reload_conf();\n```\n\nAfterwards the home page loads in under 10 s and moving between folders is almost instant. This points to the per-commit fsync wait on slow disks as the bottleneck.\n\nEnvironment: single n8n instance, Docker (Synology Container Manager, managed with Dockge), host Intel Atom C3538 (4 cores), 32 GB RAM, RAID 5 on 8 HDDs. A second n8n instance (`n8n-test`, version 3.7.8) with its own PostgreSQL runs on the same host and volume, so it contributes to the disk load. I applied the `synchronous_commit` workaround to both.\n\nQuestions:\n1. Is a `missed` backlog of this size expected on 3.7.8?\n2. Does the \"Drain the workflow statistics rollup backlog\" change in 3.8.0 address this? I haven't tried it.\n3. Should old `succeeded` rows in `scheduled_task` be pruned automatically? There are 37k and the number keeps growing.\n\n### To Reproduce\n\nI haven't isolated a minimal reproduction. This is what I have:\n1. Run n8n 3.7.8 (single instance, PostgreSQL) in Docker on a host with HDD RAID 5.\n2. Leave it running for several days. A burst of ~9,300 webhook executions on one workflow on 27 Dec may have triggered the backlog (unconfirmed).\n3. Check the logs: the scheduler warning repeats about every 5 s.\n4. Run `SELECT status, count(*) FROM scheduled_task GROUP BY 1;` to see the `missed` backlog.\n5. Open the editor and note the slow `/rest/*` responses.\n\n### Expected behavior\n\n- The scheduler should not accumulate a `missed` backlog on an idle single instance, or should catch up and clear it.\n- `scheduled_task` / `scheduled_job` should not receive millions of updates over a few days.\n- Old `succeeded` rows in `scheduled_task` should be pruned.\n- The editor should stay responsive on slow disks.\n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 3.7.8\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.15.1\n- nodeEnv: production\n- database: postgres\n- executionMode: regular\n- concurrency: -1\n- license: enterprise (production)\n- consumerId: dea5c282-b0ac-4ef5-bd6b-4cf0e925107f\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n## pruning\n\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\n## client\n\n- userAgent: mozilla/5.0 (macintosh; intel mac os x 10_15_7) applewebkit/605.1.15 (khtml, like gecko) version/27.2 safari/605.1.15\n- isTouchDevice: false\n\n## cluster\n\n- instanceCount: 1\n- versions: 3.7.8\n- instances:\n  - instanceKey: 03ea3461-a8bf-4ee0-b721-39ce44d6c277, hostId: main-b95d4aab8c20, instanceType: main, instanceRole: leader, version: 3.7.8\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2026-12-31T12:01:40.573Z\n\n### Operating System\n\nDSM 7.4.1\n\n### n8n Version\n\n3.7.8\n\n### Node.js Version\n\n26.15.1\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/49078/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/49078/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [],
+  "comments_complete": false
+}
