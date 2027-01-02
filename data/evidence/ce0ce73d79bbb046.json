@@ -1,0 +1,129 @@
+{
+  "source_api_url": "https://api.github.com/repos/Coarisfinia/chromaturm/issues/84",
+  "collected_at": "2027-01-02T09:04:19.565137+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/Coarisfinia/chromaturm/issues/84",
+    "repository_url": "https://api.github.com/repos/Coarisfinia/chromaturm",
+    "labels_url": "https://api.github.com/repos/Coarisfinia/chromaturm/issues/84/labels{/name}",
+    "comments_url": "https://api.github.com/repos/Coarisfinia/chromaturm/issues/84/comments",
+    "events_url": "https://api.github.com/repos/Coarisfinia/chromaturm/issues/84/events",
+    "html_url": "https://github.com/Coarisfinia/chromaturm/issues/84",
+    "id": 7445542644,
+    "node_id": "I_kwDOWkJu-88AAAABu8n29A",
+    "number": 84,
+    "title": "Stonehearth construction, player room blueprints, N-tag slice build menu, Datacore unlocks, FTB I/O & Factorio belts + Bio-Chrome Reclamation",
+    "user": {
+      "login": "coarisfinia-ai-agent[bot]",
+      "id": 343849075,
+      "node_id": "BOT_kgDOFH64cw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/343845704?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/coarisfinia-ai-agent%5Bbot%5D",
+      "html_url": "https://github.com/apps/coarisfinia-ai-agent",
+      "followers_url": "https://api.github.com/users/coarisfinia-ai-agent%5Bbot%5D/followers",
+      "following_url": "https://api.github.com/users/coarisfinia-ai-agent%5Bbot%5D/following{/other_user}",
+      "gists_url": "https://api.github.com/users/coarisfinia-ai-agent%5Bbot%5D/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/coarisfinia-ai-agent%5Bbot%5D/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/coarisfinia-ai-agent%5Bbot%5D/subscriptions",
+      "organizations_url": "https://api.github.com/users/coarisfinia-ai-agent%5Bbot%5D/orgs",
+      "repos_url": "https://api.github.com/users/coarisfinia-ai-agent%5Bbot%5D/repos",
+      "events_url": "https://api.github.com/users/coarisfinia-ai-agent%5Bbot%5D/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/coarisfinia-ai-agent%5Bbot%5D/received_events",
+      "type": "Bot",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13656473812,
+        "node_id": "LA_kwDOWkJu-88AAAADLf1A1A",
+        "url": "https://api.github.com/repos/Coarisfinia/chromaturm/labels/later-milestone",
+        "name": "later-milestone",
+        "color": "5319e7",
+        "default": false,
+        "description": "Deferred Step 6 polish and scaling upgrades",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13656473946,
+        "node_id": "LA_kwDOWkJu-88AAAADLf1BWg",
+        "url": "https://api.github.com/repos/Coarisfinia/chromaturm/labels/gameplay",
+        "name": "gameplay",
+        "color": "0e8a16",
+        "default": false,
+        "description": "Vertical gameplay slices and mechanics",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2027-01-02T08:32:06Z",
+    "updated_at": "2027-01-02T08:54:41Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "CONTRIBUTOR",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "Post-Alpha / Pre-v1 (**Milestone `#14` — Chromaturm v1**) construction, factory logistics, datacore tech discovery, and corpse/bounty disposal system.\n\n---\n\n### 1. Reserved Furniture & Machinery Z-Layer + Factorio-Style Belts\n- **Dedicated Depth Plane:** Reserve the vending-machine Z-layer strictly for **furniture, machinery, and belts** — keeping walkable pawn corridors clear and aligning machines on a clean 2D grid.\n- **FTB-Style Configurable I/O Sides:** Every machine exposes configurable sides (`Disabled` / `Input` / `Output`, with open `#70` manifest-tag output filters such as `chrome`, `organic`, `salvage`), auto-ejecting onto adjacent belts, into neighboring machines/bins, or into `#25` pneumatic tubes.\n- **Factorio-Style Belts (Transport-Line Segments):**\n  - **Early game:** Simple horizontal belts on the machinery Z-layer.\n  - **Mid-game (Datacore unlock):** **Vertical lift belts** for floor-to-floor automation alongside `#25` pneumatic tubes.\n  - **Scale-friendly (`#80`):** Contiguous belt runs simulate as transport-line segments (event-driven / offset chains) rather than per-tile 20 Hz ticking entities.\n\n### 2. Corpse Loop: Early-Game Bounty Chutes -> Mid-Game Bio-Chrome Reclamation\n- **Early-Game Corpse Disposal (`#72` Public Bounty Network):**\n  - Almost every enemy carries at least a **tiny standing Megacorp bounty**.\n  - Clicking a corpse/downed enemy surfaces a one-click **`Haul to Bounty Chute`** button (`LocalizedText` `en`/`de`), turning cleanup into early credits and teaching the Bounty Vending Machine loop organically.\n- **Mid-Game Reclamation / Bio-Chrome Extractor (Separate from `#28` Field Disassembly):**\n  - Keeps `#28` Field Disassembly purely mechanical/tech.\n  - Unlocks via **Datacore** and processes human corpses, severed `#18` limbs, and wild animals into **extracted cyberware/chrome** (preserving `#31` provenance & wear) and **bones / bio-feedstock** (`#67` vat feedstock, crafting, nutrients).\n  - **Visible Mood Penalty (Pre-Click Warning):** Hand-loading human corpses into the Reclamation Machine inflicts a mood penalty that is **clearly shown on the UI before clicking** — giving players an emergent incentive to **automate corpse input with belts/chutes**.\n  - Wild animals can be processed in the machine or butchered normally without the human-corpse mood penalty.\n\n### 3. Datacore Tech Discovery (No Arbitrary Tech Tree)\n- **Early-game baseline:** Players start able to build **simple rooms and simple furniture** only.\n- **Datacore unlocks:** Advanced structures, vertical lift belts, FTB-style automated machinery, Reclamation Extractors, and high-tier defense/Faraday modules are unlocked by discovering **Datacores** inside Megacorp bases and ancient underground ruins.\n\n### 4. Stonehearth-Style Construction, Slice-Structured Menu & Universal N-Tag Filtering\n- **Placement Modes:**\n  - **Room Templates:** Slice-contributed data-only room blueprints (e.g., *Bunkhouse*, *Turret Airlock*, *Reclamation Bay*, *Faraday Cell*) **plus player-saved custom room blueprints** (select a room, save as reusable template).\n  - **Individual Elements:** Place individual walls, floors, doors, furniture, machinery, belts, traps, and lights queued as `#27` build jobs.\n- **Vertical-Slice-Structured Build Menu (Zero Hardcoded `\"Wall\"` Menu):**\n  - A single Build button opens a slice-agnostic drawer grouped by **vertical-slice domain** declared in each slice's manifest (e.g., `Defense` contains sturdy walls, turrets, blast doors; `Logistics` contains belts, lifts, chutes; `Machinery` contains extractors, benches).\n- **Universal N-Tag Filtering (`#70`):**\n  - Every buildable declares `N` open manifest tags (e.g., `wall`, `defense`, `light_emitter`, `faraday_shielded`, `machinery`).\n  - Players filter across *all* mounted slices/mods by combining tag chips (e.g., `defense` + `light_emitter`), and those same tags double as FTB machine I/O filter tags.\n\n---\n\n### Architecture & Milestone Notes\n- **Target:** Post-Alpha / Pre-v1 (Milestone `#14`, non-blocking for Alpha `#26`).\n- Pure uniform WASI 0.3 vertical slices (`core-sim`, `core-shell`, `app-chromaturm` strictly slice-agnostic; zero closed cross-slice enums; `LocalizedText` `en`/`de`; `#80` dirty-only / transport-line segment perf; deterministic `save()`/`load()` including player-saved room blueprints).\n- Cross-references: `#14`, `#18`, `#25`, `#27`, `#28`, `#31`, `#35`, `#66`, `#67`, `#70`, `#72`, `#80`.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/Coarisfinia/chromaturm/issues/84/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/Coarisfinia/chromaturm/issues/84/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "coarisfinia-ai-agent[bot]",
+      "text": "Clarification from owner: **no butcher table** — wild animals are processed via `#28` Field Disassembly early-game (or the mid-game Bio-Chrome Reclamation Machine), while human corpses use the early-game Bounty Chute (`Haul to Bounty Chute`) or the mid-game Reclamation Machine.",
+      "at": "2027-01-02T08:45:38Z",
+      "url": "https://github.com/Coarisfinia/chromaturm/issues/84#issuecomment-8303024255"
+    },
+    {
+      "author": "coarisfinia-ai-agent[bot]",
+      "text": "## Visual Storage: Dedicated Loot Z-Layer, Open-Faced Furniture, Rat Holes & Volume+Mass\n\n### 1. Dedicated Loot Z-Layer + Open-Faced Visual Furniture\n- **Dedicated Loot Z-Layer:** Reserve a dedicated depth plane for physical 3D items aligned with furniture slots, keeping walkable pawn corridors uncluttered while making stored wealth immediately visible at tower zoom.\n- **Open-Faced Storage Furniture (no opaque boxes, no RimWorld bare-floor stockpile zones):**\n  - **Open Steel Wire Shelves & Pallet Racks:** Visibly fill tier-by-tier with 3D stacks of scrap, cables, ramen, coffee, and salvaged parts.\n  - **Neon-Backlit Weapon & Chrome Pegboards:** Hang rifles, elbow blades, cyber-limbs, and `#68` DIY faceplates visibly on the wall.\n  - **Glass-Fronted Cryo / Ripperdoc Display Cases:** Illuminated cases for `#18` bio-parts, stims, food, and extracted chrome.\n  - **Display Pedestals / Trophy Shelves:** Show off stolen `#72` Keysticks, Datacores, or storied `#31` provenance gear.\n- **Volume + Mass Capacity:** All storage furniture uses **volume + mass** limits (matching `#29` pawn carry weight/volume) rather than flat slot counts — bulky machinery parts consume real shelf volume while compact optics/stims pack densely.\n- **Smart `#70` N-Tag Defaults & Belt-Fed Shelves:** Each furniture piece defaults to matching manifest tags (freely re-taggable) and accepts items directly from Factorio-style belts. Displayed shelf items update render descriptors strictly on insert/remove (`#80` dirty-only — zero per-tick cost while sitting on shelves).\n- **Shrink Ray (`#34`) Synergy:** Shrinking a stocked shelf/display case keeps its contents intact inside a pocket-sized item.\n\n### 2. Unsafe-Area Scavenging & Ruin Wall Rat Holes\n- **Rat Holes in Non-Megacorp Walls:** All generated non-Megacorp ruin walls spawn with **rat holes** until the player replaces/rebuilds them with fresh walls.\n- **Unsafe-Area Scavenging Only:** Loose floor items are **only** scavenged (by rats emerging from rat holes, or thugs in exposed/unsecured areas) inside unsafe/unrenovated zones. Renovating a room with fresh walls seals the rat holes and makes it safe.\n- **No Butcher Table:** Wild animals (including rats) are processed via `#28` Field Disassembly early-game or the mid-game Bio-Chrome Reclamation Machine.\n",
+      "at": "2027-01-02T08:50:46Z",
+      "url": "https://github.com/Coarisfinia/chromaturm/issues/84#issuecomment-8303107076"
+    },
+    {
+      "author": "coarisfinia-ai-agent[bot]",
+      "text": "Z-layer clarification from owner (back-to-front interior order):\n1. **Back-wall utilities** (`#25` pipes, wires, pneumatic tubes)\n2. **Furniture & Machinery layer** (vending machines, workbenches, belts, Reclamation Machine, and **open-faced visual storage furniture** holding stored items)\n3. **Main Doorway & Walking layer** (pawns walking/fighting/doors)\n4. **Dropped Loot layer** (in front of the walking layer, so unhauled floor drops are immediately visible/clickable without being occluded by furniture or pawns)\n5. **Foreground `+Z` Transit layer** (`#59` streets/sky-lanes/vehicles)",
+      "at": "2027-01-02T08:54:41Z",
+      "url": "https://github.com/Coarisfinia/chromaturm/issues/84#issuecomment-8303169182"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/49126",
+  "collected_at": "2027-01-02T09:04:19.565137+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/49126",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/49126/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/49126/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/49126/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/49126",
+    "id": 7439977745,
+    "node_id": "I_kwDOC4Q8Qs8AAAABu3UNEQ",
+    "number": 49126,
+    "title": "Benchmark image build fails on every push to master since the pnpm 12.29.0 update",
+    "user": {
+      "login": "AleChief",
+      "id": 341466631,
+      "node_id": "U_kgDOFFpeBw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/341466631?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/AleChief",
+      "html_url": "https://github.com/AleChief",
+      "followers_url": "https://api.github.com/users/AleChief/followers",
+      "following_url": "https://api.github.com/users/AleChief/following{/other_user}",
+      "gists_url": "https://api.github.com/users/AleChief/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/AleChief/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/AleChief/subscriptions",
+      "organizations_url": "https://api.github.com/users/AleChief/orgs",
+      "repos_url": "https://api.github.com/users/AleChief/repos",
+      "events_url": "https://api.github.com/users/AleChief/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/AleChief/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2027-01-02T00:34:08Z",
+    "updated_at": "2027-01-02T00:34:25Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "The workflow \"Build: Benchmark Image\" has been red on `master` since 18 December: 37 runs in a row. The last green run was for 7bd5714, the first red one for ea08044. The latest failure: https://github.com/n8n-io/n8n/actions/runs/53169154160\n\n`pnpm install --frozen-lockfile` in the builder stage stops with:\n\n```\nError: ERR_PNPM_OUTDATED_LOCKFILE\n  the lockfile records `importers[\"packages/quality/efficiency\"]`, but that project's directory has no package.json\n```\n\nBetween the two runs pnpm was updated to 12.29.0 (#48200), and this version seems to check that every project in the lockfile has its `package.json`. `packages/quality/efficiency/scale/benchmark/Dockerfile` copies only the `package.json` of the benchmark, and not the one of its parent folder `packages/quality/efficiency`.\n\nOne more line next to the existing `COPY` lines should be enough:\n\n```dockerfile\nCOPY --chown=node:node ./packages/quality/efficiency/package.json /app/packages/quality/efficiency/package.json\n```\n\nThe image was not built with this line yet, the cause comes from the log and the Dockerfile. While the build is red, no new benchmark image is published from `master`.\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/49126/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/49126/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @AleChief,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10100\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10100](https://linear.app/n8n/issue/GHC-10100)",
+      "at": "2027-01-02T00:34:23Z",
+      "url": "https://github.com/n8n-io/n8n/issues/49126#issuecomment-8294790581"
+    }
+  ],
+  "comments_complete": true
+}

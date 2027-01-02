@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/49127",
+  "collected_at": "2027-01-02T09:04:19.565137+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/49127",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/49127/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/49127/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/49127/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/49127",
+    "id": 7440779031,
+    "node_id": "I_kwDOC4Q8Qs8AAAABu4FHFw",
+    "number": 49127,
+    "title": "Mailchimp node: Campaign > Get Many fails when the Exclude Fields option is set",
+    "user": {
+      "login": "dawitsema",
+      "id": 128223243,
+      "node_id": "U_kgDOB6SICw",
+      "avatar_url": "https://avatars.githubusercontent.com/u/128223243?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/dawitsema",
+      "html_url": "https://github.com/dawitsema",
+      "followers_url": "https://api.github.com/users/dawitsema/followers",
+      "following_url": "https://api.github.com/users/dawitsema/following{/other_user}",
+      "gists_url": "https://api.github.com/users/dawitsema/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/dawitsema/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/dawitsema/subscriptions",
+      "organizations_url": "https://api.github.com/users/dawitsema/orgs",
+      "repos_url": "https://api.github.com/users/dawitsema/repos",
+      "events_url": "https://api.github.com/users/dawitsema/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/dawitsema/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2027-01-02T01:38:17Z",
+    "updated_at": "2027-01-02T01:38:26Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nThe Mailchimp node throws an error on Campaign > Get Many when I add the option \"Exclude Field Names or IDs\".\n\nThe node fails with:\n\n```\nCannot read properties of undefined (reading 'join')\n```\n\nThe same operation runs without error when I remove the option. The error also happens when I add the option and leave it empty.\n\nStack trace from my instance (n8n 3.7.9):\n\n```\nTypeError: Cannot read properties of undefined (reading 'join')\n    at ExecuteContext.execute (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-nodes-base@file++++home+runner+_work+n8n+n8n+packages+nodes-base/node_modules/n8n-nodes-base/nodes/Mailchimp/Mailchimp.node.ts:2096:65)\n    at WorkflowExecute.executeNode (/usr/local/lib/node_modules/n8n/node_modules/.pnpm/n8n-core@file++++home+runner+_work+n8n+n8n+packages+core/node_modules/n8n-core/src/execution-engine/workflow-execute.ts:1200:31)\n```\n\nPossible cause: in `packages/nodes-base/nodes/Mailchimp/Mailchimp.node.ts` the code checks `options.excludeFields` but then reads `options.exclude_fields`, which does not exist:\n\n```ts\nif (options.excludeFields) {\n\tqs.exclude_fields = (options.exclude_fields as string[]).join(',');\n}\n```\n\nI found the same line in the `n8n@1.0.1` and `n8n@2.0.0` tags, so the bug is not new.\n\nI have a fix and a regression test ready and can open a PR.\n\n### To Reproduce\n\n1. Add a Mailchimp node with a Mailchimp API credential.\n2. Set Resource to \"Campaign\" and Operation to \"Get Many\".\n3. Under Options, click \"Add option\" and choose \"Exclude Field Names or IDs\".\n4. Select any field, for example \"campaigns.settings.title\".\n5. Execute the node.\n6. The node fails with \"Cannot read properties of undefined (reading 'join')\".\n\n### Expected behavior\n\nThe node sends the selected fields to Mailchimp as the exclude_fields query parameter and returns the campaigns without those fields.\n\n### Debug Info\n\n# Debug info\n\n## core\n\n- n8nVersion: 3.7.9\n- platform: docker (self-hosted)\n- nodeJsVersion: 26.15.1\n- nodeEnv: production\n- database: sqlite\n- executionMode: regular\n- concurrency: -1\n- license: enterprise (production)\n- consumerId: 3c5cf0ec-1eee-4108-a5db-703a2fc5559c\n\n## storage\n\n- success: all\n- error: all\n- progress: false\n- manual: true\n- binaryMode: filesystem\n\n## pruning\n\n- enabled: true\n- maxAge: 336 hours\n- maxCount: 10000 executions\n\n## client\n\n- userAgent: mozilla/5.0 (windows nt 10.0; win64; x64) applewebkit/537.36 (khtml, like gecko) chrome/159.0.0.0 safari/537.36\n- isTouchDevice: false\n\n## cluster\n\n- instanceCount: 1\n- versions: 3.7.9\n- instances:\n  - instanceKey: 85a1e1e8-9d67-40d9-be83-a192af28277f, hostId: main-95a8690b646e, instanceType: main, instanceRole: leader, version: 3.7.9\n- checks:\n  - check: hostid-clash, status: succeeded, warnings: -\n  - check: lifecycle, status: succeeded, warnings: -\n  - check: split-brain, status: succeeded, warnings: -\n  - check: version-mismatch, status: succeeded, warnings: -\n\nGenerated at: 2027-01-02T01:30:48.294Z\n\n### Operating System\n\nUbuntu 24.04.5 LTS (x86_64), Docker 29.1.3\n\n### n8n Version\n\n3.7.9\n\n### Node.js Version\n\n26.15.1\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/49127/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/49127/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @dawitsema,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10101\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10101](https://linear.app/n8n/issue/GHC-10101)",
+      "at": "2027-01-02T01:38:24Z",
+      "url": "https://github.com/n8n-io/n8n/issues/49127#issuecomment-8295928433"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,0 +1,124 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/49122",
+  "collected_at": "2027-01-02T09:04:19.565137+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/49122",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/49122/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/49122/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/49122/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/49122",
+    "id": 7435290996,
+    "node_id": "I_kwDOC4Q8Qs8AAAABuy2JdA",
+    "number": 49122,
+    "title": "Box Trigger: publishing never finishes when the Box app has more than one page of webhooks",
+    "user": {
+      "login": "CyberRik",
+      "id": 90637932,
+      "node_id": "MDQ6VXNlcjkwNjM3OTMy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/90637932?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/CyberRik",
+      "html_url": "https://github.com/CyberRik",
+      "followers_url": "https://api.github.com/users/CyberRik/followers",
+      "following_url": "https://api.github.com/users/CyberRik/following{/other_user}",
+      "gists_url": "https://api.github.com/users/CyberRik/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/CyberRik/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/CyberRik/subscriptions",
+      "organizations_url": "https://api.github.com/users/CyberRik/orgs",
+      "repos_url": "https://api.github.com/users/CyberRik/repos",
+      "events_url": "https://api.github.com/users/CyberRik/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/CyberRik/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 4,
+    "created_at": "2027-01-01T19:02:06Z",
+    "updated_at": "2027-01-02T07:46:19Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nWhen a workflow with a Box Trigger is activated, the node lists the existing webhooks to see if its own is already there. If Box returns more than one page of webhooks, the node asks for the first page again and again and never stops.\n\n`boxApiRequestAllItemsMarker` in `packages/nodes-base/nodes/Box/GenericFunctions.ts` sends the marker of the next page as `next_marker`:\n\n```ts\nquery.next_marker = responseData.next_marker;\n```\n\nThe query parameter of Box's `GET /webhooks` is called `marker` (https://developer.box.com/reference/get-webhooks/). `next_marker` is only the name of the field in the response. Box ignores the unknown parameter and returns the first page again, which has a `next_marker` too, so the loop has no end.\n\nThis was added in #27415, which fixed #25013. I found it by reading the code and confirmed it with a mocked Box API, not with a real Box account.\n\n### To Reproduce\n\n1. Use a Box app with more than 100 webhooks (the node asks for 100 per page)\n2. Add a Box Trigger with any event and target\n3. Publish the workflow\n4. The list request repeats with the same result until the request times out\n\nWithout that many webhooks: mock `requestOAuth2` so that it picks the page from `qs.marker`, as Box does. The function requests the first page every time.\n\n### Expected behavior\n\nThe node requests each page once, then continues.\n\nI have a one-line fix with a test ready. Can I open a PR for it?\n\n### Debug Info\n\nNot from a running instance. Found by reading the code on master (75c7ff17) and confirmed with a mocked Box API, so there is no debug output to copy.\n\n### Operating System\n\nWindows 11 (where I ran the mocked test)\n\n### n8n Version\n\nmaster at 75c7ff17\n\n### Node.js Version\n\n26.15.1 (where I ran the mocked test)\n\n### Database\n\nSQLite (default)\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/49122/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/49122/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @CyberRik,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10098\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10098](https://linear.app/n8n/issue/GHC-10098)",
+      "at": "2027-01-01T19:02:15Z",
+      "url": "https://github.com/n8n-io/n8n/issues/49122#issuecomment-8288582292"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The pagination loop in `boxApiRequestAllItemsMarker` confirms the reported parameter mismatch: it assigns the response’s `next_marker` value to `query.next_marker`, then repeats while the response contains a marker. Box’s `GET /webhooks` request parameter is `marker`, so the request should send the cursor as `query.marker` (while still reading `responseData.next_marker`). That should let each subsequent request advance instead of fetching page one again.",
+      "at": "2027-01-02T00:05:22Z",
+      "url": "https://github.com/n8n-io/n8n/issues/49122#issuecomment-8294255043"
+    },
+    {
+      "author": "goutham-valugula",
+      "text": "The pagination loop appears to send the cursor under the wrong parameter: it assigns the response `next_marker` to `query.next_marker`, but Box’s `GET /webhooks` pagination request uses `marker`. Keep reading `responseData.next_marker`, then pass that value as `query.marker` on the next request. That should advance through pages instead of repeating the first page.",
+      "at": "2027-01-02T02:05:15Z",
+      "url": "https://github.com/n8n-io/n8n/issues/49122#issuecomment-8296386552"
+    },
+    {
+      "author": "CyberRik",
+      "text": "Thanks for confirming. #49123 makes this change, sending the cursor as marker, and includes a test for it.\n\n",
+      "at": "2027-01-02T07:46:19Z",
+      "url": "https://github.com/n8n-io/n8n/issues/49122#issuecomment-8302062103"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/49110",
+  "collected_at": "2027-01-02T09:04:19.565137+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/49110",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/49110/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/49110/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/49110/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/49110",
+    "id": 7429921814,
+    "node_id": "I_kwDOC4Q8Qs8AAAAButucFg",
+    "number": 49110,
+    "title": "Token estimation blocks the main thread on long text without spaces (bypasses hasLongSequentialRepeat)",
+    "user": {
+      "login": "thnhan032",
+      "id": 81734862,
+      "node_id": "MDQ6VXNlcjgxNzM0ODYy",
+      "avatar_url": "https://avatars.githubusercontent.com/u/81734862?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/thnhan032",
+      "html_url": "https://github.com/thnhan032",
+      "followers_url": "https://api.github.com/users/thnhan032/followers",
+      "following_url": "https://api.github.com/users/thnhan032/following{/other_user}",
+      "gists_url": "https://api.github.com/users/thnhan032/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/thnhan032/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/thnhan032/subscriptions",
+      "organizations_url": "https://api.github.com/users/thnhan032/orgs",
+      "repos_url": "https://api.github.com/users/thnhan032/repos",
+      "events_url": "https://api.github.com/users/thnhan032/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/thnhan032/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2027-01-01T13:02:34Z",
+    "updated_at": "2027-01-01T13:02:47Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nWhen the model generates a very long string without spaces or punctuation (for example, in my case, Qwen repeated \"最先最先…\" up to 237,000 characters), n8n calls `encoder.encode()` on the entire string to estimate the token count. The processing time scales quadratically with the length of the contiguous block. In my case, n8n was unresponsive for about 15 hours, until I restarted it. Because `encode()` runs synchronously, it blocks the main thread: webhooks time out / return 504 while the container still shows as \"Up\".\n\nCPU stack captured with the Node inspector while the main thread was at 100%:\n\n```text\nbytePairMerge (js-tiktoken 1.0.21)\n<- estimateTokensFromStringList (@n8n/ai-utilities)\n```\n\nThis happened on n8n 2.29.7. The same code is still on `master` (commit `0003f074c2`).\n\nI measured n8n's token estimator with `\"最先\"` repeated (`o200k_base`, `js-tiktoken` 1.0.21):\n\n| Characters | Time |\n| --- | --- |\n| 2,000 | 1.8 s |\n| 4,000 | 7.1 s |\n| 8,000 | 27.8 s |\n\nWhen the length doubles, the time increases by a factor of about four.\n\nThe current safeguard, `hasLongSequentialRepeat` (added in #16769), only detects a single character repeated consecutively 1,000 or more times (e.g., \"hellooooooooo...\"), so it misses multi-character sequences (\"最先最先…\"). This issue is not limited to Chinese: \"hellohello…\", as well as contiguous Vietnamese, Russian, Japanese, and Thai strings, all show a similar increase in processing time.\n\nRepetition is not even required: 4,000 random Chinese characters without punctuation are about as slow as \"最先\" repeated. So detecting more repeated patterns would not fully fix this. The length of the unbroken run is what matters.\n\nThe root cause is the same as in https://github.com/openai/tiktoken/issues/195 (BPE is slow on one very long chunk). A comment there says newer tiktoken versions handle this, but `js-tiktoken` 1.0.21, which I tested, is still slow.\n\nAffected code: `token-estimator.ts` in `@n8n/ai-utilities`. #42394 and #42554 are similar, but were fixed only in `@n8n/agents`.\n\n### To Reproduce\n\nThis script runs the n8n token estimator directly. No full n8n instance is needed.\n\nMeasured with Node.js v26.15.1, `js-tiktoken` 1.0.21, Windows 11 x64, Intel Core i5-12450H, n8n `master` at commit `0003f074c2`.\n\n1. In an empty folder, run these commands in Bash. Set `N8N_REPO` to the path of your n8n clone.\n\n```bash\nexport N8N_REPO=/path/to/n8n\nnpm init -y\nnpm install js-tiktoken@1.0.21 esbuild@0.28.2\necho 'export const jsonParse = JSON.parse;' > stub.mjs\nNODE_PATH=\"$PWD/node_modules\" npx esbuild \"$N8N_REPO/packages/@n8n/ai-utilities/src/utils/tokenizer/token-estimator.ts\" --bundle --platform=node --format=cjs --alias:n8n-workflow=./stub.mjs --outfile=dist/estimator.js\ncp \"$N8N_REPO\"/packages/@n8n/ai-utilities/src/utils/tokenizer/*_base.json dist/\n```\n\nesbuild can show warnings about a missing tsconfig base file. You can ignore them. The stub replaces only `jsonParse` from `n8n-workflow`.\n\n2. Save this script as `scaling.js`:\n\n```js\nconst { estimateTokensFromStringList: est } = require('./dist/estimator.js');\n(async () => {\n  await est(['warm up'], 'gpt-4o');\n  const run = async (name, t) => { const s = performance.now(); const n = await est([t], 'gpt-4o'); console.log(name.padEnd(34), String(t.length).padStart(7), 'chars', ((performance.now()-s)/1000).toFixed(3).padStart(8)+'s', n, 'tokens'); };\n  const N = 237000;\n  await run('control: \"a\" repeated (guarded)', 'a'.repeat(N));\n  await run('control: 最 repeated (guarded)', '最'.repeat(N));\n  await run('control: normal Chinese + punct.', '这款产品的价格比较合理，质量也很好。'.repeat(N/18|0));\n  for (const n of [500, 1000, 2000, 4000, 8000]) await run('最先 repeated', '最先'.repeat(n/2));\n})();\n```\n\n3. Run `node scaling.js`. It takes about 1 minute.\n\nThe \"最先\" results are in the table above. For comparison, the same script processes about 237,000 characters of normal Chinese text with punctuation in 1.5 s. Absolute times depend on the computer.\n\n### Expected behavior\n\nToken estimation should not block the main thread, regardless of the input text. n8n should continue to respond to webhooks during token estimation.\n\nPossible fix: limit the length of unbroken runs passed to the encoder, as `@n8n/agents` already does (#42436, #42569).\n\nI would like to work on this. Does this approach sound OK?\n\n### Debug Info\n\n- n8n version: 2.29.7\n- image: docker.n8n.io/n8nio/n8n:2.29.7 (Docker, self-hosted)\n- Node.js: 24.16.0\n- database: PostgreSQL 16.16\n- execution mode: regular (single main process, no workers)\n- task runners: enabled\n- binary data mode: database\n- host: Ubuntu 24.04.2 LTS, x86_64, 4 vCPU, 23 GB RAM, no container CPU/memory limit\n- community packages: n8n-nodes-llm-observability 0.10.40, n8n-nodes-qdrant 0.2.1\n- NODE_OPTIONS: preloads a custom OpenTelemetry script\n\nThe reproduction script above does not use the community packages or the OpenTelemetry script.\n\n### Operating System\n\nUbuntu 24.04.2 LTS (Docker 28.3.2, Alpine 3.24 container)\n\n### n8n Version\n\n2.29.7\n\n### Node.js Version\n\n24.16.0\n\n### Database\n\nPostgreSQL\n\n### Execution mode\n\nmain (default)\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/49110/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/49110/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @thnhan032,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10093\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10093](https://linear.app/n8n/issue/GHC-10093)",
+      "at": "2027-01-01T13:02:45Z",
+      "url": "https://github.com/n8n-io/n8n/issues/49110#issuecomment-8281586551"
+    }
+  ],
+  "comments_complete": true
+}

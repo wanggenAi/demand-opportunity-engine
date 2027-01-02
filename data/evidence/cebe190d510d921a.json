@@ -1,0 +1,112 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/49111",
+  "collected_at": "2027-01-02T09:04:19.565137+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/49111",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/49111/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/49111/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/49111/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/49111",
+    "id": 7430509839,
+    "node_id": "I_kwDOC4Q8Qs8AAAABuuSVDw",
+    "number": 49111,
+    "title": "Webhook basicAuth x-auth-token check throws RangeError for multi-byte UTF-8 values",
+    "user": {
+      "login": "SadeeshaJayaweera",
+      "id": 132116738,
+      "node_id": "U_kgDOB9_xAg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/132116738?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/SadeeshaJayaweera",
+      "html_url": "https://github.com/SadeeshaJayaweera",
+      "followers_url": "https://api.github.com/users/SadeeshaJayaweera/followers",
+      "following_url": "https://api.github.com/users/SadeeshaJayaweera/following{/other_user}",
+      "gists_url": "https://api.github.com/users/SadeeshaJayaweera/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/SadeeshaJayaweera/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/SadeeshaJayaweera/subscriptions",
+      "organizations_url": "https://api.github.com/users/SadeeshaJayaweera/orgs",
+      "repos_url": "https://api.github.com/users/SadeeshaJayaweera/repos",
+      "events_url": "https://api.github.com/users/SadeeshaJayaweera/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/SadeeshaJayaweera/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 2,
+    "created_at": "2027-01-01T13:44:28Z",
+    "updated_at": "2027-01-02T05:07:21Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "### Bug Description\n\nWhen a Webhook or Form Trigger node uses Basic Auth and receives a request with an `x-auth-token` header whose UTF-16 length matches the expected token length (64 characters) but contains multi-byte UTF-8 characters, `validateWebhookAuthentication` throws an unhandled `RangeError` instead of returning HTTP 403.\n\n### Steps to Reproduce\n\n1. Create a workflow with a Webhook node configured with `Authentication: Basic Auth`.\n2. Send a request without an `Authorization` header and with `x-auth-token` set to a 64-character string containing a multi-byte character (for example, 63 ASCII characters followed by `é`).\n3. Observe the response.\n\n### Expected Behavior\n\nThe node rejects the request with `WebhookAuthorizationError` (HTTP 403).\n\n### Debug Info\n\nReproduced in unit tests against `packages/nodes-base/nodes/Webhook/utils.ts` on `master`.\n\n### Operating System\n\nmacOS\n\n### n8n Version\n\n3.8.0 (master)\n\n### Node.js Version\n\n24.24.0\n\n### Database\n\nSQLite\n\n### Execution Mode\n\nmain\n\n### Hosting\n\nself hosted",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/49111/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/49111/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @SadeeshaJayaweera,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10094\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10094](https://linear.app/n8n/issue/GHC-10094)",
+      "at": "2027-01-01T13:44:40Z",
+      "url": "https://github.com/n8n-io/n8n/issues/49111#issuecomment-8282343287"
+    },
+    {
+      "author": "angellr21",
+      "text": "The root cause is almost certainly comparing JS UTF-16 string lengths (`a.length === b.length`) before passing `Buffer.from(val, 'utf8')` into `crypto.timingSafeEqual`. A single multi-byte character like `é` keeps `.length` at 64 while making the UTF-8 byte buffer 65 bytes, which throws `ERR_CRYPTO_TIMINGSAFEEQUAL_LENGTH` (`RangeError`).\n\nConvert both values to UTF-8 buffers first and compare `bufA.length === bufB.length` right before `timingSafeEqual` (or compare fixed-length SHA-256 digests of both values, which avoids leaking the expected token's byte length as well). Adding a unit test with `é` and an emoji at the same UTF-16 length covers it cleanly.",
+      "at": "2027-01-02T05:07:21Z",
+      "url": "https://github.com/n8n-io/n8n/issues/49111#issuecomment-8299462148"
+    }
+  ],
+  "comments_complete": true
+}

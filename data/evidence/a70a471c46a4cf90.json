@@ -1,0 +1,124 @@
+{
+  "source_api_url": "https://api.github.com/repos/2AMLogic/workbench-io/issues/87",
+  "collected_at": "2027-01-02T09:04:19.565137+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/2AMLogic/workbench-io/issues/87",
+    "repository_url": "https://api.github.com/repos/2AMLogic/workbench-io",
+    "labels_url": "https://api.github.com/repos/2AMLogic/workbench-io/issues/87/labels{/name}",
+    "comments_url": "https://api.github.com/repos/2AMLogic/workbench-io/issues/87/comments",
+    "events_url": "https://api.github.com/repos/2AMLogic/workbench-io/issues/87/events",
+    "html_url": "https://github.com/2AMLogic/workbench-io/issues/87",
+    "id": 7441077098,
+    "node_id": "I_kwDOWjzIas8AAAABu4XTag",
+    "number": 87,
+    "title": "Next board: complete schematic with isolation, logic chip, ports and a protected 12–24 V path",
+    "user": {
+      "login": "rjwalters",
+      "id": 2687775,
+      "node_id": "MDQ6VXNlcjI2ODc3NzU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/2687775?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/rjwalters",
+      "html_url": "https://github.com/rjwalters",
+      "followers_url": "https://api.github.com/users/rjwalters/followers",
+      "following_url": "https://api.github.com/users/rjwalters/following{/other_user}",
+      "gists_url": "https://api.github.com/users/rjwalters/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/rjwalters/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/rjwalters/subscriptions",
+      "organizations_url": "https://api.github.com/users/rjwalters/orgs",
+      "repos_url": "https://api.github.com/users/rjwalters/repos",
+      "events_url": "https://api.github.com/users/rjwalters/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/rjwalters/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 13651664307,
+        "node_id": "LA_kwDOWjzIas8AAAADLbPdsw",
+        "url": "https://api.github.com/repos/2AMLogic/workbench-io/labels/loom:blocked",
+        "name": "loom:blocked",
+        "color": "EF4444",
+        "default": false,
+        "description": "Waiting on something named (another change, a capability); released once it resolves",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 4,
+    "created_at": "2027-01-02T02:02:46Z",
+    "updated_at": "2027-01-02T08:13:53Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "MEMBER",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## Goal\n\nUse a script to generate the complete KiCad schematic for the next board in `hardware/next-board/` (new). The proposed ports leave the cells’ 12 V and 24 V signal modes disconnected. This design needs a protected path from cell to connector. The 24 V DC input and card supply serve different purposes.\n\n**Design only.** Leave `hardware/main-board/` and the contest entry unchanged. No fabrication or orders. Ordering parts or boards requires Robb’s approval. Keep prices and supplier discussion out of this public repository. Identify calculations, simulations and KiCad checks separately. Whole-board layout and renders belong to #89.\n\n## Dependencies\n\n- [ ] #75 supplies the isolation boundary, routing, pin survey and lock-out design.\n- [ ] #86 supplies the reusable KiCad pin cell, including its high-voltage stage.\n- [x] #69 landed in #85. Use the [numbered M1 and M2 contacts](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/cards/README.md#mating-faces) and [card power limits](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/cards/power.md#module-reservations).\n\n## Evidence for Builder\n\nVerified on [`origin/main` at `bdc3670`](https://github.com/2AMLogic/workbench-io/tree/bdc36704d500c7c2764aae63aeb19cdfa57f38df) on 2027-01-02. There is no `hardware/next-board/` project yet. Recheck the interfaces when #75 and #86 land.\n\n- [`hardware/generate_schematics.py`](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/hardware/generate_schematics.py#L493-L520) generates the first board and Icepi adapter. [`hardware/check_safety.py`](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/hardware/check_safety.py#L530-L536) checks their exported netlists. [`hardware/test_check_safety.py`](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/hardware/test_check_safety.py#L1-L51) demonstrates how to catch wiring faults.\n- [`docs/front-end.md`](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/front-end.md#L9-L16) still places isolation at USB. [`docs/ports.md`](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/ports.md#cells-and-ports) and [`docs/target-power.md`](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/target-power.md#where-the-power-goes) put the emulator on computer ground.\n- [Terminals](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/ports.md#terminals) allow 1.2–5 V logic. [The reference checks](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/ports.md#voltage-references) reject high levels and [the port selector](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/ports.md#one-active-port) assigns all eight codes, including off. [Robb’s note on #84](https://github.com/2AMLogic/workbench-io/pull/84#issuecomment-8296353852) assigns the protected path to this issue.\n\nThe schematic generator, safety and pinout checks passed, along with all 114 hardware tests. KiCad 10.0.9 ERC found zero errors on the first board and adapter. [Port calculations](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/hardware/sim/ports.py) and [target power simulations](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/hardware/sim/target_power.py) passed with `--check`. These are baseline results only.\n\n## Acceptance criteria\n\n- [ ] **Complete schematic.** The documented generation command reproduces the committed sheets. Include commands for each check. USB-C, the main controller and emulator slot share computer ground. The isolated side includes the I/O controller, routing logic chip, 24 instances of the same #86 cell, M1/M2, Qwiic, Arm debug, Pmod, Terminals, Header, transmit-only RJ45, 24 V DC input, supplies, switched target power and hardware lock-out.\n- [ ] **Protected 12–24 V signals.** Each of the 24 identical cells supports user selection up to 24 V. Document the connector, numbered contacts, selection rules and electrical limits. Trace 12 V and 24 V from cell to contact through current limiting, ESD protection and disconnection. Test that a wrong selection, missing reference or single stuck switch cannot put high voltage on a low-voltage target. If a safe path cannot be shown, keep those modes disabled and present the failed limits and options to Robb for a decision before changing scope.\n- [ ] **[User-selected levels](https://github.com/2AMLogic/workbench-io/issues/75#issuecomment-8289524219).** With drive and pulls off, show how the I/O controller reads all 24 pins and both references and reports advice. Show the measured level for a driven pin. Report undriven or inaccessible pins as unknown. A user setting cannot override hardware protection.\n- [ ] **Electrical checks.** KiCad ERC reports zero errors. Check the exported netlist against [`hardware/daughterboard/contacts.csv`](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/hardware/daughterboard/contacts.csv), M1 (60 positions, 55/56 open), M2 (24 positions) and the [documented port maps](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/ports.md#the-kept-ports) including the protected contact. Show the check rejects a swapped contact.\n- [ ] **Isolation.** List the permitted isolators and isolated supply by reference and pin. A netlist test rejects any other crossing, including a shared ground or a bypass around an isolator. Demonstrate a failing example.\n- [ ] **[Hardware lock-out](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/concept.md#safety-rules).** Test the exported circuit at power-up, during reset and program loading, with a blank logic chip, on loss and restoration of each supply and on a voltage fault. Check that drive, pulls and switched target power stay off or shut down in each case. Only the granted port may connect. Recovery requires a fresh grant. Verify an unpowered port before sourcing and valid voltage before drive. Check [signal release before power cut-off](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/target-power.md#hardware-sequence), reverse blocking and no backfeed through signals.\n- [ ] **Parts and power.** Give every part a manufacturer part number. Recalculate startup and running margins for USB alone, USB with DC and DC alone, including conversion losses, isolation, logic, cells, cards and target loads. Show which requests fail. Reconcile the [1.25 A USB assumption](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/target-power.md#power-budget) with the [proposed limiter’s 1.0 A guarantee](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/ports.md#usb-alone-is-limited-by-the-measured-voltage) using the selected parts.\n- [ ] **PoE.** Omit onboard PoE unless [the decision](https://github.com/2AMLogic/workbench-io/blob/bdc36704d500c7c2764aae63aeb19cdfa57f38df/docs/poe.md#decision) in #68 authorizes it. Reserve space only if it costs nothing. #68 does not block the schematic.\n\n<!-- loom:points=13 -->\n<!-- loom:estimate lines=3200 files=18 doctor_risk=0.7 -->\n\n<!-- loom:park Blocked by: #75 by=curator at=2027-01-02T02:10:10Z reason=\"The complete schematic needs the isolation and routing design and the reusable KiCad pin cell.\" -->\n<!-- loom:park Blocked by: #86 by=curator at=2027-01-02T02:10:10Z reason=\"The complete schematic needs the isolation and routing design and the reusable KiCad pin cell.\" -->\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/2AMLogic/workbench-io/issues/87/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/2AMLogic/workbench-io/issues/87/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "loom-fleet-dispatch[bot]",
+      "text": "<!-- loom:pr-lease-released role=curator host=host-88de5e49 sweep=step-curator-87-1798855445 step=curator -->\nPR #87's `loom:curating` lease for the curator of sweep `step-curator-87-1798855445` on host `host-88de5e49` was released. This **PR lease record** (#9401) is no longer live. See `defaults/docs/lease-record.md` § \"PR-phase leases\".",
+      "at": "2027-01-02T02:04:07Z",
+      "url": "https://github.com/2AMLogic/workbench-io/issues/87#issuecomment-8296366602"
+    },
+    {
+      "author": "rjwalters",
+      "text": "**Scope change from Robb, 2027-01-02, recorded in #92.** The schematic now needs 24 fast pins and 4 wide-voltage pins instead of 24 identical cells, two keyed adapter headers with grounded-or-floating ID contacts, and a second USB-C socket with Power Delivery in place of the 24 V barrel input. The protected 12–24 V path becomes the wide-voltage header. M1/M2 may be replaced: #92 settles that first.",
+      "at": "2027-01-02T03:49:56Z",
+      "url": "https://github.com/2AMLogic/workbench-io/issues/87#issuecomment-8298181330"
+    },
+    {
+      "author": "rjwalters",
+      "text": "PoE is dropped (Robb, 2027-01-02, see #68), so omit it and reserve no space for it. Keep the RJ45 port's protection against incoming PoE.",
+      "at": "2027-01-02T03:57:37Z",
+      "url": "https://github.com/2AMLogic/workbench-io/issues/87#issuecomment-8298303663"
+    },
+    {
+      "author": "loom-fleet-dispatch[bot]",
+      "text": "**Cited blocker cleared**: #75 just closed, and this issue's `loom:blocked` cites it. The block now reads as stale:\n- a cited blocker is no longer open: 75:CLOSED, 86:OPEN\n\nRe-check whether the block still applies and remove `loom:blocked` if not.\nPosted at merge time by `loom-daemon notify-cleared-blockers` (#9102), rather than waiting for the next `check-stale-blocked` sweep pass (#8927).\n\n<!-- loom:blocker-cleared:#75 -->",
+      "at": "2027-01-02T08:13:53Z",
+      "url": "https://github.com/2AMLogic/workbench-io/issues/87#issuecomment-8302508403"
+    }
+  ],
+  "comments_complete": true
+}

@@ -1,0 +1,106 @@
+{
+  "source_api_url": "https://api.github.com/repos/n8n-io/n8n/issues/49130",
+  "collected_at": "2027-01-02T09:04:19.565137+00:00",
+  "source": {
+    "url": "https://api.github.com/repos/n8n-io/n8n/issues/49130",
+    "repository_url": "https://api.github.com/repos/n8n-io/n8n",
+    "labels_url": "https://api.github.com/repos/n8n-io/n8n/issues/49130/labels{/name}",
+    "comments_url": "https://api.github.com/repos/n8n-io/n8n/issues/49130/comments",
+    "events_url": "https://api.github.com/repos/n8n-io/n8n/issues/49130/events",
+    "html_url": "https://github.com/n8n-io/n8n/issues/49130",
+    "id": 7441466574,
+    "node_id": "I_kwDOC4Q8Qs8AAAABu4vEzg",
+    "number": 49130,
+    "title": "HTML node Convert to HTML Table renders literal undefined and null for missing fields",
+    "user": {
+      "login": "995114879",
+      "id": 37178607,
+      "node_id": "MDQ6VXNlcjM3MTc4NjA3",
+      "avatar_url": "https://avatars.githubusercontent.com/u/37178607?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/995114879",
+      "html_url": "https://github.com/995114879",
+      "followers_url": "https://api.github.com/users/995114879/followers",
+      "following_url": "https://api.github.com/users/995114879/following{/other_user}",
+      "gists_url": "https://api.github.com/users/995114879/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/995114879/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/995114879/subscriptions",
+      "organizations_url": "https://api.github.com/users/995114879/orgs",
+      "repos_url": "https://api.github.com/users/995114879/repos",
+      "events_url": "https://api.github.com/users/995114879/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/995114879/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "labels": [
+      {
+        "id": 9542225587,
+        "node_id": "LA_kwDOC4Q8Qs8AAAACOMLOsw",
+        "url": "https://api.github.com/repos/n8n-io/n8n/labels/status:in-linear",
+        "name": "status:in-linear",
+        "color": "fef2c0",
+        "default": false,
+        "description": "Issue or PR is now in Linear",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "locked": false,
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2027-01-02T02:33:55Z",
+    "updated_at": "2027-01-02T02:34:12Z",
+    "closed_at": null,
+    "assignee": null,
+    "author_association": "NONE",
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "active_lock_reason": null,
+    "sub_issues_summary": {
+      "total": 0,
+      "completed": 0,
+      "percent_completed": 0
+    },
+    "issue_dependencies_summary": {
+      "blocked_by": 0,
+      "total_blocked_by": 0,
+      "blocking": 0,
+      "total_blocking": 0
+    },
+    "body": "## 背景\nThe HTML node's 'Convert to HTML Table' operation (operation=convertToHtmlTable) accepts a list of items and builds a single table. It already supports heterogeneous items: it collects the union of all top-level keys across every item (itemsKeys / headers in packages/nodes-base/nodes/Html/Html.node.ts) so that a column is emitted for every key seen in any item. That makes missing cells a normal, expected situation for this operation.\n\n## 当前行为\nIn the row loop, the cell body is built with `td += entry[header];` for any non-boolean value. When an item does not contain a header key, `entry[header]` is `undefined` and the template-literal concatenation writes the four characters \"undefined\" into the cell; a JSON `null` value writes \"null\". So a workflow that converts items like [{json:{id:1,name:'Ada'}}, {json:{id:2,email:'a@b.c'}}] to an HTML table produces cells such as `<td ...>undefined</td>` in the rendered table or email.\n\n## 期望行为\nCells whose value is `undefined` or `null` must render as empty cells (`<td ...></td>`) while keeping every other value unchanged: strings as-is, numbers including `0` as their string form, and booleans as the existing checkbox input. The table structure, header list (union of keys), and all styling/attribute options stay exactly as they are today.\n\n## 验收标准\n- Converting items with different key sets to an HTML table emits an empty `<td ...></td>` for keys missing from an item; the output no longer contains the text \"undefined\".\n- A field whose value is `null` renders as an empty cell instead of the text \"null\".\n- Values that are strings, numbers (including 0), and booleans keep their current rendering, including the checked/unchecked checkbox input for booleans.\n- A unit test added to packages/nodes-base/nodes/Html/test/Html.node.test.ts covers heterogeneous items and passes with vitest.\n\n## 验证命令\n- cd packages/nodes-base && pnpm exec vitest run nodes/Html/test/Html.node.test.ts\n- cd packages/nodes-base && pnpm exec vitest run nodes/Html/test/annotations.test.ts\n\n## 范围\n- Fix the cell value rendering in the convertToHtmlTable branch of packages/nodes-base/nodes/Html/Html.node.ts so undefined and null values produce an empty cell.\n- Add a unit test in packages/nodes-base/nodes/Html/test/Html.node.test.ts using the existing vitest-mock-extended IExecuteFunctions pattern to assert the table output for items with differing keys.\n\n## 非目标\n- Changing the union-of-keys header logic, column ordering, or the table/header/row/cell attribute options.\n- Adding HTML escaping or sanitization of cell values.\n- Modifying the extractHtmlContent or generateHtmlTemplate operations, or adding a new node version.\n- Changing how boolean cells are rendered as checkbox inputs.\n\n> Agent 依据：The operation already advertises support for items with different keys by building the header list from the union of all item keys, so emitting the literal text \"undefined\"/\"null\" into user-visible HTML tables and emails is an unambiguous defect rather than a design choice. The fix is a single guarded concatenation in Html.node.ts plus one unit test in an existing, already-mocked test file, so review cost is minimal and no node version bump or migration is needed. Maintainers of nodes-base accept small node-output defect fixes with a regression test, and CONTRIBUTING.md explicitly welcomes AI-assisted contributions as long as the author understands the change and discloses the tooling, which the PR body should do.\n\n<!-- software-factory-agent: n8n -->\n",
+    "reactions": {
+      "url": "https://api.github.com/repos/n8n-io/n8n/issues/49130/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "timeline_url": "https://api.github.com/repos/n8n-io/n8n/issues/49130/timeline",
+    "performed_via_github_app": null,
+    "state_reason": null,
+    "pinned_comment": null,
+    "score": 1.0
+  },
+  "comments": [
+    {
+      "author": "n8n-assistant[bot]",
+      "text": "Hey @995114879,\n\nThank you for reaching out! We’ve received your issue and are looking into it. To help us track this internally, we’ve created a Linear ticket with the reference: \"GHC-10102\".\n\nWe’ll keep you updated as we make progress, but if you have any additional details or context to share, feel free to add them here - it’s always helpful!\n\nThanks for your patience and for bringing this to our attention.\n\n---\n> For *INTERNAL* use only: [GHC-10102](https://linear.app/n8n/issue/GHC-10102)",
+      "at": "2027-01-02T02:34:10Z",
+      "url": "https://github.com/n8n-io/n8n/issues/49130#issuecomment-8296916014"
+    }
+  ],
+  "comments_complete": true
+}
